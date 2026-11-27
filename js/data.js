@@ -1,18 +1,23 @@
 /* ============================================================
    K-POP PULSE — js/data.js
-   Pusat data seluruh situs. Semua angka (halaman Stats dan
-   kartu dashboard Beranda) diambil dari file ini, sehingga
-   pembaruan data — manual maupun otomatis dari API — cukup
-   dilakukan di satu tempat.
+   Pusat data seluruh situs (fallback offline).
+
+   Urutan pemuatan data:
+     1. File ini dijalankan lebih dulu -> situs langsung tampil.
+     2. js/live.js mencoba mengambil data/stats.json (kurasi
+        terbaru / hasil kolektor GitHub Actions). Jika berhasil,
+        nilai di sini ditimpa dan kartu dirender ulang.
+     3. Untuk views MV, js/live.js juga mengambil angka LIVE
+        dari API publik Return YouTube Dislike (tanpa key).
 
    Format tiap metrik:
-     { value: <angka> }        -> ditampilkan dengan animasi hitung
-     { display: "<teks>" }     -> ditampilkan apa adanya (mis. "3,59 jt+")
+     { value: <angka> }     -> ditampilkan dengan animasi hitung
+     { display: "<teks>" }  -> ditampilkan apa adanya (mis. "3,59 jt+")
      note: keterangan kecil di bawah angka
    ============================================================ */
 
 window.KP_DATA = {
-  updated: "28 Nov 2026, 00:05 KST",
+  updated: "28 Nov 2026, 01:45 KST",
 
   sources: [
     "YouTube",
@@ -20,6 +25,13 @@ window.KP_DATA = {
     "Instagram",
     "Circle Chart",
     "Billboard Global 200"
+  ],
+
+  /* MV utama yang dipantau — views diambil LIVE via API publik */
+  videos: [
+    { id: "Zp-Jhuhq0bQ", title: "BABYMONSTER — DRIP",          seedViews: 424907403 },
+    { id: "u_hpZueWI9g", title: "TREASURE — SHOCK",            seedViews: 112813797 },
+    { id: "chl0R8C4NJ8", title: "Hearts2Hearts — ICONIC HEART", seedViews: 20147252 }
   ],
 
   groups: {
@@ -81,9 +93,9 @@ window.KP_DATA = {
   /* ---------- Konten kartu dashboard pada Beranda ---------- */
   beranda: {
     trend: [
-      { title: "BABYMONSTER — DRIP",        delta: "+4,2 jt", bar: 92 },
-      { title: "TREASURE — SHOCK",          delta: "+3,1 jt", bar: 78 },
-      { title: "Hearts2Hearts — ICONIC HEART", delta: "+2,8 jt", bar: 64 }
+      { title: "BABYMONSTER — DRIP",             views: 424907403 },
+      { title: "TREASURE — SHOCK",               views: 112813797 },
+      { title: "Hearts2Hearts — ICONIC HEART",   views: 20147252 }
     ],
     melonChip:   { big: "Real-Time #1", small: "TREASURE — SHOCK" },
     spotifyChip: { big: "7,67 jt",      small: "Pendengar bulanan Spotify" },
@@ -104,6 +116,6 @@ window.KP_DATA = {
         note: "Indonesia menjadi pasar #1 dengan 1,7 jt pendengar bulanan di Spotify."
       }
     ],
-    milestone: "TREASURE — SHOCK menyentuh 100 jt views dalam &plusmn;6 minggu (estimasi)"
+    milestone: "TREASURE — SHOCK menembus 100 jt views hanya dalam 11 hari 21 jam sejak rilis."
   }
 };
