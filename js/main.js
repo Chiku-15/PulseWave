@@ -1,49 +1,70 @@
 /* ============================================================
    K-POP PULSE — js/main.js
-   Interaksi halaman Beranda: menu, toast, animasi reveal,
-   counter, dan chart dashboard.
+   Interaksi halaman Beranda: tema, menu, toast, animasi reveal,
+   counter, chart dashboard, dan pengisian kartu dari data.js.
    ============================================================ */
 (function () {
   'use strict';
 
   /* ---------- Navbar scroll ---------- */
   var navbar = document.getElementById('navbar');
-  function onScroll() {
-    navbar.classList.toggle('scrolled', window.scrollY > 24);
+  if (navbar) {
+    function onScroll() {
+      navbar.classList.toggle('scrolled', window.scrollY > 24);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+
+  /* ---------- Theme toggle (mode terang/gelap) ---------- */
+  var themeBtn = document.getElementById('themeToggle');
+
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('kp-theme', t); } catch (e) {}
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#0B0C16' : '#FAF6F3');
+  }
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+  }
 
   /* ---------- Menu mobile ---------- */
   var hamburger = document.getElementById('hamburger');
   var navLinks = document.getElementById('navLinks');
 
-  function closeMenu() {
-    hamburger.classList.remove('active');
-    navLinks.classList.remove('open');
-    hamburger.setAttribute('aria-expanded', 'false');
-  }
-
-  hamburger.addEventListener('click', function (e) {
-    e.stopPropagation();
-    var open = navLinks.classList.toggle('open');
-    hamburger.classList.toggle('active', open);
-    hamburger.setAttribute('aria-expanded', String(open));
-  });
-
-  navLinks.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', closeMenu);
-  });
-
-  document.addEventListener('click', function (e) {
-    if (
-      navLinks.classList.contains('open') &&
-      !navLinks.contains(e.target) &&
-      !hamburger.contains(e.target)
-    ) {
-      closeMenu();
+  if (hamburger && navLinks) {
+    function closeMenu() {
+      hamburger.classList.remove('active');
+      navLinks.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
     }
-  });
+
+    hamburger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = navLinks.classList.toggle('open');
+      hamburger.classList.toggle('active', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+    });
+
+    navLinks.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('click', function (e) {
+      if (
+        navLinks.classList.contains('open') &&
+        !navLinks.contains(e.target) &&
+        !hamburger.contains(e.target)
+      ) {
+        closeMenu();
+      }
+    });
+  }
 
   /* ---------- Toast ---------- */
   var toast = document.getElementById('toast');
@@ -69,15 +90,17 @@
 
   /* ---------- Pencarian (demo) ---------- */
   var searchForm = document.getElementById('searchForm');
-  searchForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var q = document.getElementById('searchInput').value.trim();
-    if (q) {
-      showToast('Pencarian "' + q + '" segera tersedia di K-Pop Pulse.');
-    } else {
-      showToast('Ketik nama artis, MV, atau chart untuk mencari.');
-    }
-  });
+  if (searchForm) {
+    searchForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = document.getElementById('searchInput').value.trim();
+      if (q) {
+        showToast('Pencarian "' + q + '" segera tersedia di K-Pop Pulse.');
+      } else {
+        showToast('Ketik nama artis, MV, atau chart untuk mencari.');
+      }
+    });
+  }
 
   /* ---------- Animasi reveal saat scroll ---------- */
   var revealEls = document.querySelectorAll('.reveal');
@@ -158,4 +181,48 @@
   /* ---------- Tahun footer otomatis ---------- */
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
+
+  /* ---------- Isi kartu Beranda dari js/data.js ---------- */
+  var D = window.KP_DATA;
+  if (D && D.beranda) {
+    var b = D.beranda;
+
+    b.trend.forEach(function (t, i) {
+      var n = i + 1;
+      var title = document.getElementById('trend' + n);
+      var delta = document.getElementById('tdelta' + n);
+      var bar = document.getElementById('tbar' + n);
+      if (title) title.textContent = t.title;
+      if (delta) delta.textContent = t.delta;
+      if (bar) bar.style.setProperty('--w', t.bar + '%');
+    });
+
+    var ms = document.getElementById('milestoneText');
+    if (ms) ms.innerHTML = b.milestone;
+
+    if (b.melonChip) {
+      var mBig = document.getElementById('melonBig');
+      var mSmall = document.getElementById('melonSmall');
+      if (mBig) mBig.textContent = b.melonChip.big;
+      if (mSmall) mSmall.textContent = b.melonChip.small;
+    }
+    if (b.spotifyChip) {
+      var sBig = document.getElementById('spotifyBig');
+      var sSmall = document.getElementById('spotifySmall');
+      if (sBig) sBig.textContent = b.spotifyChip.big;
+      if (sSmall) sSmall.textContent = b.spotifyChip.small;
+    }
+
+    b.summary.forEach(function (s, i) {
+      var n = i + 1;
+      var title = document.getElementById('sumTitle' + n);
+      var num = document.getElementById('sumNum' + n);
+      var unit = document.getElementById('sumUnit' + n);
+      var note = document.getElementById('sumNote' + n);
+      if (title) title.textContent = s.title;
+      if (num) num.textContent = s.num;
+      if (unit) unit.textContent = s.unit;
+      if (note) note.textContent = s.note;
+    });
+  }
 })();
