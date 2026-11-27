@@ -5,7 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>K-POP PULSE — Data K-Pop Terlengkap di Jari Anda</title>
   <meta name="description" content="K-Pop Pulse: pantau YouTube Views, performa panggung, Spotify Charts, dan milestone idol favoritmu secara real-time dalam satu dashboard.">
-  <meta name="theme-color" content="#0D0E1C">
+  <meta name="theme-color" content="#FAF6F3">
+  <script>
+    /* Terapkan tema tersimpan sebelum halaman dirender (anti-kedip) */
+    (function () {
+      try {
+        var t = localStorage.getItem('kp-theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,9 +36,10 @@
 
       <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
         <a href="index.html" class="active">Beranda</a>
+        <a href="stats.html">Stats</a>
         <a href="#" class="soon" data-page="YouTube Stats">YouTube Stats</a>
         <a href="#" class="soon" data-page="Spotify Charts">Spotify Charts</a>
-        <a href="#" class="soon" data-page="Performance &amp; Shows">Performance &amp; Shows</a>
+        <a href="#" class="soon" data-page="Performance &amp; Shows">Performance</a>
         <a href="#" class="soon" data-page="Milestones">Milestones</a>
         <a href="#" class="soon" data-page="Events">Events</a>
       </nav>
@@ -38,6 +49,10 @@
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20.5 20.5-4.2-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           <input type="search" id="searchInput" placeholder="Cari artis, MV, atau chart..." aria-label="Pencarian">
         </form>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti mode terang/gelap" title="Ganti tema">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
         <button class="avatar" type="button" aria-label="Profil pengguna">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c.8-3.6 3.9-5.5 7.5-5.5s6.7 1.9 7.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
@@ -62,8 +77,8 @@
             DATA K-POP <span class="grad-text">TERLENGKAP</span> DI JARI ANDA
           </h1>
           <p class="hero-sub">
-            Pantau YouTube Views, performa panggung, dan Spotify Charts secara real-time.
-            Semua perjalanan idol favoritmu tersaji dalam satu dashboard yang cepat,
+            Pantau BABYMONSTER, TREASURE, dan Hearts2Hearts dalam satu dashboard:
+            YouTube Views, Spotify, Instagram, Circle Chart, sampai Billboard — cepat,
             akurat, dan selalu up-to-date.
           </p>
           <div class="hero-btns">
@@ -74,8 +89,8 @@
             <a href="#fitur" class="btn btn-ghost">Pelajari Fitur</a>
           </div>
           <div class="hero-stats">
-            <div class="hstat"><strong class="count" data-target="12400" data-suffix="+">12.400+</strong><small>MV Terpantau</small></div>
-            <div class="hstat"><strong class="count" data-target="850" data-suffix="+">850+</strong><small>Artis Dipantau</small></div>
+            <div class="hstat"><strong class="count" data-target="3">3</strong><small>Grup Fokus</small></div>
+            <div class="hstat"><strong class="count" data-target="5">5</strong><small>Platform Sumber</small></div>
             <div class="hstat"><strong>24/7</strong><small>Pembaruan Data</small></div>
           </div>
         </div>
@@ -115,26 +130,26 @@
               <div class="dash-row">
                 <span class="rank">1</span>
                 <div class="row-info">
-                  <strong>BABYMONSTER — DRIP</strong>
-                  <span class="row-bar"><i style="--w:92%"></i></span>
+                  <strong id="trend1">BABYMONSTER — DRIP</strong>
+                  <span class="row-bar"><i id="tbar1" style="--w:92%"></i></span>
                 </div>
-                <span class="row-delta">+4,2 jt</span>
+                <span class="row-delta" id="tdelta1">+4,2 jt</span>
               </div>
               <div class="dash-row">
                 <span class="rank">2</span>
                 <div class="row-info">
-                  <strong>aespa — Supernova</strong>
-                  <span class="row-bar"><i style="--w:78%"></i></span>
+                  <strong id="trend2">TREASURE — SHOCK</strong>
+                  <span class="row-bar"><i id="tbar2" style="--w:78%"></i></span>
                 </div>
-                <span class="row-delta">+3,1 jt</span>
+                <span class="row-delta" id="tdelta2">+3,1 jt</span>
               </div>
               <div class="dash-row">
                 <span class="rank">3</span>
                 <div class="row-info">
-                  <strong>BLACKPINK — JUMP</strong>
-                  <span class="row-bar"><i style="--w:64%"></i></span>
+                  <strong id="trend3">Hearts2Hearts — ICONIC HEART</strong>
+                  <span class="row-bar"><i id="tbar3" style="--w:64%"></i></span>
                 </div>
-                <span class="row-delta">+2,8 jt</span>
+                <span class="row-delta" id="tdelta3">+2,8 jt</span>
               </div>
             </div>
 
@@ -144,7 +159,7 @@
               </span>
               <div>
                 <strong>Estimasi Milestone</strong>
-                <p>Stray Kids — CEREMONY menyentuh 500 jt views dalam &plusmn;12 hari</p>
+                <p id="milestoneText">TREASURE — SHOCK menyentuh 100 jt views dalam &plusmn;6 minggu (estimasi)</p>
               </div>
             </div>
           </div>
@@ -153,13 +168,13 @@
             <span class="fc-icon icon-melon">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v10.55A4 4 0 1 0 16 17V7h4V3h-6Z" fill="currentColor"/></svg>
             </span>
-            <div><strong>Real-Time #1</strong><small>aespa — Supernova</small></div>
+            <div><strong id="melonBig">Real-Time #1</strong><small id="melonSmall">TREASURE — SHOCK</small></div>
           </div>
           <div class="float-chip chip-spotify">
             <span class="fc-icon icon-spotify">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.48-.12-.48.12-1.021.48-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.018.419 1.56-.299.421-1.02.599-1.499.3z"/></svg>
             </span>
-            <div><strong>42,5 jt</strong><small>Pendengar bulanan Spotify</small></div>
+            <div><strong id="spotifyBig">7,67 jt</strong><small id="spotifySmall">Pendengar bulanan Spotify</small></div>
           </div>
         </div>
       </div>
@@ -185,9 +200,9 @@
                 Naik
               </span>
             </div>
-            <h3>BABYMONSTER — DRIP</h3>
-            <p class="sum-num">+4,2 jt <small>penonton hari ini</small></p>
-            <p class="sum-note">Trending #2 kategori Musik — naik 3 posisi sejak kemarin.</p>
+            <h3 id="sumTitle1">BABYMONSTER — DRIP</h3>
+            <p class="sum-num"><span id="sumNum1">+4,2 jt</span> <small id="sumUnit1">penonton hari ini</small></p>
+            <p class="sum-note" id="sumNote1">DRIP resmi menembus 400 jt views — tercepat kedua di katalog mereka.</p>
           </article>
 
           <article class="sum-card melon reveal delay-1">
@@ -201,9 +216,9 @@
                 Puncak
               </span>
             </div>
-            <h3>aespa — Supernova</h3>
-            <p class="sum-num">#1 <small>Chart Real-Time</small></p>
-            <p class="sum-note">Bertahan 9 jam di posisi puncak sejak chart malam ini dibuka.</p>
+            <h3 id="sumTitle2">TREASURE — SHOCK</h3>
+            <p class="sum-num"><span id="sumNum2">#1</span> <small id="sumUnit2">Chart Real-Time</small></p>
+            <p class="sum-note" id="sumNote2">Single comeback 2 Nov 2026 — memimpin chart MelOn malam ini.</p>
           </article>
 
           <article class="sum-card spotify reveal delay-2">
@@ -217,9 +232,9 @@
                 Naik
               </span>
             </div>
-            <h3>BLACKPINK</h3>
-            <p class="sum-num">42,5 jt <small>pendengar bulanan</small></p>
-            <p class="sum-note">Masuk 10 besar Global Top Artist — +820 ribu pendengar minggu ini.</p>
+            <h3 id="sumTitle3">Hearts2Hearts</h3>
+            <p class="sum-num"><span id="sumNum3">7,4 jt</span> <small id="sumUnit3">pendengar bulanan</small></p>
+            <p class="sum-note" id="sumNote3">Indonesia menjadi pasar #1 dengan 1,7 jt pendengar bulanan di Spotify.</p>
           </article>
         </div>
       </div>
@@ -303,6 +318,7 @@
       <div class="footer-links">
         <h4>Navigasi</h4>
         <a href="index.html">Beranda</a>
+        <a href="stats.html">Stats Karier</a>
         <a href="#" class="soon" data-page="Dashboard">Dashboard</a>
         <a href="#" class="soon" data-page="FAQ">FAQ</a>
         <a href="#" class="soon" data-page="Syarat &amp; Ketentuan">Syarat &amp; Ketentuan</a>
@@ -310,9 +326,9 @@
 
       <div class="footer-links">
         <h4>Halaman Data</h4>
+        <a href="stats.html">Stats Karier</a>
         <a href="#" class="soon" data-page="YouTube Stats">YouTube Stats</a>
         <a href="#" class="soon" data-page="Spotify Charts">Spotify Charts</a>
-        <a href="#" class="soon" data-page="Performance &amp; Shows">Performance &amp; Shows</a>
         <a href="#" class="soon" data-page="Milestones">Milestones</a>
         <a href="#" class="soon" data-page="Events">Events</a>
       </div>
@@ -320,13 +336,14 @@
 
     <div class="footer-bottom">
       <div class="container footer-bottom-inner">
-        <p>&copy; <span id="year">2026</span> K-Pop Pulse. Seluruh angka pada situs ini merupakan data demo untuk keperluan tampilan.</p>
+        <p>&copy; <span id="year">2026</span> K-Pop Pulse. Angka tren pada dashboard merupakan data demo; angka Stats Karier dikumpulkan dari sumber publik.</p>
       </div>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="js/data.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
