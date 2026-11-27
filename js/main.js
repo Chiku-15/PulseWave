@@ -183,9 +183,23 @@
   if (year) year.textContent = new Date().getFullYear();
 
   /* ---------- Isi kartu Beranda dari js/data.js ---------- */
-  var D = window.KP_DATA;
-  if (D && D.beranda) {
+  function fmtViews(n) {
+    return (n / 1e6).toLocaleString('id-ID', {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1
+    }) + ' jt';
+  }
+
+  function fillBeranda() {
+    var D = window.KP_DATA;
+    if (!D || !D.beranda) return;
     var b = D.beranda;
+
+    /* Bar diskalakan akar-kuadrat agar MV ber-views kecil tetap terlihat */
+    var bars = b.trend.map(function (t) {
+      return typeof t.views === 'number' && t.views > 0 ? Math.sqrt(t.views) : 0;
+    });
+    var maxBar = Math.max.apply(null, bars.concat([1]));
 
     b.trend.forEach(function (t, i) {
       var n = i + 1;
@@ -193,12 +207,19 @@
       var delta = document.getElementById('tdelta' + n);
       var bar = document.getElementById('tbar' + n);
       if (title) title.textContent = t.title;
-      if (delta) delta.textContent = t.delta;
-      if (bar) bar.style.setProperty('--w', t.bar + '%');
+      if (delta && typeof t.views === 'number') {
+        delta.textContent = fmtViews(t.views);
+      } else if (delta && t.delta) {
+        delta.textContent = t.delta;
+      }
+      if (bar) {
+        var pct = bars[i] ? Math.round((bars[i] / maxBar) * 100) : 8;
+        bar.style.setProperty('--w', pct + '%');
+      }
     });
 
     var ms = document.getElementById('milestoneText');
-    if (ms) ms.innerHTML = b.milestone;
+    if (ms && b.milestone) ms.textContent = b.milestone;
 
     if (b.melonChip) {
       var mBig = document.getElementById('melonBig');
@@ -225,4 +246,11 @@
       if (note) note.textContent = s.note;
     });
   }
+
+  fillBeranda();
+
+  /* Data live (js/live.js) berhasil diterapkan -> render ulang kartu */
+  document.addEventListener('kp:data', function () {
+    fillBeranda();
+  });
 })();

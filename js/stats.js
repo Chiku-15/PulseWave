@@ -35,6 +35,7 @@
 
   var pillWrap = document.getElementById('groupPills');
   var grid = document.getElementById('statsGrid');
+  var currentId = null;
 
   /* ---------- Animasi angka ---------- */
   function animateValue(el, target) {
@@ -96,6 +97,7 @@
 
   /* ---------- Interaksi ---------- */
   function selectGroup(gid) {
+    currentId = gid;
     renderPills(gid);
     renderCards(gid);
     if (pillWrap) {
@@ -118,4 +120,9 @@
   }
 
   selectGroup(GROUP_ORDER[0]);
+
+  /* Data live (js/live.js) berhasil diterapkan -> render ulang kartu aktif */
+  document.addEventListener('kp:data', function () {
+    if (currentId) selectGroup(currentId);
+  });
 })();
