@@ -38,7 +38,15 @@
   /* ---------- 1. Override dari data/stats.json ---------- */
   function applyStatsJson(json) {
     if (!json || !json.groups) return;
-    window.KP_DATA.groups = json.groups;
+    /* Gabungkan per grup (bukan timpa total) agar override parsial aman:
+       key seperti stats/yt/spotify di dalam grup ditimpa utuh. */
+    var cur = window.KP_DATA.groups;
+    Object.keys(json.groups).forEach(function (gid) {
+      var src = json.groups[gid];
+      if (!src) return;
+      if (!cur[gid]) { cur[gid] = src; return; }
+      Object.keys(src).forEach(function (k) { cur[gid][k] = src[k]; });
+    });
     if (json.beranda) {
       /* Pertahankan views live yang mungkin sudah diambil */
       var old = window.KP_DATA.beranda || {};

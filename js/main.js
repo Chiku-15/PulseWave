@@ -127,7 +127,6 @@
   }
 
   function animateCount(el) {
-    var target = parseFloat(el.getAttribute('data-target') || '0');
     var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
     var prefix = el.getAttribute('data-prefix') || '';
     var suffix = el.getAttribute('data-suffix') || '';
@@ -135,6 +134,9 @@
     var t0 = performance.now();
 
     function tick(now) {
+      /* Target dibaca tiap tick agar pembaruan data live di tengah
+         animasi tetap diikuti sampai angka akhirnya benar */
+      var target = parseFloat(el.getAttribute('data-target') || '0');
       var p = Math.min((now - t0) / dur, 1);
       var eased = 1 - Math.pow(1 - p, 3);
       el.textContent = prefix + fmt(target * eased, dec) + suffix;
@@ -200,6 +202,14 @@
       return typeof t.views === 'number' && t.views > 0 ? Math.sqrt(t.views) : 0;
     });
     var maxBar = Math.max.apply(null, bars.concat([1]));
+
+    /* Angka besar hero mengikuti views live (diperbarui saat data baru masuk) */
+    var dashBig = document.getElementById('dashBig');
+    var trend0 = b.trend[0];
+    if (dashBig && trend0 && typeof trend0.views === 'number') {
+      dashBig.setAttribute('data-target', (trend0.views / 1e6).toFixed(1));
+      dashBig.textContent = fmtViews(trend0.views);
+    }
 
     b.trend.forEach(function (t, i) {
       var n = i + 1;
