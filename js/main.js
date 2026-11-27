@@ -1,7 +1,7 @@
 /* ============================================================
    K-POP PULSE — js/main.js
-   Interaksi halaman Beranda: tema, menu, toast, animasi reveal,
-   counter, chart dashboard, dan pengisian kartu dari data.js.
+   Interaksi halaman Beranda: menu, toast, animasi reveal,
+   counter, dan chart dashboard.
    ============================================================ */
 (function () {
   'use strict';

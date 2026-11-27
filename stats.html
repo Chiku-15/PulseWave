@@ -102,8 +102,8 @@
           </span>
           <div>
             <h3>Tentang Data Ini</h3>
-            <p>Angka dikumpulkan dari sumber publik (vidIQ, kworb.net, Chartmetric, HypeAuditor, Hanteo/Circle, Billboard) dan diperbarui berkala. Metrik yang belum tersedia ditandai dengan tanda hubung (—).</p>
-            <p>Seluruh angka situs ini terpusat di satu berkas data (<strong>js/data.js</strong>), sehingga pembaruan berikutnya — manual maupun otomatis via API — cukup dilakukan di satu tempat. Sumber: <span id="statSources">YouTube · Spotify · Instagram · Circle Chart · Billboard Global 200</span>.</p>
+            <p>Angka dikumpulkan dari sumber publik (vidIQ, kworb.net, Chartmetric, HypeAuditor, Hanteo/Circle, Billboard) dan diperbarui berkala. Views MV di Beranda diambil LIVE dari API publik YouTube. Metrik yang belum tersedia ditandai dengan tanda hubung (—).</p>
+            <p>Seluruh angka terpusat di berkas <strong>js/data.js</strong> dan bisa ditimpa otomatis oleh <strong>data/stats.json</strong> (hasil kolektor GitHub Actions) — pembaruan berikutnya cukup di satu tempat. Sumber: <span id="statSources">YouTube · Spotify · Instagram · Circle Chart · Billboard Global 200</span>.</p>
           </div>
         </div>
       </div>
@@ -184,5 +184,6 @@
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
   <script src="js/stats.js"></script>
+  <script src="js/live.js"></script>
 </body>
 </html>

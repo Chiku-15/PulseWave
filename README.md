@@ -2,18 +2,18 @@
 
 Website dashboard data K-Pop — pantau karier **BABYMONSTER**, **TREASURE**, dan **HEARTS2HEARTS** (YouTube, Spotify, Instagram, Circle Chart, Billboard Global 200) dalam satu tempat.
 
-> Angka dikumpulkan dari sumber publik (vidIQ, kworb.net, Chartmetric, HypeAuditor, Hanteo/Circle, Billboard) dan diperbarui otomatis — views MV live via API publik, statistik karier lewat `data/stats.json`.
+> Angka yang tampil dikumpulkan dari sumber publik (vidIQ, kworb.net, Chartmetric, HypeAuditor, Hanteo/Circle, Billboard) dan diperbarui berkala melalui satu berkas data terpusat.
 
 ## Halaman
 
-- **Beranda (`index.html`)** — hero dengan tema diagonal terang/gelap, preview dashboard (views live MV, estimasi milestone), ringkasan data harian (YouTube, MelOn, Spotify), bagian fitur, CTA, dan footer.
+- **Beranda (`index.html`)** — hero dengan tema diagonal terang/gelap, preview dashboard (tren views, trending MV, estimasi milestone), ringkasan data harian (YouTube, MelOn, Spotify), bagian fitur, CTA, dan footer.
 - **Stats (`stats.html`)** — stats karier lengkap per grup: 9 metrik (YouTube views & subscriber, total streaming & pengikut & pendengar bulanan Spotify, pengikut Instagram, penjualan album, penonton konser, puncak Billboard Global 200) dengan pemilih grup.
 
 ## Fitur
 
 - **Theme toggle** — mode terang/gelap di kanan atas navbar; pilihan tersimpan di `localStorage` dan mengikuti preferensi sistem saat kunjungan pertama.
 - **Fokus 3 grup** — seluruh konten hanya menampilkan BABYMONSTER, TREASURE, dan Hearts2Hearts.
-- **Data otomatis** — views MV diambil LIVE dari API publik (Return YouTube Dislike, tanpa key); angka karier dimuat dari `data/stats.json` yang bisa diperbarui manual atau via GitHub Actions.
+- **Data terpusat** — semua angka halaman Stats dan kartu dashboard Beranda diambil dari `js/data.js`; memperbarui angka cukup mengedit satu file.
 
 ## Struktur Proyek
 
@@ -38,14 +38,13 @@ kpop-pulse/
 
 ## Memperbarui Data
 
-Dua cara, pilih yang paling mudah:
+Edit `js/data.js`:
 
-1. **`js/data.js`** — fallback offline, selalu ada.
-2. **`data/stats.json`** — ditimpa otomatis saat situs dibuka. Format metrik sama:
-   - Metrik bernilai angka → `{ "value": 1234567 }` (animasi hitung, format id-ID).
-   - Metrik berbentuk teks → `{ "display": "3,59 jt+" }`.
+- Metrik bernilai angka → `{ value: 1234567 }` (ditampilkan dengan animasi hitung, format otomatis id-ID).
+- Metrik berbentuk teks → `{ display: "3,59 jt+" }`.
+- Kartu trending MV, chip MelOn/Spotify, ringkasan harian, dan milestone Beranda juga diambil dari bagian `beranda` pada file yang sama.
 
-## API Otomatis
+## Rencana API Otomatis
 
 Situs ini statis (GitHub Pages), sehingga kunci API tidak boleh ditulis di file publik. Yang sudah aktif dan jalur lanjutannya:
 
@@ -78,7 +77,7 @@ python3 -m http.server 8000
 - [ ] Performance & Shows
 - [ ] Milestones
 - [ ] Events
-- [x] Kolektor otomatis opsional (GitHub Actions)
+- [ ] Integrasi API otomatis (GitHub Actions + YouTube/Spotify API)
 
 ## Teknologi
 
