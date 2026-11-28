@@ -8,6 +8,8 @@ Website dashboard data K-Pop — pantau karier **BABYMONSTER**, **TREASURE**, da
 
 - **Beranda (`index.html`)** — hero dengan tema diagonal terang/gelap, preview dashboard (tren views, trending MV, estimasi milestone), ringkasan data harian (YouTube, MelOn, Spotify), bagian fitur, CTA, dan footer.
 - **Stats (`stats.html`)** — stats karier lengkap per grup: 9 metrik (YouTube views & subscriber, total streaming & pengikut & pendengar bulanan Spotify, pengikut Instagram, penjualan album, penonton konser, puncak Billboard Global 200) dengan pemilih grup.
+- **YouTube Stats (`stats.html#youtube`)** — subscriber, total views, estimasi milestone, dan tabel video resmi yang **hanya memuat 3 kategori: MV, Performance Video, dan Dance Practice** (video lain — music show, cover, dsb. — tidak diambil), lengkap dengan chip kategori berjumlah video dan strip "Video Terbaru".
+- **Spotify Stats (`stats.html#spotify`)** — pengikut, pendengar bulanan, total streaming, status lagu (naik/stabil/turun), estimasi milestone streaming, dan **tiga tab: Total** (streaming kumulatif per lagu), **Harian Terbanyak** (diurutkan berdasarkan streaming per hari), dan **Album** (kartu album: rilis, streaming harian, total, tren).
 
 ## Fitur
 
@@ -24,10 +26,10 @@ kpop-pulse/
 ├── css/
 │   └── style.css                   # Seluruh styling (termasuk mode gelap & halaman stats)
 ├── js/
-│   ├── data.js                     # Data fallback offline (angka, trending, milestone)
+│   ├── data.js                     # Data fallback offline (angka, video YT, lagu/album Spotify, milestone)
 │   ├── live.js                     # Layer data otomatis: stats.json + API views live
 │   ├── main.js                     # Interaksi: tema, menu, toast, animasi, counter, chart
-│   └── stats.js                    # Render kartu statistik per grup
+│   └── stats.js                    # Render kartu karier + panel YouTube/Spotify per grup
 ├── data/
 │   └── stats.json                  # Kurasi terbaru / hasil kolektor (menimpa data.js)
 ├── .github/workflows/
@@ -38,10 +40,16 @@ kpop-pulse/
 
 ## Memperbarui Data
 
-Edit `js/data.js`:
+Edit `js/data.js`, lalu regenerasi `data/stats.json` agar keduanya konsisten:
+
+```bash
+node scripts/gen-stats-json.mjs   # jalankan dari folder induk project
+```
 
 - Metrik bernilai angka → `{ value: 1234567 }` (ditampilkan dengan animasi hitung, format otomatis id-ID).
 - Metrik berbentuk teks → `{ display: "3,59 jt+" }`.
+- Tabel YouTube per grup ada di `groups.<id>.yt` (`videos` dengan `cat: mv/pv/dp`, `daily`, `total`) dan estimasi milestone di `yt.milestones`.
+- Lagu & album Spotify per grup ada di `groups.<id>.spotify` (`songs`, `albums`, `milestones`).
 - Kartu trending MV, chip MelOn/Spotify, ringkasan harian, dan milestone Beranda juga diambil dari bagian `beranda` pada file yang sama.
 
 ## Rencana API Otomatis
@@ -72,8 +80,8 @@ python3 -m http.server 8000
 
 - [x] Beranda
 - [x] Stats Karier
-- [ ] YouTube Stats
-- [ ] Spotify Charts
+- [x] YouTube Stats — hanya MV, Performance Video, dan Dance Practice
+- [x] Spotify Stats — Total, Harian Terbanyak, dan Album
 - [ ] Performance & Shows
 - [ ] Milestones
 - [ ] Events
