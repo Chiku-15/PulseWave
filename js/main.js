@@ -244,7 +244,64 @@
       if (sSmall) sSmall.textContent = b.spotifyChip.small;
     }
 
-    b.summary.forEach(function (s, i) {
+    /* ---------- Kartu "Ringkasan Data Tahun Ini" ----------
+       Dihitung otomatis dari data grup (bukan teks statis):
+       1. YouTube MV dengan views terbanyak
+       2. Lagu MelOn dengan pendengar harian terbanyak
+       3. Lagu Spotify yang paling banyak didengar          */
+    function fmtCompact(n) {
+      if (n >= 1e9) return (n / 1e9).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' M';
+      if (n >= 1e6) return (n / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' jt';
+      if (n >= 1e3) return (n / 1e3).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' rb';
+      return String(Math.round(n));
+    }
+
+    var best = { mv: null, melon: null, sp: null };
+    Object.keys(D.groups || {}).forEach(function (gid) {
+      var g = D.groups[gid];
+      (g.yt && g.yt.videos || []).forEach(function (v) {
+        if (v.cat === 'mv' && (!best.mv || v.total > best.mv.total)) {
+          best.mv = { title: g.name + ' — ' + v.title, total: v.total, daily: v.daily };
+        }
+      });
+      ((g.melon && g.melon.songs) || []).forEach(function (s) {
+        if (!best.melon || s.listeners > best.melon.listeners) {
+          best.melon = { title: g.name + ' — ' + s.title, listeners: s.listeners, latest: s.latest };
+        }
+      });
+      ((g.spotify && g.spotify.songs) || []).forEach(function (s) {
+        if (!best.sp || s.daily > best.sp.daily) {
+          best.sp = { title: g.name + ' — ' + s.title, daily: s.daily, total: s.total };
+        }
+      });
+    });
+
+    var summaryCards = [
+      best.mv ? {
+        title: best.mv.title,
+        num: fmtCompact(best.mv.total),
+        unit: 'total views — MV terbanyak',
+        note: 'MV dengan views terbanyak di katalog ketiga artis — masih +' + fmtCompact(best.mv.daily) + ' views per hari di 2026.'
+      } : null,
+      best.melon ? {
+        title: best.melon.title,
+        num: fmtCompact(best.melon.listeners),
+        unit: 'pendengar per hari — terbanyak di MelOn',
+        note: 'Posisi Real-Time #' + best.melon.latest + ' hari ini — lagu dengan pendengar harian terbanyak tahun ini.'
+      } : null,
+      best.sp ? {
+        title: best.sp.title,
+        num: '+' + fmtCompact(best.sp.daily),
+        unit: 'streaming per hari — terbanyak di Spotify',
+        note: 'Total ' + fmtCompact(best.sp.total) + ' streaming — lagu yang paling banyak didengar di Spotify tahun ini.'
+      } : null
+    ];
+
+    /* Fallback ke data statis bila komputasi tidak tersedia */
+    var summaryData = summaryCards.filter(Boolean);
+    if (!summaryData.length && Array.isArray(b.summary)) summaryData = b.summary;
+
+    summaryData.forEach(function (s, i) {
       var n = i + 1;
       var title = document.getElementById('sumTitle' + n);
       var num = document.getElementById('sumNum' + n);
