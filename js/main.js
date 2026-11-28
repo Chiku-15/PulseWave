@@ -245,10 +245,12 @@
     }
 
     /* ---------- Kartu "Ringkasan Data Tahun Ini" ----------
-       Dihitung otomatis dari data grup (bukan teks statis):
-       1. YouTube MV dengan views terbanyak
-       2. Lagu MelOn dengan pendengar harian terbanyak
-       3. Lagu Spotify yang paling banyak didengar          */
+       Tiap platform menampilkan 3 artis sekaligus (bukan satu
+       lagu pemenang saja):
+       1. YouTube  -> total views seluruh MV resmi per artis
+       2. MelOn    -> pendengar harian lagu teratas per artis
+       3. Spotify  -> total streaming seluruh lagu per artis
+       Urutan otomatis dari terbesar; juara 1 diberi mahkota.   */
     function fmtCompact(n) {
       if (n >= 1e9) return (n / 1e9).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' M';
       if (n >= 1e6) return (n / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' jt';
@@ -256,62 +258,74 @@
       return String(Math.round(n));
     }
 
-    var best = { mv: null, melon: null, sp: null };
-    Object.keys(D.groups || {}).forEach(function (gid) {
-      var g = D.groups[gid];
+    var SHORT = { babymonster: 'BM', treasure: 'TR', hearts2hearts: 'H2H' };
+
+    function sumRows(build) {
+      var rows = [];
+      Object.keys(D.groups || {}).forEach(function (gid) {
+        var g = D.groups[gid];
+        var r = build(gid, g);
+        if (r) {
+          r.gid = gid;
+          rows.push(r);
+        }
+      });
+      rows.sort(function (a, b) { return b.main - a.main; });
+      return rows;
+    }
+
+    function sumListHTML(rows, mainLabel) {
+      return rows.map(function (r, i) {
+        var rank = i === 0 ? '<span class="sum-rank is-crown">1</span>'
+                           : '<span class="sum-rank">' + (i + 1) + '</span>';
+        return '<a class="sum-row' + (i === 0 ? ' is-top' : '') + '" href="artist.html?artist=' + r.gid + '">' +
+            rank +
+            '<span class="sum-ava" style="--dot:' + r.dot + '">' + (SHORT[r.gid] || '') + '</span>' +
+            '<span class="sum-info"><b>' + r.name + '</b><small>' + r.sub + '</small></span>' +
+            '<span class="sum-val"><strong>' + fmtCompact(r.main) + '</strong><small>' + mainLabel + '</small></span>' +
+          '</a>';
+      }).join('');
+    }
+
+    /* YouTube: jumlahkan seluruh MV + catat MV terbesar sebagai sub-teks */
+    var ytRows = sumRows(function (gid, g) {
+      var best = null, total = 0;
       (g.yt && g.yt.videos || []).forEach(function (v) {
-        if (v.cat === 'mv' && (!best.mv || v.total > best.mv.total)) {
-          best.mv = { title: g.name + ' — ' + v.title, total: v.total, daily: v.daily };
-        }
+        if (v.cat !== 'mv') return;
+        total += v.total || 0;
+        if (!best || v.total > best.total) best = v;
       });
-      ((g.melon && g.melon.songs) || []).forEach(function (s) {
-        if (!best.melon || s.listeners > best.melon.listeners) {
-          best.melon = { title: g.name + ' — ' + s.title, listeners: s.listeners, latest: s.latest };
-        }
-      });
-      ((g.spotify && g.spotify.songs) || []).forEach(function (s) {
-        if (!best.sp || s.daily > best.sp.daily) {
-          best.sp = { title: g.name + ' — ' + s.title, daily: s.daily, total: s.total };
-        }
-      });
+      if (!best) return null;
+      return { name: g.name, dot: g.dot, main: total, sub: 'MV teratas: ' + best.title + ' (' + fmtCompact(best.total) + ')' };
     });
 
-    var summaryCards = [
-      best.mv ? {
-        title: best.mv.title,
-        num: fmtCompact(best.mv.total),
-        unit: 'total views — MV terbanyak',
-        note: 'MV dengan views terbanyak di katalog ketiga artis — masih +' + fmtCompact(best.mv.daily) + ' views per hari di 2026.'
-      } : null,
-      best.melon ? {
-        title: best.melon.title,
-        num: fmtCompact(best.melon.listeners),
-        unit: 'pendengar per hari — terbanyak di MelOn',
-        note: 'Posisi Real-Time #' + best.melon.latest + ' hari ini — lagu dengan pendengar harian terbanyak tahun ini.'
-      } : null,
-      best.sp ? {
-        title: best.sp.title,
-        num: '+' + fmtCompact(best.sp.daily),
-        unit: 'streaming per hari — terbanyak di Spotify',
-        note: 'Total ' + fmtCompact(best.sp.total) + ' streaming — lagu yang paling banyak didengar di Spotify tahun ini.'
-      } : null
-    ];
-
-    /* Fallback ke data statis bila komputasi tidak tersedia */
-    var summaryData = summaryCards.filter(Boolean);
-    if (!summaryData.length && Array.isArray(b.summary)) summaryData = b.summary;
-
-    summaryData.forEach(function (s, i) {
-      var n = i + 1;
-      var title = document.getElementById('sumTitle' + n);
-      var num = document.getElementById('sumNum' + n);
-      var unit = document.getElementById('sumUnit' + n);
-      var note = document.getElementById('sumNote' + n);
-      if (title) title.textContent = s.title;
-      if (num) num.textContent = s.num;
-      if (unit) unit.textContent = s.unit;
-      if (note) note.textContent = s.note;
+    /* MelOn: pendengar harian lagu teratas per artis */
+    var melonRows = sumRows(function (gid, g) {
+      var top = null;
+      (g.melon && g.melon.songs || []).forEach(function (s) {
+        if (!top || s.listeners > top.listeners) top = s;
+      });
+      if (!top) return null;
+      return { name: g.name, dot: g.dot, main: top.listeners, sub: 'Lagu teratas: ' + top.title + ' (#' + (top.latest || top.peak || '—') + ' Real-Time)' };
     });
+
+    /* Spotify: jumlahkan seluruh lagu + pertumbuhan harian gabungan */
+    var spRows = sumRows(function (gid, g) {
+      var total = 0, daily = 0;
+      (g.spotify && g.spotify.songs || []).forEach(function (s) {
+        total += s.total || 0;
+        daily += s.daily || 0;
+      });
+      if (!total) return null;
+      return { name: g.name, dot: g.dot, main: total, sub: '+' + fmtCompact(daily) + ' streaming per hari' };
+    });
+
+    var l1 = document.getElementById('sumList1');
+    var l2 = document.getElementById('sumList2');
+    var l3 = document.getElementById('sumList3');
+    if (l1 && ytRows.length) l1.innerHTML = sumListHTML(ytRows, 'total views');
+    if (l2 && melonRows.length) l2.innerHTML = sumListHTML(melonRows, 'pendengar/hari');
+    if (l3 && spRows.length) l3.innerHTML = sumListHTML(spRows, 'total streaming');
   }
 
   fillBeranda();
