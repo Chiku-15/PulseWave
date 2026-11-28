@@ -149,14 +149,19 @@
 
   /* ---------- Meta hero ---------- */
   var updatedEl = document.getElementById('mslUpdated');
-  if (updatedEl && D.updated) {
-    updatedEl.textContent = 'Terakhir diperbarui: ' + D.updated;
+  function updateStamp() {
+    if (updatedEl && D.updated) {
+      updatedEl.textContent = 'Terakhir diperbarui: ' + D.updated;
+    }
   }
+  updateStamp();
 
   renderGroups();
   renderAchievements();
 
-  /* Data live (js/live.js tidak dimuat di halaman ini, tapi tetap
-     aman bila nanti ditambahkan) */
-  document.addEventListener('kp:data', renderGroups);
+  /* Data live (js/live.js) berhasil diterapkan -> render ulang */
+  document.addEventListener('kp:data', function () {
+    updateStamp();
+    renderGroups();
+  });
 })();

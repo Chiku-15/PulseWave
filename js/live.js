@@ -1,16 +1,18 @@
 /* ============================================================
    K-POP PULSE — js/live.js
-   Layer data otomatis (tanpa perlu API key):
+   Layer data real (tanpa API key, tiga sumber):
 
-   1. data/stats.json  — kurasi terbaru / hasil kolektor GitHub
-      Actions. Jika ada, menimpa data fallback di js/data.js.
-   2. Return YouTube Dislike API (publik, CORS terbuka) — angka
-      views LIVE untuk MV yang dipantau. Hasilnya disimpan di
-      localStorage (TTL 10 menit) agar tidak memanggil API
-      berulang-ulang dalam kunjungan yang sama.
+   1. data/stats.json — hasil kolektor GitHub Actions (tiap
+      3 jam): views seluruh katalog, subscriber & total views
+      kanal resmi. Jika ada, menimpa data fallback js/data.js.
+   2. data/video-ids.json — peta video ID resmi katalog.
+   3. Return YouTube Dislike API (publik, CORS terbuka) —
+      angka views LIVE untuk MV utama saat halaman dibuka.
+      Disimpan di localStorage (TTL 10 menit).
 
-   Setiap kali data baru berhasil diterapkan, event "kp:data"
-   dikirim agar kartu yang sudah dirender diperbarui.
+   Halaman yang terbuka terus akan menyegarkan data sendiri
+   setiap 5 menit. Setiap data baru diterapkan, event "kp:data"
+   dikirim agar kartu yang sudah dirender ikut diperbarui.
    ============================================================ */
 (function () {
   'use strict';
@@ -18,7 +20,8 @@
   if (!window.KP_DATA || typeof window.fetch !== 'function') return;
 
   var VIEWS_CACHE_KEY = 'kp-live-views';
-  var VIEWS_TTL = 10 * 60 * 1000; /* 10 menit */
+  var VIEWS_TTL = 10 * 60 * 1000;   /* 10 menit */
+  var REFRESH_MS = 5 * 60 * 1000;   /* siklus penyegaran halaman */
 
   function emit() {
     try {
@@ -35,22 +38,81 @@
     }) + ' jt';
   }
 
+  function liveStamp() {
+    try {
+      return 'Live · ' + new Date().toLocaleTimeString('id-ID', {
+        hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta'
+      }).replace('.', ':') + ' WIB';
+    } catch (e) {
+      return 'Live';
+    }
+  }
+
   /* ---------- 1. Override dari data/stats.json ---------- */
+  /* Gabungkan daftar berdasarkan kunci (judul+kategori / judul / nama):
+     nilai dari stats.json menang, entri tambahan dari data.js dipertahankan.
+     Penting agar video/lagu kurasi manual (mis. stage music show)
+     tidak hilang saat data real masuk. */
+  function mergeList(curList, srcList, keyFn) {
+    if (!Array.isArray(srcList)) return curList;
+    if (!Array.isArray(curList)) return srcList;
+    var byKey = {};
+    curList.forEach(function (item) { byKey[keyFn(item)] = item; });
+    srcList.forEach(function (item) {
+      var hit = byKey[keyFn(item)];
+      if (hit) {
+        Object.keys(item).forEach(function (k) { hit[k] = item[k]; });
+      } else {
+        curList.push(item);
+      }
+    });
+    return curList;
+  }
+
+  function mergeVideoKey(v) { return (v.title || '') + '||' + (v.cat || ''); }
+
   function applyStatsJson(json) {
     if (!json || !json.groups) return;
-    /* Gabungkan per grup (bukan timpa total) agar override parsial aman:
-       key seperti stats/yt/spotify di dalam grup ditimpa utuh. */
+    /* Gabungkan per grup (bukan timpa total) agar override parsial aman.
+       yt.videos & spotify.songs/albums di-merge per entri supaya katalog
+       tambahan dari data.js (music show dsb.) tetap tampil. */
     var cur = window.KP_DATA.groups;
     Object.keys(json.groups).forEach(function (gid) {
       var src = json.groups[gid];
       if (!src) return;
       if (!cur[gid]) { cur[gid] = src; return; }
-      Object.keys(src).forEach(function (k) { cur[gid][k] = src[k]; });
+      Object.keys(src).forEach(function (k) {
+        if (k === 'yt' && src.yt && cur[gid].yt) {
+          var yt = cur[gid].yt;
+          Object.keys(src.yt).forEach(function (yk) {
+            if (yk === 'videos') {
+              yt.videos = mergeList(yt.videos, src.yt.videos, mergeVideoKey);
+            } else {
+              yt[yk] = src.yt[yk];
+            }
+          });
+        } else if (k === 'spotify' && src.spotify && cur[gid].spotify) {
+          var sp = cur[gid].spotify;
+          Object.keys(src.spotify).forEach(function (sk) {
+            if (sk === 'songs') {
+              sp.songs = mergeList(sp.songs, src.spotify.songs, function (s) { return s.title || ''; });
+            } else if (sk === 'albums') {
+              sp.albums = mergeList(sp.albums, src.spotify.albums, function (a) { return a.name || ''; });
+            } else {
+              sp[sk] = src.spotify[sk];
+            }
+          });
+        } else {
+          cur[gid][k] = src[k];
+        }
+      });
     });
     if (json.beranda) {
-      /* Pertahankan views live yang mungkin sudah diambil */
+      /* Pertahankan views live yang mungkin sudah diambil.
+         Kartu ringkasan tahunan dihitung ulang di main.js. */
       var old = window.KP_DATA.beranda || {};
       window.KP_DATA.beranda = json.beranda;
+      window.KP_DATA.beranda.summary = null;
       if (old.trend && json.beranda.trend) {
         json.beranda.trend.forEach(function (t, i) {
           if (t && typeof t.views !== 'number' && old.trend[i]) {
@@ -71,7 +133,29 @@
       .catch(function () { /* offline / file:// — pakai data.js */ });
   }
 
-  /* ---------- 2. Views LIVE via API publik ---------- */
+  /* ---------- 2. Peta video ID resmi (video-ids.json) ---------- */
+  function applyIdMap(json) {
+    if (!json || !json.videos) return;
+    var groups = window.KP_DATA.groups;
+    json.videos.forEach(function (row) {
+      var g = groups[row.g];
+      if (!g || !g.yt || !g.yt.videos) return;
+      g.yt.videos.forEach(function (v) {
+        if (v.title === row.t && v.cat === row.c && row.id) {
+          v.id = row.id;
+        }
+      });
+    });
+  }
+
+  function fetchIdMap() {
+    return fetch('data/video-ids.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (json) { if (json) applyIdMap(json); })
+      .catch(function () { /* opsional */ });
+  }
+
+  /* ---------- 3. Views LIVE via API publik ---------- */
   function readViewsCache() {
     try {
       var raw = localStorage.getItem(VIEWS_CACHE_KEY);
@@ -108,6 +192,17 @@
       if (typeof live === 'number' && live > 0) {
         v.views = live;
         if (trend && trend[i]) trend[i].views = live;
+        /* MV utama juga hidup di panel YouTube Stats (yt.videos) */
+        Object.keys(D.groups || {}).forEach(function (gid) {
+          var grp = D.groups[gid];
+          if (!grp || !grp.yt || !grp.yt.videos) return;
+          var song = (v.title.split('—')[1] || '').trim().toLowerCase();
+          grp.yt.videos.forEach(function (yv) {
+            if (yv.cat === 'mv' && yv.title.trim().toLowerCase() === song) {
+              yv.total = live;
+            }
+          });
+        });
         changed = true;
       }
     });
@@ -122,6 +217,7 @@
           ' views — menembus 100 jt hanya dalam 11 hari 21 jam sejak rilis.';
       }
     }
+    D.updated = liveStamp();
     emit();
   }
 
@@ -149,5 +245,13 @@
   }
 
   /* ---------- Jalankan ---------- */
-  fetchStatsJson().then(fetchViews);
+  function cycle() {
+    fetchStatsJson()
+      .then(fetchIdMap)
+      .then(fetchViews);
+  }
+
+  cycle();
+  /* Halaman dibiarkan terbuka: data tetap berjalan */
+  setInterval(cycle, REFRESH_MS);
 })();
