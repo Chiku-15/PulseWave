@@ -81,9 +81,9 @@
         <div class="stats-meta">
           <span class="meta-chip">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <span id="statUpdated">Terakhir diperbarui: 28 Nov 2026, 00:05 KST</span>
+            <span id="statUpdated">Terakhir diperbarui: —</span>
           </span>
-          <span class="meta-chip">3 grup · 5 platform · <span id="statCounts">84 video · 33 lagu</span></span>
+          <span class="meta-chip">3 grup · <span id="statCounts">58 video · 33 lagu</span></span>
           <span class="chip-live"><span class="live-dot"></span>DATA REAL</span>
         </div>
       </div>
@@ -93,7 +93,7 @@
     <section class="section stats-controls" id="stats">
       <div class="container">
         <div class="group-select-wrap" id="groupSelect" role="group" aria-label="Pilih grup"></div>
-        <p class="pill-hint">Pilihan artis di atas juga diterapkan pada panel <strong>YouTube Stats</strong> dan <strong>Spotify Stats</strong> — atau pilih artis berbeda langsung di tiap panel.</p>
+        <p class="pill-hint">Klik kartu artis di bawah untuk membuka <strong>halaman lengkap</strong> artis: angka total, grafik pertumbuhan, album, video, lagu, dan milestone.</p>
 
         <div class="stats-grid" id="statsGrid"></div>
 
@@ -104,7 +104,7 @@
           <div>
             <h3>Tentang Data Ini</h3>
             <p>Angka dikumpulkan dari sumber publik (vidIQ, kworb.net, Chartmetric, HypeAuditor, Hanteo/Circle, Billboard) dan diperbarui berkala. Views MV di Beranda diambil LIVE dari API publik YouTube. Metrik yang belum tersedia ditandai dengan tanda hubung (—).</p>
-            <p>Katalog YouTube memuat <strong>seluruh kategori resmi</strong>: <strong>MV, Performance Video, Dance Practice, dan Music Show</strong>. Panel <strong>Spotify Stats</strong> punya tiga tab: <strong>Total</strong> (streaming kumulatif), <strong>Harian Terbanyak</strong> (streaming per hari), dan <strong>Album</strong>. Seluruh angka terpusat di berkas <strong>js/data.js</strong> dan bisa ditimpa otomatis oleh <strong>data/stats.json</strong> (hasil kolektor GitHub Actions) — pembaruan berikutnya cukup di satu tempat. Sumber: <span id="statSources">YouTube · Spotify · Instagram · Circle Chart · Billboard Global 200</span>.</p>
+            <p>Katalog YouTube memuat <strong>seluruh video resmi</strong>: <strong>MV, Performance Video, dan Dance Practice</strong> — tanpa rekaman Music Show. Klik kartu artis untuk membuka halaman lengkapnya (katalog video, lagu, album, grafik, dan milestone); klik judul video/lagu untuk halaman detail pertumbuhan. Seluruh angka terpusat di berkas <strong>js/data.js</strong> dan bisa ditimpa otomatis oleh <strong>data/stats.json</strong> (hasil kolektor GitHub Actions, mendukung API resmi YouTube &amp; Spotify). Sumber: <span id="statSources">YouTube · Spotify · Instagram · Circle Chart · Billboard Global 200</span>.</p>
           </div>
         </div>
       </div>
@@ -122,56 +122,16 @@
       </div>
     </section>
 
-    <!-- ================= YOUTUBE STATS ================= -->
-    <section class="section platform-section" id="youtube" style="padding-top: 0;">
-      <div class="container">
-        <div class="plat-select-wrap" id="ytSelectWrap" aria-label="Pilih artis untuk YouTube Stats"></div>
-        <div class="section-head reveal">
-          <span class="section-tag">YouTube</span>
-          <h2>YouTube Stats</h2>
-          <p>Pantau subscriber, total views, dan performa seluruh video resmi — MV, Performance Video, Dance Practice, sampai panggung Music Show.</p>
-        </div>
-        <div class="plat-panel reveal" id="ytPanel"></div>
-      </div>
-    </section>
-
-    <!-- ================= SPOTIFY STATS ================= -->
-    <section class="section platform-section" id="spotify" style="padding-top: 0;">
-      <div class="container">
-        <div class="plat-select-wrap" id="spSelectWrap" aria-label="Pilih artis untuk Spotify Stats"></div>
-        <div class="section-head reveal">
-          <span class="section-tag">Spotify</span>
-          <h2>Spotify Stats</h2>
-          <p>Tiga tab pemantauan: <strong>Total</strong> streaming kumulatif, <strong>Harian Terbanyak</strong>, dan performa <strong>Album</strong> — plus estimasi milestone streaming.</p>
-        </div>
-        <div class="plat-panel reveal" id="spotifyPanel"></div>
-      </div>
-    </section>
-
-    <!-- ================= KATALOG VIDEO ================= -->
-    <section class="section catalog-section" id="katalog" style="padding-top: 0;">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">Semua Data, Bukan Sebagian</span>
-          <h2>Katalog Video &amp; <span class="grad-text">Filter Tag</span></h2>
-          <p>Semua video resmi dari ketiga artis dalam satu tabel — filter per tag: Music Video, Performance Video, Dance Practice, atau Music Show. Klik judul untuk membuka halaman detail lengkap.</p>
-        </div>
-        <div class="plat-select-wrap" id="catSelectWrap" aria-label="Pilih artis untuk katalog"></div>
-        <div class="cat-chips" id="catalogTags" role="tablist" aria-label="Filter tag katalog"></div>
-        <div class="plat-panel reveal" id="catalogTable"></div>
-      </div>
-    </section>
-
     <!-- ================= CTA ================= -->
     <section class="section cta-wrap" style="padding-top: 0;">
       <div class="container">
         <div class="cta reveal">
           <div>
-            <h2>Ikuti progres grup favoritmu tiap minggu.</h2>
-            <p>Kembali ke Beranda untuk melihat ringkasan data harian, trending MV, dan estimasi milestone.</p>
+            <h2>Ingin gali lebih dalam satu artis?</h2>
+            <p>Buka halaman artis untuk grafik total, album, katalog video, lagu, dan milestone lengkap.</p>
           </div>
-          <a href="index.html" class="btn btn-light">
-            Buka Beranda
+          <a href="artist.html?artist=babymonster" class="btn btn-light">
+            Buka Halaman Artis
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
