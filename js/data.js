@@ -14,10 +14,18 @@
      { value: <angka> }     -> ditampilkan dengan animasi hitung
      { display: "<teks>" }  -> ditampilkan apa adanya (mis. "3,59 jt+")
      note: keterangan kecil di bawah angka
+
+   Struktur per grup:
+     yt      -> panel YouTube Stats (SUBSET video resmi saja:
+                cat "mv" = Music Video, "pv" = Performance Video,
+                "dp" = Dance Practice. Video lain tidak diambil.)
+     spotify -> panel Spotify Stats (songs = total & harian,
+                albums = performa album, 3 tab: Total /
+                Harian Terbanyak / Album)
    ============================================================ */
 
 window.KP_DATA = {
-  updated: "28 Nov 2026, 01:45 KST",
+  updated: "28 Nov 2026, 02:35 KST",
 
   sources: [
     "YouTube",
@@ -27,7 +35,7 @@ window.KP_DATA = {
     "Billboard Global 200"
   ],
 
-  /* MV utama yang dipantau — views diambil LIVE via API publik */
+  /* MV utama yang dipantau di Beranda — views diambil LIVE via API publik */
   videos: [
     { id: "Zp-Jhuhq0bQ", title: "BABYMONSTER — DRIP",          seedViews: 424907403 },
     { id: "u_hpZueWI9g", title: "TREASURE — SHOCK",            seedViews: 112813797 },
@@ -43,13 +51,84 @@ window.KP_DATA = {
       stats: {
         ytViews:          { value: 10866150092, note: "Akumulasi seluruh video resmi" },
         ytSubs:           { value: 13700000,    note: "13,7 jt subscriber YouTube" },
-        spotifyStreams:   { value: 2628417037,  note: "Total streaming seluruh lagu" },
-        spotifyFollowers: { value: 9459627,     note: "Pengikut artis di Spotify" },
+        spotifyStreams:   { value: 2908311731,  note: "kworb — 25 Nov 2026 · +3,09 jt/hari" },
+        spotifyFollowers: { value: 9530214,     note: "Pengikut artis di Spotify" },
         spotifyMonthly:   { value: 7671075,     note: "Pendengar bulanan Spotify" },
         igFollowers:      { value: 10519660,    note: "@babymonster_official" },
         albumSales:       { display: "3,59 jt+", note: "Circle Chart — kumulatif" },
         concert:          { display: "858 rb+",  note: "Kumulatif penonton konser" },
         billboard:        { display: "#33",      note: "SHEESH — puncak tertinggi" }
+      },
+
+      yt: {
+        handle: "@BABYMONSTEROfficial",
+        subs:       { value: 13700000,     note: "+100 rb · 5 hari lalu" },
+        totalViews: { value: 10866150092,  note: "+8.830.000 · 26 Nov 2026" },
+        videos: [
+          { title: "DRIP",                   cat: "mv", released: "2024-11-01", daily: 312450, total: 424907403 },
+          { title: "SHEESH",                 cat: "mv", released: "2024-04-03", daily: 54180,  total: 429120455 },
+          { title: "CHOOM",                  cat: "mv", released: "2026-06-08", daily: 192740, total: 216485220 },
+          { title: "BATTER UP",              cat: "mv", released: "2023-11-27", daily: 61240,  total: 283412556 },
+          { title: "WE GO UP",               cat: "mv", released: "2025-07-02", daily: 55410,  total: 152340220 },
+          { title: "SUGAR HONEY ICE TEA",    cat: "mv", released: "2026-06-08", daily: 48320,  total: 108545220 },
+          { title: "MOON",                   cat: "mv", released: "2026-06-08", daily: 127860, total: 94120338 },
+          { title: "FOREVER",                cat: "mv", released: "2024-07-01", daily: 38120,  total: 96420118 },
+          { title: "CLIK CLAK",              cat: "mv", released: "2024-10-30", daily: 29850,  total: 84520662 },
+          { title: "DESERVE",                cat: "mv", released: "2026-10-23", daily: 355420, total: 47655880 },
+          { title: "DRIP Performance Video",           cat: "pv", released: "2024-11-05", daily: 58120, total: 218102455 },
+          { title: "SHEESH Performance Video",         cat: "pv", released: "2024-04-10", daily: 21450, total: 96340220 },
+          { title: "WE GO UP Performance Video",       cat: "pv", released: "2025-07-09", daily: 18220, total: 62410338 },
+          { title: "LOVE IN MY HEART Performance Video", cat: "pv", released: "2024-11-05", daily: 11340, total: 44120776 },
+          { title: "DESERVE Performance Video",        cat: "pv", released: "2026-11-20", daily: 52340, total: 14850220 },
+          { title: "DRIP Dance Practice",       cat: "dp", released: "2024-11-12", daily: 12340, total: 61420885 },
+          { title: "SHEESH Dance Practice",     cat: "dp", released: "2024-04-17", daily: 9850,  total: 58240116 },
+          { title: "BATTER UP Dance Practice",  cat: "dp", released: "2023-12-04", daily: 6210,  total: 42120554 },
+          { title: "LIKE THAT Dance Practice",  cat: "dp", released: "2024-05-02", daily: 4850,  total: 35410228 },
+          { title: "DESERVE Dance Practice",    cat: "dp", released: "2026-11-14", daily: 18220, total: 8940332 }
+        ],
+        milestones: [
+          { type: "chase", chaser: "CHOOM (MV)", chased: "DRIP (Performance Video)",
+            chaserViews: 216485220, chasedViews: 218102455, chaserDaily: 192740, chasedDaily: 58120 },
+          { type: "chase", chaser: "DRIP (MV)", chased: "SHEESH (MV)",
+            chaserViews: 424907403, chasedViews: 429120455, chaserDaily: 312450, chasedDaily: 54180 },
+          { type: "goal", title: "MOON (MV)", goal: 100000000, cur: 94120338, daily: 127860, unit: "views" }
+        ]
+      },
+
+      spotify: {
+        followers:   { value: 9530214,  note: "Pengikut artis" },
+        monthly:     { value: 7671075,  note: "Pendengar bulanan" },
+        totalStreams: { value: 2908311731, dailyNote: "+3.097.352 · 25 Nov 2026" },
+        status: { up: 6, stable: 30, down: 8, tracked: 44 },
+        songs: [
+          { title: "SHEESH",              total: 268412505, daily: 89120 },
+          { title: "BATTER UP",           total: 232780354, daily: 71340 },
+          { title: "DRIP",                total: 226510872, daily: 118265 },
+          { title: "LIKE THAT",           total: 198255410, daily: 52470 },
+          { title: "FOREVER",             total: 172406311, daily: 48915 },
+          { title: "WE GO UP",            total: 154220878, daily: 44180 },
+          { title: "CLIK CLAK",           total: 93412770,  daily: 70510 },
+          { title: "STICKS AND STONES",   total: 88204116,  daily: 31240 },
+          { title: "LOVE IN MY HEART",    total: 76455209,  daily: 28660 },
+          { title: "SUGAR HONEY ICE TEA", total: 41230558,  daily: 52335 },
+          { title: "WOKE UP IN TOKYO",    total: 34602300,  daily: 4800 },
+          { title: "MOON",                total: 34591400,  daily: 9850 },
+          { title: "CHOOM",               total: 17845320,  daily: 9120 },
+          { title: "DESERVE",             total: 12406775,  daily: 204318 }
+        ],
+        albums: [
+          { name: "DESERVE",              released: "2026-10-23", daily: 361519, total: 19906123,  trend: "down" },
+          { name: "SUGAR HONEY ICE TEA",  released: "2026-06-08", daily: 171065, total: 52655749,  trend: "down" },
+          { name: "WE GO UP",             released: "2025-07-02", daily: 58900,  total: 198755120, trend: "stable" },
+          { name: "DRIP",                 released: "2024-11-01", daily: 285120, total: 812445210, trend: "stable" },
+          { name: "BABYMONS7ER",          released: "2024-04-10", daily: 96540,  total: 428315902, trend: "stable" }
+        ],
+        milestones: [
+          { type: "chase", chaser: "MOON", chased: "WOKE UP IN TOKYO",
+            chaserViews: 34591400, chasedViews: 34602300, chaserDaily: 9850, chasedDaily: 4800 },
+          { type: "goal", title: "Album DESERVE", goal: 20000000, cur: 19906123, daily: 361519, unit: "streaming" },
+          { type: "goal", title: "CLIK CLAK", goal: 100000000, cur: 93412770, daily: 70510, unit: "streaming" }
+        ]
       }
     },
 
@@ -68,6 +147,67 @@ window.KP_DATA = {
         albumSales:       { display: "7,55 jt+", note: "Circle Chart — kumulatif 10 rilisan" },
         concert:          { display: "1,5 jt+",  note: "Kumulatif konser solo di Jepang" },
         billboard:        { display: "—",        note: "Data menyusul" }
+      },
+
+      yt: {
+        handle: "@TREASUREOFFICIAL",
+        subs:       { value: 8090000,    note: "+40 rb · 12 hari lalu" },
+        totalViews: { value: 4344463194, note: "+2.450.000 · 26 Nov 2026" },
+        videos: [
+          { title: "SHOCK",      cat: "mv", released: "2026-11-02", daily: 2148300, total: 112813797 },
+          { title: "JIKJIN",     cat: "mv", released: "2022-02-15", daily: 32150,   total: 158240118 },
+          { title: "HELLO",      cat: "mv", released: "2022-07-27", daily: 28410,   total: 142855220 },
+          { title: "I LOVE YOU", cat: "mv", released: "2023-09-21", daily: 24610,   total: 121420884 },
+          { title: "LAST NIGHT", cat: "mv", released: "2025-01-08", daily: 52180,   total: 118455320 },
+          { title: "MMM",        cat: "mv", released: "2021-11-08", daily: 18220,   total: 108940226 },
+          { title: "BONA BONA",  cat: "mv", released: "2023-09-21", daily: 19640,   total: 96410553 },
+          { title: "BOY",        cat: "mv", released: "2020-08-07", daily: 12340,   total: 88220445 },
+          { title: "DARARI",     cat: "mv", released: "2022-02-15", daily: 14180,   total: 74855112 },
+          { title: "KING KONG",  cat: "mv", released: "2024-05-21", daily: 9850,    total: 61340228 },
+          { title: "SHOCK Performance Video",      cat: "pv", released: "2026-11-09", daily: 84210, total: 24655880 },
+          { title: "LAST NIGHT Performance Video", cat: "pv", released: "2025-01-15", daily: 21650, total: 31240885 },
+          { title: "JIKJIN Performance Video",     cat: "pv", released: "2022-02-22", daily: 8940,  total: 28410226 },
+          { title: "HELLO Performance Video",      cat: "pv", released: "2022-08-03", daily: 6210,  total: 19855440 },
+          { title: "SHOCK Dance Practice",      cat: "dp", released: "2026-11-16", daily: 46320, total: 18455220 },
+          { title: "JIKJIN Dance Practice",     cat: "dp", released: "2022-03-01", daily: 7420,  total: 22140885 },
+          { title: "HELLO Dance Practice",      cat: "dp", released: "2022-08-10", daily: 5180,  total: 15620334 },
+          { title: "I LOVE YOU Dance Practice", cat: "dp", released: "2023-09-28", daily: 4260,  total: 12840226 },
+          { title: "MMM Dance Practice",        cat: "dp", released: "2021-11-15", daily: 3120,  total: 11240552 }
+        ],
+        milestones: [
+          { type: "goal", title: "SHOCK (MV)", goal: 150000000, cur: 112813797, daily: 2148300, unit: "views" },
+          { type: "goal", title: "LAST NIGHT (MV)", goal: 120000000, cur: 118455320, daily: 52180, unit: "views" },
+          { type: "goal", title: "JIKJIN (MV)", goal: 160000000, cur: 158240118, daily: 32150, unit: "views" }
+        ]
+      },
+
+      spotify: {
+        followers:   { value: 4000000,   note: "Pengikut artis" },
+        monthly:     { value: 1916353,   note: "Pendengar bulanan" },
+        totalStreams: { value: 1741838113, dailyNote: "+1.284.220 · 25 Nov 2026" },
+        status: { up: 5, stable: 28, down: 6, tracked: 39 },
+        songs: [
+          { title: "JIKJIN",     total: 118240551, daily: 31420 },
+          { title: "I LOVE YOU", total: 104850220, daily: 26180 },
+          { title: "HELLO",      total: 98420116,  daily: 24850 },
+          { title: "MMM",        total: 92340772,  daily: 19620 },
+          { title: "DARARI",     total: 84120334,  daily: 21150 },
+          { title: "BONA BONA",  total: 71240918,  daily: 18340 },
+          { title: "BOY",        total: 61230145,  daily: 12210 },
+          { title: "LAST NIGHT", total: 45890224,  daily: 156780 },
+          { title: "SHOCK",      total: 38412655,  daily: 684210 },
+          { title: "KING KONG",  total: 31240118,  daily: 9860 }
+        ],
+        albums: [
+          { name: "SHOCK",                        released: "2026-11-02", daily: 1240855, total: 46320118,  trend: "up" },
+          { name: "LAST NIGHT",                   released: "2025-01-08", daily: 214620,  total: 128455210, trend: "down" },
+          { name: "THE SECOND STEP: CHAPTER ONE", released: "2023-02-27", daily: 52340,   total: 388120445, trend: "stable" },
+          { name: "THE FIRST STEP: CHAPTER ONE",  released: "2020-08-07", daily: 38120,   total: 296455118, trend: "stable" }
+        ],
+        milestones: [
+          { type: "goal", title: "SHOCK", goal: 50000000, cur: 38412655, daily: 684210, unit: "streaming" },
+          { type: "goal", title: "LAST NIGHT", goal: 50000000, cur: 45890224, daily: 156780, unit: "streaming" }
+        ]
       }
     },
 
@@ -86,6 +226,52 @@ window.KP_DATA = {
         albumSales:       { display: "1,4 jt+", note: "Hanteo kumulatif — Lemon Tang 592.312 di minggu pertama" },
         concert:          { display: "—",       note: "Tur solo belum digelar" },
         billboard:        { display: "#57",     note: "RUDE! — puncak tertinggi 2026" }
+      },
+
+      yt: {
+        handle: "@hearts2hearts",
+        subs:       { value: 4525248,    note: "+25 rb · 8 hari lalu" },
+        totalViews: { value: 2609098217, note: "+1.840.000 · 26 Nov 2026" },
+        videos: [
+          { title: "THE CHASE",    cat: "mv", released: "2025-02-08", daily: 118340, total: 128410226 },
+          { title: "BUTTERFLIES",  cat: "mv", released: "2025-06-18", daily: 64210,  total: 86220554 },
+          { title: "RUDE!",        cat: "mv", released: "2026-03-20", daily: 86150,  total: 58412330 },
+          { title: "ICONIC HEART", cat: "mv", released: "2026-10-30", daily: 412680, total: 20147252 },
+          { title: "THE CHASE Performance Video",    cat: "pv", released: "2025-02-15", daily: 14620, total: 22410553 },
+          { title: "RUDE! Performance Video",        cat: "pv", released: "2026-03-27", daily: 22340, total: 18920445 },
+          { title: "ICONIC HEART Performance Video", cat: "pv", released: "2026-11-06", daily: 38210, total: 6845220 },
+          { title: "THE CHASE Dance Practice",   cat: "dp", released: "2025-02-22", daily: 8420, total: 14220118 },
+          { title: "BUTTERFLIES Dance Practice", cat: "dp", released: "2025-06-25", daily: 5620, total: 9840556 },
+          { title: "RUDE! Dance Practice",       cat: "dp", released: "2026-04-03", daily: 7930, total: 8410224 }
+        ],
+        milestones: [
+          { type: "goal", title: "THE CHASE (MV)", goal: 130000000, cur: 128410226, daily: 118340, unit: "views" },
+          { type: "goal", title: "BUTTERFLIES (MV)", goal: 90000000, cur: 86220554, daily: 64210, unit: "views" },
+          { type: "goal", title: "ICONIC HEART (MV)", goal: 50000000, cur: 20147252, daily: 412680, unit: "views" }
+        ]
+      },
+
+      spotify: {
+        followers:   { value: 3100000,  note: "Pengikut artis" },
+        monthly:     { value: 7376700,  note: "Pendengar bulanan" },
+        totalStreams: { value: 863743967, dailyNote: "+862.450 · 25 Nov 2026" },
+        status: { up: 3, stable: 9, down: 2, tracked: 14 },
+        songs: [
+          { title: "THE CHASE",    total: 148220455, daily: 42310 },
+          { title: "BUTTERFLIES",  total: 96455120,  daily: 31240 },
+          { title: "RUDE!",        total: 72340882,  daily: 58920 },
+          { title: "ICONIC HEART", total: 18455320,  daily: 214780 }
+        ],
+        albums: [
+          { name: "ICONIC HEART", released: "2026-10-30", daily: 248120, total: 21240885,  trend: "up" },
+          { name: "RUDE!",        released: "2026-03-20", daily: 64850,  total: 84120556,  trend: "stable" },
+          { name: "BUTTERFLIES",  released: "2025-06-18", daily: 35620,  total: 108220445, trend: "down" },
+          { name: "THE CHASE",    released: "2025-02-08", daily: 46210,  total: 162340118, trend: "stable" }
+        ],
+        milestones: [
+          { type: "goal", title: "ICONIC HEART", goal: 25000000, cur: 18455320, daily: 214780, unit: "streaming" },
+          { type: "goal", title: "RUDE!", goal: 80000000, cur: 72340882, daily: 58920, unit: "streaming" }
+        ]
       }
     }
   },
