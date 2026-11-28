@@ -69,33 +69,57 @@
       <div class="container stats-hero-inner">
         <span class="hero-badge">
           <span class="pulse-dot"></span>
-          Profil Artis — 3 Platform
+          Totals Artis — 3 Platform
         </span>
         <h1 class="hero-title" id="artistTitle">MEMUAT…</h1>
-        <p class="hero-sub" id="artistSub">Katalog video, lagu, album, chart, dan milestone — semuanya di satu halaman.</p>
+        <p class="hero-sub" id="artistSub">Angka total, grafik pertumbuhan, album, video, lagu, dan milestone — semuanya di satu halaman.</p>
         <div class="stats-meta">
           <span class="meta-chip" id="artistAgency">—</span>
           <span class="meta-chip" id="artistCounts">—</span>
+          <span class="meta-chip kst-chip">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span id="artistKst">KST —</span>
+          </span>
           <span class="chip-live"><span class="live-dot"></span>DATA REAL</span>
         </div>
         <div class="artist-switch" id="artistSwitch" role="group" aria-label="Ganti artis"></div>
       </div>
     </section>
 
-    <!-- ================= OVERVIEW 3 PLATFORM ================= -->
+    <!-- ================= TOTALS 3 PLATFORM ================= -->
     <section class="section" style="padding-bottom: 0;">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">Ringkasan Platform</span>
-          <h2>Angka Utama <span class="grad-text">3 Platform</span></h2>
-          <p>YouTube, Spotify, dan MelOn berdampingan — angka diperbarui otomatis dari data terbaru.</p>
+        <div class="art-totals" id="artTotals"></div>
+      </div>
+    </section>
+
+    <!-- ================= GRAFIK TOTAL ================= -->
+    <section class="section" style="padding-top: 28px;">
+      <div class="container">
+        <div class="plat-panel vh-chart-panel">
+          <div class="vh-chart-top">
+            <div>
+              <p class="vh-chart-title">Grafik Total — YouTube &amp; Spotify</p>
+              <p class="vh-chart-sub">Geser kursor di atas grafik untuk melihat angka pada tanggal tersebut.</p>
+            </div>
+            <div class="sp-tabs vh-ranges" id="artRanges" role="tablist" aria-label="Rentang waktu"></div>
+          </div>
+          <div class="vh-legend">
+            <span><i class="lg-views"></i>YouTube Views (total)</span>
+            <span><i class="lg-sp"></i>Spotify Streaming (total)</span>
+          </div>
+          <div class="vh-chart-wrap">
+            <canvas id="artCanvas" data-height="330" aria-label="Grafik total artis"></canvas>
+            <div class="vh-tooltip" id="artTooltip" hidden></div>
+          </div>
+          <p class="vh-note">Kurva direkonstruksi dari total &amp; tren harian terkini — titik akhir selalu sama dengan angka terbaru.</p>
         </div>
-        <div class="pv-grid" id="platformGrid"></div>
+        <div class="alb-strip-wrap" id="artAlbums"></div>
       </div>
     </section>
 
     <!-- ================= MILESTONE ================= -->
-    <section class="section" style="padding-top: 40px;">
+    <section class="section" style="padding-top: 0;">
       <div class="container" id="artistMilestones"></div>
     </section>
 
@@ -105,7 +129,7 @@
         <div class="section-head reveal">
           <span class="section-tag">Katalog YouTube</span>
           <h2>Seluruh Video <span class="grad-text">Resmi</span></h2>
-          <p>MV, Performance Video, Dance Practice, dan panggung Music Show — filter per tag, klik judul untuk detail pertumbuhan.</p>
+          <p>MV, Performance Video, dan Dance Practice — filter per tag, klik judul untuk detail pertumbuhan.</p>
         </div>
         <div class="cat-chips" id="artistTags" role="tablist" aria-label="Filter kategori video"></div>
         <div class="plat-panel reveal" id="artistVideoTable"></div>
@@ -118,7 +142,7 @@
         <div class="section-head reveal">
           <span class="section-tag">Spotify</span>
           <h2>Lagu &amp; <span class="grad-text">Album</span></h2>
-          <p>Streaming kumulatif dan harian untuk seluruh lagu yang dipantau, plus performa album.</p>
+          <p>Streaming kumulatif dan harian untuk seluruh lagu yang dipantau, plus performa album. Klik judul lagu untuk halaman detail.</p>
         </div>
         <div class="sp-tabs" id="artistSpTabs" role="tablist" aria-label="Tampilan Spotify"></div>
         <div class="plat-panel reveal" id="artistSpPanel"></div>
@@ -143,7 +167,7 @@
         <div class="cta reveal">
           <div>
             <h2>Bandingkan dengan artis lain.</h2>
-            <p>Buka halaman Stats untuk melihat panel YouTube &amp; Spotify gabungan ketiga artis.</p>
+            <p>Pilih artis lain lewat tombol di atas, atau buka ringkasan ketiga artis di halaman Stats.</p>
           </div>
           <a href="stats.html" class="btn btn-light">
             Buka Stats

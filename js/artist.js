@@ -1,11 +1,14 @@
 /* ============================================================
    K-POP PULSE — js/artist.js
-   Halaman Artis (?artist=babymonster|treasure|hearts2hearts|all):
-   - Ringkasan 3 platform (YouTube / Spotify / MelOn)
-   - Milestone gabungan
-   - Katalog video lengkap dengan filter tag
-   - Lagu & album Spotify (tab)
-   - Chart pendengar harian MelOn
+   Halaman Artis (?artist=babymonster|treasure|hearts2hearts|all)
+   Gaya tracker totals (semacam bm-tracker):
+   - Jam KST live di hero
+   - Blok TOTALS 3 platform (angka besar + delta harian + tren)
+   - Grafik total kumulatif YouTube & Spotify, rentang
+     Week / Month / Year / All
+   - Strip album (kartu gradient, tanpa gambar eksternal)
+   - Milestone gabungan, katalog video (MV/PV/DP), lagu & album
+     Spotify (klik lagu -> song.html), chart MelOn
    ============================================================ */
 (function () {
   'use strict';
@@ -17,6 +20,7 @@
   var fmtFull = T.fmtFull;
   var fmtCompact = T.fmtCompact;
   var fmtDate = T.fmtDate;
+  var fmtDateShort = T.fmtDateShort;
   var SHORT = T.SHORT;
 
   var ICONS = {
@@ -25,13 +29,16 @@
     melon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v10.55A4 4 0 1 0 16 17V7h4V3h-6Z" fill="currentColor"/></svg>',
     target: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    eye: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="2"/></svg>'
+    eye: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="2"/></svg>',
+    up: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    down: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14m6-6-6 6-6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
 
   var CATS = T.CATS;
   var gid = 'babymonster';
   var catTag = 'all';
   var spTab = 'songs';
+  var range = 'month';
 
   var params = new URLSearchParams(window.location.search);
   var q = (params.get('artist') || 'babymonster').toLowerCase();
@@ -41,8 +48,12 @@
   var elSub = document.getElementById('artistSub');
   var elAgency = document.getElementById('artistAgency');
   var elCounts = document.getElementById('artistCounts');
+  var elKst = document.getElementById('artistKst');
   var elSwitch = document.getElementById('artistSwitch');
-  var elGrid = document.getElementById('platformGrid');
+  var elTotals = document.getElementById('artTotals');
+  var elRanges = document.getElementById('artRanges');
+  var elTooltip = document.getElementById('artTooltip');
+  var elAlbums = document.getElementById('artAlbums');
   var elMs = document.getElementById('artistMilestones');
   var elTags = document.getElementById('artistTags');
   var elVTable = document.getElementById('artistVideoTable');
@@ -55,6 +66,22 @@
     return '<span class="g-chip" style="--dot:' + item._dot + '">' + (item._short || '') + '</span>';
   }
 
+  /* ---------- Jam KST (Asia/Seoul) — seperti tracker asli ---------- */
+  function tickKst() {
+    if (!elKst) return;
+    try {
+      var s = new Date().toLocaleTimeString('en-GB', {
+        hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Seoul'
+      });
+      elKst.textContent = 'KST ' + s;
+    } catch (e) {
+      elKst.textContent = 'KST ' + new Date().toLocaleTimeString('id-ID');
+    }
+  }
+  tickKst();
+  setInterval(tickKst, 1000);
+
+  /* ---------- Hero ---------- */
   function renderHero() {
     var g = T.getGroup(gid);
     if (!g) return;
@@ -62,13 +89,14 @@
       ? g.name.split(' ')[0] + ' <span class="grad-text">' + g.name.split(' ').slice(1).join(' ') + '</span>'
       : '<span class="grad-text">' + g.name + '</span>';
     elSub.textContent = g.isAll
-      ? 'Katalog gabungan 84 video resmi, 33 lagu Spotify, dan 15 lagu MelOn dari ketiga artis fokus.'
-      : 'Katalog lengkap video, lagu, album, dan chart pendengar — diperbarui otomatis dari data terbaru.';
+      ? 'Gabungan seluruh video, lagu, album, dan chart dari ketiga artis fokus — angka dijumlahkan otomatis.'
+      : 'Angka total, grafik pertumbuhan, album, video, lagu, dan milestone — diperbarui otomatis dari data terbaru.';
     elAgency.textContent = g.agency;
     var videos = (g.yt && g.yt.videos || []).length;
     var songs = (g.spotify && g.spotify.songs || []).length;
-    elCounts.textContent = videos + ' video · ' + songs + ' lagu · 3 platform';
-    document.title = g.name + ' — Profil Artis — K-POP PULSE';
+    var albums = (g.spotify && g.spotify.albums || []).length;
+    elCounts.textContent = videos + ' video · ' + songs + ' lagu · ' + albums + ' album';
+    document.title = g.name + ' — Totals Artis — K-POP PULSE';
 
     /* tombol ganti artis */
     var opts = [{ id: 'all', label: 'Gabungan' }].concat(T.ORDER.map(function (id) {
@@ -79,39 +107,222 @@
     }).join('');
   }
 
-  /* ---------- Ringkasan 3 platform ---------- */
-  function platCard(icon, iconCls, name, rows, dot) {
-    return '<article class="pv-card" style="--dot:' + dot + '">' +
-      '<header class="pv-head"><span class="pv-icon ' + iconCls + '">' + icon + '</span><h3>' + name + '</h3></header>' +
-      '<div class="pv-rows">' + rows.map(function (r) {
-        return '<div class="pv-row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>';
-      }).join('') + '</div>' +
-    '</article>';
+  /* ---------- Agregat seri harian gabungan ---------- */
+  /* Kembalikan {dates, cum, daily} gabungan seluruh item.
+     items: [{title, released?, total, daily}] */
+  function aggSeries(items, fallbackReleased) {
+    var byKey = {};
+    var keys = [];
+    items.forEach(function (it) {
+      var h = T.genHistory({
+        title: it.title || 'x',
+        released: it.released || fallbackReleased,
+        total: it.total || 0,
+        daily: it.daily || 1,
+        cat: it.cat || 'song',
+        _g: gid
+      });
+      h.dates.forEach(function (d, i) {
+        var key = d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
+        var m = byKey[key];
+        if (!m) {
+          m = byKey[key] = { d: d, cum: 0, daily: 0 };
+          keys.push(key);
+        }
+        m.cum += h.cum[i];
+        m.daily += h.daily[i];
+      });
+    });
+    keys.sort(function (a, b) {
+      var da = byKey[a].d, db = byKey[b].d;
+      return da.getTime() - db.getTime();
+    });
+    var dates = [], cum = [], daily = [];
+    keys.forEach(function (k) {
+      dates.push(byKey[k].d);
+      cum.push(Math.round(byKey[k].cum));
+      daily.push(Math.round(byKey[k].daily));
+    });
+    /* pastikan titik akhir = total kini */
+    var sumTotal = 0, sumDaily = 0;
+    items.forEach(function (it) { sumTotal += it.total || 0; sumDaily += it.daily || 0; });
+    if (cum.length) cum[cum.length - 1] = sumTotal;
+    if (daily.length) daily[daily.length - 1] = sumDaily;
+    return { dates: dates, cum: cum, daily: daily };
   }
 
-  function renderPlatforms() {
+  var YT_COLOR = '#FF3E8E';
+  var SP_COLOR = '#1DB954';
+
+  function sliceRange(series, r) {
+    var n = series.dates.length;
+    var size = r === 'all' ? n : Math.min(r, n);
+    return {
+      dates: series.dates.slice(n - size),
+      cum: series.cum.slice(n - size),
+      daily: series.daily.slice(n - size)
+    };
+  }
+
+  /* ---------- Blok TOTALS ala tracker ---------- */
+  function trendBadge(last7, last28) {
+    if (!last28) return '';
+    var pct = Math.round((last7 - last28) / last28 * 100);
+    var up = pct >= 0;
+    return '<span class="at-trend ' + (up ? 'up' : 'down') + '">' + (up ? ICONS.up : ICONS.down) +
+      Math.abs(pct) + '% vs 28 hari</span>';
+  }
+
+  function totalBlock(cls, icon, label, big, delta, extra, trendHTML) {
+    return '<article class="art-total ' + cls + '">' +
+        '<header class="at-head">' +
+          '<span class="at-icon">' + icon + '</span>' +
+          '<small>' + label + '</small>' +
+          '<span class="chip-live"><span class="live-dot"></span>LIVE</span>' +
+        '</header>' +
+        '<strong class="at-big">' + fmtFull(big) + '</strong>' +
+        '<div class="at-meta">' +
+          '<span class="at-delta">' + delta + '</span>' +
+          trendHTML +
+        '</div>' +
+        '<p class="at-extra">' + extra + '</p>' +
+      '</article>';
+  }
+
+  function avg(arr, n) {
+    if (!arr.length) return 0;
+    var slice = arr.slice(-n);
+    var s = 0;
+    slice.forEach(function (x) { s += x; });
+    return s / slice.length;
+  }
+
+  function renderTotals() {
+    if (!elTotals) return;
     var g = T.getGroup(gid);
     if (!g) return;
     var yt = g.yt || {}, sp = g.spotify || {}, melon = g.melon || {};
-    var counts = { mv: 0, pv: 0, dp: 0, ms: 0 };
-    (yt.videos || []).forEach(function (v) { if (counts[v.cat] !== undefined) counts[v.cat]++; });
+    var videos = (yt.videos || []);
+    var songs = (sp.songs || []);
+    var dailyYt = videos.reduce(function (a, v) { return a + (v.daily || 0); }, 0);
+    var dailySp = songs.reduce(function (a, s) { return a + (s.daily || 0); }, 0);
+    var topVideo = videos.slice().sort(function (a, b) { return b.total - a.total; })[0];
+    var topSong = songs.slice().sort(function (a, b) { return b.daily - a.daily; })[0];
+    var topAlbum = (sp.albums || []).slice().sort(function (a, b) { return b.daily - a.daily; })[0];
 
-    elGrid.innerHTML =
-      platCard(ICONS.yt, 'pi-yt', 'YouTube', [
-        ['Subscriber', fmtFull((yt.subs || {}).value || 0)],
-        ['Total Views', fmtFull((yt.totalViews || {}).value || 0)],
-        ['MV / PV / DP / MS', counts.mv + ' / ' + counts.pv + ' / ' + counts.dp + ' / ' + counts.ms]
-      ], '#FF0033') +
-      platCard(ICONS.spotify, 'pi-sp', 'Spotify', [
-        ['Pendengar Bulanan', fmtFull((sp.monthly || {}).value || 0)],
-        ['Pengikut', fmtFull((sp.followers || {}).value || 0)],
-        ['Total Streaming', fmtFull((sp.totalStreams || {}).value || 0)]
-      ], '#1DB954') +
-      platCard(ICONS.melon, 'pi-melon', 'MelOn', [
-        ['Lagu Teratas', melon.top || '—'],
-        ['Pendengar/Hari', fmtFull(melon.listeners || 0)],
-        ['Lagu Dipantau', (melon.songs || []).length]
-      ], '#00C9A7');
+    /* tren 7 vs 28 hari dari rekonstruksi gabungan */
+    var sYt = aggSeries(videos.map(function (v) {
+      return { title: v.title, released: v.released, total: v.total, daily: v.daily, cat: v.cat };
+    }), '2023-11-01');
+    var sSp = aggSeries(songs.map(function (s) {
+      return { title: s.title, released: s.released, total: s.total, daily: s.daily };
+    }), '2026-01-01');
+    trendCache = { yt: sYt, sp: sSp };
+
+    var tYt = trendBadge(avg(sYt.daily, 7), avg(sYt.daily, 28));
+    var tSp = trendBadge(avg(sSp.daily, 7), avg(sSp.daily, 28));
+
+    elTotals.innerHTML =
+      totalBlock('a-yt', ICONS.yt, 'YouTube — Total Views Kanal',
+        (yt.totalViews || {}).value || 0,
+        '+' + fmtFull(dailyYt) + ' views/hari',
+        topVideo ? 'MV teratas: <b>' + topVideo.title + '</b> ' + fmtFull(topVideo.total) + ' (+' + fmtFull(topVideo.daily) + '/hari)' : '',
+        tYt) +
+      totalBlock('a-sp', ICONS.spotify, 'Spotify — Total Streaming',
+        (sp.totalStreams || {}).value || 0,
+        '+' + fmtFull(dailySp) + ' streaming/hari',
+        topSong ? 'Lagu terhangat: <b>' + topSong.title + '</b> ' + fmtFull(topSong.total) + ' (+' + fmtFull(topSong.daily) + '/hari)' : '',
+        tSp) +
+      totalBlock('a-melon', ICONS.melon, 'MelOn — Pendengar Harian',
+        melon.listeners || 0,
+        (melon.songs || []).length + ' lagu dipantau',
+        'Lagu teratas: <b>' + (melon.top || '—') + '</b> · ' + (topAlbum ? 'Album: <b>' + topAlbum.name + '</b> +' + fmtFull(topAlbum.daily) + '/hari' : 'Real-Time chart'),
+        '');
+  }
+
+  /* ---------- Grafik total (Week / Month / Year / All) ---------- */
+  var RANGES = [
+    { key: 'week', label: 'Week', size: 7 },
+    { key: 'month', label: 'Month', size: 30 },
+    { key: 'year', label: 'Year', size: 365 },
+    { key: 'all', label: 'All', size: 'all' }
+  ];
+  var trendCache = null;
+  var chartInst = null;
+
+  function renderRanges() {
+    if (!elRanges) return;
+    elRanges.innerHTML = RANGES.map(function (r) {
+      return '<button type="button" class="sp-tab' + (r.key === range ? ' active' : '') + '" data-range="' + r.key + '">' + r.label + '</button>';
+    }).join('');
+  }
+
+  function renderChart() {
+    if (!elRanges || !trendCache) return;
+    var r = RANGES.filter(function (x) { return x.key === range; })[0] || RANGES[1];
+    var yt = sliceRange(trendCache.yt, r.size);
+    var sp = sliceRange(trendCache.sp, r.size);
+    var n = Math.max(yt.dates.length, sp.dates.length);
+    if (!n) return;
+    /* samakan panjang (Spotify mulai 2026, YouTube lebih awal) */
+    function pad(series) {
+      if (series.cum.length === n) return series;
+      var miss = n - series.cum.length;
+      var padCum = [], padDaily = [], padDates = [];
+      for (var i = 0; i < miss; i++) { padCum.push(0); padDaily.push(0); padDates.push(null); }
+      return { cum: padCum.concat(series.cum), daily: padDaily.concat(series.daily), dates: padDates.concat(series.dates) };
+    }
+    var y = pad(yt), s = pad(sp);
+
+    if (chartInst) chartInst = null;
+    chartInst = T.chart(document.getElementById('artCanvas'), {
+      series: [
+        { name: 'YouTube', color: YT_COLOR, data: y.cum },
+        { name: 'Spotify', color: SP_COLOR, data: s.cum }
+      ],
+      dates: y.dates,
+      fill: true,
+      onHover: function (i) {
+        if (i < 0) { elTooltip.hidden = true; return; }
+        var d = y.dates[i] || s.dates[i];
+        var yd = i > 0 ? (y.cum[i] - y.cum[i - 1]) : y.daily[i];
+        var sd = i > 0 ? (s.cum[i] - s.cum[i - 1]) : s.daily[i];
+        elTooltip.innerHTML =
+          '<b>' + (d ? fmtDateShort(d) : '—') + '</b>' +
+          '<span class="tt-row"><i class="lg-views"></i>YouTube <b>' + fmtFull(y.cum[i]) + '</b></span>' +
+          '<span class="tt-row tt-delta"><i></i>Hari itu <b>+' + fmtFull(yd) + '</b></span>' +
+          '<span class="tt-row"><i class="lg-sp"></i>Spotify <b>' + fmtFull(s.cum[i]) + '</b></span>' +
+          '<span class="tt-row tt-delta"><i></i>Hari itu <b>+' + fmtFull(sd) + '</b></span>';
+        elTooltip.hidden = false;
+        var pct = n <= 1 ? 0 : (i / (n - 1)) * 100;
+        elTooltip.style.left = Math.max(0, Math.min(pct, 88)) + '%';
+      }
+    });
+  }
+
+  /* ---------- Strip album ---------- */
+  function hueOf(name) {
+    var h = 0, i;
+    for (i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+    return h % 360;
+  }
+
+  function renderAlbums() {
+    if (!elAlbums) return;
+    var g = T.getGroup(gid);
+    var albums = (g && g.spotify && g.spotify.albums) || [];
+    if (!albums.length) { elAlbums.innerHTML = ''; return; }
+    var tiles = albums.slice().sort(function (a, b) { return b.total - a.total; }).map(function (a) {
+      var hue = hueOf(a.name);
+      var year = (a.released || '').split('-')[0] || '';
+      var initials = a.name.split(/\s+/).slice(0, 2).map(function (w) { return w[0] || ''; }).join('').toUpperCase();
+      return '<a class="alb-tile" href="artist.html?artist=' + gid + '#artistSpotify" title="' + a.name + '">' +
+          '<span class="alb-cover" style="--h:' + hue + '">' + initials + '</span>' +
+          '<b class="alb-name">' + a.name + '</b>' +
+          '<small class="alb-meta">' + year + ' · ' + fmtCompact(a.total) + ' stream · +' + fmtCompact(a.daily) + '/hari</small>' +
+        '</a>';
+    }).join('');
+    elAlbums.innerHTML = '<div class="alb-strip">' + tiles + '</div>';
   }
 
   /* ---------- Milestone ---------- */
@@ -147,7 +358,7 @@
   function renderTags() {
     var g = T.getGroup(gid);
     var list = (g && g.yt && g.yt.videos) || [];
-    var counts = { all: list.length, mv: 0, pv: 0, dp: 0, ms: 0 };
+    var counts = { all: list.length, mv: 0, pv: 0, dp: 0 };
     list.forEach(function (v) { if (counts[v.cat] !== undefined) counts[v.cat]++; });
     var chips = [{ key: 'all', label: 'Semua' }].concat(CATS).map(function (c) {
       return '<button type="button" class="cat-chip' + (c.key === catTag ? ' active' : '') + '" data-tag="' + c.key + '">' +
@@ -163,7 +374,7 @@
       .sort(function (a, b) { return b.total - a.total; });
     var rows = list.map(function (v, i) {
       var badge = T.CAT_BADGE[v.cat] || 'VIDEO';
-      var bcls = v.cat === 'mv' ? 'b-mv' : (v.cat === 'pv' ? 'b-pv' : (v.cat === 'ms' ? 'b-ms' : 'b-dp'));
+      var bcls = v.cat === 'mv' ? 'b-mv' : (v.cat === 'pv' ? 'b-pv' : 'b-dp');
       return '<tr>' +
         '<td class="col-rank">' + (i + 1) + '</td>' +
         '<td class="vid-title">' + artistChip(v) + '<span class="lc-badge ' + bcls + '">' + badge + '</span> <a href="' + T.videoUrl(v) + '" class="row-link">' + v.title + '</a></td>' +
@@ -196,7 +407,7 @@
 
     var html = '<div class="plat-head">' +
         '<span class="plat-icon pi-sp">' + ICONS.spotify + '</span>' +
-        '<div class="plat-name"><strong>' + g.name + '</strong><small>' + sp.songs.length + ' lagu · ' + (sp.albums || []).length + ' album dipantau</small></div>' +
+        '<div class="plat-name"><strong>' + g.name + '</strong><small>' + sp.songs.length + ' lagu · ' + (sp.albums || []).length + ' album dipantau — klik lagu untuk detail streaming</small></div>' +
         '<span class="chip-live"><span class="live-dot"></span>LIVE</span>' +
       '</div>' +
       '<div class="plat-grid">' +
@@ -222,9 +433,10 @@
         .sort(function (a, b) { return b[sortBy] - a[sortBy]; })
         .map(function (s, i) {
           var hot = sortBy === 'daily' && i === 0;
+          var href = T.songUrl(gid, s.title);
           return '<tr' + (hot ? ' class="is-hot"' : '') + '>' +
             '<td class="col-rank">' + (i + 1) + '</td>' +
-            '<td class="vid-title">' + artistChip(s) + s.title + '</td>' +
+            '<td class="vid-title">' + artistChip(s) + '<a href="' + href + '" class="row-link">' + s.title + '</a></td>' +
             '<td class="num vt-daily">+' + fmtFull(s.daily) + '</td>' +
             '<td class="num vt-total">' + fmtFull(s.total) + '</td>' +
           '</tr>';
@@ -247,7 +459,7 @@
         var hot = i === 0;
         return '<tr' + (hot ? ' class="is-hot"' : '') + '>' +
           '<td class="col-rank">' + (i + 1) + '</td>' +
-          '<td class="vid-title">' + artistChip(s) + s.title + '</td>' +
+          '<td class="vid-title">' + artistChip(s) + '<a href="' + T.songUrl(gid, s.title) + '" class="row-link">' + s.title + '</a></td>' +
           '<td class="num vt-daily">' + fmtFull(s.listeners) + ' pendengar</td>' +
           '<td class="num vid-date">Puncak #' + s.peak + '</td>' +
           '<td class="num vid-date">Kini #' + s.latest + '</td>' +
@@ -266,7 +478,10 @@
   /* ---------- Render & interaksi ---------- */
   function renderAll() {
     renderHero();
-    renderPlatforms();
+    renderTotals();
+    renderRanges();
+    renderChart();
+    renderAlbums();
     renderMilestones();
     renderTags();
     renderVideoTable();
@@ -291,6 +506,14 @@
     spTab = btn.getAttribute('data-tab') || 'songs';
     renderSpTabs();
     renderSpPanel();
+  });
+
+  elRanges.addEventListener('click', function (e) {
+    var btn = e.target.closest('.sp-tab');
+    if (!btn) return;
+    range = btn.getAttribute('data-range') || 'month';
+    renderRanges();
+    renderChart();
   });
 
   document.addEventListener('kp:data', function () {

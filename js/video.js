@@ -79,7 +79,6 @@
     var t = v.title;
     if (v.cat === 'pv') return t.replace(/ Performance Video$/i, '');
     if (v.cat === 'dp') return t.replace(/ Dance Practice$/i, '');
-    if (v.cat === 'ms') return String(t).split(' — ')[0];
     return t;
   }
 
@@ -93,7 +92,7 @@
     elDaily.innerHTML = ICONS.pulse + ' Harian +' + fmtFull(v.daily);
     elArtistLink.innerHTML =
       '<a class="as-chip" href="artist.html?artist=' + qg + '">' + g.name + '</a>' +
-      '<a class="as-chip" href="stats.html#katalog">Katalog Lengkap</a>' +
+      '<a class="as-chip" href="artist.html?artist=' + qg + '#artistCatalog">Katalog Lengkap</a>' +
       (v.id ? '<a class="as-chip" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + v.id + '">Tonton di YouTube ' + ICONS.arrow + '</a>' : '');
     document.title = v.title + ' — ' + g.name + ' — K-POP PULSE';
     elArtistBtn.href = 'artist.html?artist=' + qg;
@@ -210,7 +209,7 @@
     }).join('');
     var relatedHTML = related.map(function (r) {
       var badge = T.CAT_BADGE[r.cat] || 'VIDEO';
-      var bcls = r.cat === 'mv' ? 'b-mv' : (r.cat === 'pv' ? 'b-pv' : (r.cat === 'ms' ? 'b-ms' : 'b-dp'));
+      var bcls = r.cat === 'mv' ? 'b-mv' : (r.cat === 'pv' ? 'b-pv' : 'b-dp');
       return '<a class="vh-ver-item is-link" href="' + T.videoUrl(r) + '">' +
         '<span class="lc-badge ' + bcls + '">' + badge + '</span><b>' + r.title + '</b>' +
         '<span class="vid-date">' + fmtCompact(r.total) + ' views · +' + fmtFull(r.daily) + '/hari</span>' + ICONS.arrow + '</a>';
