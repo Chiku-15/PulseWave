@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-27T18:18:42Z",
-  "updated": "28 Nov 2026, 02:35 KST",
+  "generatedAt": "2026-11-28T05:23:00Z",
+  "updated": "28 Nov 2026, 05:23 UTC",
   "sources": [
     "YouTube",
     "Spotify",
@@ -16,8 +16,8 @@
       "dot": "#FF3E8E",
       "stats": {
         "ytViews": {
-          "value": 10866150092,
-          "note": "Akumulasi seluruh video resmi"
+          "value": 10873820282,
+          "note": "Akumulasi kanal · real-time"
         },
         "ytSubs": {
           "value": 13700000,
@@ -53,14 +53,14 @@
         }
       },
       "yt": {
-        "handle": "@BABYMONSTEROfficial",
+        "handle": "@BABYMONSTER",
         "subs": {
           "value": 13700000,
-          "note": "+100 rb · 5 hari lalu"
+          "note": "YouTube kanal resmi · real-time"
         },
         "totalViews": {
-          "value": 10866150092,
-          "note": "+8.830.000 · 26 Nov 2026"
+          "value": 10873820282,
+          "note": "YouTube kanal resmi · 28 Nov 2026"
         },
         "videos": [
           {
@@ -68,91 +68,104 @@
             "cat": "mv",
             "released": "2024-11-01",
             "daily": 312450,
-            "total": 424907403
+            "total": 425044402,
+            "id": "Zp-Jhuhq0bQ"
           },
           {
             "title": "SHEESH",
             "cat": "mv",
             "released": "2024-04-03",
             "daily": 54180,
-            "total": 429120455
+            "total": 427335571,
+            "id": "2wA_b6YHjqQ"
           },
           {
             "title": "CHOOM",
             "cat": "mv",
             "released": "2026-06-08",
             "daily": 192740,
-            "total": 216485220
+            "total": 214373658,
+            "id": "x3eqqoZPV_E"
           },
           {
             "title": "BATTER UP",
             "cat": "mv",
             "released": "2023-11-27",
             "daily": 61240,
-            "total": 283412556
+            "total": 354866238,
+            "id": "olDWm2veCrM"
           },
           {
             "title": "WE GO UP",
             "cat": "mv",
             "released": "2025-07-02",
             "daily": 55410,
-            "total": 152340220
+            "total": 230702729,
+            "id": "wlHwjkYpSr0"
           },
           {
             "title": "SUGAR HONEY ICE TEA",
             "cat": "mv",
             "released": "2026-06-08",
             "daily": 48320,
-            "total": 108545220
+            "total": 154612268,
+            "id": "naoGk-Zjc1s"
           },
           {
             "title": "MOON",
             "cat": "mv",
             "released": "2026-06-08",
             "daily": 127860,
-            "total": 94120338
+            "total": 94058763,
+            "id": "xXZwZ0DolJc"
           },
           {
             "title": "FOREVER",
             "cat": "mv",
             "released": "2024-07-01",
             "daily": 38120,
-            "total": 96420118
+            "total": 273352972,
+            "id": "eJCHKjt0MPw"
           },
           {
             "title": "CLIK CLAK",
             "cat": "mv",
             "released": "2024-10-30",
             "daily": 29850,
-            "total": 84520662
+            "total": 138718137,
+            "id": "o0oW3lPoOXM"
           },
           {
             "title": "DESERVE",
             "cat": "mv",
             "released": "2026-10-23",
             "daily": 355420,
-            "total": 47655880
+            "total": 124301524,
+            "id": "oC6brLXQe4I"
           },
           {
             "title": "DRIP Performance Video",
             "cat": "pv",
             "released": "2024-11-05",
             "daily": 58120,
-            "total": 218102455
+            "total": 215991543,
+            "id": "cxhqqpVk65Q"
           },
           {
             "title": "SHEESH Performance Video",
             "cat": "pv",
             "released": "2024-04-10",
             "daily": 21450,
-            "total": 96340220
+            "total": 241182187,
+            "id": "kOanBE5Wg24"
           },
           {
             "title": "WE GO UP Performance Video",
             "cat": "pv",
             "released": "2025-07-09",
             "daily": 18220,
-            "total": 62410338
+            "total": 204206786,
+            "id": "o9V8HrgJgIg"
           },
           {
             "title": "LOVE IN MY HEART Performance Video",
@@ -180,21 +193,24 @@
             "cat": "dp",
             "released": "2024-04-17",
             "daily": 9850,
-            "total": 58240116
+            "total": 6100179,
+            "id": "76KGj_Q9KRg"
           },
           {
             "title": "BATTER UP Dance Practice",
             "cat": "dp",
             "released": "2023-12-04",
             "daily": 6210,
-            "total": 42120554
+            "total": 40619678,
+            "id": "buFQulSu-C4"
           },
           {
             "title": "LIKE THAT Dance Practice",
             "cat": "dp",
             "released": "2024-05-02",
             "daily": 4850,
-            "total": 35410228
+            "total": 53263324,
+            "id": "gnJOBNz1q0A"
           },
           {
             "title": "DESERVE Dance Practice",
@@ -209,8 +225,8 @@
             "type": "chase",
             "chaser": "CHOOM (MV)",
             "chased": "DRIP (Performance Video)",
-            "chaserViews": 216485220,
-            "chasedViews": 218102455,
+            "chaserViews": 214373658,
+            "chasedViews": 215991543,
             "chaserDaily": 192740,
             "chasedDaily": 58120
           },
@@ -218,8 +234,8 @@
             "type": "chase",
             "chaser": "DRIP (MV)",
             "chased": "SHEESH (MV)",
-            "chaserViews": 424907403,
-            "chasedViews": 429120455,
+            "chaserViews": 425044402,
+            "chasedViews": 427335571,
             "chaserDaily": 312450,
             "chasedDaily": 54180
           },
@@ -227,7 +243,7 @@
             "type": "goal",
             "title": "MOON (MV)",
             "goal": 100000000,
-            "cur": 94120338,
+            "cur": 94058763,
             "daily": 127860,
             "unit": "views"
           }
@@ -397,8 +413,8 @@
       "dot": "#00C9A7",
       "stats": {
         "ytViews": {
-          "value": 4344463194,
-          "note": "vidIQ — 26 Nov 2026"
+          "value": 4346410553,
+          "note": "Akumulasi kanal · real-time"
         },
         "ytSubs": {
           "value": 8090000,
@@ -434,14 +450,14 @@
         }
       },
       "yt": {
-        "handle": "@TREASUREOFFICIAL",
+        "handle": "@TREASURE",
         "subs": {
           "value": 8090000,
-          "note": "+40 rb · 12 hari lalu"
+          "note": "YouTube kanal resmi · real-time"
         },
         "totalViews": {
-          "value": 4344463194,
-          "note": "+2.450.000 · 26 Nov 2026"
+          "value": 4346410553,
+          "note": "YouTube kanal resmi · 28 Nov 2026"
         },
         "videos": [
           {
@@ -449,56 +465,64 @@
             "cat": "mv",
             "released": "2026-11-02",
             "daily": 2148300,
-            "total": 112813797
+            "total": 112842663,
+            "id": "u_hpZueWI9g"
           },
           {
             "title": "JIKJIN",
             "cat": "mv",
             "released": "2022-02-15",
             "daily": 32150,
-            "total": 158240118
+            "total": 155875774,
+            "id": "ZJaKdBBzUYk"
           },
           {
             "title": "HELLO",
             "cat": "mv",
             "released": "2022-07-27",
             "daily": 28410,
-            "total": 142855220
+            "total": 97360821,
+            "id": "aPd9exmH17o"
           },
           {
             "title": "I LOVE YOU",
             "cat": "mv",
             "released": "2023-09-21",
             "daily": 24610,
-            "total": 121420884
+            "total": 122403149,
+            "id": "_hFarg-Obuc"
           },
           {
             "title": "LAST NIGHT",
             "cat": "mv",
             "released": "2025-01-08",
             "daily": 52180,
-            "total": 118455320
+            "total": 63880687,
+            "id": "eBrvBlnhR9c"
           },
           {
             "title": "MMM",
             "cat": "mv",
             "released": "2021-11-08",
             "daily": 18220,
-            "total": 108940226
+            "total": 72865449,
+            "id": "RjbNMogQw8s"
           },
           {
             "title": "BONA BONA",
             "cat": "mv",
             "released": "2023-09-21",
             "daily": 19640,
-            "total": 96410553
+            "total": 75996497,
+            "id": "gxeyC1cPJsA"
           },
           {
             "title": "BOY",
             "cat": "mv",
             "released": "2020-08-07",
             "daily": 12340,
-            "total": 88220445
+            "total": 130046686,
+            "id": "JSAfPh1A25E"
           },
           {
             "title": "DARARI",
@@ -512,7 +536,8 @@
             "cat": "mv",
             "released": "2024-05-21",
             "daily": 9850,
-            "total": 61340228
+            "total": 68521574,
+            "id": "RiLdxgHYzU8"
           },
           {
             "title": "SHOCK Performance Video",
@@ -526,21 +551,24 @@
             "cat": "pv",
             "released": "2025-01-15",
             "daily": 21650,
-            "total": 31240885
+            "total": 19035124,
+            "id": "1662wSi7nes"
           },
           {
             "title": "JIKJIN Performance Video",
             "cat": "pv",
             "released": "2022-02-22",
             "daily": 8940,
-            "total": 28410226
+            "total": 18689417,
+            "id": "Q5SIYzCRRv4"
           },
           {
             "title": "HELLO Performance Video",
             "cat": "pv",
             "released": "2022-08-03",
             "daily": 6210,
-            "total": 19855440
+            "total": 5909440,
+            "id": "nDhIZIGz0xo"
           },
           {
             "title": "SHOCK Dance Practice",
@@ -554,28 +582,32 @@
             "cat": "dp",
             "released": "2022-03-01",
             "daily": 7420,
-            "total": 22140885
+            "total": 18689417,
+            "id": "Q5SIYzCRRv4"
           },
           {
             "title": "HELLO Dance Practice",
             "cat": "dp",
             "released": "2022-08-10",
             "daily": 5180,
-            "total": 15620334
+            "total": 12642493,
+            "id": "kDkdtNoW9Rw"
           },
           {
             "title": "I LOVE YOU Dance Practice",
             "cat": "dp",
             "released": "2023-09-28",
             "daily": 4260,
-            "total": 12840226
+            "total": 14110926,
+            "id": "5-UzO747ruM"
           },
           {
             "title": "MMM Dance Practice",
             "cat": "dp",
             "released": "2021-11-15",
             "daily": 3120,
-            "total": 11240552
+            "total": 9061520,
+            "id": "GCPK6u39ZK0"
           }
         ],
         "milestones": [
@@ -583,7 +615,7 @@
             "type": "goal",
             "title": "SHOCK (MV)",
             "goal": 150000000,
-            "cur": 112813797,
+            "cur": 112842663,
             "daily": 2148300,
             "unit": "views"
           },
@@ -591,7 +623,7 @@
             "type": "goal",
             "title": "LAST NIGHT (MV)",
             "goal": 120000000,
-            "cur": 118455320,
+            "cur": 63880687,
             "daily": 52180,
             "unit": "views"
           },
@@ -599,7 +631,7 @@
             "type": "goal",
             "title": "JIKJIN (MV)",
             "goal": 160000000,
-            "cur": 158240118,
+            "cur": 155875774,
             "daily": 32150,
             "unit": "views"
           }
@@ -733,12 +765,12 @@
       "dot": "#8B5CF6",
       "stats": {
         "ytViews": {
-          "value": 2609098217,
-          "note": "Kanal resmi — socialcounts.org"
+          "value": 2621179005,
+          "note": "Akumulasi kanal · real-time"
         },
         "ytSubs": {
-          "value": 4525248,
-          "note": "4,52 jt subscriber YouTube"
+          "value": 4530000,
+          "note": "4,53 jt subscriber YouTube"
         },
         "spotifyStreams": {
           "value": 863743967,
@@ -770,14 +802,14 @@
         }
       },
       "yt": {
-        "handle": "@hearts2hearts",
+        "handle": "@hearts2hearts.official",
         "subs": {
-          "value": 4525248,
-          "note": "+25 rb · 8 hari lalu"
+          "value": 4530000,
+          "note": "YouTube kanal resmi · real-time"
         },
         "totalViews": {
-          "value": 2609098217,
-          "note": "+1.840.000 · 26 Nov 2026"
+          "value": 2621179005,
+          "note": "YouTube kanal resmi · 28 Nov 2026"
         },
         "videos": [
           {
@@ -785,35 +817,40 @@
             "cat": "mv",
             "released": "2025-02-08",
             "daily": 118340,
-            "total": 128410226
+            "total": 47102112,
+            "id": "kxUA2wwYiME"
           },
           {
             "title": "BUTTERFLIES",
             "cat": "mv",
             "released": "2025-06-18",
             "daily": 64210,
-            "total": 86220554
+            "total": 6195086,
+            "id": "hJ9Wp3PO3c8"
           },
           {
             "title": "RUDE!",
             "cat": "mv",
             "released": "2026-03-20",
             "daily": 86150,
-            "total": 58412330
+            "total": 167996989,
+            "id": "F7sGJVUrkjQ"
           },
           {
             "title": "ICONIC HEART",
             "cat": "mv",
             "released": "2026-10-30",
             "daily": 412680,
-            "total": 20147252
+            "total": 20197946,
+            "id": "chl0R8C4NJ8"
           },
           {
             "title": "THE CHASE Performance Video",
             "cat": "pv",
             "released": "2025-02-15",
             "daily": 14620,
-            "total": 22410553
+            "total": 18533314,
+            "id": "GtPPT-qSXj8"
           },
           {
             "title": "RUDE! Performance Video",
@@ -834,7 +871,8 @@
             "cat": "dp",
             "released": "2025-02-22",
             "daily": 8420,
-            "total": 14220118
+            "total": 6057784,
+            "id": "38bNr6gy4CE"
           },
           {
             "title": "BUTTERFLIES Dance Practice",
@@ -848,7 +886,8 @@
             "cat": "dp",
             "released": "2026-04-03",
             "daily": 7930,
-            "total": 8410224
+            "total": 8434991,
+            "id": "RXQCY_zxz-E"
           }
         ],
         "milestones": [
@@ -856,7 +895,7 @@
             "type": "goal",
             "title": "THE CHASE (MV)",
             "goal": 130000000,
-            "cur": 128410226,
+            "cur": 47102112,
             "daily": 118340,
             "unit": "views"
           },
@@ -864,7 +903,7 @@
             "type": "goal",
             "title": "BUTTERFLIES (MV)",
             "goal": 90000000,
-            "cur": 86220554,
+            "cur": 6195086,
             "daily": 64210,
             "unit": "views"
           },
@@ -872,7 +911,7 @@
             "type": "goal",
             "title": "ICONIC HEART (MV)",
             "goal": 50000000,
-            "cur": 20147252,
+            "cur": 20197946,
             "daily": 412680,
             "unit": "views"
           }
@@ -974,15 +1013,15 @@
     "trend": [
       {
         "title": "BABYMONSTER — DRIP",
-        "views": 424907403
+        "views": 425044402
       },
       {
         "title": "TREASURE — SHOCK",
-        "views": 112813797
+        "views": 112842663
       },
       {
         "title": "Hearts2Hearts — ICONIC HEART",
-        "views": 20147252
+        "views": 20197946
       }
     ],
     "melonChip": {
@@ -1014,5 +1053,49 @@
       }
     ],
     "milestone": "TREASURE — SHOCK menembus 100 jt views hanya dalam 11 hari 21 jam sejak rilis."
+  },
+  "meta": {
+    "prevTs": "2026-11-28T05:23:00Z",
+    "prev": {
+      "babymonster|BATTER UP Dance Practice|dp": 40619678,
+      "babymonster|BATTER UP|mv": 354866238,
+      "babymonster|CHOOM|mv": 214373658,
+      "babymonster|CLIK CLAK|mv": 138718137,
+      "babymonster|DESERVE|mv": 124301524,
+      "babymonster|DRIP Performance Video|pv": 215991543,
+      "babymonster|DRIP|mv": 425044402,
+      "babymonster|FOREVER|mv": 273352972,
+      "babymonster|LIKE THAT Dance Practice|dp": 53263324,
+      "babymonster|MOON|mv": 94058763,
+      "babymonster|SHEESH Dance Practice|dp": 6100179,
+      "babymonster|SHEESH Performance Video|pv": 241182187,
+      "babymonster|SHEESH|mv": 427335571,
+      "babymonster|SUGAR HONEY ICE TEA|mv": 154612268,
+      "babymonster|WE GO UP Performance Video|pv": 204206786,
+      "babymonster|WE GO UP|mv": 230702729,
+      "hearts2hearts|BUTTERFLIES|mv": 6195086,
+      "hearts2hearts|ICONIC HEART|mv": 20197946,
+      "hearts2hearts|RUDE! Dance Practice|dp": 8434991,
+      "hearts2hearts|RUDE!|mv": 167996989,
+      "hearts2hearts|THE CHASE Dance Practice|dp": 6057784,
+      "hearts2hearts|THE CHASE Performance Video|pv": 18533314,
+      "hearts2hearts|THE CHASE|mv": 47102112,
+      "treasure|BONA BONA|mv": 75996497,
+      "treasure|BOY|mv": 130046686,
+      "treasure|HELLO Dance Practice|dp": 12642493,
+      "treasure|HELLO Performance Video|pv": 5909440,
+      "treasure|HELLO|mv": 97360821,
+      "treasure|I LOVE YOU Dance Practice|dp": 14110926,
+      "treasure|I LOVE YOU|mv": 122403149,
+      "treasure|JIKJIN Dance Practice|dp": 18689417,
+      "treasure|JIKJIN Performance Video|pv": 18689417,
+      "treasure|JIKJIN|mv": 155875774,
+      "treasure|KING KONG|mv": 68521574,
+      "treasure|LAST NIGHT Performance Video|pv": 19035124,
+      "treasure|LAST NIGHT|mv": 63880687,
+      "treasure|MMM Dance Practice|dp": 9061520,
+      "treasure|MMM|mv": 72865449,
+      "treasure|SHOCK|mv": 112842663
+    }
   }
 }
