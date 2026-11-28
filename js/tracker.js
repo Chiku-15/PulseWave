@@ -21,11 +21,10 @@
   var CATS = [
     { key: 'mv', label: 'Music Video' },
     { key: 'pv', label: 'Performance Video' },
-    { key: 'dp', label: 'Dance Practice' },
-    { key: 'ms', label: 'Music Show' }
+    { key: 'dp', label: 'Dance Practice' }
   ];
-  var CAT_BADGE = { mv: 'MV', pv: 'PERF. VIDEO', dp: 'DANCE PRACTICE', ms: 'MUSIC SHOW' };
-  var CAT_LONG = { mv: 'Music Video', pv: 'Performance Video', dp: 'Dance Practice', ms: 'Music Show' };
+  var CAT_BADGE = { mv: 'MV', pv: 'PERF. VIDEO', dp: 'DANCE PRACTICE' };
+  var CAT_LONG = { mv: 'Music Video', pv: 'Performance Video', dp: 'Dance Practice' };
   var SHORT = { babymonster: 'BM', treasure: 'TR', hearts2hearts: 'H2H' };
   var BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
   var STEPS = [1e7, 2e7, 3e7, 5e7, 7.5e8, 1e8, 1.5e8, 2e8, 2.5e8, 3e8, 4e8, 5e8, 7.5e8, 1e9];
@@ -73,6 +72,16 @@
   function videoUrl(v) {
     var gid = v._g || findGroupIdOf(v) || 'babymonster';
     return 'video.html?g=' + gid + '&v=' + slug(v.title);
+  }
+  function findSong(g, sl) {
+    var list = (g && g.spotify && g.spotify.songs) || [];
+    for (var i = 0; i < list.length; i++) {
+      if (slug(list[i].title) === sl) return list[i];
+    }
+    return null;
+  }
+  function songUrl(gid, title) {
+    return 'song.html?g=' + gid + '&s=' + slug(title);
   }
   function findGroupIdOf(v) {
     for (var i = 0; i < ORDER.length; i++) {
@@ -332,6 +341,46 @@
     return { achieved: achieved, target: target };
   }
 
+  /* Milestone untuk LAGU (Spotify/MelOn): tangga streaming khas
+     tracker musik — 100 rb s/d 1 miliar. */
+  var SONG_STEPS = [1e5, 5e5, 1e6, 5e6, 1e7, 5e7, 1e8, 5e8, 1e9];
+  function songMilestones(s) {
+    var released = s.released || '2026-01-01';
+    var h = genHistory({ title: s.title, released: released, total: s.total || 0, daily: s.daily || 1, cat: 'song', _g: s._g || '' });
+    var achieved = [], target = null, i;
+    SONG_STEPS.forEach(function (step) {
+      if (step <= (s.total || 0)) {
+        var idx = -1;
+        for (i = 0; i < h.cum.length; i++) {
+          if (h.cum[i] >= step) { idx = i; break; }
+        }
+        var d = idx >= 0 ? new Date(h.released.getTime() + idx * 86400000) : null;
+        achieved.push({ step: step, date: d ? fmtDateObj(d) : '—' });
+      } else if (!target) {
+        target = { step: step, remain: step - (s.total || 0), days: (step - (s.total || 0)) / Math.max(s.daily || 1, 1) };
+      }
+    });
+    return { achieved: achieved, target: target, history: h };
+  }
+
+  /* Prediksi "melampaui" untuk lagu: lagu se-artis berikutnya yang
+     akan dilewati oleh lagu ini (urutan streaming). */
+  function songChase(s, g) {
+    var list = ((g && g.spotify && g.spotify.songs) || []).filter(function (x) {
+      return x !== s && (x.total || 0) > (s.total || 0) + 100000;
+    }).sort(function (a, b) { return a.total - b.total; });
+    if (!list.length) return null;
+    var hit = null;
+    for (var i = 0; i < list.length; i++) {
+      if ((list[i].daily || 1) < (s.daily || 1)) { hit = list[i]; break; }
+    }
+    if (!hit) hit = list[0];
+    var gap = hit.total - s.total;
+    var rate = (s.daily || 1) - (hit.daily || 1);
+    var days = rate > 0 ? gap / rate : gap / (s.daily || 1);
+    return { target: hit, days: days, overtaking: rate > 0 };
+  }
+
   /* Prediksi "melampaui": video se-kategori berikutnya yang akan
      dilewati oleh video ini */
   function nextChase(v, g) {
@@ -548,6 +597,10 @@
     slug: slug,
     findVideo: findVideo,
     videoUrl: videoUrl,
+    findSong: findSong,
+    songUrl: songUrl,
+    songMilestones: songMilestones,
+    songChase: songChase,
     getGroup: getGroup,
     genHistory: genHistory,
     videoMilestones: videoMilestones,
