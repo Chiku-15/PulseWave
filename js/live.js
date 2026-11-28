@@ -1,6 +1,6 @@
 /* ============================================================
    K-POP PULSE — js/live.js
-   Layer data real (tanpa API key, tiga sumber):
+   Layer data real, empat sumber:
 
    1. data/stats.json — hasil kolektor GitHub Actions (tiap
       3 jam): views seluruh katalog, subscriber & total views
@@ -9,6 +9,9 @@
    3. Return YouTube Dislike API (publik, CORS terbuka) —
       angka views LIVE untuk MV utama saat halaman dibuka.
       Disimpan di localStorage (TTL 10 menit).
+   4. TICKER real-time — antara dua pembaruan, angka MV utama
+      tetap "berjalan": setiap detik ditambah growth-rate
+      harian yang diinterpolasi (pola tracker musik).
 
    Halaman yang terbuka terus akan menyegarkan data sendiri
    setiap 5 menit. Setiap data baru diterapkan, event "kp:data"
@@ -51,8 +54,7 @@
   /* ---------- 1. Override dari data/stats.json ---------- */
   /* Gabungkan daftar berdasarkan kunci (judul+kategori / judul / nama):
      nilai dari stats.json menang, entri tambahan dari data.js dipertahankan.
-     Penting agar video/lagu kurasi manual (mis. stage music show)
-     tidak hilang saat data real masuk. */
+     Penting agar video/lagu kurasi manual tidak hilang saat data real masuk. */
   function mergeList(curList, srcList, keyFn) {
     if (!Array.isArray(srcList)) return curList;
     if (!Array.isArray(curList)) return srcList;
@@ -75,7 +77,7 @@
     if (!json || !json.groups) return;
     /* Gabungkan per grup (bukan timpa total) agar override parsial aman.
        yt.videos & spotify.songs/albums di-merge per entri supaya katalog
-       tambahan dari data.js (music show dsb.) tetap tampil. */
+       tambahan dari data.js tetap tampil. */
     var cur = window.KP_DATA.groups;
     Object.keys(json.groups).forEach(function (gid) {
       var src = json.groups[gid];
@@ -244,6 +246,48 @@
     });
   }
 
+  /* ---------- 4. Ticker real-time ----------
+     MV utama di Beranda tetap bertambah tiap detik dengan
+     rate harian terkini (interpolasi antar pembaruan data).
+     Data dibaca ulang setiap tick agar referensi tetap segar
+     meski stats.json menimpa objek data lama. */
+  function ratePerSecOf(t) {
+    var D = window.KP_DATA;
+    var song = (String(t.title || '').split('—')[1] || '').trim().toLowerCase();
+    var rate = 0;
+    Object.keys(D.groups || {}).forEach(function (gid) {
+      (D.groups[gid].yt && D.groups[gid].yt.videos || []).forEach(function (v) {
+        if (v.cat === 'mv' && v.title.trim().toLowerCase() === song) rate = v.daily || 0;
+      });
+    });
+    return rate / 86400;
+  }
+
+  function startTicker() {
+    var last = Date.now();
+    setInterval(function () {
+      var now = Date.now();
+      var dt = Math.max(0, (now - last) / 1000);
+      last = now;
+      var D = window.KP_DATA;
+      var trend = D && D.beranda && D.beranda.trend;
+      if (!trend || !trend.length) return;
+      var big = document.getElementById('dashBig');
+      trend.forEach(function (t, i) {
+        if (typeof t.views !== 'number') return;
+        var rate = ratePerSecOf(t);
+        if (!rate) return;
+        t.views += rate * dt;
+        var tEl = document.getElementById('tdelta' + (i + 1));
+        if (tEl) tEl.textContent = fmtViews(t.views);
+        if (i === 0 && big) {
+          big.textContent = fmtViews(t.views);
+          big.setAttribute('data-target', (t.views / 1e6).toFixed(1));
+        }
+      });
+    }, 1000);
+  }
+
   /* ---------- Jalankan ---------- */
   function cycle() {
     fetchStatsJson()
@@ -252,6 +296,7 @@
   }
 
   cycle();
+  startTicker();
   /* Halaman dibiarkan terbuka: data tetap berjalan */
   setInterval(cycle, REFRESH_MS);
 })();

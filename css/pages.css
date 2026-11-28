@@ -607,3 +607,142 @@ html[data-theme="dark"] .ev-days { background: rgba(255, 62, 142, 0.16); }
 html[data-theme="dark"] .msl-sub { background: rgba(255, 62, 142, 0.16); }
 html[data-theme="dark"] .ev-status.st-soon,
 html[data-theme="dark"] .status-chip.st-soon { color: #35D68C; background: rgba(29, 185, 84, 0.14); }
+
+/* ============================================================
+   TAMBAHAN — Halaman Artis: blok TOTALS ala tracker totals
+   ============================================================ */
+.art-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+
+.art-total {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 18px);
+  padding: 22px 24px;
+  box-shadow: var(--shadow, 0 10px 30px rgba(13, 14, 28, 0.06));
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.art-total::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--at-accent, var(--pink));
+}
+.art-total.a-yt    { --at-accent: #FF0033; }
+.art-total.a-sp    { --at-accent: #1DB954; }
+.art-total.a-melon { --at-accent: #00C9A7; }
+.art-total:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(13, 14, 28, 0.12); }
+
+.at-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.at-head small {
+  flex: 1;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.at-icon {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: var(--at-accent, var(--pink));
+}
+.at-icon svg { width: 18px; height: 18px; }
+.at-head .chip-live { margin-left: 0; }
+
+.at-big {
+  display: block;
+  font-family: var(--font-head, 'Poppins', sans-serif);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--text);
+  letter-spacing: 0.3px;
+  margin-bottom: 10px;
+}
+
+.at-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.at-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0E9F6E;
+  background: rgba(14, 159, 110, 0.1);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.at-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+.at-trend svg { width: 11px; height: 11px; }
+.at-trend.up { color: #0E9F6E; background: rgba(14, 159, 110, 0.1); }
+.at-trend.down { color: #E8590C; background: rgba(232, 89, 12, 0.1); }
+
+.at-extra { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+.at-extra b { color: var(--text); }
+
+/* ---------- Strip album ---------- */
+.alb-strip-wrap { margin-top: 26px; }
+.alb-strip {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 6px 2px 14px;
+  scrollbar-width: thin;
+}
+.alb-tile {
+  flex: 0 0 132px;
+  display: grid;
+  gap: 7px;
+  text-decoration: none;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg-card);
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+.alb-tile:hover { transform: translateY(-4px); border-color: var(--pink); }
+.alb-cover {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-head, 'Poppins', sans-serif);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.92);
+  background: linear-gradient(135deg,
+    hsl(var(--h, 330), 78%, 58%),
+    hsl(calc(var(--h, 330) + 46), 72%, 44%));
+}
+.alb-name { font-size: 0.84rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.alb-meta { font-size: 0.7rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Chip jam KST + legend Spotify ---------- */
+.kst-chip { font-variant-numeric: tabular-nums; font-weight: 600; }
+.lg-sp { background: #1DB954; }
+.tt-row i.lg-sp { background: #1DB954; }
+
+/* ---------- Mode gelap ---------- */
+html[data-theme="dark"] .art-total { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); }
+html[data-theme="dark"] .art-total:hover { box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55); }
+html[data-theme="dark"] .alb-tile { background: rgba(255, 255, 255, 0.04); }
