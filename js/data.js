@@ -276,6 +276,82 @@ window.KP_DATA = {
     }
   },
 
+  /* ---------- Jadwal Events (kurasi manual — edit di sini) ----------
+     dt      = waktu presisi ISO untuk countdown (opsional)
+     highlight = tampil di strip countdown bagian atas
+     group   = "babymonster" | "treasure" | "hearts2hearts" | "all"  */
+  events: [
+    /* --- Riwayat (Okt–Nov 2026) --- */
+    { id: "ev-deserve-release", group: "babymonster", type: "rilis", title: "Mini Album 'DESERVE' & MV Rilis", date: "2026-10-23", time: "13:00 KST", venue: "Album & Kanal YouTube", note: "Title track DESERVE — MV kini 47,6 jt views dan album mendekati 20 jt streaming." },
+    { id: "ev-h2h-iconic", group: "hearts2hearts", type: "rilis", title: "Single 'ICONIC HEART' Rilis", date: "2026-10-30", time: "13:00 KST", venue: "Album & Kanal YouTube", note: "MV menembus 20 jt views dalam ±4 minggu sejak rilis." },
+    { id: "ev-shock-release", group: "treasure", type: "rilis", title: "Single 'SHOCK' & MV Rilis", date: "2026-11-02", time: "13:00 KST", venue: "Album & Kanal YouTube", note: "Tembus 100 jt views hanya dalam 11 hari 21 jam — #1 MelOn Real-Time." },
+    { id: "ev-h2h-pv", group: "hearts2hearts", type: "rilis", title: "ICONIC HEART — Performance Video", date: "2026-11-06", time: "", venue: "Kanal YouTube", note: "6,8 jt views, +38 rb per hari." },
+    { id: "ev-shock-pv", group: "treasure", type: "rilis", title: "SHOCK — Performance Video", date: "2026-11-09", time: "", venue: "Kanal YouTube", note: "24,6 jt views, +84 rb per hari." },
+    { id: "ev-shock-dp", group: "treasure", type: "rilis", title: "SHOCK — Dance Practice", date: "2026-11-16", time: "", venue: "Kanal YouTube", note: "18,4 jt views, +46 rb per hari." },
+    { id: "ev-deserve-pv", group: "babymonster", type: "rilis", title: "DESERVE — Performance Video", date: "2026-11-20", time: "", venue: "Kanal YouTube", note: "14,8 jt views, +52 rb per hari." },
+    { id: "ev-bm-anniv", group: "babymonster", type: "anniversary", title: "Hari Jadi ke-3 BABYMONSTER", date: "2026-11-27", time: "", venue: "—", note: "Debut dengan single 'BATTER UP' pada 27 November 2023." },
+
+    /* --- Mendatang (Des 2026–Feb 2027) --- */
+    { id: "ev-gayosbs", group: "all", type: "festival", title: "SBS Gayo Daejeon 2026", date: "2026-12-25", time: "17:00 KST", venue: "INSPIRE Arena, Incheon", dt: "2026-12-25T17:00:00+09:00", highlight: true, note: "Panggung spesial akhir tahun — BABYMONSTER, TREASURE, dan Hearts2Hearts." },
+    { id: "ev-gayokbs", group: "all", type: "festival", title: "KBS Gayo Daechukje 2026", date: "2026-12-29", time: "20:00 KST", venue: "KBS Hall, Seoul", dt: "2026-12-29T20:00:00+09:00", note: "Panggung kolaborasi dan remix tahunan KBS." },
+    { id: "ev-gayombc", group: "all", type: "festival", title: "MBC Gayo Daejejeon 2026", date: "2026-12-31", time: "20:00 KST", venue: "MBC Media City, Seoul", dt: "2026-12-31T20:00:00+09:00", note: "Panggung lintas tahun — menemani malam pergantian ke 2027." },
+    { id: "ev-h2h-fanmeet", group: "hearts2hearts", type: "fanmeet", title: "HEARTS2HEARTS 1st Fan Meeting", date: "2027-01-16", time: "14:00 KST", venue: "Yes24 Live Hall, Seoul", dt: "2027-01-16T14:00:00+09:00", highlight: true, note: "Fan meeting solo pertama sejak debut Februari 2025." },
+    { id: "ev-tr-osaka", group: "treasure", type: "concert", title: "TREASURE Japan Tour 2027 — Osaka", date: "2027-01-24", time: "17:00 JST", venue: "Osaka-jo Hall, Osaka", dt: "2027-01-24T17:00:00+09:00", highlight: true, note: "Melanjutkan jejak 1,5 jt+ penonton kumulatif tur solo Jepang." },
+    { id: "ev-bm-jakarta", group: "babymonster", type: "concert", title: "BABYMONSTER — Konser Solo Jakarta", date: "2027-01-31", time: "18:00 WIB", venue: "Indonesia Arena, Jakarta", dt: "2027-01-31T18:00:00+08:00", highlight: true, note: "Konser pertama di Indonesia setelah 858 rb+ penonton kumulatif konser." },
+    { id: "ev-tr-tokyo", group: "treasure", type: "concert", title: "TREASURE Japan Tour 2027 — Tokyo", date: "2027-02-07", time: "17:00 JST", venue: "Ariake Arena, Tokyo", dt: "2027-02-07T17:00:00+09:00", note: "Dua hari berturut-turut (7–8 Februari)." }
+  ],
+
+  /* ---------- Jadwal panggung (Performance & Shows) ---------- */
+  performances: {
+    shows: [
+      /* BABYMONSTER — promosi DESERVE */
+      { date: "2026-10-27", show: "The Show", group: "babymonster", song: "DESERVE", tag: "Comeback Stage" },
+      { date: "2026-10-29", show: "M Countdown", group: "babymonster", song: "DESERVE", tag: "" },
+      { date: "2026-10-30", show: "Music Bank", group: "babymonster", song: "DESERVE", tag: "" },
+      { date: "2026-11-01", show: "Inkigayo", group: "babymonster", song: "DESERVE", tag: "" },
+      { date: "2026-11-05", show: "M Countdown", group: "babymonster", song: "DESERVE", tag: "" },
+      { date: "2026-11-06", show: "Music Bank", group: "babymonster", song: "DESERVE", tag: "" },
+      { date: "2026-11-08", show: "Music Core", group: "babymonster", song: "DESERVE", tag: "" },
+      { date: "2026-11-15", show: "Inkigayo", group: "babymonster", song: "DESERVE", tag: "Penutup Promosi" },
+      /* TREASURE — promosi SHOCK */
+      { date: "2026-11-03", show: "The Show", group: "treasure", song: "SHOCK", tag: "Comeback Stage" },
+      { date: "2026-11-05", show: "M Countdown", group: "treasure", song: "SHOCK", tag: "" },
+      { date: "2026-11-06", show: "Music Bank", group: "treasure", song: "SHOCK", tag: "" },
+      { date: "2026-11-08", show: "Music Core", group: "treasure", song: "SHOCK", tag: "" },
+      { date: "2026-11-09", show: "Inkigayo", group: "treasure", song: "SHOCK", tag: "" },
+      { date: "2026-11-12", show: "Show Champion", group: "treasure", song: "SHOCK", tag: "" },
+      { date: "2026-11-13", show: "M Countdown", group: "treasure", song: "SHOCK", tag: "" },
+      { date: "2026-11-14", show: "Music Bank", group: "treasure", song: "SHOCK", tag: "" },
+      { date: "2026-11-20", show: "Music Core", group: "treasure", song: "SHOCK", tag: "" },
+      { date: "2026-11-22", show: "Inkigayo", group: "treasure", song: "SHOCK", tag: "Penutup Promosi" },
+      /* Hearts2Hearts — promosi ICONIC HEART */
+      { date: "2026-11-01", show: "Inkigayo", group: "hearts2hearts", song: "ICONIC HEART", tag: "Comeback Stage" },
+      { date: "2026-11-04", show: "Show Champion", group: "hearts2hearts", song: "ICONIC HEART", tag: "" },
+      { date: "2026-11-05", show: "M Countdown", group: "hearts2hearts", song: "ICONIC HEART", tag: "" },
+      { date: "2026-11-06", show: "Music Bank", group: "hearts2hearts", song: "ICONIC HEART", tag: "" },
+      { date: "2026-11-08", show: "Music Core", group: "hearts2hearts", song: "ICONIC HEART", tag: "" },
+      { date: "2026-11-11", show: "Show Champion", group: "hearts2hearts", song: "ICONIC HEART", tag: "" },
+      { date: "2026-11-15", show: "Music Core", group: "hearts2hearts", song: "ICONIC HEART", tag: "" },
+      { date: "2026-11-22", show: "Inkigayo", group: "hearts2hearts", song: "ICONIC HEART", tag: "Penutup Promosi" }
+    ]
+  },
+
+  /* ---------- Prestasi karier (sorotan) ---------- */
+  achievements: [
+    { group: "babymonster", date: "2023-11-27", text: "Debut resmi dengan single 'BATTER UP' — kini 283 jt views di YouTube." },
+    { group: "babymonster", date: "2024-11", text: "DRIP menembus 400 jt views — tercepat kedua di katalog mereka." },
+    { group: "babymonster", date: "2026-10", text: "Mini album 'DESERVE' mendekati 20 jt streaming kurang dari 5 minggu sejak rilis." },
+    { group: "babymonster", date: "Kini", text: "3,59 jt+ album terjual (Circle Chart kumulatif) dan 858 rb+ penonton konser." },
+    { group: "treasure", date: "2020-08-07", text: "Debut resmi dengan single 'BOY' — kini 88 jt views di YouTube." },
+    { group: "treasure", date: "2026-11", text: "SHOCK menembus 100 jt views hanya dalam 11 hari 21 jam sejak rilis." },
+    { group: "treasure", date: "2026-11", text: "SHOCK menempati #1 MelOn Real-Time dan memimpin streaming harian grup di Spotify." },
+    { group: "treasure", date: "Kini", text: "7,55 jt+ album terjual dari 10 rilisan (Circle Chart kumulatif)." },
+    { group: "hearts2hearts", date: "2025-02-08", text: "Debut resmi dengan 'THE CHASE' — kini 128 jt views di YouTube." },
+    { group: "hearts2hearts", date: "2026-03", text: "RUDE! mencapai puncak #57 Billboard Global 200." },
+    { group: "hearts2hearts", date: "2026-10", text: "ICONIC HEART menembus 20 jt views dalam ±1 bulan sejak rilis." },
+    { group: "hearts2hearts", date: "2026", text: "Album 'Lemon Tang' terjual 592.312 kopi pada minggu pertama (Hanteo)." }
+  ],
+
   /* ---------- Konten kartu dashboard pada Beranda ---------- */
   beranda: {
     trend: [
