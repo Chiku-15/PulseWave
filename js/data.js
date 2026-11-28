@@ -16,12 +16,10 @@
      note: keterangan kecil di bawah angka
 
    Struktur per grup:
-     yt      -> panel YouTube Stats (SUBSET video resmi saja:
-                cat "mv" = Music Video, "pv" = Performance Video,
-                "dp" = Dance Practice. Video lain tidak diambil.)
-     spotify -> panel Spotify Stats (songs = total & harian,
-                albums = performa album, 3 tab: Total /
-                Harian Terbanyak / Album)
+     yt      -> katalog video resmi: cat "mv" = Music Video,
+                "pv" = Performance Video, "dp" = Dance Practice.
+                (Music Show tidak dipantau.)
+     spotify -> songs (total & harian) + albums (performa album)
    ============================================================ */
 
 window.KP_DATA = {
@@ -89,14 +87,6 @@ window.KP_DATA = {
           { title: "CHOOM Performance Video", cat: "pv", released: "2026-06-12", daily: 18420, total: 28620224 },
           { title: "FOREVER Dance Practice", cat: "dp", released: "2024-07-08", daily: 6320, total: 22410662 },
           { title: "MOON Dance Practice", cat: "dp", released: "2026-06-15", daily: 8240, total: 12420330 },
-          { title: "DESERVE — The Show Stage", cat: "ms", released: "2026-10-27", daily: 5320, total: 3120446 },
-          { title: "DESERVE — M Countdown Stage", cat: "ms", released: "2026-10-29", daily: 7840, total: 5620338 },
-          { title: "DESERVE — Music Bank Stage", cat: "ms", released: "2026-10-30", daily: 8120, total: 6240522 },
-          { title: "DESERVE — Inkigayo Stage", cat: "ms", released: "2026-11-01", daily: 7460, total: 5840330 },
-          { title: "DESERVE — M Countdown Reprise", cat: "ms", released: "2026-11-05", daily: 6840, total: 4820226 },
-          { title: "DESERVE — Music Bank Reprise", cat: "ms", released: "2026-11-06", daily: 6240, total: 4230118 },
-          { title: "DESERVE — Music Core Stage", cat: "ms", released: "2026-11-08", daily: 5920, total: 3960442 },
-          { title: "DESERVE — Inkigayo Finale", cat: "ms", released: "2026-11-15", daily: 5410, total: 3510224 }
         ],
         milestones: [
           { type: "chase", chaser: "CHOOM (MV)", chased: "DRIP (Performance Video)",
@@ -204,16 +194,6 @@ window.KP_DATA = {
           { title: "MMM Dance Practice", cat: "dp", released: "2021-11-15", daily: 3120, total: 9061520, id: "GCPK6u39ZK0" },
           { title: "DARARI Dance Practice", cat: "dp", released: "2022-03-08", daily: 5320, total: 18420226 },
           { title: "BONA BONA Dance Practice", cat: "dp", released: "2023-09-28", daily: 4840, total: 14240118 },
-          { title: "SHOCK — The Show Stage", cat: "ms", released: "2026-11-03", daily: 9240, total: 6840226 },
-          { title: "SHOCK — M Countdown Stage", cat: "ms", released: "2026-11-05", daily: 11420, total: 9120440 },
-          { title: "SHOCK — Music Bank Stage", cat: "ms", released: "2026-11-06", daily: 10840, total: 8640332 },
-          { title: "SHOCK — Music Core Stage", cat: "ms", released: "2026-11-08", daily: 9640, total: 7820444 },
-          { title: "SHOCK — Inkigayo Stage", cat: "ms", released: "2026-11-09", daily: 10220, total: 8120330 },
-          { title: "SHOCK — Show Champion Stage", cat: "ms", released: "2026-11-12", daily: 7420, total: 5240226 },
-          { title: "SHOCK — M Countdown Reprise", cat: "ms", released: "2026-11-13", daily: 7860, total: 5620118 },
-          { title: "SHOCK — Music Bank Reprise", cat: "ms", released: "2026-11-14", daily: 7240, total: 5130224 },
-          { title: "SHOCK — Music Core Reprise", cat: "ms", released: "2026-11-20", daily: 6840, total: 4840330 },
-          { title: "SHOCK — Inkigayo Finale", cat: "ms", released: "2026-11-22", daily: 6120, total: 4320442 }
         ],
         milestones: [
           { type: "goal", title: "SHOCK (MV)", goal: 150000000, cur: 112813797, daily: 2148300, unit: "views" },
@@ -298,14 +278,6 @@ window.KP_DATA = {
           { title: "RUDE! Dance Practice", cat: "dp", released: "2026-04-03", daily: 7930, total: 8434991, id: "RXQCY_zxz-E" },
           { title: "BUTTERFLIES Performance Video", cat: "pv", released: "2025-06-25", daily: 9240, total: 15220118 },
           { title: "ICONIC HEART Dance Practice", cat: "dp", released: "2026-11-13", daily: 6840, total: 6820226 },
-          { title: "ICONIC HEART — Inkigayo Stage", cat: "ms", released: "2026-11-01", daily: 5420, total: 3840226 },
-          { title: "ICONIC HEART — Show Champion Stage", cat: "ms", released: "2026-11-04", daily: 4840, total: 2820440 },
-          { title: "ICONIC HEART — M Countdown Stage", cat: "ms", released: "2026-11-05", daily: 5140, total: 3120332 },
-          { title: "ICONIC HEART — Music Bank Stage", cat: "ms", released: "2026-11-06", daily: 4640, total: 2960444 },
-          { title: "ICONIC HEART — Music Core Stage", cat: "ms", released: "2026-11-08", daily: 4420, total: 2740330 },
-          { title: "ICONIC HEART — Show Champion Reprise", cat: "ms", released: "2026-11-11", daily: 3840, total: 2240226 },
-          { title: "ICONIC HEART — Music Core Reprise", cat: "ms", released: "2026-11-15", daily: 3640, total: 2120118 },
-          { title: "ICONIC HEART — Inkigayo Finale", cat: "ms", released: "2026-11-22", daily: 3420, total: 1980224 }
         ],
         milestones: [
           { type: "goal", title: "THE CHASE (MV)", goal: 130000000, cur: 128410226, daily: 118340, unit: "views" },
