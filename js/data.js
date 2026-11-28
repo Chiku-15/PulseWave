@@ -61,30 +61,42 @@ window.KP_DATA = {
       },
 
       yt: {
-        handle: "@BABYMONSTEROfficial",
+        handle: "@BABYMONSTER",
         subs:       { value: 13700000,     note: "+100 rb · 5 hari lalu" },
         totalViews: { value: 10866150092,  note: "+8.830.000 · 26 Nov 2026" },
         videos: [
-          { title: "DRIP",                   cat: "mv", released: "2024-11-01", daily: 312450, total: 424907403 },
-          { title: "SHEESH",                 cat: "mv", released: "2024-04-03", daily: 54180,  total: 429120455 },
-          { title: "CHOOM",                  cat: "mv", released: "2026-06-08", daily: 192740, total: 216485220 },
-          { title: "BATTER UP",              cat: "mv", released: "2023-11-27", daily: 61240,  total: 283412556 },
-          { title: "WE GO UP",               cat: "mv", released: "2025-07-02", daily: 55410,  total: 152340220 },
-          { title: "SUGAR HONEY ICE TEA",    cat: "mv", released: "2026-06-08", daily: 48320,  total: 108545220 },
-          { title: "MOON",                   cat: "mv", released: "2026-06-08", daily: 127860, total: 94120338 },
-          { title: "FOREVER",                cat: "mv", released: "2024-07-01", daily: 38120,  total: 96420118 },
-          { title: "CLIK CLAK",              cat: "mv", released: "2024-10-30", daily: 29850,  total: 84520662 },
-          { title: "DESERVE",                cat: "mv", released: "2026-10-23", daily: 355420, total: 47655880 },
-          { title: "DRIP Performance Video",           cat: "pv", released: "2024-11-05", daily: 58120, total: 218102455 },
-          { title: "SHEESH Performance Video",         cat: "pv", released: "2024-04-10", daily: 21450, total: 96340220 },
-          { title: "WE GO UP Performance Video",       cat: "pv", released: "2025-07-09", daily: 18220, total: 62410338 },
+          { title: "DRIP", cat: "mv", released: "2024-11-01", daily: 312450, total: 425044402, id: "Zp-Jhuhq0bQ" },
+          { title: "SHEESH", cat: "mv", released: "2024-04-03", daily: 54180, total: 427335571, id: "2wA_b6YHjqQ" },
+          { title: "CHOOM", cat: "mv", released: "2026-06-08", daily: 192740, total: 214373658, id: "x3eqqoZPV_E" },
+          { title: "BATTER UP", cat: "mv", released: "2023-11-27", daily: 61240, total: 354866238, id: "olDWm2veCrM" },
+          { title: "WE GO UP", cat: "mv", released: "2025-07-02", daily: 55410, total: 230702729, id: "wlHwjkYpSr0" },
+          { title: "SUGAR HONEY ICE TEA", cat: "mv", released: "2026-06-08", daily: 48320, total: 154612268, id: "naoGk-Zjc1s" },
+          { title: "MOON", cat: "mv", released: "2026-06-08", daily: 127860, total: 94058763, id: "xXZwZ0DolJc" },
+          { title: "FOREVER", cat: "mv", released: "2024-07-01", daily: 38120, total: 273352972, id: "eJCHKjt0MPw" },
+          { title: "CLIK CLAK", cat: "mv", released: "2024-10-30", daily: 29850, total: 138718137, id: "o0oW3lPoOXM" },
+          { title: "DESERVE", cat: "mv", released: "2026-10-23", daily: 355420, total: 124301524, id: "oC6brLXQe4I", versions: [ { label: "Recording Version", total: 20286196, daily: 18240 } ] },
+          { title: "DRIP Performance Video", cat: "pv", released: "2024-11-05", daily: 58120, total: 215991543, id: "cxhqqpVk65Q" },
+          { title: "SHEESH Performance Video", cat: "pv", released: "2024-04-10", daily: 21450, total: 241182187, id: "kOanBE5Wg24" },
+          { title: "WE GO UP Performance Video", cat: "pv", released: "2025-07-09", daily: 18220, total: 204206786, id: "o9V8HrgJgIg" },
           { title: "LOVE IN MY HEART Performance Video", cat: "pv", released: "2024-11-05", daily: 11340, total: 44120776 },
-          { title: "DESERVE Performance Video",        cat: "pv", released: "2026-11-20", daily: 52340, total: 14850220 },
-          { title: "DRIP Dance Practice",       cat: "dp", released: "2024-11-12", daily: 12340, total: 61420885 },
-          { title: "SHEESH Dance Practice",     cat: "dp", released: "2024-04-17", daily: 9850,  total: 58240116 },
-          { title: "BATTER UP Dance Practice",  cat: "dp", released: "2023-12-04", daily: 6210,  total: 42120554 },
-          { title: "LIKE THAT Dance Practice",  cat: "dp", released: "2024-05-02", daily: 4850,  total: 35410228 },
-          { title: "DESERVE Dance Practice",    cat: "dp", released: "2026-11-14", daily: 18220, total: 8940332 }
+          { title: "DESERVE Performance Video", cat: "pv", released: "2026-11-20", daily: 52340, total: 14850220 },
+          { title: "DRIP Dance Practice", cat: "dp", released: "2024-11-12", daily: 12340, total: 61420885 },
+          { title: "SHEESH Dance Practice", cat: "dp", released: "2024-04-17", daily: 9850, total: 6100179, id: "76KGj_Q9KRg" },
+          { title: "BATTER UP Dance Practice", cat: "dp", released: "2023-12-04", daily: 6210, total: 40619678, id: "buFQulSu-C4" },
+          { title: "LIKE THAT Dance Practice", cat: "dp", released: "2024-05-02", daily: 4850, total: 53263324, id: "gnJOBNz1q0A" },
+          { title: "DESERVE Dance Practice", cat: "dp", released: "2026-11-14", daily: 18220, total: 8940332 },
+          { title: "PSYCHO", cat: "mv", released: "2026-06-08", daily: 42850, total: 72103340 },
+          { title: "CHOOM Performance Video", cat: "pv", released: "2026-06-12", daily: 18420, total: 28620224 },
+          { title: "FOREVER Dance Practice", cat: "dp", released: "2024-07-08", daily: 6320, total: 22410662 },
+          { title: "MOON Dance Practice", cat: "dp", released: "2026-06-15", daily: 8240, total: 12420330 },
+          { title: "DESERVE — The Show Stage", cat: "ms", released: "2026-10-27", daily: 5320, total: 3120446 },
+          { title: "DESERVE — M Countdown Stage", cat: "ms", released: "2026-10-29", daily: 7840, total: 5620338 },
+          { title: "DESERVE — Music Bank Stage", cat: "ms", released: "2026-10-30", daily: 8120, total: 6240522 },
+          { title: "DESERVE — Inkigayo Stage", cat: "ms", released: "2026-11-01", daily: 7460, total: 5840330 },
+          { title: "DESERVE — M Countdown Reprise", cat: "ms", released: "2026-11-05", daily: 6840, total: 4820226 },
+          { title: "DESERVE — Music Bank Reprise", cat: "ms", released: "2026-11-06", daily: 6240, total: 4230118 },
+          { title: "DESERVE — Music Core Stage", cat: "ms", released: "2026-11-08", daily: 5920, total: 3960442 },
+          { title: "DESERVE — Inkigayo Finale", cat: "ms", released: "2026-11-15", daily: 5410, total: 3510224 }
         ],
         milestones: [
           { type: "chase", chaser: "CHOOM (MV)", chased: "DRIP (Performance Video)",
@@ -114,7 +126,11 @@ window.KP_DATA = {
           { title: "WOKE UP IN TOKYO",    total: 34602300,  daily: 4800 },
           { title: "MOON",                total: 34591400,  daily: 9850 },
           { title: "CHOOM",               total: 17845320,  daily: 9120 },
-          { title: "DESERVE",             total: 12406775,  daily: 204318 }
+          { title: "DESERVE",             total: 12406775,  daily: 204318 },
+          { title: "PSYCHO",              total: 48220330,  daily: 38240 },
+          { title: "REALLY LIKE YOU",     total: 36820512,  daily: 24120 },
+          { title: "BILLIONAIRE",         total: 52120338,  daily: 19420 },
+          { title: "DREAM",               total: 61220444,  daily: 15240 }
         ],
         albums: [
           { name: "DESERVE",              released: "2026-10-23", daily: 361519, total: 19906123,  trend: "down" },
@@ -128,6 +144,18 @@ window.KP_DATA = {
             chaserViews: 34591400, chasedViews: 34602300, chaserDaily: 9850, chasedDaily: 4800 },
           { type: "goal", title: "Album DESERVE", goal: 20000000, cur: 19906123, daily: 361519, unit: "streaming" },
           { type: "goal", title: "CLIK CLAK", goal: 100000000, cur: 93412770, daily: 70510, unit: "streaming" }
+        ]
+      },
+
+      melon: {
+        listeners: 41280,
+        top: "DESERVE",
+        songs: [
+          { title: "DESERVE", listeners: 41280, peak: 3,  latest: 3 },
+          { title: "DRIP",    listeners: 28540, peak: 2,  latest: 6 },
+          { title: "SHEESH",  listeners: 19820, peak: 1,  latest: 14 },
+          { title: "MOON",    listeners: 12410, peak: 8,  latest: 11 },
+          { title: "CHOOM",   listeners: 9860,  peak: 6,  latest: 9 }
         ]
       }
     },
@@ -150,29 +178,42 @@ window.KP_DATA = {
       },
 
       yt: {
-        handle: "@TREASUREOFFICIAL",
+        handle: "@TREASURE",
         subs:       { value: 8090000,    note: "+40 rb · 12 hari lalu" },
         totalViews: { value: 4344463194, note: "+2.450.000 · 26 Nov 2026" },
         videos: [
-          { title: "SHOCK",      cat: "mv", released: "2026-11-02", daily: 2148300, total: 112813797 },
-          { title: "JIKJIN",     cat: "mv", released: "2022-02-15", daily: 32150,   total: 158240118 },
-          { title: "HELLO",      cat: "mv", released: "2022-07-27", daily: 28410,   total: 142855220 },
-          { title: "I LOVE YOU", cat: "mv", released: "2023-09-21", daily: 24610,   total: 121420884 },
-          { title: "LAST NIGHT", cat: "mv", released: "2025-01-08", daily: 52180,   total: 118455320 },
-          { title: "MMM",        cat: "mv", released: "2021-11-08", daily: 18220,   total: 108940226 },
-          { title: "BONA BONA",  cat: "mv", released: "2023-09-21", daily: 19640,   total: 96410553 },
-          { title: "BOY",        cat: "mv", released: "2020-08-07", daily: 12340,   total: 88220445 },
-          { title: "DARARI",     cat: "mv", released: "2022-02-15", daily: 14180,   total: 74855112 },
-          { title: "KING KONG",  cat: "mv", released: "2024-05-21", daily: 9850,    total: 61340228 },
-          { title: "SHOCK Performance Video",      cat: "pv", released: "2026-11-09", daily: 84210, total: 24655880 },
-          { title: "LAST NIGHT Performance Video", cat: "pv", released: "2025-01-15", daily: 21650, total: 31240885 },
-          { title: "JIKJIN Performance Video",     cat: "pv", released: "2022-02-22", daily: 8940,  total: 28410226 },
-          { title: "HELLO Performance Video",      cat: "pv", released: "2022-08-03", daily: 6210,  total: 19855440 },
-          { title: "SHOCK Dance Practice",      cat: "dp", released: "2026-11-16", daily: 46320, total: 18455220 },
-          { title: "JIKJIN Dance Practice",     cat: "dp", released: "2022-03-01", daily: 7420,  total: 22140885 },
-          { title: "HELLO Dance Practice",      cat: "dp", released: "2022-08-10", daily: 5180,  total: 15620334 },
-          { title: "I LOVE YOU Dance Practice", cat: "dp", released: "2023-09-28", daily: 4260,  total: 12840226 },
-          { title: "MMM Dance Practice",        cat: "dp", released: "2021-11-15", daily: 3120,  total: 11240552 }
+          { title: "SHOCK", cat: "mv", released: "2026-11-02", daily: 2148300, total: 112842663, id: "u_hpZueWI9g" },
+          { title: "JIKJIN", cat: "mv", released: "2022-02-15", daily: 32150, total: 155875774, id: "ZJaKdBBzUYk" },
+          { title: "HELLO", cat: "mv", released: "2022-07-27", daily: 28410, total: 97360821, id: "aPd9exmH17o" },
+          { title: "I LOVE YOU", cat: "mv", released: "2023-09-21", daily: 24610, total: 122403149, id: "_hFarg-Obuc" },
+          { title: "LAST NIGHT", cat: "mv", released: "2025-01-08", daily: 52180, total: 63880687, id: "eBrvBlnhR9c" },
+          { title: "MMM", cat: "mv", released: "2021-11-08", daily: 18220, total: 72865449, id: "RjbNMogQw8s" },
+          { title: "BONA BONA", cat: "mv", released: "2023-09-21", daily: 19640, total: 75996497, id: "gxeyC1cPJsA" },
+          { title: "BOY", cat: "mv", released: "2020-08-07", daily: 12340, total: 130046686, id: "JSAfPh1A25E" },
+          { title: "DARARI", cat: "mv", released: "2022-02-15", daily: 14180, total: 74855112 },
+          { title: "KING KONG", cat: "mv", released: "2024-05-21", daily: 9850, total: 68521574, id: "RiLdxgHYzU8" },
+          { title: "SHOCK Performance Video", cat: "pv", released: "2026-11-09", daily: 84210, total: 24655880 },
+          { title: "LAST NIGHT Performance Video", cat: "pv", released: "2025-01-15", daily: 21650, total: 19035124, id: "1662wSi7nes" },
+          { title: "JIKJIN Performance Video", cat: "pv", released: "2022-02-22", daily: 8940, total: 18689417, id: "Q5SIYzCRRv4" },
+          { title: "HELLO Performance Video", cat: "pv", released: "2022-08-03", daily: 6210, total: 5909440, id: "nDhIZIGz0xo" },
+          { title: "KING KONG Performance Video", cat: "pv", released: "2024-05-28", daily: 11240, total: 22410330 },
+          { title: "SHOCK Dance Practice", cat: "dp", released: "2026-11-16", daily: 46320, total: 18455220 },
+          { title: "JIKJIN Dance Practice", cat: "dp", released: "2022-03-01", daily: 7420, total: 18689417, id: "Q5SIYzCRRv4" },
+          { title: "HELLO Dance Practice", cat: "dp", released: "2022-08-10", daily: 5180, total: 12642493, id: "kDkdtNoW9Rw" },
+          { title: "I LOVE YOU Dance Practice", cat: "dp", released: "2023-09-28", daily: 4260, total: 14110926, id: "5-UzO747ruM" },
+          { title: "MMM Dance Practice", cat: "dp", released: "2021-11-15", daily: 3120, total: 9061520, id: "GCPK6u39ZK0" },
+          { title: "DARARI Dance Practice", cat: "dp", released: "2022-03-08", daily: 5320, total: 18420226 },
+          { title: "BONA BONA Dance Practice", cat: "dp", released: "2023-09-28", daily: 4840, total: 14240118 },
+          { title: "SHOCK — The Show Stage", cat: "ms", released: "2026-11-03", daily: 9240, total: 6840226 },
+          { title: "SHOCK — M Countdown Stage", cat: "ms", released: "2026-11-05", daily: 11420, total: 9120440 },
+          { title: "SHOCK — Music Bank Stage", cat: "ms", released: "2026-11-06", daily: 10840, total: 8640332 },
+          { title: "SHOCK — Music Core Stage", cat: "ms", released: "2026-11-08", daily: 9640, total: 7820444 },
+          { title: "SHOCK — Inkigayo Stage", cat: "ms", released: "2026-11-09", daily: 10220, total: 8120330 },
+          { title: "SHOCK — Show Champion Stage", cat: "ms", released: "2026-11-12", daily: 7420, total: 5240226 },
+          { title: "SHOCK — M Countdown Reprise", cat: "ms", released: "2026-11-13", daily: 7860, total: 5620118 },
+          { title: "SHOCK — Music Bank Reprise", cat: "ms", released: "2026-11-14", daily: 7240, total: 5130224 },
+          { title: "SHOCK — Music Core Reprise", cat: "ms", released: "2026-11-20", daily: 6840, total: 4840330 },
+          { title: "SHOCK — Inkigayo Finale", cat: "ms", released: "2026-11-22", daily: 6120, total: 4320442 }
         ],
         milestones: [
           { type: "goal", title: "SHOCK (MV)", goal: 150000000, cur: 112813797, daily: 2148300, unit: "views" },
@@ -208,6 +249,18 @@ window.KP_DATA = {
           { type: "goal", title: "SHOCK", goal: 50000000, cur: 38412655, daily: 684210, unit: "streaming" },
           { type: "goal", title: "LAST NIGHT", goal: 50000000, cur: 45890224, daily: 156780, unit: "streaming" }
         ]
+      },
+
+      melon: {
+        listeners: 61240,
+        top: "SHOCK",
+        songs: [
+          { title: "SHOCK",      listeners: 61240, peak: 1,  latest: 1 },
+          { title: "LAST NIGHT", listeners: 22310, peak: 2,  latest: 7 },
+          { title: "JIKJIN",     listeners: 14520, peak: 1,  latest: 18 },
+          { title: "HELLO",      listeners: 11240, peak: 1,  latest: 26 },
+          { title: "DARARI",     listeners: 10180, peak: 2,  latest: 31 }
+        ]
       }
     },
 
@@ -229,20 +282,30 @@ window.KP_DATA = {
       },
 
       yt: {
-        handle: "@hearts2hearts",
+        handle: "@hearts2hearts.official",
         subs:       { value: 4525248,    note: "+25 rb · 8 hari lalu" },
         totalViews: { value: 2609098217, note: "+1.840.000 · 26 Nov 2026" },
         videos: [
-          { title: "THE CHASE",    cat: "mv", released: "2025-02-08", daily: 118340, total: 128410226 },
-          { title: "BUTTERFLIES",  cat: "mv", released: "2025-06-18", daily: 64210,  total: 86220554 },
-          { title: "RUDE!",        cat: "mv", released: "2026-03-20", daily: 86150,  total: 58412330 },
-          { title: "ICONIC HEART", cat: "mv", released: "2026-10-30", daily: 412680, total: 20147252 },
-          { title: "THE CHASE Performance Video",    cat: "pv", released: "2025-02-15", daily: 14620, total: 22410553 },
-          { title: "RUDE! Performance Video",        cat: "pv", released: "2026-03-27", daily: 22340, total: 18920445 },
+          { title: "THE CHASE", cat: "mv", released: "2025-02-08", daily: 118340, total: 47102112, id: "kxUA2wwYiME" },
+          { title: "BUTTERFLIES", cat: "mv", released: "2025-06-18", daily: 64210, total: 6195086, id: "hJ9Wp3PO3c8" },
+          { title: "RUDE!", cat: "mv", released: "2026-03-20", daily: 86150, total: 167996989, id: "F7sGJVUrkjQ" },
+          { title: "ICONIC HEART", cat: "mv", released: "2026-10-30", daily: 412680, total: 20197946, id: "chl0R8C4NJ8" },
+          { title: "THE CHASE Performance Video", cat: "pv", released: "2025-02-15", daily: 14620, total: 18533314, id: "GtPPT-qSXj8" },
+          { title: "RUDE! Performance Video", cat: "pv", released: "2026-03-27", daily: 22340, total: 18920445 },
           { title: "ICONIC HEART Performance Video", cat: "pv", released: "2026-11-06", daily: 38210, total: 6845220 },
-          { title: "THE CHASE Dance Practice",   cat: "dp", released: "2025-02-22", daily: 8420, total: 14220118 },
+          { title: "THE CHASE Dance Practice", cat: "dp", released: "2025-02-22", daily: 8420, total: 6057784, id: "38bNr6gy4CE" },
           { title: "BUTTERFLIES Dance Practice", cat: "dp", released: "2025-06-25", daily: 5620, total: 9840556 },
-          { title: "RUDE! Dance Practice",       cat: "dp", released: "2026-04-03", daily: 7930, total: 8410224 }
+          { title: "RUDE! Dance Practice", cat: "dp", released: "2026-04-03", daily: 7930, total: 8434991, id: "RXQCY_zxz-E" },
+          { title: "BUTTERFLIES Performance Video", cat: "pv", released: "2025-06-25", daily: 9240, total: 15220118 },
+          { title: "ICONIC HEART Dance Practice", cat: "dp", released: "2026-11-13", daily: 6840, total: 6820226 },
+          { title: "ICONIC HEART — Inkigayo Stage", cat: "ms", released: "2026-11-01", daily: 5420, total: 3840226 },
+          { title: "ICONIC HEART — Show Champion Stage", cat: "ms", released: "2026-11-04", daily: 4840, total: 2820440 },
+          { title: "ICONIC HEART — M Countdown Stage", cat: "ms", released: "2026-11-05", daily: 5140, total: 3120332 },
+          { title: "ICONIC HEART — Music Bank Stage", cat: "ms", released: "2026-11-06", daily: 4640, total: 2960444 },
+          { title: "ICONIC HEART — Music Core Stage", cat: "ms", released: "2026-11-08", daily: 4420, total: 2740330 },
+          { title: "ICONIC HEART — Show Champion Reprise", cat: "ms", released: "2026-11-11", daily: 3840, total: 2240226 },
+          { title: "ICONIC HEART — Music Core Reprise", cat: "ms", released: "2026-11-15", daily: 3640, total: 2120118 },
+          { title: "ICONIC HEART — Inkigayo Finale", cat: "ms", released: "2026-11-22", daily: 3420, total: 1980224 }
         ],
         milestones: [
           { type: "goal", title: "THE CHASE (MV)", goal: 130000000, cur: 128410226, daily: 118340, unit: "views" },
@@ -260,7 +323,8 @@ window.KP_DATA = {
           { title: "THE CHASE",    total: 148220455, daily: 42310 },
           { title: "BUTTERFLIES",  total: 96455120,  daily: 31240 },
           { title: "RUDE!",        total: 72340882,  daily: 58920 },
-          { title: "ICONIC HEART", total: 18455320,  daily: 214780 }
+          { title: "ICONIC HEART", total: 18455320,  daily: 214780 },
+          { title: "LEMON TANG",   total: 28460226,  daily: 34210 }
         ],
         albums: [
           { name: "ICONIC HEART", released: "2026-10-30", daily: 248120, total: 21240885,  trend: "up" },
@@ -271,6 +335,18 @@ window.KP_DATA = {
         milestones: [
           { type: "goal", title: "ICONIC HEART", goal: 25000000, cur: 18455320, daily: 214780, unit: "streaming" },
           { type: "goal", title: "RUDE!", goal: 80000000, cur: 72340882, daily: 58920, unit: "streaming" }
+        ]
+      },
+
+      melon: {
+        listeners: 24860,
+        top: "ICONIC HEART",
+        songs: [
+          { title: "ICONIC HEART", listeners: 24860, peak: 3,  latest: 4 },
+          { title: "RUDE!",        listeners: 18240, peak: 1,  latest: 19 },
+          { title: "BUTTERFLIES",  listeners: 12140, peak: 4,  latest: 40 },
+          { title: "THE CHASE",    listeners: 10860, peak: 2,  latest: 88 },
+          { title: "LEMON TANG",   listeners: 8240,  peak: 9,  latest: 2 }
         ]
       }
     }
