@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pulse-new.css">
 </head>
 <body>
 
@@ -37,8 +38,6 @@
       <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
         <a href="index.html" class="active">Beranda</a>
         <a href="stats.html">Stats</a>
-        <a href="stats.html#youtube">YouTube Stats</a>
-        <a href="stats.html#spotify">Spotify Stats</a>
         <a href="performance.html">Performance</a>
         <a href="milestones.html">Milestones</a>
         <a href="events.html">Events</a>
@@ -180,13 +179,13 @@
       </div>
     </section>
 
-    <!-- ================= RINGKASAN DATA HARI INI ================= -->
+    <!-- ================= RINGKASAN DATA TAHUN INI ================= -->
     <section class="section ringkasan" id="ringkasan">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-tag">Update Real-Time</span>
-          <h2>Ringkasan Data Hari Ini</h2>
-          <p>Sorotan terbaru dari YouTube, MelOn, dan Spotify — diperbarui otomatis setiap jam, langsung dari sumbernya.</p>
+          <span class="section-tag">Rekap Tahunan 2026</span>
+          <h2>Ringkasan Data Tahun Ini</h2>
+          <p>Sorotan terbaik 2026 dari YouTube, MelOn, dan Spotify — siapa yang memimpin tiap platform, diperbarui otomatis setiap jam.</p>
         </div>
         <div class="summary-grid">
           <article class="sum-card yt reveal">
@@ -194,15 +193,15 @@
               <span class="sum-icon icon-yt">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.73 12l-6.18 3.57z"/></svg>
               </span>
-              <span class="sum-platform">YouTube MV</span>
+              <span class="sum-platform">YouTube MV — Views Terbanyak</span>
               <span class="sum-trend up">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Naik
+                Teratas
               </span>
             </div>
             <h3 id="sumTitle1">BABYMONSTER — DRIP</h3>
-            <p class="sum-num"><span id="sumNum1">+4,2 jt</span> <small id="sumUnit1">penonton hari ini</small></p>
-            <p class="sum-note" id="sumNote1">DRIP resmi menembus 400 jt views — tercepat kedua di katalog mereka.</p>
+            <p class="sum-num"><span id="sumNum1">425 jt</span> <small id="sumUnit1">total views</small></p>
+            <p class="sum-note" id="sumNote1">MV dengan views terbanyak di katalog ketiga artis — masih terus bertambah setiap hari.</p>
           </article>
 
           <article class="sum-card melon reveal delay-1">
@@ -210,15 +209,15 @@
               <span class="sum-icon icon-melon">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v10.55A4 4 0 1 0 16 17V7h4V3h-6Z" fill="currentColor"/></svg>
               </span>
-              <span class="sum-platform">MelOn Chart</span>
+              <span class="sum-platform">MelOn — Pendengar Terbanyak</span>
               <span class="sum-trend hot">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2s.8 2.6-.9 5C9.6 9.2 7 10.8 7 14a5 5 0 0 0 10 0c0-2.2-1-3.9-2.1-5.3-.3 1.1-.9 2-1.8 2.5.5-2.6-.2-6-1.1-9.2Z" fill="currentColor"/></svg>
                 Puncak
               </span>
             </div>
             <h3 id="sumTitle2">TREASURE — SHOCK</h3>
-            <p class="sum-num"><span id="sumNum2">#1</span> <small id="sumUnit2">Chart Real-Time</small></p>
-            <p class="sum-note" id="sumNote2">Single comeback 2 Nov 2026 — memimpin chart MelOn malam ini.</p>
+            <p class="sum-num"><span id="sumNum2">61,2 rb</span> <small id="sumUnit2">pendengar per hari</small></p>
+            <p class="sum-note" id="sumNote2">Lagu dengan pendengar harian terbanyak di MelOn tahun ini.</p>
           </article>
 
           <article class="sum-card spotify reveal delay-2">
@@ -226,15 +225,15 @@
               <span class="sum-icon icon-spotify">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.48-.12-.48.12-1.021.48-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.018.419 1.56-.299.421-1.02.599-1.499.3z"/></svg>
               </span>
-              <span class="sum-platform">Spotify</span>
+              <span class="sum-platform">Spotify — Lagu Terbanyak Didengar</span>
               <span class="sum-trend up">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                Naik
+                Teratas
               </span>
             </div>
-            <h3 id="sumTitle3">Hearts2Hearts</h3>
-            <p class="sum-num"><span id="sumNum3">7,4 jt</span> <small id="sumUnit3">pendengar bulanan</small></p>
-            <p class="sum-note" id="sumNote3">Indonesia menjadi pasar #1 dengan 1,7 jt pendengar bulanan di Spotify.</p>
+            <h3 id="sumTitle3">TREASURE — SHOCK</h3>
+            <p class="sum-num"><span id="sumNum3">+684 rb</span> <small id="sumUnit3">streaming per hari</small></p>
+            <p class="sum-note" id="sumNote3">Lagu yang paling banyak didengar di Spotify ketiga artis tahun ini.</p>
           </article>
         </div>
       </div>
@@ -327,10 +326,9 @@
       <div class="footer-links">
         <h4>Halaman Data</h4>
         <a href="stats.html">Stats Karier</a>
-        <a href="stats.html#youtube">YouTube Stats</a>
-        <a href="stats.html#spotify">Spotify Stats</a>
-        <a href="performance.html">Performance &amp; Shows</a>
-        <a href="milestones.html">Milestones</a>
+        <a href="artist.html?artist=babymonster">BABYMONSTER</a>
+        <a href="artist.html?artist=treasure">TREASURE</a>
+        <a href="artist.html?artist=hearts2hearts">Hearts2Hearts</a>
         <a href="events.html">Events</a>
       </div>
     </div>

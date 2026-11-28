@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pulse-new.css">
 </head>
 <body>
 
@@ -37,8 +38,6 @@
       <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
         <a href="index.html">Beranda</a>
         <a href="stats.html" class="active">Stats</a>
-        <a href="stats.html#youtube">YouTube Stats</a>
-        <a href="stats.html#spotify">Spotify Stats</a>
         <a href="performance.html">Performance</a>
         <a href="milestones.html">Milestones</a>
         <a href="events.html">Events</a>
@@ -84,7 +83,8 @@
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             <span id="statUpdated">Terakhir diperbarui: 28 Nov 2026, 00:05 KST</span>
           </span>
-          <span class="meta-chip">3 grup · 5 platform · 9 metrik</span>
+          <span class="meta-chip">3 grup · 5 platform · <span id="statCounts">84 video · 33 lagu</span></span>
+          <span class="chip-live"><span class="live-dot"></span>DATA REAL</span>
         </div>
       </div>
     </section>
@@ -92,8 +92,8 @@
     <!-- ================= KARTU STATISTIK ================= -->
     <section class="section stats-controls" id="stats">
       <div class="container">
-        <div class="group-pills" id="groupPills" role="tablist" aria-label="Pilih grup"></div>
-        <p class="pill-hint">Pilihan grup di atas juga diterapkan pada panel <strong>YouTube Stats</strong> dan <strong>Spotify Stats</strong> di bawah.</p>
+        <div class="group-select-wrap" id="groupSelect" role="group" aria-label="Pilih grup"></div>
+        <p class="pill-hint">Pilihan artis di atas juga diterapkan pada panel <strong>YouTube Stats</strong> dan <strong>Spotify Stats</strong> — atau pilih artis berbeda langsung di tiap panel.</p>
 
         <div class="stats-grid" id="statsGrid"></div>
 
@@ -104,19 +104,32 @@
           <div>
             <h3>Tentang Data Ini</h3>
             <p>Angka dikumpulkan dari sumber publik (vidIQ, kworb.net, Chartmetric, HypeAuditor, Hanteo/Circle, Billboard) dan diperbarui berkala. Views MV di Beranda diambil LIVE dari API publik YouTube. Metrik yang belum tersedia ditandai dengan tanda hubung (—).</p>
-            <p>Tabel <strong>YouTube Stats</strong> hanya memuat video resmi kategori <strong>MV, Performance Video, dan Dance Practice</strong> — video lain (music show, cover, selebriti, dsb.) tidak diambil. Panel <strong>Spotify Stats</strong> punya tiga tab: <strong>Total</strong> (streaming kumulatif), <strong>Harian Terbanyak</strong> (streaming per hari), dan <strong>Album</strong>. Seluruh angka terpusat di berkas <strong>js/data.js</strong> dan bisa ditimpa otomatis oleh <strong>data/stats.json</strong> (hasil kolektor GitHub Actions) — pembaruan berikutnya cukup di satu tempat. Sumber: <span id="statSources">YouTube · Spotify · Instagram · Circle Chart · Billboard Global 200</span>.</p>
+            <p>Katalog YouTube memuat <strong>seluruh kategori resmi</strong>: <strong>MV, Performance Video, Dance Practice, dan Music Show</strong>. Panel <strong>Spotify Stats</strong> punya tiga tab: <strong>Total</strong> (streaming kumulatif), <strong>Harian Terbanyak</strong> (streaming per hari), dan <strong>Album</strong>. Seluruh angka terpusat di berkas <strong>js/data.js</strong> dan bisa ditimpa otomatis oleh <strong>data/stats.json</strong> (hasil kolektor GitHub Actions) — pembaruan berikutnya cukup di satu tempat. Sumber: <span id="statSources">YouTube · Spotify · Instagram · Circle Chart · Billboard Global 200</span>.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= PROFIL ARTIS LENGKAP ================= -->
+    <section class="section artist-section" id="artis" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Profil Lengkap</span>
+          <h2>Kartu Artis <span class="grad-text">3 Platform</span></h2>
+          <p>Isi lengkap tiap artis dalam satu kartu: YouTube, Spotify, dan MelOn berdampingan — klik “Buka Halaman Lengkap” untuk katalog penuh, lagu, album, dan milestone.</p>
+        </div>
+        <div class="artist-cards" id="artistCards"></div>
       </div>
     </section>
 
     <!-- ================= YOUTUBE STATS ================= -->
     <section class="section platform-section" id="youtube" style="padding-top: 0;">
       <div class="container">
+        <div class="plat-select-wrap" id="ytSelectWrap" aria-label="Pilih artis untuk YouTube Stats"></div>
         <div class="section-head reveal">
           <span class="section-tag">YouTube</span>
           <h2>YouTube Stats</h2>
-          <p>Pantau subscriber, total views, dan performa video resmi — hanya kategori MV, Performance Video, dan Dance Practice, tanpa video lain.</p>
+          <p>Pantau subscriber, total views, dan performa seluruh video resmi — MV, Performance Video, Dance Practice, sampai panggung Music Show.</p>
         </div>
         <div class="plat-panel reveal" id="ytPanel"></div>
       </div>
@@ -125,12 +138,27 @@
     <!-- ================= SPOTIFY STATS ================= -->
     <section class="section platform-section" id="spotify" style="padding-top: 0;">
       <div class="container">
+        <div class="plat-select-wrap" id="spSelectWrap" aria-label="Pilih artis untuk Spotify Stats"></div>
         <div class="section-head reveal">
           <span class="section-tag">Spotify</span>
           <h2>Spotify Stats</h2>
           <p>Tiga tab pemantauan: <strong>Total</strong> streaming kumulatif, <strong>Harian Terbanyak</strong>, dan performa <strong>Album</strong> — plus estimasi milestone streaming.</p>
         </div>
         <div class="plat-panel reveal" id="spotifyPanel"></div>
+      </div>
+    </section>
+
+    <!-- ================= KATALOG VIDEO ================= -->
+    <section class="section catalog-section" id="katalog" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Semua Data, Bukan Sebagian</span>
+          <h2>Katalog Video &amp; <span class="grad-text">Filter Tag</span></h2>
+          <p>Semua video resmi dari ketiga artis dalam satu tabel — filter per tag: Music Video, Performance Video, Dance Practice, atau Music Show. Klik judul untuk membuka halaman detail lengkap.</p>
+        </div>
+        <div class="plat-select-wrap" id="catSelectWrap" aria-label="Pilih artis untuk katalog"></div>
+        <div class="cat-chips" id="catalogTags" role="tablist" aria-label="Filter tag katalog"></div>
+        <div class="plat-panel reveal" id="catalogTable"></div>
       </div>
     </section>
 
@@ -190,8 +218,9 @@
       <div class="footer-links">
         <h4>Halaman Data</h4>
         <a href="stats.html">Stats Karier</a>
-        <a href="stats.html#youtube">YouTube Stats</a>
-        <a href="stats.html#spotify">Spotify Stats</a>
+        <a href="artist.html?artist=babymonster">BABYMONSTER</a>
+        <a href="artist.html?artist=treasure">TREASURE</a>
+        <a href="artist.html?artist=hearts2hearts">Hearts2Hearts</a>
         <a href="performance.html">Performance &amp; Shows</a>
         <a href="milestones.html">Milestones</a>
         <a href="events.html">Events</a>
@@ -208,6 +237,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/tracker.js"></script>
   <script src="js/main.js"></script>
   <script src="js/stats.js"></script>
   <script src="js/live.js"></script>
