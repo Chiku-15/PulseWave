@@ -14,6 +14,9 @@
 #   B. Tanpa API key (fallback publik, tanpa key):
 #      YouTube oEmbed + Return YouTube Dislike API + halaman
 #      channel. Spotify tetap kurasi manual.
+#   C. kworb.net (fallback publik untuk Spotify — total & harian
+#      per lagu, tanpa key) — menjamin angka Spotify tetap segar
+#      walau endpoint metadata Spotify diblokir.
 #
 # Hasil:
 #   - data/video-ids.json : peta (grup|judul|kategori) -> video ID
@@ -483,6 +486,83 @@ def fetch_spotify(stats, cid, sec):
 
 
 # ------------------------------------------------------------
+# 3b. sumber publik kworb.net (tanpa key — total & harian per lagu)
+# ------------------------------------------------------------
+KWORB_ARTISTS = {
+    "babymonster": ("BABYMONSTER", "1SIocsqdEefUTE6XKGUiVS"),
+    "treasure": ("TREASURE", "3KonOYiLsU53m4yT7gNotP"),
+    "hearts2hearts": ("HEARTS2HEARTS", "1ZLU77nRzQIaP23mVSYpCQ"),
+}
+
+
+def kworb_artist_id(name):
+    """Cari ID artis di halaman artists.html kworb (fallback: ID bawaan)."""
+    known = KWORB_ARTISTS.get(name.lower())
+    try:
+        html = http_get("https://kworb.net/spotify/artists.html", timeout=25)
+        m = re.search(r'href="/spotify/artist/([A-Za-z0-9]+)_songs\.html">\s*' + re.escape(known[0] if known else name) + r'\s*<', html)
+        if m:
+            return m.group(1)
+    except Exception:
+        pass
+    return known[1] if known else None
+
+
+def fetch_kworb(stats):
+    """Ambil total & streaming harian per lagu + total artis dari kworb.
+    Kembalikan (kw_songs, kw_artists):
+      kw_songs: (gid, judul) -> (total, daily)
+      kw_artists: gid -> (total_seluruh_lagu, daily_seluruh_lagu)"""
+    kw_songs, kw_artists = {}, {}
+    for gid, g in stats["groups"].items():
+        known = KWORB_ARTISTS.get(gid)
+        if not known:
+            continue
+        aid = kworb_artist_id(gid)
+        if not aid:
+            continue
+        try:
+            html = http_get("https://kworb.net/spotify/artist/" + aid + "_songs.html", timeout=25)
+        except Exception as e:
+            print("  kworb gagal:", gid, e)
+            continue
+        artist_total = artist_daily = None
+        for row in re.findall(r"<tr>.*?</tr>", html, re.S):
+            cells = [re.sub(r"<[^>]+>", "", c).strip()
+                     for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+            if not cells:
+                continue
+            if cells[0] in ("Streams", "Daily", "Tracks") and len(cells) >= 2:
+                try:
+                    val = int(cells[1].replace(",", ""))
+                except Exception:
+                    continue
+                if cells[0] == "Streams":
+                    artist_total = val
+                elif cells[0] == "Daily":
+                    artist_daily = val
+                continue
+            if len(cells) >= 3:
+                title = re.sub(r"\s*\([^)]*\)\s*$", "", cells[0]).strip()
+                if not title:
+                    title = cells[0].strip()
+                try:
+                    tot = int(cells[1].replace(",", ""))
+                    day = int(cells[2].replace(",", ""))
+                except Exception:
+                    continue
+                # cocokkan ke judul lagu katalog (normalisasi longgar)
+                for s in g.get("spotify", {}).get("songs", []):
+                    if norm_title(s["title"]) == norm_title(title):
+                        kw_songs[(gid, s["title"])] = (tot, day)
+                        break
+        if artist_total:
+            kw_artists[gid] = (artist_total, artist_daily or 0)
+        print("  kworb:", gid, "->", len([1 for k in kw_songs if k[0] == gid]), "lagu cocok")
+    return kw_songs, kw_artists
+
+
+# ------------------------------------------------------------
 # 4. tulis hasil ke stats.json
 # ------------------------------------------------------------
 def find_total(stats, gid, song, cat):
@@ -498,7 +578,8 @@ def find_total(stats, gid, song, cat):
 CAT_ALIAS = {"mv": "mv", "performance video": "pv", "dance practice": "dp"}
 
 
-def update_stats(stats, idmap, views, channels, sp_songs=None, sp_albums=None, sp_followers=None):
+def update_stats(stats, idmap, views, channels, sp_songs=None, sp_albums=None, sp_followers=None,
+                 kw_songs=None, kw_artists=None):
     now = datetime.datetime.utcnow()
     ts = now.strftime("%Y-%m-%dT%H:%M:00Z")
     today = now.strftime("%d %b %Y").lstrip("0")
@@ -540,15 +621,27 @@ def update_stats(stats, idmap, views, channels, sp_songs=None, sp_albums=None, s
             changed += 1
 
     # --- spotify: playcount lagu & album via Web API ---
+    # kworb dipakai lebih dulu (sumber publik, tanpa key); nilai dari
+    # Spotify Web API menimpa bila tersedia. Batas kewajaran lebih
+    # longgar karena sumber sudah terverifikasi per artis.
+    LO_SP, HI_SP = 0.02, 30.0
     sp_changed = 0
     for gid, g in stats["groups"].items():
         for s in g.get("spotify", {}).get("songs", []):
+            kw = (kw_songs or {}).get((gid, s["title"]))
+            if kw and kw[0] > 0:
+                old_total = s.get("total", 0)
+                if not old_total or old_total * LO_SP <= kw[0] <= old_total * HI_SP:
+                    s["total"] = kw[0]
+                    s["daily"] = kw[1]
+                    prev["sp|" + gid + "|" + s["title"]] = kw[0]
+                    sp_changed += 1
             key = "sp|" + gid + "|" + s["title"]
             nv = (sp_songs or {}).get((gid, s["title"]))
             if not nv or nv <= 0:
                 continue
             old_total = s.get("total", 0)
-            if old_total and not (old_total * LO <= nv <= old_total * HI):
+            if old_total and not (old_total * LO_SP <= nv <= old_total * HI_SP):
                 continue
             s["total"] = nv
             old = prev.get(key)
@@ -577,6 +670,20 @@ def update_stats(stats, idmap, views, channels, sp_songs=None, sp_albums=None, s
                 g.setdefault("stats", {})["spotifyFollowers"] = {
                     "value": fol, "note": "Pengikut artis di Spotify · API"
                 }
+        # total artis (seluruh lagu) dari kworb
+        kwa = (kw_artists or {}).get(gid)
+        if kwa and kwa[0] > 0:
+            today_id = now.strftime("%d %b %Y").lstrip("0")
+            g["spotify"]["totalStreams"] = {
+                "value": kwa[0],
+                "dailyNote": "+{0} · {1} (kworb)".format(format(kwa[1], ",").replace(",", "."), today_id),
+                "kworbDaily": kwa[1],
+            }
+            g.setdefault("stats", {})["spotifyStreams"] = {
+                "value": kwa[0],
+                "note": "kworb — " + today_id + " · seluruh lagu",
+            }
+            sp_changed += 1
     if sp_changed:
         print("spotify diperbarui:", sp_changed)
 
@@ -694,9 +801,18 @@ def main():
         except Exception as e:
             print("Spotify API gagal (angka kurasi dipakai):", e)
     else:
-        print("Spotify: tanpa client — angka kurasi dipakai (pasang SPOTIFY_CLIENT_ID/SECRET)")
+        print("Spotify: tanpa client — kworb.net dipakai (pasang SPOTIFY_CLIENT_ID/SECRET utk playcount API)")
 
-    stats = update_stats(stats, idmap, views, channels, sp_songs, sp_albums, sp_followers)
+    # kworb.net: sumber publik per-lagu + total artis (tanpa key)
+    kw_songs, kw_artists = {}, {}
+    try:
+        print("Mode kworb.net (Spotify total & harian)")
+        kw_songs, kw_artists = fetch_kworb(stats)
+    except Exception as e:
+        print("kworb gagal (angka kurasi dipakai):", e)
+
+    stats = update_stats(stats, idmap, views, channels, sp_songs, sp_albums, sp_followers,
+                         kw_songs=kw_songs, kw_artists=kw_artists)
 
     with open(IDS_PATH, "w") as f:
         json.dump({
