@@ -4,8 +4,9 @@
    Gaya tracker totals (semacam bm-tracker):
    - Jam KST live di hero
    - Blok TOTALS 3 platform (angka besar + delta harian + tren)
-   - Grafik total kumulatif YouTube & Spotify, rentang
-     Week / Month / Year / All
+   - Grafik total kumulatif YouTube & Spotify & MelOn, rentang
+     Week / Month / Year / All (ketiga kurva dipotong ke rentang
+     tanggal yang sama — tidak ada garis yang "muncul kemudian")
    - Thumbnail resmi YouTube (MV) di katalog & tabel lagu
    - Milestone gabungan, katalog video (MV/PV/DP), lagu & album
      Spotify (klik lagu -> song.html), chart MelOn
@@ -38,6 +39,7 @@
   var gid = 'babymonster';
   var catTag = 'all';
   var ytSort = 'views';
+  var melonSort = 'total';
   var spTab = 'songs';
   var range = 'month';
 
@@ -107,52 +109,15 @@
     }).join('');
   }
 
-  /* ---------- Agregat seri harian gabungan ---------- */
-  /* Kembalikan {dates, cum, daily} gabungan seluruh item.
-     items: [{title, released?, total, daily}] */
-  function aggSeries(items, fallbackReleased) {
-    var byKey = {};
-    var keys = [];
-    items.forEach(function (it) {
-      var h = T.genHistory({
-        title: it.title || 'x',
-        released: it.released || fallbackReleased,
-        total: it.total || 0,
-        daily: it.daily || 1,
-        cat: it.cat || 'song',
-        _g: gid
-      });
-      h.dates.forEach(function (d, i) {
-        var key = d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
-        var m = byKey[key];
-        if (!m) {
-          m = byKey[key] = { d: d, cum: 0, daily: 0 };
-          keys.push(key);
-        }
-        m.cum += h.cum[i];
-        m.daily += h.daily[i];
-      });
-    });
-    keys.sort(function (a, b) {
-      var da = byKey[a].d, db = byKey[b].d;
-      return da.getTime() - db.getTime();
-    });
-    var dates = [], cum = [], daily = [];
-    keys.forEach(function (k) {
-      dates.push(byKey[k].d);
-      cum.push(Math.round(byKey[k].cum));
-      daily.push(Math.round(byKey[k].daily));
-    });
-    /* pastikan titik akhir = total kini */
-    var sumTotal = 0, sumDaily = 0;
-    items.forEach(function (it) { sumTotal += it.total || 0; sumDaily += it.daily || 0; });
-    if (cum.length) cum[cum.length - 1] = sumTotal;
-    if (daily.length) daily[daily.length - 1] = sumDaily;
-    return { dates: dates, cum: cum, daily: daily };
-  }
+  /* Agregat seri harian dipindah ke js/tracker.js (KP_TRACKER.aggSeries)
+     agar dipakai bersama kartu Total Chart di halaman Stats. */
 
   var YT_COLOR = '#FF3E8E';
   var SP_COLOR = '#1DB954';
+  var MELON_COLOR = '#FFB020';
+
+  /* Perkiraan delta streaming MelOn per hari dari jumlah pendengar */
+  function melonDailyOf(s) { return Math.round((s.listeners || 0) * 3.05); }
 
   function sliceRange(series, r) {
     var n = series.dates.length;
@@ -211,16 +176,20 @@
     var topAlbum = (sp.albums || []).slice().sort(function (a, b) { return b.daily - a.daily; })[0];
 
     /* tren 7 vs 28 hari dari rekonstruksi gabungan */
-    var sYt = aggSeries(videos.map(function (v) {
+    var sYt = T.aggSeries(videos.map(function (v) {
       return { title: v.title, released: v.released, total: v.total, daily: v.daily, cat: v.cat };
-    }), '2023-11-01');
-    var sSp = aggSeries(songs.map(function (s) {
+    }), '2023-11-01', gid);
+    var sSp = T.aggSeries(songs.map(function (s) {
       return { title: s.title, released: s.released, total: s.total, daily: s.daily };
-    }), '2026-01-01');
-    trendCache = { yt: sYt, sp: sSp };
+    }), '2024-01-01', gid);
+    var sMe = T.aggSeries((melon.songs || []).map(function (s) {
+      return { title: s.title, released: s.released, total: s.total || 0, daily: melonDailyOf(s) };
+    }), '2023-11-01', gid);
+    trendCache = { yt: sYt, sp: sSp, melon: sMe };
 
     var tYt = trendBadge(avg(sYt.daily, 7), avg(sYt.daily, 28));
     var tSp = trendBadge(avg(sSp.daily, 7), avg(sSp.daily, 28));
+    var tMe = trendBadge(avg(sMe.daily, 7), avg(sMe.daily, 28));
 
     elTotals.innerHTML =
       totalBlock('a-yt', ICONS.yt, 'YouTube — Total Views Kanal',
@@ -233,11 +202,11 @@
         '+' + fmtFull(dailySp) + ' streaming/hari',
         topSong ? 'Lagu terhangat: <b>' + topSong.title + '</b> ' + fmtFull(topSong.total) + ' (+' + fmtFull(topSong.daily) + '/hari)' : '',
         tSp) +
-      totalBlock('a-melon', ICONS.melon, 'MelOn — Pendengar Harian',
-        melon.listeners || 0,
-        (melon.songs || []).length + ' lagu dipantau',
-        'Lagu teratas: <b>' + (melon.top || '—') + '</b> · ' + (topAlbum ? 'Album: <b>' + topAlbum.name + '</b> +' + fmtFull(topAlbum.daily) + '/hari' : 'Real-Time chart'),
-        '');
+      totalBlock('a-melon', ICONS.melon, 'MelOn — Total Streaming',
+        (melon.songs || []).reduce(function (a, s) { return a + (s.total || 0); }, 0),
+        '+' + fmtFull((melon.songs || []).reduce(function (a, s) { return a + (s.listeners || 0); }, 0)) + ' pendengar/hari',
+        'Lagu teratas: <b>' + (melon.top || '—') + '</b> · ' + (melon.songs || []).length + ' lagu dipantau' + (topAlbum ? ' · Album: <b>' + topAlbum.name + '</b> +' + fmtFull(topAlbum.daily) + '/hari' : ''),
+        tMe);
   }
 
   /* ---------- Grafik total (Week / Month / Year / All) ---------- */
@@ -257,43 +226,68 @@
     }).join('');
   }
 
+  /* Samakan awal kurva: ketiga platform dipotong ke rentang tanggal
+     yang sama (mulai dari data platform termuda) sehingga garis
+     Spotify/MelOn tidak lagi "muncul kemudian" di tengah grafik. */
+  function alignSeries(a, b, c) {
+    var parts = [a, b, c].filter(function (s) { return s && s.dates && s.dates.length; });
+    if (!parts.length) return null;
+    var start = parts.map(function (s) { return s.dates[0].getTime(); })
+      .sort(function (x, y) { return y - x; })[0];
+    function cut(s) {
+      var off = 0;
+      while (off < s.dates.length && s.dates[off].getTime() < start) off++;
+      return { dates: s.dates.slice(off), cum: s.cum.slice(off), daily: s.daily.slice(off) };
+    }
+    var y = cut(a), s = cut(b), m = cut(c);
+    var n = Math.min(y.cum.length, s.cum.length, m.cum.length);
+    if (!n) return null;
+    function trim(x) {
+      return { dates: x.dates.slice(0, n), cum: x.cum.slice(0, n), daily: x.daily.slice(0, n) };
+    }
+    return { yt: trim(y), sp: trim(s), melon: trim(m), n: n };
+  }
+
+  function deltaAt(series, i) {
+    var v = series.cum[i];
+    if (v == null) return null;
+    if (i > 0 && series.cum[i - 1] != null) return v - series.cum[i - 1];
+    return series.daily[i] != null ? series.daily[i] : 0;
+  }
+
   function renderChart() {
     if (!elRanges || !trendCache) return;
     var r = RANGES.filter(function (x) { return x.key === range; })[0] || RANGES[1];
-    var yt = sliceRange(trendCache.yt, r.size);
-    var sp = sliceRange(trendCache.sp, r.size);
-    var n = Math.max(yt.dates.length, sp.dates.length);
+    var al = alignSeries(trendCache.yt, trendCache.sp, trendCache.melon);
+    if (!al) return;
+    var y = sliceRange(al.yt, r.size);
+    var s = sliceRange(al.sp, r.size);
+    var m = sliceRange(al.melon, r.size);
+    var n = y.dates.length;
     if (!n) return;
-    /* Spotify baru dipantau sejak 2026 — bagian sebelum itu diberi
-       null (bukan nol) sehingga garisnya tidak digambar palsu. */
-    function pad(series) {
-      if (series.cum.length === n) return series;
-      var miss = n - series.cum.length;
-      var padCum = [], padDaily = [], padDates = [];
-      for (var i = 0; i < miss; i++) { padCum.push(null); padDaily.push(null); padDates.push(null); }
-      return { cum: padCum.concat(series.cum), daily: padDaily.concat(series.daily), dates: padDates.concat(series.dates) };
-    }
-    var y = pad(yt), s = pad(sp);
 
     chartInst = T.chart(document.getElementById('artCanvas'), {
       series: [
         { name: 'YouTube', color: YT_COLOR, data: y.cum },
-        { name: 'Spotify', color: SP_COLOR, data: s.cum }
+        { name: 'Spotify', color: SP_COLOR, data: s.cum },
+        { name: 'MelOn', color: MELON_COLOR, data: m.cum }
       ],
       dates: y.dates,
       fill: true,
       onHover: function (i) {
         if (i < 0) { elTooltip.hidden = true; return; }
-        var d = y.dates[i] || s.dates[i];
-        var yd = i > 0 && y.cum[i] != null && y.cum[i - 1] != null ? (y.cum[i] - y.cum[i - 1]) : (y.daily[i] != null ? y.daily[i] : 0);
-        var spVal = s.cum[i];
-        var sd = spVal != null ? (i > 0 && s.cum[i - 1] != null ? (spVal - s.cum[i - 1]) : (s.daily[i] != null ? s.daily[i] : 0)) : null;
+        var d = y.dates[i] || s.dates[i] || m.dates[i];
+        var yd = deltaAt(y, i) || 0;
+        var sd = deltaAt(s, i);
+        var md = deltaAt(m, i);
         elTooltip.innerHTML =
           '<b>' + (d ? fmtDateShort(d) : '—') + '</b>' +
           '<span class="tt-row"><i class="lg-views"></i>YouTube <b>' + fmtFull(y.cum[i]) + '</b></span>' +
           '<span class="tt-row tt-delta"><i></i>Hari itu <b>+' + fmtFull(yd) + '</b></span>' +
-          '<span class="tt-row"><i class="lg-sp"></i>Spotify <b>' + (spVal == null ? 'belum dipantau' : fmtFull(spVal)) + '</b></span>' +
-          '<span class="tt-row tt-delta"><i></i>Hari itu <b>' + (sd == null ? '—' : '+' + fmtFull(sd)) + '</b></span>';
+          '<span class="tt-row"><i class="lg-sp"></i>Spotify <b>' + (s.cum[i] == null ? '—' : fmtFull(s.cum[i])) + '</b></span>' +
+          '<span class="tt-row tt-delta"><i></i>Hari itu <b>' + (sd == null ? '—' : '+' + fmtFull(sd)) + '</b></span>' +
+          '<span class="tt-row"><i class="lg-melon"></i>MelOn <b>' + (m.cum[i] == null ? '—' : fmtFull(m.cum[i])) + '</b></span>' +
+          '<span class="tt-row tt-delta"><i></i>Hari itu <b>' + (md == null ? '—' : '+' + fmtFull(md)) + '</b></span>';
         elTooltip.hidden = false;
         var pct = n <= 1 ? 0 : (i / (n - 1)) * 100;
         elTooltip.style.left = Math.max(0, Math.min(pct, 88)) + '%';
@@ -468,29 +462,55 @@
   }
 
   /* ---------- MelOn ---------- */
+  var MELON_SORTS = [
+    { key: 'total',  label: 'Total Streaming' },
+    { key: 'harian', label: 'Harian Terbanyak' },
+    { key: 'new',    label: 'Terbaru' },
+    { key: 'old',    label: 'Terlama' }
+  ];
+
+  function melonList(melon) {
+    var list = (melon.songs || []).slice();
+    if (melonSort === 'harian') {
+      list.sort(function (a, b) { return (b.listeners || 0) - (a.listeners || 0); });
+    } else if (melonSort === 'new') {
+      list.sort(function (a, b) { return String(b.released || '').localeCompare(String(a.released || '')); });
+    } else if (melonSort === 'old') {
+      list.sort(function (a, b) { return String(a.released || '').localeCompare(String(b.released || '')); });
+    } else {
+      list.sort(function (a, b) { return (b.total || 0) - (a.total || 0); });
+    }
+    return list;
+  }
+
   function renderMelon() {
     var g = T.getGroup(gid);
     var melon = g && g.melon;
     if (!melon || !melon.songs) { elMelon.innerHTML = ''; return; }
-    var rows = melon.songs.slice()
-      .sort(function (a, b) { return b.listeners - a.listeners; })
-      .map(function (s, i) {
-        var hot = i === 0;
-        return '<tr' + (hot ? ' class="is-hot"' : '') + '>' +
-          '<td class="col-rank">' + (i + 1) + '</td>' +
-          '<td class="vid-title">' + thumbForSong(g, s) + artistChip(s) + '<a href="' + T.songUrl(gid, s.title) + '" class="row-link">' + s.title + '</a></td>' +
-          '<td class="num vt-daily">' + fmtFull(s.listeners) + ' pendengar</td>' +
-          '<td class="num vid-date">Puncak #' + s.peak + '</td>' +
-          '<td class="num vid-date">Kini #' + s.latest + '</td>' +
-        '</tr>';
-      }).join('');
+    var rows = melonList(melon).map(function (s, i) {
+      var hot = i === 0;
+      return '<tr' + (hot ? ' class="is-hot"' : '') + '>' +
+        '<td class="col-rank">' + (i + 1) + '</td>' +
+        '<td class="vid-title">' + thumbForSong(g, s) + artistChip(s) + '<a href="' + T.songUrl(gid, s.title) + '" class="row-link">' + s.title + '</a></td>' +
+        '<td class="num vt-daily">' + fmtFull(s.listeners) + '</td>' +
+        '<td class="num vt-total">' + fmtFull(s.total || 0) + '</td>' +
+        '<td class="num vid-date">Puncak #' + s.peak + '</td>' +
+        '<td class="num vid-date">Kini #' + s.latest + '</td>' +
+      '</tr>';
+    }).join('');
     elMelon.innerHTML = '<div class="plat-head">' +
         '<span class="plat-icon pi-melon">' + ICONS.melon + '</span>' +
-        '<div class="plat-name"><strong>' + g.name + '</strong><small>Chart MelOn — pendengar harian</small></div>' +
+        '<div class="plat-name"><strong>' + g.name + '</strong><small>Chart MelOn — streaming total &amp; pendengar harian, puncak dan posisi chart</small></div>' +
         '<span class="chip-live"><span class="live-dot"></span>LIVE</span>' +
       '</div>' +
+      '<div class="vid-controls"><span class="vid-controls-label">Urutkan</span>' +
+        '<select class="pulse-select" id="melonSortSel" aria-label="Urutkan chart MelOn">' +
+          MELON_SORTS.map(function (o) {
+            return '<option value="' + o.key + '"' + (o.key === melonSort ? ' selected' : '') + '>' + o.label + '</option>';
+          }).join('') +
+        '</select></div>' +
       '<div class="vid-table-wrap"><table class="vid-table">' +
-        '<thead><tr><th class="col-rank">#</th><th>Lagu</th><th class="num">Pendengar/Hari</th><th class="num">Puncak</th><th class="num">Posisi Kini</th></tr></thead>' +
+        '<thead><tr><th class="col-rank">#</th><th>Lagu</th><th class="num">Pendengar/Hari</th><th class="num">Total Streaming</th><th class="num">Puncak</th><th class="num">Posisi Kini</th></tr></thead>' +
         '<tbody>' + rows + '</tbody></table></div>';
   }
 
@@ -522,6 +542,12 @@
     if (!e.target || e.target.id !== 'artSort') return;
     ytSort = e.target.value || 'views';
     renderVideoTable();
+  });
+
+  elMelon.addEventListener('change', function (e) {
+    if (!e.target || e.target.id !== 'melonSortSel') return;
+    melonSort = e.target.value || 'total';
+    renderMelon();
   });
 
   elSpTabs.addEventListener('click', function (e) {
