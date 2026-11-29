@@ -180,7 +180,7 @@
     };
 
     /* spotify gabungan */
-    var songs = [], albums = [];
+    var songs = [], albums = [], singles = [];
     gids.forEach(function (id) {
       var g = DATA.groups[id];
       (g.spotify && g.spotify.songs || []).forEach(function (s) {
@@ -195,6 +195,12 @@
         c._gname = g.name; c._short = SHORT[id]; c._dot = g.dot;
         albums.push(c);
       });
+      (g.spotify && g.spotify.singles || []).forEach(function (a) {
+        var c = {};
+        Object.keys(a).forEach(function (k) { c[k] = a[k]; });
+        c._gname = g.name; c._short = SHORT[id]; c._dot = g.dot;
+        singles.push(c);
+      });
     });
     out.spotify = {
       followers: { value: sum(null, ['spotify', 'followers', 'value']), note: 'Gabungan pengikut artis' },
@@ -203,6 +209,7 @@
       status: { tracked: songs.length, up: gids.reduce(function (a, id) { return a + ((DATA.groups[id].spotify.status || {}).up || 0); }, 0), stable: gids.reduce(function (a, id) { return a + ((DATA.groups[id].spotify.status || {}).stable || 0); }, 0), down: gids.reduce(function (a, id) { return a + ((DATA.groups[id].spotify.status || {}).down || 0); }, 0) },
       songs: songs,
       albums: albums,
+      singles: singles,
       milestones: gids.reduce(function (acc, id) {
         var ms = (DATA.groups[id].spotify && DATA.groups[id].spotify.milestones) || [];
         ms.forEach(function (m) {
