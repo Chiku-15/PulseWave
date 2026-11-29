@@ -248,7 +248,7 @@
        Tiap platform menampilkan 3 artis sekaligus (bukan satu
        lagu pemenang saja):
        1. YouTube  -> total views seluruh MV resmi per artis
-       2. MelOn    -> pendengar harian lagu teratas per artis
+       2. MelOn    -> pendengar harian gabungan seluruh lagu
        3. Spotify  -> total streaming seluruh lagu per artis
        Urutan otomatis dari terbesar; juara 1 diberi mahkota.   */
     function fmtCompact(n) {
@@ -299,14 +299,17 @@
       return { name: g.name, dot: g.dot, main: total, sub: 'MV teratas: ' + best.title + ' (' + fmtCompact(best.total) + ')' };
     });
 
-    /* MelOn: pendengar harian lagu teratas per artis */
+    /* MelOn: pendengar HARIAN gabungan per artis (bukan total
+       akumulatif) — sesuai kartu "Pendengar per Artis". Lagu
+       teratas tetap disebut di sub-teks sebagai konteks. */
     var melonRows = sumRows(function (gid, g) {
+      var daily = (g.melon && g.melon.listeners) || 0;
       var top = null;
       (g.melon && g.melon.songs || []).forEach(function (s) {
         if (!top || s.listeners > top.listeners) top = s;
       });
-      if (!top) return null;
-      return { name: g.name, dot: g.dot, main: top.listeners, sub: 'Lagu teratas: ' + top.title + ' (#' + (top.latest || top.peak || '—') + ' Real-Time)' };
+      if (!daily && !top) return null;
+      return { name: g.name, dot: g.dot, main: daily, sub: 'Lagu teratas: ' + (top ? top.title + ' — ' + fmtCompact(top.listeners) + ' pendengar/hari' : '—') };
     });
 
     /* Spotify: jumlahkan seluruh lagu + pertumbuhan harian gabungan */
