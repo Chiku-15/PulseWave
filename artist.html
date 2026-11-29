@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pulse-new.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/chart-legend.css">
 </head>
 <body>
 
@@ -86,20 +87,13 @@
       </div>
     </section>
 
-    <!-- ================= TOTALS 3 PLATFORM ================= -->
+    <!-- ================= TOTAL CHART (di atas 3 kartu platform) ================= -->
     <section class="section" style="padding-bottom: 0;">
-      <div class="container">
-        <div class="art-totals" id="artTotals"></div>
-      </div>
-    </section>
-
-    <!-- ================= GRAFIK TOTAL ================= -->
-    <section class="section" style="padding-top: 28px;">
       <div class="container">
         <div class="plat-panel vh-chart-panel">
           <div class="vh-chart-top">
             <div>
-              <p class="vh-chart-title">Grafik Total — YouTube &amp; Spotify</p>
+              <p class="vh-chart-title">Total Chart — YouTube · Spotify · MelOn</p>
               <p class="vh-chart-sub">Geser kursor di atas grafik untuk melihat angka pada tanggal tersebut.</p>
             </div>
             <div class="sp-tabs vh-ranges" id="artRanges" role="tablist" aria-label="Rentang waktu"></div>
@@ -107,13 +101,21 @@
           <div class="vh-legend">
             <span><i class="lg-views"></i>YouTube Views (total)</span>
             <span><i class="lg-sp"></i>Spotify Streaming (total)</span>
+            <span><i class="lg-melon"></i>MelOn Streaming (total)</span>
           </div>
           <div class="vh-chart-wrap">
             <canvas id="artCanvas" data-height="330" aria-label="Grafik total artis"></canvas>
             <div class="vh-tooltip" id="artTooltip" hidden></div>
           </div>
-          <p class="vh-note">Kurva direkonstruksi dari total &amp; tren harian terkini — ujung kanan selalu tanggal hari ini. Spotify dipantau sejak awal 2026, jadi garisnya baru muncul pada periode itu.</p>
+          <p class="vh-note">Ketiga kurva dipotong ke rentang tanggal yang sama (sejak platform termuda punya data), ujung kanan selalu hari ini. Riwayat historis direkonstruksi dari total &amp; tren harian terkini — kurva Spotify &amp; MelOn sebagian berupa perkiraan.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= TOTALS 3 PLATFORM ================= -->
+    <section class="section" style="padding-top: 28px;">
+      <div class="container">
+        <div class="art-totals" id="artTotals"></div>
       </div>
     </section>
 
@@ -153,8 +155,8 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="section-tag">MelOn</span>
-          <h2>Pendengar <span class="grad-text">Harian</span></h2>
-          <p>Jumlah pendengar harian di MelOn, puncak chart, dan posisi terkini untuk lagu-lagu utama.</p>
+          <h2>Chart <span class="grad-text">MelOn</span></h2>
+          <p>Streaming total dan pendengar harian di MelOn, puncak chart, dan posisi terkini untuk seluruh lagu yang dipantau — urutkan lewat dropdown.</p>
         </div>
         <div class="plat-panel reveal" id="artistMelonPanel"></div>
       </div>

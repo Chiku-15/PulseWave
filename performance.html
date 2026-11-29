@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Performance &amp; Shows — K-POP PULSE</title>
-  <meta name="description" content="Jadwal panggung music show, comeback stage, panggung spesial akhir tahun, serta konser dan tur BABYMONSTER, TREASURE, dan Hearts2Hearts.">
+  <title>Performance — K-POP PULSE</title>
+  <meta name="description" content="Halaman Performance K-POP PULSE.">
   <meta name="theme-color" content="#FAF6F3">
   <script>
     /* Terapkan tema tersimpan sebelum halaman dirender (anti-kedip) */
@@ -63,91 +63,10 @@
   </header>
 
   <main>
-    <!-- ================= HERO PERFORMANCE ================= -->
-    <section class="stats-hero">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="container stats-hero-inner">
-        <span class="hero-badge">
-          <span class="pulse-dot"></span>
-          Panggung &amp; Penampilan — Diperbarui Rutin
-        </span>
-        <h1 class="hero-title">
-          PERFORMANCE <span class="grad-text">&amp; SHOWS</span>
-        </h1>
-        <p class="hero-sub">
-          Jadwal panggung music show untuk periode promosi terbaru, panggung spesial
-          akhir tahun, serta konser dan tur solo BABYMONSTER, TREASURE, dan
-          Hearts2Hearts — semuanya dalam satu halaman.
-        </p>
-        <div class="stats-meta">
-          <span class="meta-chip">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <span id="perfMeta">Memuat jadwal panggung…</span>
-          </span>
-          <span class="meta-chip">6 program music show mingguan</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= JADWAL MUSIC SHOW ================= -->
-    <section class="section stats-controls" id="panggung">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">Promosi Terkini</span>
-          <h2>Jadwal Music Show</h2>
-          <p>Setiap penampilan selama periode promosi comeback — dari comeback stage sampai panggung penutup, dengan badge program dan statusnya.</p>
-        </div>
-
-        <div class="ev-filters" id="perfGroupPills" role="tablist" aria-label="Pilih grup"></div>
-        <p class="pill-hint">Ringkasan di bawah ikut menyesuaikan dengan grup yang dipilih.</p>
-
-        <div class="plat-panel reveal" id="perfPanel"></div>
-      </div>
-    </section>
-
-    <!-- ================= PANGGUNG SPESIAL & KONSER ================= -->
-    <section class="section" id="konser" style="padding-top: 0;">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">Stadion &amp; Arena</span>
-          <h2>Panggung Spesial, Konser &amp; Tur</h2>
-          <p>Festival akhir tahun dan jadwal konser/tur solo — data acara selengkapnya tersedia di halaman <a href="events.html" style="color: var(--pink); font-weight: 600;">Events</a>.</p>
-        </div>
-
-        <p class="ev-month" style="margin-top: 0;">Festival Akhir Tahun 2026</p>
-        <div class="tour-grid" id="festivalGrid"></div>
-
-        <p class="ev-month">Konser, Tur &amp; Fan Meeting</p>
-        <div class="tour-grid" id="tourGrid" style="margin-bottom: 34px;"></div>
-
-        <div class="stats-note">
-          <span class="note-icon">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 8v4.5M12 16h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-          </span>
-          <div>
-            <h3>Tentang Jadwal Panggung</h3>
-            <p>Jadwal music show dikurasi dari linimasa promosi resmi tiap comeback dan disimpan di <strong>js/data.js</strong>. Program mingguan yang dicakup: The Show (SBS M), Show Champion (MBC M), M Countdown (Mnet), Music Bank (KBS), Music Core (MBC), dan Inkigayo (SBS).</p>
-            <p>Status panggung dihitung otomatis dari tanggal — pastikan memverifikasi tiket dan jadwal final di pengumuman resmi agensi.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= CTA ================= -->
-    <section class="section cta-wrap" style="padding-top: 0;">
-      <div class="container">
-        <div class="cta reveal">
-          <div>
-            <h2>Seberapa besar dampak panggungnya?</h2>
-            <p>Lacak kenaikan views dan streaming setelah tiap penampilan lewat panel YouTube &amp; Spotify Stats.</p>
-          </div>
-          <a href="stats.html#youtube" class="btn btn-light">
-            Buka YouTube Stats
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
+    <!-- Isi halaman Performance dihapus atas permintaan —
+         jadwal panggung masih tersedia di js/data.js bila nanti
+         ingin diaktifkan kembali. -->
+    <div class="container" style="min-height: 34vh;"></div>
   </main>
 
   <!-- ================= FOOTER ================= -->
@@ -209,6 +128,5 @@
   <script src="js/data.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/performance.js"></script>
 </body>
 </html>

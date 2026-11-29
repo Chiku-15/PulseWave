@@ -5,7 +5,7 @@
      statistik karier.
    - Kartu profil artis lengkap (3 platform) — klik untuk
      membuka halaman artis.
-   Panel YouTube/Spotify/Katalog dipindah ke halaman artis.
+   - Total Chart (YouTube · Spotify · MelOn) di atas kartu artis.
    Semua dirender dari window.KP_DATA via KP_TRACKER.
    ============================================================ */
 (function () {
@@ -76,6 +76,7 @@
       if (s1) s1.addEventListener('change', function () {
         cardGid = s1.value;
         renderCards(cardGid);
+        renderTc();
       });
     }
   }
@@ -207,11 +208,152 @@
     artistCards.innerHTML = T.ORDER.map(artistCard).join('');
   }
 
+  /* ---------- Total Chart — YouTube · Spotify · MelOn ----------
+     Kartu di atas "Kartu Artis 3 Platform": kurva kumulatif tiga
+     platform untuk artis yang dipilih di dropdown, dengan rentang
+     Week / Month / Year / All dan tooltip hover. Kurva Spotify &
+     MelOn direkonstruksi dari tanggal rilis lagu (sebagian berupa
+     perkiraan) lalu dipotong ke rentang tanggal yang sama. */
+  var TC_RANGES = [
+    { key: 'week',  label: 'Week',  size: 7 },
+    { key: 'month', label: 'Month', size: 30 },
+    { key: 'year',  label: 'Year',  size: 365 },
+    { key: 'all',   label: 'All',   size: 'all' }
+  ];
+  var tcRange = 'month';
+  var elTcRanges = document.getElementById('tcRanges');
+  var elTcTooltip = document.getElementById('tcTooltip');
+
+  var TC_YT = '#FF3E8E';
+  var TC_SP = '#1DB954';
+  var TC_MELON = '#FFB020';
+
+  /* Perkiraan delta streaming MelOn per hari dari jumlah pendengar */
+  function melonDailyOf(s) { return Math.round((s.listeners || 0) * 3.05); }
+
+  function tcBuildSeries(gid) {
+    var g = T.getGroup(gid);
+    if (!g) return null;
+    var sYt = T.aggSeries(((g.yt && g.yt.videos) || []).map(function (v) {
+      return { title: v.title, released: v.released, total: v.total, daily: v.daily, cat: v.cat };
+    }), '2023-11-01', gid);
+    var sSp = T.aggSeries(((g.spotify && g.spotify.songs) || []).map(function (s) {
+      return { title: s.title, released: s.released, total: s.total, daily: s.daily };
+    }), '2024-01-01', gid);
+    var sMe = T.aggSeries(((g.melon && g.melon.songs) || []).map(function (s) {
+      return { title: s.title, released: s.released, total: s.total || 0, daily: melonDailyOf(s) };
+    }), '2023-11-01', gid);
+    return { yt: sYt, sp: sSp, melon: sMe };
+  }
+
+  /* Potong ketiga kurva ke rentang tanggal yang sama agar semua
+     garis mulai dari titik yang sama (tidak ada yang muncul kemudian). */
+  function tcAlign(a, b, c) {
+    var parts = [a, b, c].filter(function (s) { return s && s.dates && s.dates.length; });
+    if (!parts.length) return null;
+    var start = parts.map(function (s) { return s.dates[0].getTime(); })
+      .sort(function (x, y) { return y - x; })[0];
+    function cut(s) {
+      var off = 0;
+      while (off < s.dates.length && s.dates[off].getTime() < start) off++;
+      return { dates: s.dates.slice(off), cum: s.cum.slice(off), daily: s.daily.slice(off) };
+    }
+    var y = cut(a), s = cut(b), m = cut(c);
+    var n = Math.min(y.cum.length, s.cum.length, m.cum.length);
+    if (!n) return null;
+    function trim(x) {
+      return { dates: x.dates.slice(0, n), cum: x.cum.slice(0, n), daily: x.daily.slice(0, n) };
+    }
+    return { yt: trim(y), sp: trim(s), melon: trim(m), n: n };
+  }
+
+  function tcSlice(series, size) {
+    var n = series.dates.length;
+    var len = size === 'all' ? n : Math.min(size, n);
+    return {
+      dates: series.dates.slice(n - len),
+      cum: series.cum.slice(n - len),
+      daily: series.daily.slice(n - len)
+    };
+  }
+
+  function tcDelta(series, i) {
+    var v = series.cum[i];
+    if (v == null) return null;
+    if (i > 0 && series.cum[i - 1] != null) return v - series.cum[i - 1];
+    return series.daily[i] != null ? series.daily[i] : 0;
+  }
+
+  function renderTcRanges() {
+    if (!elTcRanges) return;
+    elTcRanges.innerHTML = TC_RANGES.map(function (r) {
+      return '<button type="button" class="sp-tab' + (r.key === tcRange ? ' active' : '') + '" data-range="' + r.key + '">' + r.label + '</button>';
+    }).join('');
+  }
+
+  function renderTcChart() {
+    if (!elTcRanges) return;
+    var built = tcBuildSeries(cardGid);
+    if (!built) return;
+    var al = tcAlign(built.yt, built.sp, built.melon);
+    if (!al) return;
+    var r = TC_RANGES.filter(function (x) { return x.key === tcRange; })[0] || TC_RANGES[1];
+    var y = tcSlice(al.yt, r.size);
+    var s = tcSlice(al.sp, r.size);
+    var m = tcSlice(al.melon, r.size);
+    var n = y.dates.length;
+    if (!n) return;
+
+    T.chart(document.getElementById('tcCanvas'), {
+      series: [
+        { name: 'YouTube', color: TC_YT, data: y.cum },
+        { name: 'Spotify', color: TC_SP, data: s.cum },
+        { name: 'MelOn', color: TC_MELON, data: m.cum }
+      ],
+      dates: y.dates,
+      fill: true,
+      onHover: function (i) {
+        if (i < 0) { elTcTooltip.hidden = true; return; }
+        var d = y.dates[i] || s.dates[i] || m.dates[i];
+        var yd = tcDelta(y, i) || 0;
+        var sd = tcDelta(s, i);
+        var md = tcDelta(m, i);
+        elTcTooltip.innerHTML =
+          '<b>' + (d ? T.fmtDateShort(d) : '—') + '</b>' +
+          '<span class="tt-row"><i class="lg-views"></i>YouTube <b>' + fmtFull(y.cum[i]) + '</b></span>' +
+          '<span class="tt-row tt-delta"><i></i>Hari itu <b>+' + fmtFull(yd) + '</b></span>' +
+          '<span class="tt-row"><i class="lg-sp"></i>Spotify <b>' + (s.cum[i] == null ? '—' : fmtFull(s.cum[i])) + '</b></span>' +
+          '<span class="tt-row tt-delta"><i></i>Hari itu <b>' + (sd == null ? '—' : '+' + fmtFull(sd)) + '</b></span>' +
+          '<span class="tt-row"><i class="lg-melon"></i>MelOn <b>' + (m.cum[i] == null ? '—' : fmtFull(m.cum[i])) + '</b></span>' +
+          '<span class="tt-row tt-delta"><i></i>Hari itu <b>' + (md == null ? '—' : '+' + fmtFull(md)) + '</b></span>';
+        elTcTooltip.hidden = false;
+        var pct = n <= 1 ? 0 : (i / (n - 1)) * 100;
+        elTcTooltip.style.left = Math.max(0, Math.min(pct, 88)) + '%';
+      }
+    });
+  }
+
+  function renderTc() {
+    renderTcRanges();
+    renderTcChart();
+  }
+
+  if (elTcRanges) {
+    elTcRanges.addEventListener('click', function (e) {
+      var btn = e.target.closest('.sp-tab');
+      if (!btn) return;
+      tcRange = btn.getAttribute('data-range') || 'month';
+      renderTcRanges();
+      renderTcChart();
+    });
+  }
+
   /* ---------- Render & interaksi ---------- */
   function renderAll() {
     renderSelects();
     renderCards(cardGid);
     renderArtistCards();
+    renderTc();
   }
 
   renderAll();

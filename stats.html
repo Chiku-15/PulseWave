@@ -22,6 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pulse-new.css">
+  <link rel="stylesheet" href="css/chart-legend.css">
 </head>
 <body>
 
@@ -106,6 +107,31 @@
             <p>Angka dikumpulkan dari sumber publik (vidIQ, kworb.net, Chartmetric, HypeAuditor, Hanteo/Circle, Billboard) dan diperbarui berkala. Views MV di Beranda diambil LIVE dari API publik YouTube. Metrik yang belum tersedia ditandai dengan tanda hubung (—).</p>
             <p>Katalog YouTube memuat <strong>seluruh video resmi</strong>: <strong>MV, Performance Video, dan Dance Practice</strong> — tanpa rekaman Music Show. Klik kartu artis untuk membuka halaman lengkapnya (katalog video, lagu, album, grafik, dan milestone); klik judul video/lagu untuk halaman detail pertumbuhan. Seluruh angka terpusat di berkas <strong>js/data.js</strong> dan bisa ditimpa otomatis oleh <strong>data/stats.json</strong> (hasil kolektor GitHub Actions, mendukung API resmi YouTube &amp; Spotify). Sumber: <span id="statSources">YouTube · Spotify · Instagram · Circle Chart · Billboard Global 200</span>.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TOTAL CHART (gaya bm-tracker) ================= -->
+    <section class="section" id="totalChartCard" style="padding-top: 0;">
+      <div class="container">
+        <div class="plat-panel vh-chart-panel">
+          <div class="vh-chart-top">
+            <div>
+              <p class="vh-chart-title">Total Chart — YouTube · Spotify · MelOn</p>
+              <p class="vh-chart-sub">Kurva kumulatif artis yang dipilih di atas — geser kursor untuk melihat angka pada tanggal tersebut.</p>
+            </div>
+            <div class="sp-tabs vh-ranges" id="tcRanges" role="tablist" aria-label="Rentang waktu Total Chart"></div>
+          </div>
+          <div class="vh-legend">
+            <span><i class="lg-views"></i>YouTube Views (total)</span>
+            <span><i class="lg-sp"></i>Spotify Streaming (total)</span>
+            <span><i class="lg-melon"></i>MelOn Streaming (total)</span>
+          </div>
+          <div class="vh-chart-wrap">
+            <canvas id="tcCanvas" data-height="300" aria-label="Grafik total tiga platform"></canvas>
+            <div class="vh-tooltip" id="tcTooltip" hidden></div>
+          </div>
+          <p class="vh-note">Ketiga kurva dipotong ke rentang tanggal yang sama (sejak platform termuda punya data), ujung kanan selalu hari ini. Riwayat historis direkonstruksi dari total &amp; tren harian terkini — kurva Spotify &amp; MelOn sebagian berupa perkiraan.</p>
         </div>
       </div>
     </section>
