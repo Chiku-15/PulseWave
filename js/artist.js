@@ -41,6 +41,7 @@
   var ytSort = 'views';
   var melonSort = 'total';
   var spTab = 'songs';
+  var spSort = 'total';
   var range = 'month';
 
   var params = new URLSearchParams(window.location.search);
@@ -170,10 +171,10 @@
     var videos = (yt.videos || []);
     var songs = (sp.songs || []);
     var dailyYt = videos.reduce(function (a, v) { return a + (v.daily || 0); }, 0);
-    var dailySp = songs.reduce(function (a, s) { return a + (s.daily || 0); }, 0);
     var topVideo = videos.slice().sort(function (a, b) { return b.total - a.total; })[0];
     var topSong = songs.slice().sort(function (a, b) { return b.daily - a.daily; })[0];
     var topAlbum = (sp.albums || []).slice().sort(function (a, b) { return b.daily - a.daily; })[0];
+    var dailySp = sp.kworbDaily || songs.reduce(function (a, s) { return a + (s.daily || 0); }, 0);
 
     /* tren 7 vs 28 hari dari rekonstruksi gabungan */
     var sYt = T.aggSeries(videos.map(function (v) {
@@ -197,7 +198,7 @@
         '+' + fmtFull(dailyYt) + ' views/hari',
         topVideo ? 'MV teratas: <b>' + topVideo.title + '</b> ' + fmtFull(topVideo.total) + ' (+' + fmtFull(topVideo.daily) + '/hari)' : '',
         tYt) +
-      totalBlock('a-sp', ICONS.spotify, 'Spotify — Total Streaming',
+      totalBlock('a-sp', ICONS.spotify, 'Spotify — Total Streaming (kworb)',
         (sp.totalStreams || {}).value || 0,
         '+' + fmtFull(dailySp) + ' streaming/hari',
         topSong ? 'Lagu terhangat: <b>' + topSong.title + '</b> ' + fmtFull(topSong.total) + ' (+' + fmtFull(topSong.daily) + '/hari)' : '',
@@ -371,12 +372,15 @@
     var g = T.getGroup(gid);
     var list = ((g && g.yt && g.yt.videos) || [])
       .filter(function (v) { return catTag === 'all' || v.cat === catTag; });
-    if (ytSort === 'views') {
-      list = list.slice().sort(function (a, b) { return b.total - a.total; });
+    list = list.slice();
+    if (ytSort === 'harian') {
+      list.sort(function (a, b) { return b.daily - a.daily; });
     } else if (ytSort === 'new') {
-      list = list.slice().sort(function (a, b) { return String(b.released || '').localeCompare(String(a.released || '')); });
+      list.sort(function (a, b) { return String(b.released || '').localeCompare(String(a.released || '')); });
+    } else if (ytSort === 'old') {
+      list.sort(function (a, b) { return String(a.released || '').localeCompare(String(b.released || '')); });
     } else {
-      list = list.slice().sort(function (a, b) { return String(a.released || '').localeCompare(String(b.released || '')); });
+      list.sort(function (a, b) { return b.total - a.total; });
     }
     var rows = list.map(function (v, i) {
       var badge = T.CAT_BADGE[v.cat] || 'VIDEO';
@@ -392,20 +396,34 @@
     elVTable.innerHTML =
       '<div class="vid-controls"><span class="vid-controls-label">Urutkan</span>' +
         '<select class="pulse-select" id="artSort" aria-label="Urutkan video YouTube">' +
-          '<option value="views"' + (ytSort === 'views' ? ' selected' : '') + '>Terbanyak</option>' +
-          '<option value="new"' + (ytSort === 'new' ? ' selected' : '') + '>Terbaru</option>' +
-          '<option value="old"' + (ytSort === 'old' ? ' selected' : '') + '>Terlama</option>' +
+          YT_SORTS.map(function (o) {
+            return '<option value="' + o.key + '"' + (o.key === ytSort ? ' selected' : '') + '>' + o.label + '</option>';
+          }).join('') +
         '</select></div>' +
       '<div class="vid-table-wrap"><table class="vid-table">' +
       '<thead><tr><th class="col-rank">#</th><th>Video</th><th>Rilis</th><th class="num">Harian</th><th class="num">Total Views</th></tr></thead>' +
       '<tbody>' + (rows || '<tr><td colspan="5" class="panel-empty">Tidak ada video untuk tag ini.</td></tr>') + '</tbody></table></div>';
   }
 
+  /* ---------- YouTube: dropdown 4 opsi (gaya MelOn) ---------- */
+  var YT_SORTS = [
+    { key: 'views',  label: 'Total Views' },
+    { key: 'harian', label: 'Harian Terbanyak' },
+    { key: 'new',    label: 'Terbaru' },
+    { key: 'old',    label: 'Terlama' }
+  ];
+
   /* ---------- Spotify ---------- */
+  var SP_SORTS = [
+    { key: 'total',  label: 'Total Streaming' },
+    { key: 'harian', label: 'Harian Terbanyak' },
+    { key: 'new',    label: 'Terbaru' },
+    { key: 'old',    label: 'Terlama' }
+  ];
+
   function renderSpTabs() {
     var tabs = [
-      { key: 'songs', label: 'Top Lagu' },
-      { key: 'daily', label: 'Harian Terbanyak' },
+      { key: 'songs', label: 'Lagu' },
       { key: 'album', label: 'Album' }
     ];
     elSpTabs.innerHTML = tabs.map(function (t) {
@@ -441,21 +459,35 @@
       }).join('');
       html += '<div class="album-grid">' + albums + '</div>';
     } else {
-      var sortBy = spTab === 'daily' ? 'daily' : 'total';
-      var rows = sp.songs.slice()
-        .sort(function (a, b) { return b[sortBy] - a[sortBy]; })
-        .map(function (s, i) {
-          var hot = sortBy === 'daily' && i === 0;
-          var href = T.songUrl(gid, s.title);
-          return '<tr' + (hot ? ' class="is-hot"' : '') + '>' +
-            '<td class="col-rank">' + (i + 1) + '</td>' +
-            '<td class="vid-title">' + thumbForSong(g, s) + artistChip(s) + '<a href="' + href + '" class="row-link">' + s.title + '</a></td>' +
-            '<td class="num vt-daily">+' + fmtFull(s.daily) + '</td>' +
-            '<td class="num vt-total">' + fmtFull(s.total) + '</td>' +
-          '</tr>';
-        }).join('');
-      html += '<div class="vid-table-wrap"><table class="vid-table">' +
-        '<thead><tr><th class="col-rank">#</th><th>Lagu</th><th class="num">Harian</th><th class="num">Total Streaming</th></tr></thead>' +
+      var rows = sp.songs.slice();
+      if (spSort === 'harian') {
+        rows.sort(function (a, b) { return b.daily - a.daily; });
+      } else if (spSort === 'new') {
+        rows.sort(function (a, b) { return String(b.released || '').localeCompare(String(a.released || '')); });
+      } else if (spSort === 'old') {
+        rows.sort(function (a, b) { return String(a.released || '').localeCompare(String(b.released || '')); });
+      } else {
+        rows.sort(function (a, b) { return b.total - a.total; });
+      }
+      rows = rows.map(function (s, i) {
+        var hot = i === 0;
+        var href = T.songUrl(gid, s.title);
+        return '<tr' + (hot ? ' class="is-hot"' : '') + '>' +
+          '<td class="col-rank">' + (i + 1) + '</td>' +
+          '<td class="vid-title">' + thumbForSong(g, s) + artistChip(s) + '<a href="' + href + '" class="row-link">' + s.title + '</a></td>' +
+          '<td class="vid-date">' + fmtDate(s.released) + '</td>' +
+          '<td class="num vt-daily">+' + fmtFull(s.daily) + '</td>' +
+          '<td class="num vt-total">' + fmtFull(s.total) + '</td>' +
+        '</tr>';
+      }).join('');
+      html += '<div class="vid-controls"><span class="vid-controls-label">Urutkan</span>' +
+        '<select class="pulse-select" id="spSortSel" aria-label="Urutkan lagu Spotify">' +
+          SP_SORTS.map(function (o) {
+            return '<option value="' + o.key + '"' + (o.key === spSort ? ' selected' : '') + '>' + o.label + '</option>';
+          }).join('') +
+        '</select></div>' +
+        '<div class="vid-table-wrap"><table class="vid-table">' +
+        '<thead><tr><th class="col-rank">#</th><th>Lagu</th><th>Rilis</th><th class="num">Harian</th><th class="num">Total Streaming</th></tr></thead>' +
         '<tbody>' + rows + '</tbody></table></div>';
     }
     elSpPanel.innerHTML = html;
@@ -548,6 +580,12 @@
     if (!e.target || e.target.id !== 'melonSortSel') return;
     melonSort = e.target.value || 'total';
     renderMelon();
+  });
+
+  elSpPanel.addEventListener('change', function (e) {
+    if (!e.target || e.target.id !== 'spSortSel') return;
+    spSort = e.target.value || 'total';
+    renderSpPanel();
   });
 
   elSpTabs.addEventListener('click', function (e) {
