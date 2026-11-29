@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-11-29T11:57:00Z",
+  "generatedAt": "2026-11-29T01:39:00Z",
   "videos": [
-    {
-      "g": "babymonster",
-      "t": "BATTER UP Dance Practice",
-      "c": "dp",
-      "id": "buFQulSu-C4"
-    },
     {
       "g": "babymonster",
       "t": "BATTER UP",
       "c": "mv",
       "id": "olDWm2veCrM"
+    },
+    {
+      "g": "babymonster",
+      "t": "BATTER UP Dance Practice",
+      "c": "dp",
+      "id": "buFQulSu-C4"
     },
     {
       "g": "babymonster",
@@ -27,15 +27,21 @@
     },
     {
       "g": "babymonster",
+      "t": "CHOOM",
+      "c": "mv",
+      "id": "x3eqqoZPV_E"
+    },
+    {
+      "g": "babymonster",
       "t": "CHOOM Performance Video",
       "c": "pv",
       "id": "wqSHogLRtJI"
     },
     {
       "g": "babymonster",
-      "t": "CHOOM",
+      "t": "CLIK CLAK",
       "c": "mv",
-      "id": "x3eqqoZPV_E"
+      "id": "o0oW3lPoOXM"
     },
     {
       "g": "babymonster",
@@ -51,15 +57,21 @@
     },
     {
       "g": "babymonster",
-      "t": "CLIK CLAK",
-      "c": "mv",
-      "id": "o0oW3lPoOXM"
-    },
-    {
-      "g": "babymonster",
       "t": "DESERVE",
       "c": "mv",
       "id": "oC6brLXQe4I"
+    },
+    {
+      "g": "babymonster",
+      "t": "DREAM",
+      "c": "mv",
+      "id": "ynOtYmpZxak"
+    },
+    {
+      "g": "babymonster",
+      "t": "DRIP",
+      "c": "mv",
+      "id": "Zp-Jhuhq0bQ"
     },
     {
       "g": "babymonster",
@@ -75,21 +87,9 @@
     },
     {
       "g": "babymonster",
-      "t": "DRIP",
-      "c": "mv",
-      "id": "Zp-Jhuhq0bQ"
-    },
-    {
-      "g": "babymonster",
       "t": "FOREVER",
       "c": "mv",
       "id": "eJCHKjt0MPw"
-    },
-    {
-      "g": "babymonster",
-      "t": "HOT SAUCE Dance Practice",
-      "c": "dp",
-      "id": "8W5TWR74Mms"
     },
     {
       "g": "babymonster",
@@ -99,15 +99,15 @@
     },
     {
       "g": "babymonster",
-      "t": "I LIKE IT",
-      "c": "mv",
-      "id": "9cS2wv6AfHk"
+      "t": "HOT SAUCE Dance Practice",
+      "c": "dp",
+      "id": "8W5TWR74Mms"
     },
     {
       "g": "babymonster",
-      "t": "LIKE THAT Dance Practice",
-      "c": "dp",
-      "id": "gnJOBNz1q0A"
+      "t": "I LIKE IT",
+      "c": "mv",
+      "id": "9cS2wv6AfHk"
     },
     {
       "g": "babymonster",
@@ -123,21 +123,15 @@
     },
     {
       "g": "babymonster",
-      "t": "MOON Performance Video",
-      "c": "pv",
-      "id": "LYbHsAsj6i8"
-    },
-    {
-      "g": "babymonster",
       "t": "MOON",
       "c": "mv",
       "id": "xXZwZ0DolJc"
     },
     {
       "g": "babymonster",
-      "t": "PSYCHO Performance Video",
+      "t": "MOON Performance Video",
       "c": "pv",
-      "id": "yAXnEHFKKaY"
+      "id": "LYbHsAsj6i8"
     },
     {
       "g": "babymonster",
@@ -147,21 +141,15 @@
     },
     {
       "g": "babymonster",
+      "t": "PSYCHO Performance Video",
+      "c": "pv",
+      "id": "yAXnEHFKKaY"
+    },
+    {
+      "g": "babymonster",
       "t": "REALLY LIKE YOU",
       "c": "mv",
       "id": "XShaIZs7J7M"
-    },
-    {
-      "g": "babymonster",
-      "t": "SHEESH Dance Practice",
-      "c": "dp",
-      "id": "76KGj_Q9KRg"
-    },
-    {
-      "g": "babymonster",
-      "t": "SHEESH Performance Video",
-      "c": "pv",
-      "id": "kOanBE5Wg24"
     },
     {
       "g": "babymonster",
@@ -171,15 +159,15 @@
     },
     {
       "g": "babymonster",
-      "t": "STUCK IN THE MIDDLE",
-      "c": "mv",
-      "id": "GsV1i0QHi-o"
+      "t": "SHEESH Performance Video",
+      "c": "pv",
+      "id": "kOanBE5Wg24"
     },
     {
       "g": "babymonster",
-      "t": "SUGAR HONEY ICE TEA Performance Video",
-      "c": "pv",
-      "id": "SsuCimm5BIU"
+      "t": "STUCK IN THE MIDDLE",
+      "c": "mv",
+      "id": "GsV1i0QHi-o"
     },
     {
       "g": "babymonster",
@@ -189,27 +177,27 @@
     },
     {
       "g": "babymonster",
+      "t": "SUGAR HONEY ICE TEA Performance Video",
+      "c": "pv",
+      "id": "SsuCimm5BIU"
+    },
+    {
+      "g": "babymonster",
       "t": "SUPA DUPA LUV",
       "c": "mv",
       "id": "SbdOIdg2McI"
     },
     {
       "g": "babymonster",
-      "t": "WE GO UP Exclusive Performance Video",
-      "c": "pv",
-      "id": "o9V8HrgJgIg"
-    },
-    {
-      "g": "babymonster",
-      "t": "WE GO UP Performance Video",
-      "c": "pv",
-      "id": "o9V8HrgJgIg"
-    },
-    {
-      "g": "babymonster",
       "t": "WE GO UP",
       "c": "mv",
       "id": "wlHwjkYpSr0"
+    },
+    {
+      "g": "babymonster",
+      "t": "WE GO UP Exclusive Performance Video",
+      "c": "pv",
+      "id": "o9V8HrgJgIg"
     },
     {
       "g": "hearts2hearts",
@@ -219,15 +207,27 @@
     },
     {
       "g": "hearts2hearts",
+      "t": "ICONIC HEART",
+      "c": "mv",
+      "id": "chl0R8C4NJ8"
+    },
+    {
+      "g": "hearts2hearts",
+      "t": "ICONIC HEART (Korean Ver.)",
+      "c": "mv",
+      "id": "DK_dr_n2rM4"
+    },
+    {
+      "g": "hearts2hearts",
       "t": "ICONIC HEART Dance Practice",
       "c": "dp",
       "id": "An0vA4ZLqkk"
     },
     {
       "g": "hearts2hearts",
-      "t": "ICONIC HEART",
+      "t": "RUDE!",
       "c": "mv",
-      "id": "chl0R8C4NJ8"
+      "id": "F7sGJVUrkjQ"
     },
     {
       "g": "hearts2hearts",
@@ -237,9 +237,9 @@
     },
     {
       "g": "hearts2hearts",
-      "t": "RUDE!",
+      "t": "THE CHASE",
       "c": "mv",
-      "id": "F7sGJVUrkjQ"
+      "id": "kxUA2wwYiME"
     },
     {
       "g": "hearts2hearts",
@@ -254,22 +254,16 @@
       "id": "GtPPT-qSXj8"
     },
     {
-      "g": "hearts2hearts",
-      "t": "THE CHASE",
+      "g": "treasure",
+      "t": "BONA BONA",
       "c": "mv",
-      "id": "kxUA2wwYiME"
+      "id": "gxeyC1cPJsA"
     },
     {
       "g": "treasure",
       "t": "BONA BONA Dance Practice",
       "c": "dp",
       "id": "SkyQR3Tdl_E"
-    },
-    {
-      "g": "treasure",
-      "t": "BONA BONA",
-      "c": "mv",
-      "id": "gxeyC1cPJsA"
     },
     {
       "g": "treasure",
@@ -291,15 +285,15 @@
     },
     {
       "g": "treasure",
-      "t": "HELLO Dance Practice",
-      "c": "dp",
-      "id": "kDkdtNoW9Rw"
+      "t": "HELLO",
+      "c": "mv",
+      "id": "aPd9exmH17o"
     },
     {
       "g": "treasure",
-      "t": "HELLO Performance Video",
-      "c": "pv",
-      "id": "nDhIZIGz0xo"
+      "t": "HELLO Dance Practice",
+      "c": "dp",
+      "id": "kDkdtNoW9Rw"
     },
     {
       "g": "treasure",
@@ -309,9 +303,9 @@
     },
     {
       "g": "treasure",
-      "t": "HELLO",
+      "t": "I LOVE YOU",
       "c": "mv",
-      "id": "aPd9exmH17o"
+      "id": "_hFarg-Obuc"
     },
     {
       "g": "treasure",
@@ -321,9 +315,9 @@
     },
     {
       "g": "treasure",
-      "t": "I LOVE YOU",
+      "t": "JIKJIN",
       "c": "mv",
-      "id": "_hFarg-Obuc"
+      "id": "ZJaKdBBzUYk"
     },
     {
       "g": "treasure",
@@ -333,21 +327,9 @@
     },
     {
       "g": "treasure",
-      "t": "JIKJIN Dance Practice",
-      "c": "dp",
-      "id": "Q5SIYzCRRv4"
-    },
-    {
-      "g": "treasure",
-      "t": "JIKJIN Performance Video",
-      "c": "pv",
-      "id": "Q5SIYzCRRv4"
-    },
-    {
-      "g": "treasure",
-      "t": "JIKJIN",
+      "t": "KING KONG",
       "c": "mv",
-      "id": "ZJaKdBBzUYk"
+      "id": "RiLdxgHYzU8"
     },
     {
       "g": "treasure",
@@ -357,9 +339,9 @@
     },
     {
       "g": "treasure",
-      "t": "KING KONG",
+      "t": "LAST NIGHT",
       "c": "mv",
-      "id": "RiLdxgHYzU8"
+      "id": "eBrvBlnhR9c"
     },
     {
       "g": "treasure",
@@ -369,15 +351,9 @@
     },
     {
       "g": "treasure",
-      "t": "LAST NIGHT Performance Video",
-      "c": "pv",
-      "id": "1662wSi7nes"
-    },
-    {
-      "g": "treasure",
-      "t": "LAST NIGHT",
+      "t": "MMM",
       "c": "mv",
-      "id": "eBrvBlnhR9c"
+      "id": "RjbNMogQw8s"
     },
     {
       "g": "treasure",
@@ -387,21 +363,21 @@
     },
     {
       "g": "treasure",
-      "t": "MMM",
+      "t": "MY TREASURE",
       "c": "mv",
-      "id": "RjbNMogQw8s"
+      "id": "p9LLoijPQfg"
+    },
+    {
+      "g": "treasure",
+      "t": "MY TREASURE (Japanese Ver.)",
+      "c": "mv",
+      "id": "J_1zJ4ka37A"
     },
     {
       "g": "treasure",
       "t": "MY TREASURE Dance Practice",
       "c": "dp",
       "id": "x0tW4mqmLyU"
-    },
-    {
-      "g": "treasure",
-      "t": "MY TREASURE",
-      "c": "mv",
-      "id": "p9LLoijPQfg"
     },
     {
       "g": "treasure",
