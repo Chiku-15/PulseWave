@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Profil Artis — K-POP PULSE</title>
-  <meta name="description" content="Halaman artis lengkap: katalog video YouTube, lagu & album Spotify, chart MelOn, dan milestone — semua platform dalam satu halaman.">
+  <meta name="description" content="Halaman artis lengkap: katalog video YouTube, lagu, album & single Spotify, dan chart MelOn (TOP 100 & HOT 100) — pilih platform lewat dropdown, semua dalam satu halaman.">
   <meta name="theme-color" content="#FAF6F3">
   <script>
     (function () {
@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pulse-new.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/plat-switch.css">
   <link rel="stylesheet" href="css/chart-legend.css">
 </head>
 <body>
@@ -119,13 +120,25 @@
       </div>
     </section>
 
-    <!-- ================= MILESTONE ================= -->
+    <!-- ================= PILIH DATA PLATFORM (dropdown) ================= -->
     <section class="section" style="padding-top: 0;">
-      <div class="container" id="artistMilestones"></div>
+      <div class="container">
+        <div class="plat-switch reveal">
+          <span class="select-label">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12h4l3-8 4 16 3-8h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Pilih Data — tinggal tekan dropdown
+          </span>
+          <select class="pulse-select" id="artistPlatSel" aria-label="Pilih data platform yang ingin dilihat">
+            <option value="yt" selected>YouTube — Katalog Video</option>
+            <option value="spotify">Spotify — Lagu, Album &amp; Single</option>
+            <option value="melon">MelOn — Chart Harian (TOP 100 &amp; HOT 100)</option>
+          </select>
+        </div>
+      </div>
     </section>
 
     <!-- ================= KATALOG YOUTUBE ================= -->
-    <section class="section" id="artistCatalog" style="padding-top: 0;">
+    <section class="section artist-plat" id="artistCatalog" style="padding-top: 0;">
       <div class="container">
         <div class="section-head reveal">
           <span class="section-tag">Katalog YouTube</span>
@@ -138,12 +151,12 @@
     </section>
 
     <!-- ================= SPOTIFY ================= -->
-    <section class="section" id="artistSpotify" style="padding-top: 0;">
+    <section class="section artist-plat" id="artistSpotify" style="padding-top: 0;">
       <div class="container">
         <div class="section-head reveal">
           <span class="section-tag">Spotify</span>
-          <h2>Lagu &amp; <span class="grad-text">Album</span></h2>
-          <p>Streaming kumulatif dan harian untuk seluruh lagu yang dipantau, plus performa album. Klik judul lagu untuk halaman detail.</p>
+          <h2>Lagu, <span class="grad-text">Album &amp; Single</span></h2>
+          <p>Streaming kumulatif dan harian untuk seluruh lagu yang dipantau, plus performa album dan single resmi. Klik judul lagu untuk halaman detail.</p>
         </div>
         <div class="sp-tabs" id="artistSpTabs" role="tablist" aria-label="Tampilan Spotify"></div>
         <div class="plat-panel reveal" id="artistSpPanel"></div>
@@ -151,12 +164,12 @@
     </section>
 
     <!-- ================= MELON ================= -->
-    <section class="section" id="artistMelon" style="padding-top: 0;">
+    <section class="section artist-plat" id="artistMelon" style="padding-top: 0;">
       <div class="container">
         <div class="section-head reveal">
           <span class="section-tag">MelOn</span>
           <h2>Chart <span class="grad-text">MelOn</span></h2>
-          <p>Streaming total dan pendengar harian di MelOn, puncak chart, dan posisi terkini untuk seluruh lagu yang dipantau — urutkan lewat dropdown.</p>
+          <p>Pendengar harian, total streaming, puncak TOP 100 &amp; HOT 100 tertinggi, dan posisi chart terkini untuk seluruh lagu yang dipantau — urutkan lewat dropdown.</p>
         </div>
         <div class="plat-panel reveal" id="artistMelonPanel"></div>
       </div>
