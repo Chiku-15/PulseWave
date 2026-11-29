@@ -255,7 +255,12 @@
   function genHistory(v) {
     var released = new Date(String(v.released || '2026-01-01') + 'T00:00:00+09:00');
     var now = new Date();
-    var age = Math.max(14, Math.round((now.getTime() - released.getTime()) / 86400000));
+    /* Ujung kurva SELALU hari ini (ceil) — video baru pun tidak
+       pernah menghasilkan tanggal masa depan lagi. */
+    var age = Math.max(2, Math.ceil((now.getTime() - released.getTime()) / 86400000));
+    if (released.getTime() + (age - 1) * 86400000 > now.getTime()) {
+      age = Math.max(1, age - 1);
+    }
     var total = v.total || 0;
     var rand = rng(hash((v._g || '') + '|' + v.title + '|' + v.cat));
     var likeRatio = v.likeRatio || 0.0074;
@@ -400,12 +405,29 @@
   }
 
   /* ---------- Canvas line chart ---------- */
+  /* Satu instance per canvas: chart() dipanggil ulang (mis. saat
+     data live masuk) cukup mengganti opsi — listener tidak menumpuk
+     dan kurva lama tidak tergambar di atas yang baru. */
   var charts = [];
+  var chartByCanvas = [];
 
   function chart(canvas, opts) {
+    var existing = null;
+    for (var ci = 0; ci < chartByCanvas.length; ci++) {
+      if (chartByCanvas[ci].canvas === canvas) { existing = chartByCanvas[ci]; break; }
+    }
+    if (existing) {
+      existing.opts = opts || {};
+      existing.hover = -1;
+      existing.draw();
+      return { draw: existing.draw, state: existing };
+    }
+
     /* opts: { series: [{name, color, data:[]}], dates: [Date],
-              fill: bool, tooltip: HTMLElement|null, yFmt: fn } */
-    var state = { canvas: canvas, opts: opts, hover: -1 };
+              fill: bool, tooltip: HTMLElement|null, yFmt: fn }
+       Nilai null pada data = titik belum dipantau -> garis tidak
+       digambar di bagian itu. */
+    var state = { canvas: canvas, opts: opts || {}, hover: -1 };
 
     function css(name, fallback) {
       var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -413,6 +435,7 @@
     }
 
     function draw() {
+      var opts = state.opts;
       var box = canvas.parentElement || canvas;
       var w = box.clientWidth || 600;
       var h = canvas.getAttribute('data-height') ? parseInt(canvas.getAttribute('data-height'), 10) : 300;
@@ -436,6 +459,7 @@
       var max = 0, min = Infinity;
       series.forEach(function (s) {
         s.data.forEach(function (x) {
+          if (x == null) return;
           if (x > max) max = x;
           if (x < min) min = x;
         });
@@ -482,27 +506,35 @@
         }
       }
 
-      /* fill di bawah seri pertama */
+      /* fill di bawah seri pertama (mulai dari titik non-null pertama) */
       var first = series[0];
-      if (opts.fill !== false) {
+      var f0 = -1, fi;
+      for (fi = 0; fi < n; fi++) {
+        if (first.data[fi] != null) { f0 = fi; break; }
+      }
+      if (f0 >= 0 && opts.fill !== false) {
         var grad = ctx.createLinearGradient(0, P.t, 0, P.t + ih);
         grad.addColorStop(0, hexA(first.color, 0.22));
         grad.addColorStop(1, hexA(first.color, 0));
         ctx.beginPath();
-        ctx.moveTo(x(0), y(first.data[0]));
-        for (var fi = 1; fi < n; fi++) ctx.lineTo(x(fi), y(first.data[fi]));
+        ctx.moveTo(x(f0), y(first.data[f0]));
+        for (fi = f0 + 1; fi < n; fi++) {
+          if (first.data[fi] != null) ctx.lineTo(x(fi), y(first.data[fi]));
+        }
         ctx.lineTo(x(n - 1), P.t + ih);
-        ctx.lineTo(x(0), P.t + ih);
+        ctx.lineTo(x(f0), P.t + ih);
         ctx.closePath();
         ctx.fillStyle = grad;
         ctx.fill();
       }
 
-      /* garis tiap seri */
+      /* garis tiap seri (terputus di bagian null) */
       series.forEach(function (s) {
         ctx.beginPath();
+        var started = false;
         s.data.forEach(function (v, i) {
-          if (i === 0) ctx.moveTo(x(i), y(v));
+          if (v == null) { started = false; return; }
+          if (!started) { ctx.moveTo(x(i), y(v)); started = true; }
           else ctx.lineTo(x(i), y(v));
         });
         ctx.strokeStyle = s.color;
@@ -523,6 +555,7 @@
         ctx.stroke();
         ctx.setLineDash([]);
         series.forEach(function (s) {
+          if (s.data[hi] == null) return;
           ctx.beginPath();
           ctx.arc(x(hi), y(s.data[hi]), 4, 0, Math.PI * 2);
           ctx.fillStyle = s.color;
@@ -546,13 +579,13 @@
       if (i !== state.hover) {
         state.hover = i;
         draw();
-        if (opts.onHover) opts.onHover(i);
+        if (state.opts.onHover) state.opts.onHover(i);
       }
     }
     function onLeave() {
       state.hover = -1;
       draw();
-      if (opts.onHover) opts.onHover(-1);
+      if (state.opts.onHover) state.opts.onHover(-1);
     }
 
     canvas.addEventListener('mousemove', onMove);
@@ -560,8 +593,10 @@
     canvas.addEventListener('mouseleave', onLeave);
     canvas.addEventListener('touchend', onLeave);
 
-    draw();
+    state.draw = draw;
     charts.push(draw);
+    chartByCanvas.push(state);
+    draw();
 
     return { draw: draw, state: state };
   }
