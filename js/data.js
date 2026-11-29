@@ -56,11 +56,12 @@ window.KP_DATA = {
       yt: {
         handle: "@BABYMONSTER",
         subs: { value: 13700000, note: "Kanal resmi · real-time" },
-        totalViews: { value: 10881659125, note: "+4.485.929 · 29 Nov 2026" },
+        totalViews: { value: 10881659125, note: "+4.496.439 · 29 Nov 2026" },
         videos: [
           { "title": "DREAM", "cat": "mv", "released": "2023-05-14", "daily": 22250, "total": 96029642, "id": "ynOtYmpZxak" },
           { "title": "BATTER UP", "cat": "mv", "released": "2023-11-27", "daily": 63855, "total": 354934230, "id": "olDWm2veCrM" },
           { "title": "SHEESH", "cat": "mv", "released": "2024-04-03", "daily": 144014, "total": 427477107, "id": "2wA_b6YHjqQ" },
+          { "title": "BABYMONS7ER Visual Film", "cat": "mv", "released": "2024-04-05", "daily": 10510, "total": 21160351, "id": "1myrYL8ybzM" },
           { "title": "STUCK IN THE MIDDLE", "cat": "mv", "released": "2024-05-10", "daily": 45820, "total": 142497534, "id": "GsV1i0QHi-o" },
           { "title": "FOREVER", "cat": "mv", "released": "2024-07-01", "daily": 159145, "total": 273509438, "id": "eJCHKjt0MPw" },
           { "title": "REALLY LIKE YOU", "cat": "mv", "released": "2024-07-01", "daily": 46350, "total": 136100715, "id": "XShaIZs7J7M" },
