@@ -6,9 +6,7 @@
      harian), pertumbuhan 7 hari vs 28 hari, pendengar MelOn
    - Grafik GANDA: kumulatif Spotify + kumulatif YouTube MV
      (Week / Month / Year / All)
-   - Milestone streaming: target berikutnya + estimasi rentang
-     bulan (rata-rata 7 hari vs 28 hari) + yang tercapai
-   - Prediksi "melampaui" lagu se-artis
+   - Milestone streaming: target berikutnya + yang sudah tercapai
    - Semua versi: MV/PV resmi + versi tambahan + entri MelOn
    ============================================================ */
 (function () {
@@ -118,6 +116,18 @@
     return null;
   }
 
+  /* Single resmi (digital single) — dipisah dari album sesuai
+     discografi YG; dipakai saat judul lagu tidak ada di album. */
+  function singleOf(g, title) {
+    var t = String(title).toLowerCase();
+    var list = (g.spotify && g.spotify.singles) || [];
+    for (var i = 0; i < list.length; i++) {
+      var n = String(list[i].name).toLowerCase();
+      if (t.indexOf(n) !== -1 || n.indexOf(t) !== -1) return list[i];
+    }
+    return null;
+  }
+
   /* Lagu dengan tanggal rilis efektif: rilis MV > rilis album > default */
   function effSong(g, s) {
     var mv = mvOf(g, s.title);
@@ -145,18 +155,13 @@
     return s / slice.length;
   }
 
-  /* "Des 2026 – Feb 2027" dari dua estimasi kecepatan (7 & 28 hari) —
-     selalu diurutkan kronologis meski lagu sedang naik/turun */
-  function etaRange(daysA, daysB) {
-    function monthOf(d) {
-      var dt = new Date(Date.now() + Math.max(0, d) * 86400000);
-      return BULAN[dt.getMonth()] + ' ' + dt.getFullYear();
-    }
-    if (!isFinite(daysA) || daysA <= 0) return 'sangat dekat';
-    if (!isFinite(daysB)) daysB = daysA;
-    if (daysB < daysA) { var t = daysA; daysA = daysB; daysB = t; }
-    var a = monthOf(daysA), b = monthOf(daysB);
-    return a === b ? a : a + ' – ' + b;
+  /* Teks puncak chart MelOn: TOP 100 & HOT 100 tertinggi */
+  function melonPeakTxt(m) {
+    var t100 = m.peakTop100 != null ? m.peakTop100 : m.peak;
+    var h100 = m.peakHot100;
+    var txt = 'TOP 100 #' + (t100 != null ? t100 : '—');
+    if (h100 != null) txt += ' · HOT 100 #' + h100;
+    return txt;
   }
 
   function trendBadge(avg7, avg28) {
@@ -174,8 +179,9 @@
     elTitle.textContent = s.title;
     elSub.textContent = g.name + ' · Streaming Spotify' + (mv ? ' + YouTube MV' : '') + ' · ' + (g.agency || '');
     var alb = albumOf(g, s.title);
+    var sgl = alb ? null : singleOf(g, s.title);
     var melon = melonOf(g, s.title);
-    elAlbum.innerHTML = ICONS.album + ' Album: ' + (alb ? alb.name : 'Single') +
+    elAlbum.innerHTML = ICONS.album + ' ' + (alb ? 'Album: ' + alb.name : sgl ? 'Single: ' + sgl.name : 'Single') +
       (melon ? ' · MelOn Real-Time #' + (melon.latest || '—') : '');
     elDaily.innerHTML = ICONS.pulse + ' Harian +' + fmtFull(s.daily);
     elArtistLink.innerHTML =
@@ -208,7 +214,7 @@
       statBox(ICONS.pulse, 'Pertumbuhan 7 Hari', '+' + fmtFull(avg7),
         'rata-rata harian minggu ini', 'vs-daily', trendBadge(avg7, avg28)) +
       statBox(ICONS.melon, 'Pendengar MelOn', melon ? fmtFull(melon.listeners) : '—',
-        melon ? 'Real-Time #' + melon.latest + ' · puncak #' + melon.peak : 'tidak masuk chart harian', 'vs-like');
+        melon ? 'Real-Time #' + melon.latest + ' · ' + melonPeakTxt(melon) : 'tidak masuk chart harian', 'vs-like');
   }
 
   function statBox(icon, label, value, note, cls, extra) {
@@ -309,16 +315,13 @@
     });
   }
 
-  /* ---------- Grid bawah: milestone + prediksi + versi ---------- */
+  /* ---------- Grid bawah: milestone + versi ---------- */
   function renderGrid(g, s) {
     var eff = effSong(g, s);
     var ms = T.songMilestones(eff);
-    var chase = T.songChase(eff, g);
     var base = String(s.title).toLowerCase().trim();
 
     var h = ms.history;
-    var avg7 = Math.max(1, Math.round(avg(h.daily, 7)));
-    var avg28 = Math.max(1, Math.round(avg(h.daily, 28)));
 
     /* video resmi dengan judul lagu yang sama */
     var related = ((g.yt && g.yt.videos) || []).filter(function (x) {
@@ -329,43 +332,20 @@
         t.replace(/\s*\((m\/v|mv|music video)\)\s*$/i, '').trim() === base;
     }).sort(function (a, b) { return b.total - a.total; });
 
-    /* panel milestone — estimasi rentang bulan ala tracker */
-    var etaHTML = '';
-    if (ms.target) {
-      var fast = ms.target.remain / avg7;
-      var slow = ms.target.remain / avg28;
-      etaHTML = '<div class="vh-target-meta"><span>Sisa <b>' + fmtFull(ms.target.remain) + '</b> streaming</span>' +
-        '<span class="ms-days">± ' + etaRange(fast, slow) + '</span></div>';
-    }
+    /* panel milestone — target berikutnya & yang sudah tercapai */
     var msHTML = '<div class="ms-panel vh-panel">' +
       '<p class="ms-title">' + ICONS.target + 'Milestone Streaming</p>' +
       (ms.target ?
         '<div class="vh-target">' +
           '<div class="vh-target-row"><span>Target berikutnya</span><b>' + fmtCompact(ms.target.step) + ' streaming</b></div>' +
           '<div class="ms-bar"><i style="--w:' + Math.min(100, (s.total / ms.target.step) * 100).toFixed(1) + '%"></i></div>' +
-          etaHTML +
+          '<div class="vh-target-meta"><span>Sisa <b>' + fmtFull(ms.target.remain) + '</b> streaming</span></div>' +
         '</div>' : '') +
       '<div class="vh-ms-list">' +
         ms.achieved.slice().reverse().map(function (m) {
           return '<div class="vh-ms-item"><span class="vh-ms-check">✓</span><b>' + fmtCompact(m.step) + '</b><span class="vh-ms-date">' + m.date + '</span></div>';
         }).join('') +
       '</div>' +
-    '</div>';
-
-    /* panel prediksi melampaui */
-    var chaseHTML = '<div class="ms-panel vh-panel">' +
-      '<p class="ms-title">' + ICONS.rocket + 'Prediksi Melampaui</p>' +
-      (chase ?
-        '<div class="vh-chase">' +
-          '<p class="vh-chase-line"><b>' + s.title + '</b> diprediksi melampaui <b>' + chase.target.title + '</b> (' + fmtCompact(chase.target.total) + ') ' +
-          'dalam <em class="vh-chase-days">' + (chase.overtaking ? '±' + Math.max(1, Math.round(chase.days)) + ' hari' : '— kecepatan belum cukup') + '</em>.</p>' +
-          '<div class="vh-chase-stats">' +
-            '<div><small>Selisih</small><b>' + fmtFull(chase.target.total - s.total) + '</b></div>' +
-            '<div><small>Harian ini</small><b>+' + fmtFull(s.daily) + '</b></div>' +
-            '<div><small>Target harian</small><b>+' + fmtFull(chase.target.daily) + '</b></div>' +
-          '</div>' +
-        '</div>' :
-        '<p class="panel-empty">Belum ada target yang bisa dilewati — ini adalah lagu terdepan di katalog se-artis.</p>') +
     '</div>';
 
     /* panel semua versi & muncul juga — dengan thumbnail resmi */
@@ -391,7 +371,7 @@
     var melon = melonOf(g, s.title);
     var melonHTML = melon ?
       '<div class="vh-ver-item"><span class="lc-badge b-dp">MELON</span><b>Chart MelOn</b>' +
-      '<span class="vid-date">' + fmtFull(melon.listeners) + ' pendengar/hari · puncak #' + melon.peak + '</span></div>' : '';
+      '<span class="vid-date">' + fmtFull(melon.listeners) + ' pendengar/hari · ' + melonPeakTxt(melon) + '</span></div>' : '';
 
     var verHTML = '<div class="ms-panel vh-panel">' +
       '<p class="ms-title">' + ICONS.film + 'Semua Versi &amp; Muncul Juga</p>' +
@@ -399,7 +379,7 @@
         '<p class="panel-empty">Belum ada video resmi dengan judul lagu ini.</p>') +
     '</div>';
 
-    elGrid.innerHTML = msHTML + chaseHTML + verHTML;
+    elGrid.innerHTML = msHTML + verHTML;
   }
 
   /* ---------- Render & interaksi ---------- */

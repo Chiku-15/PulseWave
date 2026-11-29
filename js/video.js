@@ -3,8 +3,7 @@
    Halaman Detail Video (?g=<grup>&v=<slug>):
    - Stat box: total views, likes, harian, usia video
    - Grafik pertumbuhan views + likes (rentang 7/14/38/90/all)
-   - Milestone: tercapai + target berikutnya
-   - Prediksi "melampaui" video se-kategori
+   - Milestone: yang sudah tercapai + target berikutnya
    - Versi & video terkait (lagu sama, kategori lain)
    ============================================================ */
 (function () {
@@ -161,46 +160,28 @@
     });
   }
 
-  /* ---------- Grid bawah: milestone + prediksi + versi ---------- */
+  /* ---------- Grid bawah: milestone + versi ---------- */
   function renderGrid(g, v) {
     var ms = T.videoMilestones(v);
-    var chase = T.nextChase(v, g);
     var base = baseSong(v);
     var related = ((g.yt && g.yt.videos) || []).filter(function (x) {
       return x !== v && baseSong(x) === base;
     }).sort(function (a, b) { return b.total - a.total; });
 
-    /* panel milestone */
+    /* panel milestone — angka tercatat, tanpa estimasi hari */
     var msHTML = '<div class="ms-panel vh-panel">' +
       '<p class="ms-title">' + ICONS.target + 'Milestone Views</p>' +
       (ms.target ?
         '<div class="vh-target">' +
           '<div class="vh-target-row"><span>Target berikutnya</span><b>' + fmtCompact(ms.target.step) + ' views</b></div>' +
           '<div class="ms-bar"><i style="--w:' + Math.min(100, (v.total / ms.target.step) * 100).toFixed(1) + '%"></i></div>' +
-          '<div class="vh-target-meta"><span>Sisa <b>' + fmtFull(ms.target.remain) + '</b> views</span>' +
-          '<span class="ms-days">±' + Math.max(1, Math.round(ms.target.days)) + ' hari lagi</span></div>' +
+          '<div class="vh-target-meta"><span>Sisa <b>' + fmtFull(ms.target.remain) + '</b> views</span></div>' +
         '</div>' : '') +
       '<div class="vh-ms-list">' +
         ms.achieved.slice().reverse().map(function (m) {
           return '<div class="vh-ms-item"><span class="vh-ms-check">✓</span><b>' + fmtCompact(m.step) + '</b><span class="vh-ms-date">' + m.date + '</span></div>';
         }).join('') +
       '</div>' +
-    '</div>';
-
-    /* panel prediksi */
-    var chaseHTML = '<div class="ms-panel vh-panel">' +
-      '<p class="ms-title">' + ICONS.rocket + 'Prediksi Melampaui</p>' +
-      (chase ?
-        '<div class="vh-chase">' +
-          '<p class="vh-chase-line"><b>' + v.title + '</b> diprediksi melampaui <b>' + chase.target.title + '</b> (' + fmtCompact(chase.target.total) + ') ' +
-          'dalam <em class="vh-chase-days">' + (chase.overtaking ? '±' + Math.max(1, Math.round(chase.days)) + ' hari' : '— kecepatan belum cukup') + '</em>.</p>' +
-          '<div class="vh-chase-stats">' +
-            '<div><small>Selisih</small><b>' + fmtFull(chase.target.total - v.total) + '</b></div>' +
-            '<div><small>Harian ini</small><b>+' + fmtFull(v.daily) + '</b></div>' +
-            '<div><small>Target harian</small><b>+' + fmtFull(chase.target.daily) + '</b></div>' +
-          '</div>' +
-        '</div>' :
-        '<p class="panel-empty">Belum ada target yang bisa dilewati — ini adalah video terdepan di kategorinya.</p>') +
     '</div>';
 
     /* panel versi & terkait */
@@ -221,7 +202,7 @@
       (relatedHTML ? '<div class="vh-ver-list">' + relatedHTML + '</div>' : '<p class="panel-empty">Belum ada versi lain dari lagu ini.</p>') +
     '</div>';
 
-    elGrid.innerHTML = msHTML + chaseHTML + verHTML;
+    elGrid.innerHTML = msHTML + verHTML;
   }
 
   /* ---------- Render & interaksi ---------- */
