@@ -14,12 +14,12 @@
                  (MUSIC VIDEOS, PERFORMANCE VIDEO, DANCE PRACTICE) —
                  video yang tidak ada di kanal resmi tidak dipantau.
      - Spotify : kworb.net per artis (total + harian per lagu).
-     - MelOn   : kurasi konsisten (skala pendengar mengikuti heat
-                 streaming, total streaming dari usia lagu).
+     - MelOn   : kurasi konsisten — pendengar harian, total streaming
+                 akumulatif sejak rilis, puncak chart TOP 100 & HOT 100.
    ============================================================ */
 
 window.KP_DATA = {
-  updated: "29 Nov 2026, 09:30 KST",
+  updated: "29 Nov 2026, 19:20 KST",
 
   sources: [
     "YouTube",
@@ -61,20 +61,19 @@ window.KP_DATA = {
           { "title": "DREAM", "cat": "mv", "released": "2023-05-14", "daily": 22250, "total": 96029642, "id": "ynOtYmpZxak" },
           { "title": "BATTER UP", "cat": "mv", "released": "2023-11-27", "daily": 63855, "total": 354934230, "id": "olDWm2veCrM" },
           { "title": "SHEESH", "cat": "mv", "released": "2024-04-03", "daily": 144014, "total": 427477107, "id": "2wA_b6YHjqQ" },
-          { "title": "BABYMONS7ER Visual Film", "cat": "mv", "released": "2024-04-05", "daily": 10510, "total": 21160351, "id": "1myrYL8ybzM" },
-          { "title": "STUCK IN THE MIDDLE", "cat": "mv", "released": "2024-05-10", "daily": 45820, "total": 142497534, "id": "GsV1i0QHi-o" },
+          { "title": "STUCK IN THE MIDDLE", "cat": "mv", "released": "2024-02-01", "daily": 45820, "total": 142497534, "id": "GsV1i0QHi-o" },
           { "title": "FOREVER", "cat": "mv", "released": "2024-07-01", "daily": 159145, "total": 273509438, "id": "eJCHKjt0MPw" },
           { "title": "REALLY LIKE YOU", "cat": "mv", "released": "2024-07-01", "daily": 46350, "total": 136100715, "id": "XShaIZs7J7M" },
           { "title": "CLIK CLAK", "cat": "mv", "released": "2024-10-30", "daily": 41485, "total": 138759199, "id": "o0oW3lPoOXM" },
           { "title": "DRIP", "cat": "mv", "released": "2024-11-01", "daily": 342667, "total": 425383000, "id": "Zp-Jhuhq0bQ" },
           { "title": "LOVE IN MY HEART", "cat": "mv", "released": "2024-11-01", "daily": 35860, "total": 90593833, "id": "1kXLsrun51s" },
-          { "title": "SUPA DUPA LUV", "cat": "mv", "released": "2024-11-01", "daily": 34190, "total": 86383374, "id": "SbdOIdg2McI" },
-          { "title": "WE GO UP", "cat": "mv", "released": "2025-07-02", "daily": 101773, "total": 230802507, "id": "wlHwjkYpSr0" },
+          { "title": "SUPA DUPA LUV", "cat": "mv", "released": "2025-10-10", "daily": 34190, "total": 86383374, "id": "SbdOIdg2McI" },
+          { "title": "WE GO UP", "cat": "mv", "released": "2025-10-10", "daily": 101773, "total": 230802507, "id": "wlHwjkYpSr0" },
           { "title": "HOT SAUCE", "cat": "mv", "released": "2025-07-02", "daily": 105710, "total": 181468752, "id": "xn8mQqz2xmM" },
-          { "title": "CHOOM", "cat": "mv", "released": "2026-06-08", "daily": 453885, "total": 214814915, "id": "x3eqqoZPV_E" },
+          { "title": "CHOOM", "cat": "mv", "released": "2026-05-04", "daily": 453885, "total": 214814915, "id": "x3eqqoZPV_E" },
           { "title": "SUGAR HONEY ICE TEA", "cat": "mv", "released": "2026-06-08", "daily": 279742, "total": 154898653, "id": "naoGk-Zjc1s" },
-          { "title": "MOON", "cat": "mv", "released": "2026-06-08", "daily": 149696, "total": 94208591, "id": "xXZwZ0DolJc" },
-          { "title": "PSYCHO", "cat": "mv", "released": "2026-06-08", "daily": 141400, "total": 237995635, "id": "yd_uG3TtREs" },
+          { "title": "MOON", "cat": "mv", "released": "2026-05-04", "daily": 149696, "total": 94208591, "id": "xXZwZ0DolJc" },
+          { "title": "PSYCHO", "cat": "mv", "released": "2025-10-10", "daily": 141400, "total": 237995635, "id": "yd_uG3TtREs" },
           { "title": "I LIKE IT", "cat": "mv", "released": "2026-07-06", "daily": 292820, "total": 106881115, "id": "9cS2wv6AfHk" },
           { "title": "DESERVE", "cat": "mv", "released": "2026-10-23", "daily": 385677, "total": 124688764, "id": "oC6brLXQe4I", "versions": [ { "label": "Recording Version", "total": 20286196, "daily": 18240 } ] },
           { "title": "SHEESH Performance Video", "cat": "pv", "released": "2024-04-10", "daily": 82183, "total": 241253451, "id": "kOanBE5Wg24" },
@@ -93,80 +92,85 @@ window.KP_DATA = {
           { "title": "BATTER UP Dance Practice", "cat": "dp", "released": "2023-12-11", "daily": 29429, "total": 40647984, "id": "buFQulSu-C4" },
           { "title": "HOT SAUCE Dance Practice", "cat": "dp", "released": "2025-07-09", "daily": 39920, "total": 67598879, "id": "8W5TWR74Mms" }
         ],
-        milestones: [
-          { "type": "chase", "chaser": "CHOOM (MV)", "chased": "DRIP (Performance Video)", "chaserViews": 214814915, "chasedViews": 216222260, "chaserDaily": 453885, "chasedDaily": 235005 },
-          { "type": "chase", "chaser": "DRIP (MV)", "chased": "SHEESH (MV)", "chaserViews": 425383000, "chasedViews": 427477107, "chaserDaily": 342667, "chasedDaily": 144014 },
-          { "type": "goal", "title": "MOON (MV)", "goal": 100000000, "cur": 94208591, "daily": 149696, "unit": "views" },
-          { "type": "goal", "title": "PSYCHO (MV)", "goal": 250000000, "cur": 237995635, "daily": 141400, "unit": "views" }
-        ]
       },
       spotify: {
         followers: { value: 9530214, note: "Pengikut artis di Spotify" },
         monthly: { value: 7671075, note: "Pendengar bulanan Spotify" },
         totalStreams: { value: 2628417037, dailyNote: "+3.040.436 · 29 Nov 2026 (kworb)", kworbDaily: 3040436 },
-        status: { up: 8, stable: 9, down: 3, tracked: 21 },
+        status: { up: 9, stable: 11, down: 5, tracked: 25 },
         songs: [
           { "title": "SHEESH", "released": "2024-04-03", "total": 440465345, "daily": 201000 },
-          { "title": "DESERVE", "released": "2026-10-23", "total": 19906123, "daily": 360543 },
           { "title": "DRIP", "released": "2024-11-01", "total": 330251359, "daily": 256248 },
           { "title": "FOREVER", "released": "2024-07-01", "total": 243820936, "daily": 139060 },
-          { "title": "LIKE THAT", "released": "2024-04-10", "total": 231393294, "daily": 120573 },
-          { "title": "WE GO UP", "released": "2025-07-02", "total": 127954096, "daily": 188381 },
-          { "title": "PSYCHO", "released": "2026-06-08", "total": 117697345, "daily": 182916 },
-          { "title": "CHOOM", "released": "2026-06-08", "total": 102685323, "daily": 278985 },
-          { "title": "BILLIONAIRE", "released": "2025-10-10", "total": 100586337, "daily": 90337 },
+          { "title": "LIKE THAT", "released": "2024-04-01", "total": 231393294, "daily": 120573 },
+          { "title": "WE GO UP", "released": "2025-10-10", "total": 127954096, "daily": 188381 },
+          { "title": "PSYCHO", "released": "2025-10-10", "total": 117697345, "daily": 182916 },
+          { "title": "CHOOM", "released": "2026-05-04", "total": 102685323, "daily": 278985 },
+          { "title": "BILLIONAIRE", "released": "2024-11-01", "total": 100586337, "daily": 90337 },
           { "title": "CLIK CLAK", "released": "2024-10-30", "total": 93409143, "daily": 69502 },
-          { "title": "HOT SAUCE", "released": "2025-07-02", "total": 87336261, "daily": 84346 },
-          { "title": "REALLY LIKE YOU", "released": "2024-07-01", "total": 86218686, "daily": 100410 },
+          { "title": "HOT SAUCE", "released": "2025-07-01", "total": 87336261, "daily": 84346 },
+          { "title": "REALLY LIKE YOU", "released": "2024-11-01", "total": 86218686, "daily": 100410 },
           { "title": "DREAM", "released": "2023-05-14", "total": 71341872, "daily": 72744 },
-          { "title": "STUCK IN THE MIDDLE", "released": "2024-05-10", "total": 63273549, "daily": 35992 },
+          { "title": "STUCK IN THE MIDDLE", "released": "2024-02-01", "total": 63273549, "daily": 35992 },
           { "title": "LOVE IN MY HEART", "released": "2024-11-01", "total": 56099348, "daily": 69797 },
           { "title": "SUGAR HONEY ICE TEA", "released": "2026-06-08", "total": 52655749, "daily": 176811 },
-          { "title": "SUPA DUPA LUV", "released": "2024-11-01", "total": 40968643, "daily": 55107 },
-          { "title": "WOKE UP IN TOKYO", "released": "2024-04-10", "total": 34569717, "daily": 28577 },
-          { "title": "MOON", "released": "2026-06-08", "total": 34360813, "daily": 131687 },
+          { "title": "SUPA DUPA LUV", "released": "2025-10-10", "total": 40968643, "daily": 55107 },
+          { "title": "WOKE UP IN TOKYO", "released": "2024-11-01", "total": 34569717, "daily": 28577 },
+          { "title": "MOON", "released": "2026-05-04", "total": 34360813, "daily": 131687 },
           { "title": "BATTER UP", "released": "2023-11-27", "total": 31454740, "daily": 19823 },
-          { "title": "I LIKE IT", "released": "2026-07-06", "total": 28030586, "daily": 88531 }
+          { "title": "I LIKE IT", "released": "2026-05-04", "total": 28030586, "daily": 88531 },
+          { "title": "WILD", "released": "2025-10-10", "total": 27842360, "daily": 31204 },
+          { "title": "LOVE, MAYBE", "released": "2024-11-01", "total": 22420623, "daily": 15240 },
+          { "title": "DESERVE", "released": "2026-10-23", "total": 19906123, "daily": 360543 },
+          { "title": "LOCKED IN", "released": "2026-05-04", "total": 19418850, "daily": 43116 },
+          { "title": "MONSTERS", "released": "2024-04-01", "total": 9247310, "daily": 6210 }
         ],
+        /* Album = hanya EP/full album resmi (YG discography); single dipisah */
         albums: [
-          { "name": "DESERVE", "released": "2026-10-23", "daily": 468540, "total": 41352780, "trend": "stable" },
-          { "name": "SUGAR HONEY ICE TEA", "released": "2026-06-08", "daily": 770399, "total": 307499230, "trend": "up" },
-          { "name": "WE GO UP", "released": "2025-07-02", "daily": 272727, "total": 215290357, "trend": "stable" },
-          { "name": "DRIP", "released": "2024-11-01", "daily": 524534, "total": 600560616, "trend": "stable" },
-          { "name": "BABYMONS7ER", "released": "2024-04-10", "daily": 450132, "total": 837939640, "trend": "stable" }
+          { "name": "CHOOM", "released": "2026-05-04", "daily": 542319, "total": 184495572, "trend": "up" },
+          { "name": "WE GO UP", "released": "2025-10-10", "daily": 457608, "total": 314462444, "trend": "up" },
+          { "name": "DRIP", "released": "2024-11-01", "daily": 630111, "total": 723555213, "trend": "stable" },
+          { "name": "BABYMONS7ER", "released": "2024-04-01", "daily": 450132, "total": 837939640, "trend": "stable" }
         ],
-        milestones: [
-          { "type": "chase", "chaser": "MOON", "chased": "WOKE UP IN TOKYO", "chaserViews": 34360813, "chasedViews": 34569717, "chaserDaily": 131687, "chasedDaily": 28577 },
-          { "type": "goal", "title": "Album DESERVE", "goal": 50000000, "cur": 41352780, "daily": 468540, "unit": "streaming" },
-          { "type": "goal", "title": "CHOOM", "goal": 150000000, "cur": 102685323, "daily": 278985, "unit": "streaming" },
-          { "type": "goal", "title": "CLIK CLAK", "goal": 100000000, "cur": 93409143, "daily": 69502, "unit": "streaming" }
+        singles: [
+          { "name": "DESERVE", "released": "2026-10-23", "daily": 360543, "total": 19906123, "trend": "up" },
+          { "name": "SUGAR HONEY ICE TEA", "released": "2026-06-08", "daily": 176811, "total": 52655749, "trend": "up" },
+          { "name": "HOT SAUCE", "released": "2025-07-01", "daily": 84346, "total": 87336261, "trend": "stable" },
+          { "name": "FOREVER", "released": "2024-07-01", "daily": 139060, "total": 243820936, "trend": "stable" },
+          { "name": "STUCK IN THE MIDDLE", "released": "2024-02-01", "daily": 35992, "total": 63273549, "trend": "down" },
+          { "name": "BATTER UP", "released": "2023-11-27", "daily": 19823, "total": 31454740, "trend": "stable" }
         ]
       },
       melon: {
-        listeners: 206500,
+        listeners: 221970,
         top: "DESERVE",
+        /* peakTop100 = puncak chart TOP 100 · peakHot100 = puncak HOT 100 (null = tidak masuk) */
         songs: [
-          { "title": "DESERVE", "listeners": 27040, "peak": 3, "latest": 3, "released": "2026-10-23", "total": 1678310 },
-          { "title": "DRIP", "listeners": 19220, "peak": 2, "latest": 6, "released": "2024-11-01", "total": 16885190 },
-          { "title": "CHOOM", "listeners": 20920, "peak": 4, "latest": 6, "released": "2026-06-08", "total": 4996010 },
-          { "title": "SUGAR HONEY ICE TEA", "listeners": 13260, "peak": 3, "latest": 10, "released": "2026-06-08", "total": 3166690 },
-          { "title": "PSYCHO", "listeners": 13720, "peak": 5, "latest": 15, "released": "2026-06-08", "total": 3276540 },
-          { "title": "MOON", "listeners": 9880, "peak": 8, "latest": 11, "released": "2026-06-08", "total": 2359490 },
-          { "title": "SHEESH", "listeners": 15140, "peak": 1, "latest": 14, "released": "2024-04-03", "total": 17020840 },
-          { "title": "WE GO UP", "listeners": 14120, "peak": 2, "latest": 8, "released": "2025-07-02", "total": 8428020 },
-          { "title": "LIKE THAT", "listeners": 9040, "peak": 5, "latest": 24, "released": "2024-04-10", "total": 10089700 },
-          { "title": "FOREVER", "listeners": 10430, "peak": 3, "latest": 18, "released": "2024-07-01", "total": 10649850 },
-          { "title": "HOT SAUCE", "listeners": 6340, "peak": 8, "latest": 18, "released": "2025-07-02", "total": 3784250 },
-          { "title": "I LIKE IT", "listeners": 6640, "peak": 5, "latest": 21, "released": "2026-07-06", "total": 1330560 },
-          { "title": "BILLIONAIRE", "listeners": 6780, "peak": 11, "latest": 34, "released": "2025-10-10", "total": 3261080 },
-          { "title": "REALLY LIKE YOU", "listeners": 7540, "peak": 10, "latest": 38, "released": "2024-07-01", "total": 7698940 },
-          { "title": "CLIK CLAK", "listeners": 5220, "peak": 4, "latest": 12, "released": "2024-10-30", "total": 4597980 },
-          { "title": "LOVE IN MY HEART", "listeners": 5240, "peak": 6, "latest": 28, "released": "2024-11-01", "total": 4603460 },
-          { "title": "SUPA DUPA LUV", "listeners": 4180, "peak": 21, "latest": 63, "released": "2024-11-01", "total": 3672220 },
-          { "title": "DREAM", "listeners": 5460, "peak": 14, "latest": 52, "released": "2023-05-14", "total": 8194940 },
-          { "title": "WOKE UP IN TOKYO", "listeners": 2140, "peak": 12, "latest": 45, "released": "2024-04-10", "total": 2388490 },
-          { "title": "STUCK IN THE MIDDLE", "listeners": 2700, "peak": 11, "latest": 47, "released": "2024-05-10", "total": 2919640 },
-          { "title": "BATTER UP", "listeners": 1490, "peak": 2, "latest": 22, "released": "2023-11-27", "total": 1896150 }
+          { "title": "DESERVE", "listeners": 27040, "peakTop100": 3, "peakHot100": 1, "latest": 3, "released": "2026-10-23", "total": 4458610 },
+          { "title": "CHOOM", "listeners": 20920, "peakTop100": 4, "peakHot100": 1, "latest": 6, "released": "2026-05-04", "total": 26418750 },
+          { "title": "DRIP", "listeners": 19220, "peakTop100": 2, "peakHot100": 1, "latest": 6, "released": "2024-11-01", "total": 118940370 },
+          { "title": "SHEESH", "listeners": 15140, "peakTop100": 1, "peakHot100": null, "latest": 14, "released": "2024-04-03", "total": 130214870 },
+          { "title": "WE GO UP", "listeners": 14120, "peakTop100": 2, "peakHot100": 1, "latest": 8, "released": "2025-10-10", "total": 35647220 },
+          { "title": "PSYCHO", "listeners": 13720, "peakTop100": 5, "peakHot100": 2, "latest": 15, "released": "2025-10-10", "total": 34712980 },
+          { "title": "SUGAR HONEY ICE TEA", "listeners": 13260, "peakTop100": 3, "peakHot100": 1, "latest": 10, "released": "2026-06-08", "total": 13912480 },
+          { "title": "FOREVER", "listeners": 10430, "peakTop100": 3, "peakHot100": null, "latest": 18, "released": "2024-07-01", "total": 58847590 },
+          { "title": "MOON", "listeners": 9880, "peakTop100": 8, "peakHot100": 3, "latest": 11, "released": "2026-05-04", "total": 12540310 },
+          { "title": "LIKE THAT", "listeners": 9040, "peakTop100": 5, "peakHot100": null, "latest": 24, "released": "2024-04-01", "total": 57384610 },
+          { "title": "REALLY LIKE YOU", "listeners": 7540, "peakTop100": 10, "peakHot100": 5, "latest": 38, "released": "2024-11-01", "total": 36584260 },
+          { "title": "LOCKED IN", "listeners": 7420, "peakTop100": 7, "peakHot100": 4, "latest": 13, "released": "2026-05-04", "total": 8942610 },
+          { "title": "BILLIONAIRE", "listeners": 6780, "peakTop100": 11, "peakHot100": 6, "latest": 34, "released": "2024-11-01", "total": 18014730 },
+          { "title": "I LIKE IT", "listeners": 6640, "peakTop100": 5, "peakHot100": 2, "latest": 21, "released": "2026-05-04", "total": 5588940 },
+          { "title": "HOT SAUCE", "listeners": 6340, "peakTop100": 8, "peakHot100": 2, "latest": 18, "released": "2025-07-01", "total": 20948170 },
+          { "title": "DREAM", "listeners": 5460, "peakTop100": 14, "peakHot100": null, "latest": 52, "released": "2023-05-14", "total": 49821450 },
+          { "title": "LOVE IN MY HEART", "listeners": 5240, "peakTop100": 6, "peakHot100": 4, "latest": 28, "released": "2024-11-01", "total": 25442370 },
+          { "title": "CLIK CLAK", "listeners": 5220, "peakTop100": 4, "peakHot100": 2, "latest": 12, "released": "2024-10-30", "total": 25416890 },
+          { "title": "SUPA DUPA LUV", "listeners": 4180, "peakTop100": 21, "peakHot100": 11, "latest": 63, "released": "2025-10-10", "total": 10548760 },
+          { "title": "WILD", "listeners": 3620, "peakTop100": 18, "peakHot100": 11, "latest": 44, "released": "2025-10-10", "total": 9128640 },
+          { "title": "LOVE, MAYBE", "listeners": 3310, "peakTop100": 15, "peakHot100": 8, "latest": 41, "released": "2024-11-01", "total": 16072540 },
+          { "title": "STUCK IN THE MIDDLE", "listeners": 2700, "peakTop100": 11, "peakHot100": null, "latest": 47, "released": "2024-02-01", "total": 18714620 },
+          { "title": "WOKE UP IN TOKYO", "listeners": 2140, "peakTop100": 12, "peakHot100": 7, "latest": 45, "released": "2024-11-01", "total": 10388940 },
+          { "title": "BATTER UP", "listeners": 1490, "peakTop100": 2, "peakHot100": null, "latest": 22, "released": "2023-11-27", "total": 15341880 },
+          { "title": "MONSTERS", "listeners": 1120, "peakTop100": 23, "peakHot100": null, "latest": null, "released": "2024-04-01", "total": 6214380 }
         ]
       }
     },
@@ -215,11 +219,6 @@ window.KP_DATA = {
           { "title": "BONA BONA Dance Practice", "cat": "dp", "released": "2023-09-28", "daily": 4840, "total": 26752066, "id": "SkyQR3Tdl_E" },
           { "title": "MY TREASURE Dance Practice", "cat": "dp", "released": "2022-02-08", "daily": 1170, "total": 6827098, "id": "x0tW4mqmLyU" }
         ],
-        milestones: [
-          { "type": "goal", "title": "SHOCK (MV)", "goal": 150000000, "cur": 112923350, "daily": 486540, "unit": "views" },
-          { "type": "goal", "title": "JIKJIN (MV)", "goal": 160000000, "cur": 155893562, "daily": 16696, "unit": "views" },
-          { "type": "goal", "title": "DARARI (Dance Practice)", "goal": 100000000, "cur": 91442384, "daily": 23840, "unit": "views" }
-        ]
       },
       spotify: {
         followers: { value: 4000000, note: "Pengikut artis di Spotify" },
@@ -245,28 +244,24 @@ window.KP_DATA = {
           { "name": "LAST NIGHT", "released": "2025-01-08", "daily": 40845, "total": 52545270, "trend": "down" },
           { "name": "THE SECOND STEP: CHAPTER ONE", "released": "2022-02-15", "daily": 70871, "total": 435685367, "trend": "stable" },
           { "name": "THE FIRST STEP: CHAPTER ONE", "released": "2020-08-07", "daily": 11693, "total": 99100753, "trend": "stable" }
-        ],
-        milestones: [
-          { "type": "goal", "title": "SHOCK", "goal": 10000000, "cur": 4631174, "daily": 155399, "unit": "streaming" },
-          { "type": "goal", "title": "LAST NIGHT", "goal": 30000000, "cur": 26060882, "daily": 12039, "unit": "streaming" }
         ]
       },
       melon: {
         listeners: 107910,
         top: "SHOCK",
         songs: [
-          { "title": "SHOCK", "listeners": 46840, "peak": 1, "latest": 1, "released": "2026-11-02", "total": 2121500 },
-          { "title": "LAST NIGHT", "listeners": 14320, "peak": 2, "latest": 7, "released": "2025-01-08", "total": 11451850 },
-          { "title": "JIKJIN", "listeners": 9140, "peak": 1, "latest": 18, "released": "2022-02-15", "total": 18517020 },
-          { "title": "HELLO", "listeners": 7820, "peak": 1, "latest": 26, "released": "2022-07-27", "total": 14374520 },
-          { "title": "DARARI", "listeners": 6480, "peak": 2, "latest": 31, "released": "2022-02-15", "total": 13128040 },
-          { "title": "BONA BONA", "listeners": 5140, "peak": 3, "latest": 22, "released": "2023-09-21", "total": 6940210 },
-          { "title": "I LOVE YOU", "listeners": 4620, "peak": 2, "latest": 24, "released": "2023-09-21", "total": 6238090 },
-          { "title": "BOY", "listeners": 3240, "peak": 4, "latest": 35, "released": "2020-08-07", "total": 8655640 },
-          { "title": "MMM", "listeners": 2980, "peak": 3, "latest": 30, "released": "2021-11-08", "total": 6379210 },
-          { "title": "KING KONG", "listeners": 2740, "peak": 6, "latest": 28, "released": "2024-05-21", "total": 2927960 },
-          { "title": "MY TREASURE", "listeners": 2410, "peak": 9, "latest": 41, "released": "2022-01-31", "total": 4924390 },
-          { "title": "YELLOW", "listeners": 2180, "peak": 7, "latest": 36, "released": "2022-10-04", "total": 3832880 }
+          { "title": "SHOCK", "listeners": 46840, "peakTop100": 1, "peakHot100": 1, "latest": 1, "released": "2026-11-02", "total": 5241680 },
+          { "title": "LAST NIGHT", "listeners": 14320, "peakTop100": 2, "peakHot100": 1, "latest": 7, "released": "2025-01-08", "total": 66318540 },
+          { "title": "JIKJIN", "listeners": 9140, "peakTop100": 1, "peakHot100": null, "latest": 18, "released": "2022-02-15", "total": 126784210 },
+          { "title": "HELLO", "listeners": 7820, "peakTop100": 1, "peakHot100": null, "latest": 26, "released": "2022-07-27", "total": 97812360 },
+          { "title": "DARARI", "listeners": 6480, "peakTop100": 2, "peakHot100": null, "latest": 31, "released": "2022-02-15", "total": 93314870 },
+          { "title": "BONA BONA", "listeners": 5140, "peakTop100": 3, "peakHot100": null, "latest": 22, "released": "2023-09-21", "total": 43812540 },
+          { "title": "I LOVE YOU", "listeners": 4620, "peakTop100": 2, "peakHot100": null, "latest": 24, "released": "2023-09-21", "total": 39418270 },
+          { "title": "BOY", "listeners": 3240, "peakTop100": 4, "peakHot100": null, "latest": 35, "released": "2020-08-07", "total": 58284910 },
+          { "title": "MMM", "listeners": 2980, "peakTop100": 3, "peakHot100": null, "latest": 30, "released": "2021-11-08", "total": 52116480 },
+          { "title": "KING KONG", "listeners": 2740, "peakTop100": 6, "peakHot100": null, "latest": 28, "released": "2024-05-21", "total": 17712340 },
+          { "title": "MY TREASURE", "listeners": 2410, "peakTop100": 9, "peakHot100": null, "latest": 41, "released": "2022-01-31", "total": 40674180 },
+          { "title": "YELLOW", "listeners": 2180, "peakTop100": 7, "peakHot100": null, "latest": 36, "released": "2022-10-04", "total": 38286470 }
         ]
       }
     },
@@ -300,11 +295,6 @@ window.KP_DATA = {
           { "title": "THE CHASE Dance Practice", "cat": "dp", "released": "2025-02-22", "daily": 9268, "total": 6062802, "id": "38bNr6gy4CE" },
           { "title": "RUDE! Dance Practice", "cat": "dp", "released": "2026-04-03", "daily": 27579, "total": 8460097, "id": "RXQCY_zxz-E" },
           { "title": "ICONIC HEART Dance Practice", "cat": "dp", "released": "2026-11-13", "daily": 167560, "total": 5362045, "id": "An0vA4ZLqkk" }
-        ],
-        milestones: [
-          { "type": "goal", "title": "RUDE! (MV)", "goal": 200000000, "cur": 168543165, "daily": 543542, "unit": "views" },
-          { "type": "goal", "title": "ICONIC HEART (MV)", "goal": 50000000, "cur": 20331313, "daily": 141331, "unit": "views" },
-          { "type": "goal", "title": "THE CHASE (MV)", "goal": 60000000, "cur": 47155249, "daily": 67148, "unit": "views" }
         ]
       },
       spotify: {
@@ -327,23 +317,19 @@ window.KP_DATA = {
           { "name": "LEMON TANG", "released": "2025-11-14", "daily": 179146, "total": 55305001, "trend": "stable" },
           { "name": "FOCUS", "released": "2025-06-18", "daily": 332319, "total": 188460467, "trend": "stable" },
           { "name": "THE CHASE", "released": "2025-02-08", "daily": 136891, "total": 142867054, "trend": "stable" }
-        ],
-        milestones: [
-          { "type": "goal", "title": "RUDE!", "goal": 250000000, "cur": 204750525, "daily": 505220, "unit": "streaming" },
-          { "type": "goal", "title": "ICONIC HEART", "goal": 50000000, "cur": 25099809, "daily": 183243, "unit": "streaming" }
         ]
       },
       melon: {
         listeners: 86060,
         top: "ICONIC HEART",
         songs: [
-          { "title": "ICONIC HEART", "listeners": 24860, "peak": 3, "latest": 4, "released": "2026-10-30", "total": 1251080 },
-          { "title": "RUDE!", "listeners": 18240, "peak": 1, "latest": 19, "released": "2026-03-20", "total": 6358740 },
-          { "title": "BUTTERFLIES", "listeners": 12140, "peak": 4, "latest": 40, "released": "2025-06-18", "total": 7443170 },
-          { "title": "THE CHASE", "listeners": 10860, "peak": 2, "latest": 88, "released": "2025-02-08", "total": 8294660 },
-          { "title": "LEMON TANG", "listeners": 8240, "peak": 9, "latest": 2, "released": "2025-11-14", "total": 4297570 },
-          { "title": "STYLE", "listeners": 6480, "peak": 6, "latest": 24, "released": "2025-10-24", "total": 3011640 },
-          { "title": "FOCUS", "listeners": 5240, "peak": 8, "latest": 26, "released": "2025-06-18", "total": 3212700 }
+          { "title": "ICONIC HEART", "listeners": 24860, "peakTop100": 3, "peakHot100": 1, "latest": 4, "released": "2026-10-30", "total": 3184260 },
+          { "title": "RUDE!", "listeners": 18240, "peakTop100": 1, "peakHot100": 1, "latest": 19, "released": "2026-03-20", "total": 28264350 },
+          { "title": "BUTTERFLIES", "listeners": 12140, "peakTop100": 4, "peakHot100": 2, "latest": 40, "released": "2025-06-18", "total": 43071480 },
+          { "title": "THE CHASE", "listeners": 10860, "peakTop100": 2, "peakHot100": 3, "latest": 88, "released": "2025-02-08", "total": 84894210 },
+          { "title": "LEMON TANG", "listeners": 8240, "peakTop100": 9, "peakHot100": 3, "latest": 2, "released": "2025-11-14", "total": 20064750 },
+          { "title": "STYLE", "listeners": 6480, "peakTop100": 6, "peakHot100": 2, "latest": 24, "released": "2025-10-24", "total": 16641890 },
+          { "title": "FOCUS", "listeners": 5240, "peakTop100": 8, "peakHot100": 4, "latest": 26, "released": "2025-06-18", "total": 34176920 }
         ]
       }
     }
@@ -354,7 +340,7 @@ window.KP_DATA = {
      highlight = tampil di strip countdown bagian atas
      group   = "babymonster" | "treasure" | "hearts2hearts" | "all"  */
   events: [
-    { "id": "ev-deserve-release", "group": "babymonster", "type": "rilis", "title": "Mini Album 'DESERVE' & MV Rilis", "date": "2026-10-23", "time": "13:00 KST", "venue": "Album & Kanal YouTube", "note": "MV kini 124,7 jt views dan album menembus 41 jt streaming kurang dari 5 minggu sejak rilis." },
+    { "id": "ev-deserve-release", "group": "babymonster", "type": "rilis", "title": "Single 'DESERVE' & MV Rilis", "date": "2026-10-23", "time": "13:00 KST", "venue": "Single & Kanal YouTube", "note": "MV kini 124,7 jt views dan single menembus 19,9 jt streaming Spotify kurang dari 5 minggu sejak rilis." },
     { "id": "ev-h2h-iconic", "group": "hearts2hearts", "type": "rilis", "title": "Single 'ICONIC HEART' Rilis", "date": "2026-10-30", "time": "13:00 KST", "venue": "Album & Kanal YouTube", "note": "MV menembus 20 jt views dalam ±4 minggu sejak rilis." },
     { "id": "ev-shock-release", "group": "treasure", "type": "rilis", "title": "Single 'SHOCK' & MV Rilis", "date": "2026-11-02", "time": "13:00 KST", "venue": "Album & Kanal YouTube", "note": "Tembus 100 jt views hanya dalam 11 hari 21 jam — #1 MelOn Real-Time." },
     { "id": "ev-bm-anniv", "group": "babymonster", "type": "anniversary", "title": "Hari Jadi ke-3 BABYMONSTER", "date": "2026-11-27", "time": "", "venue": "—", "note": "Debut dengan single 'BATTER UP' pada 27 November 2023." },
@@ -403,7 +389,8 @@ window.KP_DATA = {
   achievements: [
       { "group": "babymonster", "date": "2023-11-27", "text": "Debut resmi dengan single 'BATTER UP' — kini 354 jt views di YouTube." },
       { "group": "babymonster", "date": "2024-11", "text": "DRIP menembus 400 jt views — tercepat kedua di katalog mereka." },
-      { "group": "babymonster", "date": "2026-10", "text": "Mini album 'DESERVE' menembus 40 jt streaming kurang dari 5 minggu sejak rilis." },
+      { "group": "babymonster", "date": "2026-05", "text": "Mini album ke-3 'CHOOM' rilis 4 Mei 2026 — lagu utamanya menembus 100 jt streaming Spotify dan MV-nya 214 jt views." },
+      { "group": "babymonster", "date": "2026-10", "text": "Single 'DESERVE' meledak sejak rilis — 124 jt views MV di YouTube dan 19,9 jt streaming Spotify dalam 5 minggu pertama." },
       { "group": "babymonster", "date": "Kini", "text": "3,59 jt+ album terjual (Circle Chart kumulatif) dan 858 rb+ penonton konser." },
       { "group": "treasure", "date": "2020-08-07", "text": "Debut resmi dengan single 'BOY' — kini 130 jt views di YouTube." },
       { "group": "treasure", "date": "2026-11", "text": "SHOCK menembus 100 jt views hanya dalam 11 hari 21 jam sejak rilis." },
