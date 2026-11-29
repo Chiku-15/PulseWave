@@ -8,8 +8,10 @@
      Week / Month / Year / All (ketiga kurva dipotong ke rentang
      tanggal yang sama — tidak ada garis yang "muncul kemudian")
    - Thumbnail resmi YouTube (MV) di katalog & tabel lagu
-   - Milestone gabungan, katalog video (MV/PV/DP), lagu & album
-     Spotify (klik lagu -> song.html), chart MelOn
+   - Dropdown pilih platform (YouTube / Spotify / MelOn) agar
+     tidak perlu scroll jauh untuk melihat data per platform
+   - Katalog video (MV/PV/DP), lagu, album & single Spotify
+     (klik lagu -> song.html), chart MelOn (TOP 100 & HOT 100)
    ============================================================ */
 (function () {
   'use strict';
@@ -39,10 +41,30 @@
   var gid = 'babymonster';
   var catTag = 'all';
   var ytSort = 'views';
-  var melonSort = 'total';
+  var melonSort = 'harian';
   var spTab = 'songs';
   var spSort = 'total';
   var range = 'month';
+
+  /* ---------- Dropdown platform (YouTube / Spotify / MelOn) ----------
+     Bagian data detail ditampilkan satu platform saja supaya tidak
+     harus scroll sampai bawah; pilih lewat dropdown di atasnya. */
+  var PLAT_SECTIONS = { yt: 'artistCatalog', spotify: 'artistSpotify', melon: 'artistMelon' };
+  function platFromHash() {
+    var h = (window.location.hash || '').toLowerCase();
+    if (h.indexOf('artistspotify') !== -1) return 'spotify';
+    if (h.indexOf('artistmelon') !== -1) return 'melon';
+    return 'yt';
+  }
+  var platView = platFromHash();
+  function applyPlat() {
+    Object.keys(PLAT_SECTIONS).forEach(function (k) {
+      var el = document.getElementById(PLAT_SECTIONS[k]);
+      if (el) el.classList.toggle('is-hidden', k !== platView);
+    });
+    var sel = document.getElementById('artistPlatSel');
+    if (sel) sel.value = platView;
+  }
 
   var params = new URLSearchParams(window.location.search);
   var q = (params.get('artist') || 'babymonster').toLowerCase();
@@ -57,7 +79,6 @@
   var elTotals = document.getElementById('artTotals');
   var elRanges = document.getElementById('artRanges');
   var elTooltip = document.getElementById('artTooltip');
-  var elMs = document.getElementById('artistMilestones');
   var elTags = document.getElementById('artistTags');
   var elVTable = document.getElementById('artistVideoTable');
   var elSpTabs = document.getElementById('artistSpTabs');
@@ -93,7 +114,7 @@
       : '<span class="grad-text">' + g.name + '</span>';
     elSub.textContent = g.isAll
       ? 'Gabungan seluruh video, lagu, album, dan chart dari ketiga artis fokus — angka dijumlahkan otomatis.'
-      : 'Angka total, grafik pertumbuhan, album, video, lagu, dan milestone — diperbarui otomatis dari data terbaru.';
+      : 'Angka total, grafik pertumbuhan, katalog video, lagu, album, dan chart MelOn — diperbarui otomatis dari data terbaru.';
     elAgency.textContent = g.agency;
     var videos = (g.yt && g.yt.videos || []).length;
     var songs = (g.spotify && g.spotify.songs || []).length;
@@ -205,8 +226,8 @@
         tSp) +
       totalBlock('a-melon', ICONS.melon, 'MelOn — Total Streaming',
         (melon.songs || []).reduce(function (a, s) { return a + (s.total || 0); }, 0),
-        '+' + fmtFull((melon.songs || []).reduce(function (a, s) { return a + (s.listeners || 0); }, 0)) + ' pendengar/hari',
-        'Lagu teratas: <b>' + (melon.top || '—') + '</b> · ' + (melon.songs || []).length + ' lagu dipantau' + (topAlbum ? ' · Album: <b>' + topAlbum.name + '</b> +' + fmtFull(topAlbum.daily) + '/hari' : ''),
+        '+' + fmtFull((melon.songs || []).reduce(function (a, s) { return a + melonDailyOf(s); }, 0)) + ' streaming/hari',
+        'Lagu teratas: <b>' + (melon.top || '—') + '</b> · ' + (melon.songs || []).length + ' lagu dipantau · pendengar gabungan ±' + fmtCompact((melon.songs || []).reduce(function (a, s) { return a + (s.listeners || 0); }, 0)) + '/hari' + (topAlbum ? ' · Album: <b>' + topAlbum.name + '</b> +' + fmtFull(topAlbum.daily) + '/hari' : ''),
         tMe);
   }
 
@@ -326,35 +347,6 @@
     return '<span class="vid-thumb thumb-fallback">' + ini + '</span>';
   }
 
-  /* ---------- Milestone ---------- */
-  function renderMilestones() {
-    var g = T.getGroup(gid);
-    if (!g) return;
-    var list = ((g.yt && g.yt.milestones) || []).concat((g.spotify && g.spotify.milestones) || []);
-    if (!list.length) { elMs.innerHTML = ''; return; }
-    var items = list.map(function (m) {
-      var info, pct, days;
-      var tag = m._gname ? '<small class="ms-tag">' + m._gname + '</small>' : '';
-      if (m.type === 'chase') {
-        days = (m.chasedViews - m.chaserViews) / (m.chaserDaily - m.chasedDaily);
-        pct = m.chaserViews / m.chasedViews * 100;
-        info = '<strong>' + m.chaser + '</strong> <span>→ melampaui</span> <strong>' + m.chased + '</strong> <em>(' + fmtCompact(m.chasedViews) + ')</em>' + tag;
-      } else {
-        days = (m.goal - m.cur) / m.daily;
-        pct = m.cur / m.goal * 100;
-        info = '<strong>' + m.title + '</strong> <span>→ menembus</span> <em>' + fmtCompact(m.goal) + ' ' + (m.unit || 'views') + '</em>' + tag;
-      }
-      pct = Math.max(2, Math.min(100, pct));
-      return '<div class="ms-item">' +
-        '<div class="ms-info">' + info + '</div>' +
-        '<div class="ms-meta">' +
-          '<div class="ms-bar"><i style="--w:' + pct.toFixed(1) + '%"></i></div>' +
-          '<span class="ms-days">' + (isFinite(days) && days > 0 ? '±' + Math.max(1, Math.round(days)) + ' hari' : '—') + '</span>' +
-        '</div></div>';
-    }).join('');
-    elMs.innerHTML = '<div class="ms-panel"><p class="ms-title">' + ICONS.target + 'Estimasi Milestone</p><div class="ms-items">' + items + '</div></div>';
-  }
-
   /* ---------- Katalog video ---------- */
   function renderTags() {
     var g = T.getGroup(gid);
@@ -424,7 +416,8 @@
   function renderSpTabs() {
     var tabs = [
       { key: 'songs', label: 'Lagu' },
-      { key: 'album', label: 'Album' }
+      { key: 'album', label: 'Album' },
+      { key: 'single', label: 'Single' }
     ];
     elSpTabs.innerHTML = tabs.map(function (t) {
       return '<button type="button" class="sp-tab' + (t.key === spTab ? ' active' : '') + '" data-tab="' + t.key + '">' + t.label + '</button>';
@@ -438,7 +431,7 @@
 
     var html = '<div class="plat-head">' +
         '<span class="plat-icon pi-sp">' + ICONS.spotify + '</span>' +
-        '<div class="plat-name"><strong>' + g.name + '</strong><small>' + sp.songs.length + ' lagu · ' + (sp.albums || []).length + ' album dipantau — klik lagu untuk detail streaming</small></div>' +
+        '<div class="plat-name"><strong>' + g.name + '</strong><small>' + sp.songs.length + ' lagu · ' + (sp.albums || []).length + ' album · ' + (sp.singles || []).length + ' single dipantau — klik lagu untuk detail streaming</small></div>' +
         '<span class="chip-live"><span class="live-dot"></span>LIVE</span>' +
       '</div>' +
       '<div class="plat-grid">' +
@@ -447,17 +440,23 @@
         '<div class="mini-card"><span class="mini-icon mi-stream">' + ICONS.target + '</span><div><small>Total Streaming</small><strong>' + fmtFull((sp.totalStreams || {}).value || 0) + '</strong><em>' + ((sp.totalStreams || {}).dailyNote || '') + '</em></div></div>' +
       '</div>';
 
-    if (spTab === 'album') {
-      var albums = (sp.albums || []).slice().sort(function (a, b) { return b.total - a.total; }).map(function (a) {
+    if (spTab === 'album' || spTab === 'single') {
+      var isSingle = spTab === 'single';
+      var list = isSingle ? (sp.singles || []) : (sp.albums || []);
+      var cards = list.slice().sort(function (a, b) { return b.total - a.total; }).map(function (a) {
         var trend = { up: 'Naik', stable: 'Stabil', down: 'Turun' }[a.trend] || 'Stabil';
         return '<article class="album-card">' +
           '<div class="album-top"><strong>' + artistChip(a) + a.name + '</strong><span class="trend ' + a.trend + '">' + trend + '</span></div>' +
-          '<small>Rilis ' + fmtDate(a.released) + '</small>' +
+          '<small><span class="lc-badge ' + (isSingle ? 'b-pv' : 'b-mv') + '">' + (isSingle ? 'SINGLE' : 'ALBUM') + '</span> Rilis ' + fmtDate(a.released) + '</small>' +
           '<p class="album-total">' + fmtFull(a.total) + '</p>' +
           '<p class="album-daily">+' + fmtFull(a.daily) + ' / hari</p>' +
         '</article>';
       }).join('');
-      html += '<div class="album-grid">' + albums + '</div>';
+      html += isSingle
+        ? '<p class="plat-note">Single resmi (digital single) menurut discografi YG — total streaming seluruh versi lagu.</p>' +
+          (cards ? '<div class="album-grid">' + cards + '</div>'
+                 : '<p class="panel-empty">' + g.name + ' belum merilis single digital terpisah — seluruh lagu mereka dirilis lewat album/EP di tab Album.</p>')
+        : '<div class="album-grid">' + cards + '</div>';
     } else {
       var rows = sp.songs.slice();
       if (spSort === 'harian') {
@@ -519,6 +518,10 @@
     var g = T.getGroup(gid);
     var melon = g && g.melon;
     if (!melon || !melon.songs) { elMelon.innerHTML = ''; return; }
+    function peakOf(s, k) {
+      var v = s[k] != null ? s[k] : (k === 'peakTop100' ? s.peak : null);
+      return v != null ? '#' + v : '—';
+    }
     var rows = melonList(melon).map(function (s, i) {
       var hot = i === 0;
       return '<tr' + (hot ? ' class="is-hot"' : '') + '>' +
@@ -526,13 +529,14 @@
         '<td class="vid-title">' + thumbForSong(g, s) + artistChip(s) + '<a href="' + T.songUrl(gid, s.title) + '" class="row-link">' + s.title + '</a></td>' +
         '<td class="num vt-daily">' + fmtFull(s.listeners) + '</td>' +
         '<td class="num vt-total">' + fmtFull(s.total || 0) + '</td>' +
-        '<td class="num vid-date">Puncak #' + s.peak + '</td>' +
-        '<td class="num vid-date">Kini #' + s.latest + '</td>' +
+        '<td class="num vid-date">TOP 100 ' + peakOf(s, 'peakTop100') + '</td>' +
+        '<td class="num vid-date">HOT 100 ' + peakOf(s, 'peakHot100') + '</td>' +
+        '<td class="num vid-date">Kini ' + (s.latest != null ? '#' + s.latest : '—') + '</td>' +
       '</tr>';
     }).join('');
     elMelon.innerHTML = '<div class="plat-head">' +
         '<span class="plat-icon pi-melon">' + ICONS.melon + '</span>' +
-        '<div class="plat-name"><strong>' + g.name + '</strong><small>Chart MelOn — streaming total &amp; pendengar harian, puncak dan posisi chart</small></div>' +
+        '<div class="plat-name"><strong>' + g.name + '</strong><small>Chart harian MelOn — pendengar/hari, total streaming, puncak TOP 100 &amp; HOT 100 tertinggi, posisi kini</small></div>' +
         '<span class="chip-live"><span class="live-dot"></span>LIVE</span>' +
       '</div>' +
       '<div class="vid-controls"><span class="vid-controls-label">Urutkan</span>' +
@@ -541,18 +545,18 @@
             return '<option value="' + o.key + '"' + (o.key === melonSort ? ' selected' : '') + '>' + o.label + '</option>';
           }).join('') +
         '</select></div>' +
-      '<div class="vid-table-wrap"><table class="vid-table">' +
-        '<thead><tr><th class="col-rank">#</th><th>Lagu</th><th class="num">Pendengar/Hari</th><th class="num">Total Streaming</th><th class="num">Puncak</th><th class="num">Posisi Kini</th></tr></thead>' +
+      '<div class="vid-table-wrap"><table class="vid-table melon-table">' +
+        '<thead><tr><th class="col-rank">#</th><th>Lagu</th><th class="num">Pendengar/Hari</th><th class="num">Total Streaming</th><th class="num">Puncak TOP 100</th><th class="num">Puncak HOT 100</th><th class="num">Posisi Kini</th></tr></thead>' +
         '<tbody>' + rows + '</tbody></table></div>';
   }
 
   /* ---------- Render & interaksi ---------- */
   function renderAll() {
+    applyPlat();
     renderHero();
     renderTotals();
     renderRanges();
     renderChart();
-    renderMilestones();
     renderTags();
     renderVideoTable();
     renderSpTabs();
@@ -561,6 +565,17 @@
   }
 
   renderAll();
+
+  /* Dropdown platform: tampilkan hanya data platform terpilih */
+  var elPlatSel = document.getElementById('artistPlatSel');
+  if (elPlatSel) {
+    elPlatSel.addEventListener('change', function () {
+      platView = elPlatSel.value || 'yt';
+      applyPlat();
+      var target = document.getElementById(PLAT_SECTIONS[platView]);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
 
   elTags.addEventListener('click', function (e) {
     var btn = e.target.closest('.cat-chip');
