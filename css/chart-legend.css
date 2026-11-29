@@ -1,0 +1,9 @@
+/* ============================================================
+   K-POP PULSE — css/chart-legend.css
+   Warna legenda & titik tooltip chart tiga platform.
+   Dimuat oleh stats.html dan artist.html.
+   ============================================================ */
+.lg-sp { background: #1DB954; }
+.lg-melon { background: #FFB020; }
+.tt-row i.lg-sp { background: #1DB954; }
+.tt-row i.lg-melon { background: #FFB020; }

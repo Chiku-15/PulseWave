@@ -7,8 +7,10 @@
    - KP_TRACKER.genHistory(v) -> rekonstruksi deterministik kurva
      views/likes harian dari tanggal rilis s/d hari ini (ditutup
      tepat pada total terkini). Dipakai grafik & milestone.
+   - KP_TRACKER.aggSeries(...) -> agregat seri harian gabungan
+     seluruh item (dipakai halaman Artis & Total Chart Stats).
    - KP_TRACKER.chart(...)    -> canvas line chart interaktif
-     (2 seri, tooltip hover, responsif, sadar tema).
+     (multi-seri, tooltip hover, responsif, sadar tema).
 
    Tanpa library eksternal — murni canvas 2D.
    ============================================================ */
@@ -225,7 +227,12 @@
       });
     });
     mSongs.sort(function (a, b) { return b.listeners - a.listeners; });
-    out.melon = { listeners: mSongs.reduce(function (a, s) { return Math.max(a, s.listeners); }, 0), top: mSongs.length ? mSongs[0].title : '—', songs: mSongs };
+    out.melon = {
+      listeners: mSongs.reduce(function (a, s) { return a + (s.listeners || 0); }, 0),
+      total: mSongs.reduce(function (a, s) { return a + (s.total || 0); }, 0),
+      top: mSongs.length ? mSongs[0].title : '—',
+      songs: mSongs
+    };
 
     return out;
   }
@@ -318,6 +325,51 @@
     }
 
     return { released: released, age: age, cum: cum, daily: daily, likes: likes, dates: dates };
+  }
+
+  /* ---------- Agregat seri harian gabungan ----------
+     Kembalikan {dates, cum, daily} gabungan seluruh item.
+     items: [{title, released?, total, daily, cat?, _g?}]
+     Dipakai halaman Artis & kartu Total Chart di halaman Stats. */
+  function aggSeries(items, fallbackReleased, seedGid) {
+    var byKey = {};
+    var keys = [];
+    items.forEach(function (it) {
+      var h = genHistory({
+        title: it.title || 'x',
+        released: it.released || fallbackReleased,
+        total: it.total || 0,
+        daily: it.daily || 1,
+        cat: it.cat || 'song',
+        _g: it._g || seedGid || ''
+      });
+      h.dates.forEach(function (d, i) {
+        var key = d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
+        var m = byKey[key];
+        if (!m) {
+          m = byKey[key] = { d: d, cum: 0, daily: 0 };
+          keys.push(key);
+        }
+        m.cum += h.cum[i];
+        m.daily += h.daily[i];
+      });
+    });
+    keys.sort(function (a, b) {
+      var da = byKey[a].d, db = byKey[b].d;
+      return da.getTime() - db.getTime();
+    });
+    var dates = [], cum = [], daily = [];
+    keys.forEach(function (k) {
+      dates.push(byKey[k].d);
+      cum.push(Math.round(byKey[k].cum));
+      daily.push(Math.round(byKey[k].daily));
+    });
+    /* pastikan titik akhir = total kini */
+    var sumTotal = 0, sumDaily = 0;
+    items.forEach(function (it) { sumTotal += it.total || 0; sumDaily += it.daily || 0; });
+    if (cum.length) cum[cum.length - 1] = sumTotal;
+    if (daily.length) daily[daily.length - 1] = sumDaily;
+    return { dates: dates, cum: cum, daily: daily };
   }
 
   function fmtDateObj(d) {
@@ -638,6 +690,7 @@
     songChase: songChase,
     getGroup: getGroup,
     genHistory: genHistory,
+    aggSeries: aggSeries,
     videoMilestones: videoMilestones,
     nextChase: nextChase,
     chart: chart
