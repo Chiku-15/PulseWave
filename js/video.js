@@ -150,12 +150,12 @@
         var dayDelta = i === 0 ? cum[0] : cum[i] - cum[i - 1];
         elTooltip.innerHTML =
           '<b>' + fmtDateShort(dates[i]) + '</b>' +
-          '<span class="tt-row"><i class="lg-views"></i>Views <b>' + fmtFull(cum[i]) + '</b></span>' +
+          '<span class="tt-row"><i class="lg-views"></i>Tayangan <b>' + fmtFull(cum[i]) + '</b></span>' +
           '<span class="tt-row tt-delta"><i></i>Hari itu <b>+' + fmtFull(dayDelta) + '</b></span>' +
-          '<span class="tt-row"><i class="lg-likes"></i>Likes <b>' + fmtFull(likes[i]) + '</b></span>';
+          '<span class="tt-row"><i class="lg-likes"></i>Suka <b>' + fmtFull(likes[i]) + '</b></span>';
         elTooltip.hidden = false;
-        var pct = n <= 1 ? 0 : (i / (size - 1)) * 100;
-        elTooltip.style.left = Math.max(0, Math.min(pct, 88)) + '%';
+        /* Tooltip di bawah grafik agar kurva tetap terlihat penuh */
+        T.placeTooltip(elTooltip, size <= 1 ? 0 : (i / (size - 1)) * 100);
       }
     });
   }
