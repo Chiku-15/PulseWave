@@ -100,21 +100,22 @@
         <div class="plat-panel vh-chart-panel">
           <div class="vh-chart-top">
             <div>
-              <p class="vh-chart-title">Pertumbuhan Streaming</p>
+              <p class="vh-chart-title" id="shChartTitle">Pertumbuhan Streaming</p>
               <p class="vh-chart-sub">Geser kursor di atas grafik untuk melihat angka harian.</p>
             </div>
             <div class="sp-tabs vh-ranges" id="shRanges" role="tablist" aria-label="Rentang waktu"></div>
           </div>
           <div class="vh-legend">
-            <span><i class="lg-sp"></i>Spotify Streaming (total)</span>
-            <span><i class="lg-views"></i>YouTube Views — MV (total)</span>
+            <span id="shLgSp"><i class="lg-sp"></i>Streaming Spotify (total)</span>
+            <span id="shLgYt" hidden><i class="lg-views"></i>Tayangan YouTube — MV (total)</span>
+            <span id="shLgMelon" hidden><i class="lg-melon"></i>Streaming MelOn (total)</span>
           </div>
           <p class="vh-chart-range" id="shRange2" hidden></p>
           <div class="vh-chart-wrap">
             <canvas id="shCanvas" data-height="330" aria-label="Grafik pertumbuhan lagu"></canvas>
             <div class="vh-tooltip" id="shTooltip" hidden></div>
           </div>
-          <p class="vh-note">Kedua kurva berakhir di angka terkini hari ini — kurva YouTube muncul sejak MV resmi lagu ini dirilis.</p>
+          <p class="vh-note" id="shNote">Kedua kurva berakhir di angka terkini hari ini — kurva YouTube muncul sejak MV resmi lagu ini dirilis.</p>
         </div>
       </div>
     </section>
