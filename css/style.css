@@ -1683,11 +1683,13 @@ html[data-theme="dark"] .trend.up { color: #35D68C; background: rgba(29, 185, 84
 .vh-ranges { margin-bottom: 0; }
 .vh-legend {
   display: flex;
+  flex-wrap: wrap;
   gap: 18px;
   font-size: 0.78rem;
   color: var(--muted);
   margin-bottom: 12px;
 }
+.vh-legend > span { white-space: nowrap; }
 .vh-legend i {
   display: inline-block;
   width: 16px;
@@ -1702,7 +1704,9 @@ html[data-theme="dark"] .trend.up { color: #35D68C; background: rgba(29, 185, 84
 #vhCanvas { display: block; width: 100%; }
 .vh-tooltip {
   position: absolute;
-  top: 6px;
+  /* Tooltip di BAWAH canvas: grafik & data terlihat bersamaan,
+     tooltip tidak pernah menutupi kurva */
+  top: calc(100% + 8px);
   transform: translateX(-50%);
   background: var(--chip-bg);
   border: 1px solid var(--line);
