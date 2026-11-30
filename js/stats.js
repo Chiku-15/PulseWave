@@ -218,10 +218,10 @@
      MelOn direkonstruksi dari tanggal rilis lagu (sebagian berupa
      perkiraan) lalu dipotong ke rentang tanggal yang sama. */
   var TC_RANGES = [
-    { key: 'week',  label: 'Week',  size: 7 },
-    { key: 'month', label: 'Month', size: 30 },
-    { key: 'year',  label: 'Year',  size: 365 },
-    { key: 'all',   label: 'All',   size: 'all' }
+    { key: 'week',  label: 'Minggu', size: 7 },
+    { key: 'month', label: 'Bulan',  size: 30 },
+    { key: 'year',  label: 'Tahun',  size: 365 },
+    { key: 'all',   label: 'Semua',  size: 'all' }
   ];
   var tcRange = 'all';   /* langsung ALL saat halaman dibuka */
   var elTcRanges = document.getElementById('tcRanges');
@@ -331,8 +331,8 @@
           '<span class="tt-row"><i class="lg-melon"></i>MelOn <b>' + (m.cum[i] == null ? '—' : fmtFull(m.cum[i])) +
             '</b> <small>' + (md == null ? '' : '(+' + fmtCompact(md) + ')') + '</small></span>';
         elTcTooltip.hidden = false;
-        var pct = n <= 1 ? 0 : (i / (n - 1)) * 100;
-        elTcTooltip.style.left = Math.max(0, Math.min(pct, 88)) + '%';
+        /* Tooltip di bawah grafik agar kurva tetap terlihat penuh */
+        T.placeTooltip(elTcTooltip, n <= 1 ? 0 : (i / (n - 1)) * 100);
       }
     });
   }
