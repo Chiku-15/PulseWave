@@ -432,7 +432,7 @@ groups: {
         { "title": "BONA BONA (Japanese Ver.)", "released": "2024-11-06", "total": 379332, "daily": 224 },
         { "title": "LAST NIGHT (Japanese Ver.)", "released": "2025-06-26", "total": 353033, "daily": 323 },
         { "title": "SLOWMOTION (Japanese Ver.)", "released": "2023-12-06", "total": 351324, "daily": 85 },
-        { "title": "IT'S OKAY (Japanese Ver.)", "released": "2023-12-06", "total": 345874, "daily": 80 },
+        { "title": "IT’S OKAY (Japanese Ver.)", "released": "2023-12-06", "total": 345874, "daily": 80 },
         { "title": "LET IT BURN", "released": "2024-11-06", "total": 330971, "daily": 229 },
         { "title": "U (Japanese Ver.)", "released": "2023-12-06", "total": 295065, "daily": 63 },
         { "title": "STUPID (Japanese Ver.)", "released": "2024-11-06", "total": 271731, "daily": 128 },
