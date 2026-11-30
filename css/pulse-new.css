@@ -239,6 +239,26 @@
 
 /* ---------- Halaman artis ---------- */
 .artist-switch { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+/* Hero artis selalu bergaya gelap — paksa select & label terang agar
+   teks artis terpilih selalu terlihat di tema apa pun */
+.artist-switch .select-label { color: rgba(255, 255, 255, 0.82); }
+.artist-switch .pulse-select {
+  background-color: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #FFFFFF;
+  font-weight: 700;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.artist-switch .pulse-select:hover,
+.artist-switch .pulse-select:focus {
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+html[data-theme="dark"] .artist-switch .pulse-select {
+  background-color: rgba(255, 255, 255, 0.13);
+  color: #FFFFFF;
+}
 .as-chip {
   display: inline-flex;
   align-items: center;
@@ -404,11 +424,13 @@
 .vh-ranges { margin-bottom: 0; }
 .vh-legend {
   display: flex;
+  flex-wrap: wrap;
   gap: 18px;
   font-size: 0.78rem;
   color: var(--muted);
   margin-bottom: 12px;
 }
+.vh-legend > span { white-space: nowrap; }
 .vh-legend i {
   display: inline-block;
   width: 16px;
@@ -423,7 +445,9 @@
 #vhCanvas { display: block; width: 100%; }
 .vh-tooltip {
   position: absolute;
-  top: 6px;
+  /* Tooltip di BAWAH canvas: grafik & data terlihat bersamaan,
+     tooltip tidak pernah menutupi kurva */
+  top: calc(100% + 8px);
   transform: translateX(-50%);
   background: var(--chip-bg);
   border: 1px solid var(--line);
