@@ -116,6 +116,10 @@
     return null;
   }
 
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
   /* Estimasi delta streaming MelOn per hari dari pendengar harian */
   function melonDailyOf(m) { return Math.round((m.listeners || 0) * 3.05); }
 
@@ -148,7 +152,7 @@
   }
 
   /* Single resmi (digital single) — dipisah dari album sesuai
-     discografi YG; dipakai saat judul lagu tidak ada di album. */
+     discografi resmi; dipakai saat judul lagu tidak ada di album. */
   function singleOf(g, title) {
     var t = String(title).toLowerCase();
     var list = (g.spotify && g.spotify.singles) || [];
@@ -157,6 +161,28 @@
       if (t.indexOf(n) !== -1 || n.indexOf(t) !== -1) return list[i];
     }
     return null;
+  }
+
+  /* Rilisan (album/EP/single) tempat lagu ini berada, berdasarkan
+     daftar track di data discografi — dipakai untuk cover resmi. */
+  function relOfTrack(g, title) {
+    var t = String(title).toLowerCase().trim();
+    var lists = [(g.spotify && g.spotify.albums) || [], (g.spotify && g.spotify.singles) || []];
+    for (var li = 0; li < lists.length; li++) {
+      for (var i = 0; i < lists[li].length; i++) {
+        var tracks = lists[li][i].tracks || [];
+        for (var k = 0; k < tracks.length; k++) {
+          if (String(tracks[k]).toLowerCase().trim() === t) return lists[li][i];
+        }
+      }
+    }
+    return null;
+  }
+
+  function songHref(g, s) {
+    var alb = albumOf(g, s.title);
+    var rel = alb || singleOf(g, s.title) || relOfTrack(g, s.title);
+    return rel ? 'album.html?artist=' + qg + '&album=' + T.slug(rel.name) : '';
   }
 
   /* Lagu dengan tanggal rilis efektif: rilis MV > rilis album > default */
@@ -170,9 +196,17 @@
     };
   }
 
-  function thumbHTML(mv, title) {
+  function thumbHTML(mv, title, g) {
     if (mv && mv.id) {
       return '<img src="https://i.ytimg.com/vi/' + mv.id + '/hqdefault.jpg" alt="Thumbnail resmi ' + title + '" loading="lazy">';
+    }
+    /* Tanpa MV: pakai cover resmi rilisan (album/EP/single) */
+    var rel = g ? relOfTrack(g, title) : null;
+    if (!rel && /japanese ver\.?\)/i.test(String(title))) {
+      rel = g ? relOfTrack(g, String(title).replace(/\s*\(japanese ver\.?\)\s*/i, '')) : null;
+    }
+    if (rel && rel.cover) {
+      return '<img class="img-cover" src="' + rel.cover + '" alt="Cover resmi ' + rel.name + '" loading="lazy">';
     }
     var ini = (String(title).trim()[0] || '?').toUpperCase();
     return '<span class="thumb-fallback">' + ini + '</span>';
@@ -205,14 +239,23 @@
 
   /* ---------- Render head ---------- */
   function renderHead(g, s, mv, plat) {
-    elThumb.innerHTML = thumbHTML(mv, s.title);
-    elBadge.innerHTML = '<span class="pulse-dot"></span>Detail Lagu — ' + g.name;
+    elThumb.innerHTML = thumbHTML(mv, s.title, g);
+    var vbadge = s.live ? '<span class="lc-badge b-live">LIVE</span>' : (/japanese ver\.?\)/i.test(String(s.title)) ? '<span class="lc-badge b-jp">VERSI JP</span>' : '');
+    elBadge.innerHTML = '<span class="pulse-dot"></span>Detail Lagu — ' + g.name + (vbadge ? ' ' + vbadge : '');
     elTitle.textContent = s.title;
     elSub.textContent = g.name + ' · Streaming ' + (plat === 'melon' ? 'MelOn' : 'Spotify') + ' · ' + (g.agency || '');
     var alb = albumOf(g, s.title);
     var sgl = alb ? null : singleOf(g, s.title);
+    var rel = alb || sgl || relOfTrack(g, s.title);
     var melon = melonOf(g, s.title);
-    elAlbum.innerHTML = ICONS.album + ' ' + (alb ? 'Album: ' + alb.name : sgl ? 'Single: ' + sgl.name : 'Single') +
+    var albumTxt = ICONS.album + ' ';
+    if (rel) {
+      var tLabel = { full: 'Album Penuh', mini: 'Mini Album', 'single-album': 'Single Album', single: 'Single Digital', live: 'Album Live' }[rel.type] || 'Rilisan';
+      albumTxt += tLabel + ': <a class="row-link" href="album.html?artist=' + qg + '&album=' + T.slug(rel.name) + '">' + esc(rel.name) + '</a>';
+    } else {
+      albumTxt += 'Single';
+    }
+    elAlbum.innerHTML = albumTxt +
       (plat === 'melon' && melon ? ' · Real-Time #' + (melon.latest || '—') : '');
     elDaily.innerHTML = ICONS.pulse + ' Harian +' + fmtFull(s.daily);
     elArtistLink.innerHTML =
