@@ -338,9 +338,46 @@
     return '<span class="vid-thumb thumb-fallback">' + ini + '</span>';
   }
 
-  /* Thumbnail untuk lagu Spotify/MelOn: pakai thumbnail MV resmi
-     dengan judul dasar yang sama. */
+  /* Thumbnail untuk lagu Spotify/MelOn: utamakan COVER RESMI rilisan
+     (album/EP/single album/single digital tempat lagu ini berada —
+     art resmi dari Spotify), lalu thumbnail MV resmi, baru huruf awal. */
+  function releaseOfTitle(g, title) {
+    var t = String(title).toLowerCase().trim();
+    var lists = [(g.spotify && g.spotify.albums) || [], (g.spotify && g.spotify.singles) || []];
+    for (var li = 0; li < lists.length; li++) {
+      for (var i = 0; i < lists[li].length; i++) {
+        var tracks = lists[li][i].tracks || [];
+        for (var k = 0; k < tracks.length; k++) {
+          if (String(tracks[k]).toLowerCase().trim() === t) return lists[li][i];
+        }
+      }
+    }
+    return null;
+  }
+
+  function coverImg(url, alt) {
+    return '<img class="vid-thumb" loading="lazy" alt="' + (alt || 'Cover resmi') + '" src="' + url + '">';
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* Badge varian lagu: LIVE (versi konser) / VERSI JP */
+  function variantBadge(s) {
+    var t = String(s.title || '');
+    var out = '';
+    if (s.live || /live version/i.test(t) || (s.note && /live/i.test(s.note))) out += '<span class="lc-badge b-live">LIVE</span>';
+    if (/japanese ver\.?\)/i.test(t)) out += '<span class="lc-badge b-jp">VERSI JP</span>';
+    return out;
+  }
+
   function thumbForSong(g, s) {
+    var rel = releaseOfTitle(g, s.title);
+    if (!rel && /japanese ver\.?\)/i.test(String(s.title))) {
+      rel = releaseOfTitle(g, String(s.title).replace(/\s*\(japanese ver\.?\)\s*/i, ''));
+    }
+    if (rel && rel.cover) return coverImg(rel.cover, 'Cover resmi ' + rel.name);
     var vids = (g && g.yt && g.yt.videos) || [];
     var t = String(s.title).toLowerCase().trim();
     var anyId = null;
@@ -423,6 +460,36 @@
     { key: 'old',    label: 'Terlama' }
   ];
 
+  var GID_OF_SHORT = { BM: 'babymonster', TR: 'treasure', H2H: 'hearts2hearts' };
+  function gidOf(item) {
+    return (item && item._short && GID_OF_SHORT[item._short]) ? GID_OF_SHORT[item._short] : gid;
+  }
+
+  var REL_TYPE_LABEL = {
+    full: 'ALBUM PENUH',
+    mini: 'MINI ALBUM',
+    'single-album': 'SINGLE ALBUM',
+    single: 'SINGLE DIGITAL',
+    live: 'ALBUM LIVE'
+  };
+  function releaseCard(a, isSingle) {
+    var trend = { up: 'Naik', stable: 'Stabil', down: 'Turun' }[a.trend] || 'Stabil';
+    var tcls = a.type === 'single-album' ? 'b-pv' : (a.type === 'live' ? 'b-live' : 'b-mv');
+    var href = 'album.html?artist=' + gidOf(a) + '&album=' + T.slug(a.name);
+    var cover = a.cover
+      ? '<img class="album-cover" loading="lazy" alt="Cover resmi ' + esc(a.name) + '" src="' + a.cover + '">'
+      : '<span class="album-cover thumb-fallback">' + (String(a.name).trim()[0] || '?').toUpperCase() + '</span>';
+    return '<a class="album-card is-link" href="' + href + '">' +
+      cover +
+      '<div class="album-info">' +
+        '<div class="album-top"><strong>' + artistChip(a) + esc(a.name) + '</strong><span class="trend ' + a.trend + '">' + trend + '</span></div>' +
+        '<small><span class="lc-badge ' + tcls + '">' + (REL_TYPE_LABEL[a.type] || (isSingle ? 'SINGLE' : 'ALBUM')) + '</span> Rilis ' + fmtDate(a.released) + ' · ' + (a.tracks || []).length + ' lagu dipantau</small>' +
+        '<p class="album-total">' + fmtFull(a.total) + '</p>' +
+        '<p class="album-daily">+' + fmtFull(a.daily) + ' / hari' + (a.listeners ? ' · ±' + fmtCompact(a.listeners) + ' pendengar/hari</p>' : '</p>') +
+      '</div>' + ICONS.arrow +
+    '</a>';
+  }
+
   function renderSpTabs() {
     var tabs = [
       { key: 'songs', label: 'Lagu' },
@@ -454,19 +521,13 @@
       var isSingle = spTab === 'single';
       var list = isSingle ? (sp.singles || []) : (sp.albums || []);
       var cards = list.slice().sort(function (a, b) { return b.total - a.total; }).map(function (a) {
-        var trend = { up: 'Naik', stable: 'Stabil', down: 'Turun' }[a.trend] || 'Stabil';
-        return '<article class="album-card">' +
-          '<div class="album-top"><strong>' + artistChip(a) + a.name + '</strong><span class="trend ' + a.trend + '">' + trend + '</span></div>' +
-          '<small><span class="lc-badge ' + (isSingle ? 'b-pv' : 'b-mv') + '">' + (isSingle ? 'SINGLE' : 'ALBUM') + '</span> Rilis ' + fmtDate(a.released) + '</small>' +
-          '<p class="album-total">' + fmtFull(a.total) + '</p>' +
-          '<p class="album-daily">+' + fmtFull(a.daily) + ' / hari</p>' +
-        '</article>';
+        return releaseCard(a, isSingle);
       }).join('');
       html += isSingle
-        ? '<p class="plat-note">Single resmi (digital single) menurut discografi YG — total streaming seluruh versi lagu.</p>' +
+        ? '<p class="plat-note">Single digital &amp; single album resmi — kategori mengikuti discografi resmi (single album seperti “THE FIRST STEP : CHAPTER ONE” masuk di sini, bukan di Album). Klik untuk halaman detail rilisan.</p>' +
           (cards ? '<div class="album-grid">' + cards + '</div>'
-                 : '<p class="panel-empty">' + g.name + ' belum merilis single digital terpisah — seluruh lagu mereka dirilis lewat album/EP di tab Album.</p>')
-        : '<div class="album-grid">' + cards + '</div>';
+                 : '<p class="panel-empty">' + esc(g.name) + ' belum merilis single terpisah — seluruh lagu dirilis lewat album/EP di tab Album.</p>')
+        : '<p class="plat-note">Album penuh, mini album (EP) &amp; album live resmi — klik untuk halaman detail: komposisi lagu, total streaming, dan pendengar album.</p><div class="album-grid">' + cards + '</div>';
     } else {
       var rows = sp.songs.slice();
       if (spSort === 'harian') {
@@ -483,7 +544,7 @@
         var href = T.songUrl(gid, s.title, 'spotify');
         return '<tr' + (hot ? ' class="is-hot"' : '') + '>' +
           '<td class="col-rank">' + (i + 1) + '</td>' +
-          '<td class="vid-title">' + thumbForSong(g, s) + artistChip(s) + '<a href="' + href + '" class="row-link">' + s.title + '</a></td>' +
+          '<td class="vid-title">' + thumbForSong(g, s) + artistChip(s) + '<a href="' + href + '" class="row-link">' + esc(s.title) + '</a>' + variantBadge(s) + '</td>' +
           '<td class="vid-date">' + fmtDate(s.released) + '</td>' +
           '<td class="num vt-daily">+' + fmtFull(s.daily) + '</td>' +
           '<td class="num vt-total">' + fmtFull(s.total) + '</td>' +
@@ -509,6 +570,7 @@
     { key: 'new',    label: 'Terbaru' },
     { key: 'old',    label: 'Terlama' }
   ];
+  var melonTab = 'songs';   /* songs | album | single — seperti Spotify */
 
   function melonList(melon) {
     var list = (melon.songs || []).slice();
@@ -524,40 +586,100 @@
     return list;
   }
 
+  /* Agregat MelOn per rilisan (album/EP/single): jumlahkan lagu
+     rilisan tersebut yang dipantau di chart MelOn. */
+  function melonReleaseRows(isSingle) {
+    var g = T.getGroup(gid);
+    var list = isSingle ? ((g.spotify || {}).singles || []) : ((g.spotify || {}).albums || []);
+    var mSongs = (g.melon || {}).songs || [];
+    return list.map(function (r) {
+      var meT = 0, meL = 0, found = 0;
+      (r.tracks || []).forEach(function (t) {
+        for (var i = 0; i < mSongs.length; i++) {
+          if (String(mSongs[i].title).toLowerCase() === String(t).toLowerCase()) {
+            meT += (mSongs[i].total || 0); meL += (mSongs[i].listeners || 0); found++;
+            break;
+          }
+        }
+      });
+      return { r: r, meT: meT, meL: meL, found: found };
+    }).sort(function (a, b) { return b.meT - a.meT; });
+  }
+
   function renderMelon() {
     var g = T.getGroup(gid);
     var melon = g && g.melon;
     if (!melon || !melon.songs) { elMelon.innerHTML = ''; return; }
+
+    var tabsHTML =
+      '<div class="sp-tabs melon-tabs" id="melonTabs" role="tablist" aria-label="Tampilan MelOn">' +
+        [{ key: 'songs', label: 'Lagu' }, { key: 'album', label: 'Album' }, { key: 'single', label: 'Single' }].map(function (t) {
+          return '<button type="button" class="sp-tab' + (t.key === melonTab ? ' active' : '') + '" data-mtab="' + t.key + '">' + t.label + '</button>';
+        }).join('') +
+      '</div>';
+
     function peakOf(s, k) {
       var v = s[k] != null ? s[k] : (k === 'peakTop100' ? s.peak : null);
       return v != null ? '#' + v : '—';
     }
-    var rows = melonList(melon).map(function (s, i) {
-      var hot = i === 0;
-      return '<tr' + (hot ? ' class="is-hot"' : '') + '>' +
-        '<td class="col-rank">' + (i + 1) + '</td>' +
-        '<td class="vid-title">' + thumbForSong(g, s) + artistChip(s) + '<a href="' + T.songUrl(gid, s.title, 'melon') + '" class="row-link">' + s.title + '</a></td>' +
-        '<td class="num vt-total">' + fmtFull(s.total || 0) + '</td>' +
-        '<td class="num vt-daily">' + fmtFull(s.listeners) + ' pendengar</td>' +
-        '<td class="num vid-date">TOP 100 ' + peakOf(s, 'peakTop100') + '</td>' +
-        '<td class="num vid-date">HOT 100 ' + peakOf(s, 'peakHot100') + '</td>' +
-        '<td class="num vid-date">Kini ' + (s.latest != null ? '#' + s.latest : '—') + '</td>' +
-      '</tr>';
-    }).join('');
+
+    var bodyHTML = '';
+    if (melonTab === 'album' || melonTab === 'single') {
+      var isSingle = melonTab === 'single';
+      var rowsR = melonReleaseRows(isSingle).map(function (row, i) {
+        var a = row.r;
+        var cover = a.cover
+          ? '<img class="vid-thumb" loading="lazy" alt="Cover resmi ' + esc(a.name) + '" src="' + a.cover + '">'
+          : '<span class="vid-thumb thumb-fallback">' + (String(a.name).trim()[0] || '?').toUpperCase() + '</span>';
+        var tcls = a.type === 'single-album' ? 'b-pv' : (a.type === 'live' ? 'b-live' : 'b-mv');
+        return '<tr>' +
+          '<td class="col-rank">' + (i + 1) + '</td>' +
+          '<td class="vid-title">' + cover + artistChip(a) + '<a href="album.html?artist=' + gidOf(a) + '&album=' + T.slug(a.name) + '" class="row-link">' + esc(a.name) + '</a> <span class="lc-badge ' + tcls + '">' + (REL_TYPE_LABEL[a.type] || 'RILISAN') + '</span></td>' +
+          '<td class="num vid-date">' + fmtDate(a.released) + '</td>' +
+          '<td class="num vt-daily">+' + fmtFull(Math.round(row.meL * 3.05)) + '</td>' +
+          '<td class="num vt-total">' + fmtFull(row.meT) + '</td>' +
+          '<td class="num vid-date">' + row.found + '/' + (a.tracks || []).length + ' lagu</td>' +
+        '</tr>';
+      }).join('');
+      bodyHTML =
+        '<div class="vid-controls"><span class="vid-controls-label">Catatan</span>' +
+          '<small class="vid-controls-note">Total streaming MelOn dijumlahkan dari lagu rilisan ini yang dipantau. Klik rilisan untuk halaman detail (komposisi, streaming Spotify &amp; MelOn, pendengar).</small></div>' +
+        '<div class="vid-table-wrap"><table class="vid-table melon-table">' +
+          '<thead><tr><th class="col-rank">#</th><th>' + (isSingle ? 'Single' : 'Album') + '</th><th class="num">Rilis</th><th class="num">Streaming/Hari</th><th class="num">Total Streaming MelOn</th><th class="num">Lagu Dipantau</th></tr></thead>' +
+          '<tbody>' + (rowsR || '<tr><td colspan="6" class="panel-empty">Belum ada lagu rilisan ini yang dipantau di MelOn.</td></tr>') + '</tbody></table></div>';
+    } else {
+      var rows = melonList(melon).map(function (s, i) {
+        var hot = i === 0;
+        return '<tr' + (hot ? ' class="is-hot"' : '') + '>' +
+          '<td class="col-rank">' + (i + 1) + '</td>' +
+          '<td class="vid-title">' + thumbForSong(g, s) + artistChip(s) + '<a href="' + T.songUrl(gid, s.title, 'melon') + '" class="row-link">' + esc(s.title) + '</a>' + variantBadge(s) + '</td>' +
+          '<td class="num vt-total">' + fmtFull(s.total || 0) + '</td>' +
+          '<td class="num vt-daily">' + fmtFull(s.listeners) + ' pendengar</td>' +
+          '<td class="num vid-date">Harian ' + peakOf(s, 'peakDaily') + '</td>' +
+          '<td class="num vid-date">TOP 100 ' + peakOf(s, 'peakTop100') + '</td>' +
+          '<td class="num vid-date">HOT 100 ' + peakOf(s, 'peakHot100') + '</td>' +
+          '<td class="num vid-date">Kini ' + (s.latest != null ? '#' + s.latest : '—') + '</td>' +
+        '</tr>';
+      }).join('');
+      bodyHTML =
+        '<div class="vid-controls"><span class="vid-controls-label">Urutkan</span>' +
+          '<select class="pulse-select" id="melonSortSel" aria-label="Urutkan chart MelOn">' +
+            MELON_SORTS.map(function (o) {
+              return '<option value="' + o.key + '"' + (o.key === melonSort ? ' selected' : '') + '>' + o.label + '</option>';
+            }).join('') +
+          '</select></div>' +
+        '<div class="vid-table-wrap"><table class="vid-table melon-table">' +
+          '<thead><tr><th class="col-rank">#</th><th>Lagu</th><th class="num">Total Streaming</th><th class="num">Pendengar/Hari</th><th class="num">Puncak Harian</th><th class="num">Puncak TOP 100</th><th class="num">Puncak HOT 100</th><th class="num">Posisi Kini</th></tr></thead>' +
+          '<tbody>' + rows + '</tbody></table></div>' +
+        '<p class="vh-note">Puncak chart mengikuti chart resmi MelOn (contoh resmi: DRIP #11 TOP 100 · SHEESH #9 Harian / #14 TOP 100 · CHOOM #15 HOT 100 · DESERVE #25 HOT 100 · LIKE THAT #63 HOT 100). Nilai tanpa sumber resmi adalah estimasi.</p>';
+    }
+
     elMelon.innerHTML = '<div class="plat-head">' +
         '<span class="plat-icon pi-melon">' + ICONS.melon + '</span>' +
-        '<div class="plat-name"><strong>' + g.name + '</strong><small>Chart MelOn — total streaming, pendengar/hari, puncak TOP 100 &amp; HOT 100 tertinggi, posisi kini</small></div>' +
+        '<div class="plat-name"><strong>' + esc(g.name) + '</strong><small>Chart MelOn resmi — lagu, album &amp; single: total streaming, pendengar/hari, puncak Harian · TOP 100 · HOT 100, posisi kini</small></div>' +
         '<span class="chip-live"><span class="live-dot"></span>LIVE</span>' +
       '</div>' +
-      '<div class="vid-controls"><span class="vid-controls-label">Urutkan</span>' +
-        '<select class="pulse-select" id="melonSortSel" aria-label="Urutkan chart MelOn">' +
-          MELON_SORTS.map(function (o) {
-            return '<option value="' + o.key + '"' + (o.key === melonSort ? ' selected' : '') + '>' + o.label + '</option>';
-          }).join('') +
-        '</select></div>' +
-      '<div class="vid-table-wrap"><table class="vid-table melon-table">' +
-        '<thead><tr><th class="col-rank">#</th><th>Lagu</th><th class="num">Total Streaming</th><th class="num">Pendengar/Hari</th><th class="num">Puncak TOP 100</th><th class="num">Puncak HOT 100</th><th class="num">Posisi Kini</th></tr></thead>' +
-        '<tbody>' + rows + '</tbody></table></div>';
+      tabsHTML + bodyHTML;
   }
 
   /* ---------- Render & interaksi ---------- */
@@ -606,6 +728,13 @@
   elMelon.addEventListener('change', function (e) {
     if (!e.target || e.target.id !== 'melonSortSel') return;
     melonSort = e.target.value || 'total';
+    renderMelon();
+  });
+
+  elMelon.addEventListener('click', function (e) {
+    var btn = e.target.closest('.sp-tab[data-mtab]');
+    if (!btn) return;
+    melonTab = btn.getAttribute('data-mtab') || 'songs';
     renderMelon();
   });
 
