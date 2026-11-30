@@ -1,0 +1,290 @@
+/* ============================================================
+   K-POP PULSE — css/album.css
+   Dimuat PALING AKHIR: gaya halaman detail rilisan (album.html),
+   kartu rilisan baru (cover + tipe + pendengar), badge varian
+   lagu (LIVE / VERSI JP), tab MelOn, dan PERBAIKAN VISIBILITAS
+   dropdown artis (opsi terbaca di tema terang maupun gelap).
+   ============================================================ */
+
+/* ============================================================
+   FIX DROPDOWN — opsi <select> selalu kontras di tema apa pun.
+   Sebelumnya: opsi tidak di-hover tampil putih di atas putih
+   sehingga tak terlihat (utamanya di tema terang).
+   ============================================================ */
+.pulse-select { color-scheme: light; }
+html[data-theme="dark"] .pulse-select { color-scheme: dark; }
+
+.pulse-select option,
+.pulse-select optgroup {
+  background: #FFFFFF;
+  color: #14151F;
+  font-weight: 600;
+}
+html[data-theme="dark"] .pulse-select option,
+html[data-theme="dark"] .pulse-select optgroup {
+  background: #171930;
+  color: #E8EAF6;
+}
+
+/* Hero halaman artis & album SELALU bergaya gelap — opsi dropdown-nya
+   dipaksa gelap + teks putih agar tidak pernah hilang di kedua tema */
+.artist-switch .pulse-select option,
+.plat-switch .pulse-select option {
+  background: #1B1E36;
+  color: #FFFFFF;
+}
+.artist-switch .pulse-select optgroup,
+.plat-switch .pulse-select optgroup {
+  background: #1B1E36;
+  color: #B9BCD4;
+}
+
+/* ============================================================
+   Badge varian lagu
+   ============================================================ */
+.lc-badge.b-live {
+  background: linear-gradient(135deg, #FFB020, #FF7A00);
+  color: #1A1200;
+}
+.lc-badge.b-jp {
+  background: linear-gradient(135deg, #8B5CF6, #6D3EF0);
+  color: #FFFFFF;
+}
+
+/* ============================================================
+   Tab MelOn (Lagu / Album / Single) — gaya sama dengan Spotify
+   ============================================================ */
+.melon-tabs { margin-bottom: 14px; }
+.vid-controls-note {
+  color: var(--muted);
+  font-size: 0.78rem;
+  max-width: 560px;
+}
+
+/* ============================================================
+   Kartu rilisan (Album / Single) — cover resmi + info + klik
+   ============================================================ */
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+}
+.album-card {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  padding: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  color: inherit;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+a.album-card { text-decoration: none; }
+.album-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--pink);
+  box-shadow: 0 20px 44px rgba(13, 14, 28, 0.14);
+}
+.album-card > svg { width: 16px; height: 16px; align-self: center; color: var(--pink); flex: none; }
+.album-cover {
+  width: 86px;
+  height: 86px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex: none;
+  background: var(--hover-bg);
+}
+span.album-cover {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: var(--pink);
+}
+.album-info { flex: 1; min-width: 0; display: grid; gap: 3px; align-content: start; }
+.album-info .album-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.album-info strong {
+  font-size: 0.9rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.album-info .trend { flex: none; }
+.album-info small {
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+.album-total {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.02rem;
+  color: var(--pink);
+  font-variant-numeric: tabular-nums;
+}
+.album-daily {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   Halaman detail rilisan (album.html)
+   ============================================================ */
+.album-hero {
+  display: flex;
+  gap: 22px;
+  padding: 22px;
+  align-items: flex-start;
+}
+.ab-cover {
+  width: 190px;
+  height: 190px;
+  border-radius: 18px;
+  object-fit: cover;
+  flex: none;
+  background: var(--hover-bg);
+  box-shadow: 0 18px 40px rgba(13, 14, 28, 0.18);
+}
+span.ab-cover {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 3rem;
+  color: var(--pink);
+}
+.ab-hero-info { flex: 1; min-width: 0; display: grid; gap: 10px; }
+.ab-hero-type {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ab-hero-type .trend { display: inline-flex; align-items: center; gap: 4px; font-size: 0.8rem; font-weight: 700; }
+.ab-hero-type .trend.up { color: #0AA574; }
+.ab-hero-type .trend.down { color: var(--red); }
+.ab-hero-type .trend svg { width: 13px; height: 13px; }
+.ab-hero-name {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.ab-hero-meta { color: var(--muted); font-size: 0.86rem; }
+.ab-hero-desc { color: var(--muted); font-size: 0.84rem; line-height: 1.65; max-width: 720px; }
+.ab-hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--spotify);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.84rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.ab-hero-link:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(29, 185, 84, 0.35); }
+.ab-hero-link svg { width: 15px; height: 15px; }
+
+.ab-shares { margin-top: 18px; }
+.ab-share {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 16px 20px;
+}
+.ab-share-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.ab-share-head b { color: var(--text); font-variant-numeric: tabular-nums; }
+.ab-share-bar {
+  display: flex;
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--hover-bg);
+}
+.ab-share-bar i {
+  display: block;
+  width: var(--w, 50%);
+}
+.ab-share-bar i.is-top { background: linear-gradient(90deg, var(--pink), var(--purple)); }
+.ab-share-bar i.is-bside { background: rgba(139, 92, 246, 0.28); }
+.ab-share-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.vt-melon { color: var(--melon); }
+
+/* ---------- Panduan tipe rilisan ---------- */
+.ab-types {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+.ab-type {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+}
+.ab-type.is-current { border-color: var(--pink); box-shadow: 0 18px 40px rgba(255, 62, 142, 0.16); }
+.ab-type header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.ab-type h3 { font-size: 1rem; font-weight: 700; }
+.ab-type p { color: var(--muted); font-size: 0.82rem; line-height: 1.7; }
+.ab-type .ms-tag {
+  background: rgba(255, 62, 142, 0.12);
+  color: var(--pink);
+}
+
+/* Cover resmi pada halaman lagu (pengganti thumbnail MV) */
+.sh-thumb img.img-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Mode gelap ---------- */
+html[data-theme="dark"] .ab-cover,
+html[data-theme="dark"] .album-cover { background: rgba(255, 255, 255, 0.06); }
+html[data-theme="dark"] .ab-share-bar i.is-bside { background: rgba(139, 92, 246, 0.4); }
+
+/* ---------- Responsif ---------- */
+@media (max-width: 640px) {
+  .album-hero { flex-direction: column; align-items: center; text-align: center; }
+  .ab-cover { width: 150px; height: 150px; }
+  .ab-hero-info { display: flex; flex-direction: column; align-items: center; }
+  .ab-hero-desc { text-align: left; }
+  .album-card > svg { display: none; }
+}
