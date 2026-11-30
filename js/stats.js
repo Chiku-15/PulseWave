@@ -161,6 +161,9 @@
     var yt = g.yt || {};
     var top = (yt.videos || []).slice().sort(function (a, b) { return b.total - a.total; })[0];
     var topSong = (sp.songs || []).slice().sort(function (a, b) { return b.daily - a.daily; })[0];
+    function melonTotalOf(m) {
+      return m.total || (m.songs || []).reduce(function (a, s) { return a + (s.total || 0); }, 0);
+    }
 
     return '<article class="artist-card" style="--dot:' + g.dot + '">' +
       '<header class="ac-head">' +
@@ -188,8 +191,8 @@
         '<div class="ac-plat">' +
           '<span class="ac-plat-label pi-melon-text">' + ICONS.melon + 'MelOn</span>' +
           '<div class="ac-rows">' +
+            '<div class="ac-row"><span>Total Streaming</span><b>' + fmtFull(melonTotalOf(melon)) + '</b></div>' +
             '<div class="ac-row"><span>Lagu Teratas</span><b>' + (melon.top || '—') + '</b></div>' +
-            '<div class="ac-row"><span>Pendengar/Hari</span><b>' + fmtFull(melon.listeners || 0) + '</b></div>' +
             '<div class="ac-row"><span>Lagu Dipantau</span><b>' + (melon.songs || []).length + '</b></div>' +
           '</div>' +
         '</div>' +
@@ -220,7 +223,7 @@
     { key: 'year',  label: 'Year',  size: 365 },
     { key: 'all',   label: 'All',   size: 'all' }
   ];
-  var tcRange = 'month';
+  var tcRange = 'all';   /* langsung ALL saat halaman dibuka */
   var elTcRanges = document.getElementById('tcRanges');
   var elTcTooltip = document.getElementById('tcTooltip');
 
@@ -318,14 +321,15 @@
         var yd = tcDelta(y, i) || 0;
         var sd = tcDelta(s, i);
         var md = tcDelta(m, i);
+        /* ringkas: total + (+harian) dalam kurung, tanpa baris terpisah */
         elTcTooltip.innerHTML =
           '<b>' + (d ? T.fmtDateShort(d) : '—') + '</b>' +
-          '<span class="tt-row"><i class="lg-views"></i>YouTube <b>' + fmtFull(y.cum[i]) + '</b></span>' +
-          '<span class="tt-row tt-delta"><i></i>Hari itu <b>+' + fmtFull(yd) + '</b></span>' +
-          '<span class="tt-row"><i class="lg-sp"></i>Spotify <b>' + (s.cum[i] == null ? '—' : fmtFull(s.cum[i])) + '</b></span>' +
-          '<span class="tt-row tt-delta"><i></i>Hari itu <b>' + (sd == null ? '—' : '+' + fmtFull(sd)) + '</b></span>' +
-          '<span class="tt-row"><i class="lg-melon"></i>MelOn <b>' + (m.cum[i] == null ? '—' : fmtFull(m.cum[i])) + '</b></span>' +
-          '<span class="tt-row tt-delta"><i></i>Hari itu <b>' + (md == null ? '—' : '+' + fmtFull(md)) + '</b></span>';
+          '<span class="tt-row"><i class="lg-views"></i>YouTube <b>' + fmtFull(y.cum[i]) +
+            '</b> <small>(+' + fmtCompact(yd) + ')</small></span>' +
+          '<span class="tt-row"><i class="lg-sp"></i>Spotify <b>' + (s.cum[i] == null ? '—' : fmtFull(s.cum[i])) +
+            '</b> <small>' + (sd == null ? '' : '(+' + fmtCompact(sd) + ')') + '</small></span>' +
+          '<span class="tt-row"><i class="lg-melon"></i>MelOn <b>' + (m.cum[i] == null ? '—' : fmtFull(m.cum[i])) +
+            '</b> <small>' + (md == null ? '' : '(+' + fmtCompact(md) + ')') + '</small></span>';
         elTcTooltip.hidden = false;
         var pct = n <= 1 ? 0 : (i / (n - 1)) * 100;
         elTcTooltip.style.left = Math.max(0, Math.min(pct, 88)) + '%';
