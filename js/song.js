@@ -39,10 +39,10 @@
   };
 
   var RANGES = [
-    { key: 7, label: 'Week' },
-    { key: 30, label: 'Month' },
-    { key: 365, label: 'Year' },
-    { key: 'all', label: 'All' }
+    { key: 7, label: 'Minggu' },
+    { key: 30, label: 'Bulan' },
+    { key: 365, label: 'Tahun' },
+    { key: 'all', label: 'Semua' }
   ];
 
   var range = 30;
@@ -50,12 +50,17 @@
   var currentGroup = null;
   var currentMv = null;
   var SP_COLOR = '#1DB954';
-  var YT_COLOR = '#FF3E8E';
+  var MELON_COLOR = '#FFB020';
 
   var params = new URLSearchParams(window.location.search);
   var qg = (params.get('g') || 'babymonster').toLowerCase();
   var qs = (params.get('s') || '').toLowerCase();
   if (!DATA.groups[qg]) qg = 'babymonster';
+
+  /* Platform asal pengunjung (dari tabel Spotify/MelOn halaman
+     artis): "spotify" (default) atau "melon". Grafik, stat box,
+     dan panel hanya menampilkan data platform tersebut. */
+  var from = (params.get('from') || 'spotify').toLowerCase();
 
   var elThumb = document.getElementById('shThumb');
   var elBadge = document.getElementById('shBadge');
@@ -69,6 +74,11 @@
   var elTooltip = document.getElementById('shTooltip');
   var elGrid = document.getElementById('shGrid');
   var elArtistBtn = document.getElementById('shArtistBtn');
+  var elChartTitle = document.getElementById('shChartTitle');
+  var elLgSp = document.getElementById('shLgSp');
+  var elLgYt = document.getElementById('shLgYt');
+  var elLgMelon = document.getElementById('shLgMelon');
+  var elNote = document.getElementById('shNote');
 
   /* ---------- Resolve lagu ---------- */
   function resolve() {
@@ -104,6 +114,27 @@
       if (list[i].title.toLowerCase() === String(title).toLowerCase()) return list[i];
     }
     return null;
+  }
+
+  /* Estimasi delta streaming MelOn per hari dari pendengar harian */
+  function melonDailyOf(m) { return Math.round((m.listeners || 0) * 3.05); }
+
+  /* Kurva kumulatif MelOn lagu ini (null jika tidak ada data total) */
+  function melonHistory(g, s, mv) {
+    var m = melonOf(g, s.title);
+    if (!m || !(m.total || 0)) return null;
+    return T.genHistory({
+      title: s.title, _g: qg, cat: 'melon',
+      released: m.released || (mv && mv.released) || '2026-01-01',
+      total: m.total, daily: melonDailyOf(m)
+    });
+  }
+
+  /* Platform efektif lagu ini: "melon" hanya jika datanya ada,
+     selain itu selalu "spotify" */
+  function effPlat(g, s) {
+    if (from === 'melon' && melonHistory(g, s, mvOf(g, s.title))) return 'melon';
+    return 'spotify';
   }
 
   function albumOf(g, title) {
@@ -173,16 +204,16 @@
   }
 
   /* ---------- Render head ---------- */
-  function renderHead(g, s, mv) {
+  function renderHead(g, s, mv, plat) {
     elThumb.innerHTML = thumbHTML(mv, s.title);
     elBadge.innerHTML = '<span class="pulse-dot"></span>Detail Lagu — ' + g.name;
     elTitle.textContent = s.title;
-    elSub.textContent = g.name + ' · Streaming Spotify' + (mv ? ' + YouTube MV' : '') + ' · ' + (g.agency || '');
+    elSub.textContent = g.name + ' · Streaming ' + (plat === 'melon' ? 'MelOn' : 'Spotify') + ' · ' + (g.agency || '');
     var alb = albumOf(g, s.title);
     var sgl = alb ? null : singleOf(g, s.title);
     var melon = melonOf(g, s.title);
     elAlbum.innerHTML = ICONS.album + ' ' + (alb ? 'Album: ' + alb.name : sgl ? 'Single: ' + sgl.name : 'Single') +
-      (melon ? ' · MelOn Real-Time #' + (melon.latest || '—') : '');
+      (plat === 'melon' && melon ? ' · Real-Time #' + (melon.latest || '—') : '');
     elDaily.innerHTML = ICONS.pulse + ' Harian +' + fmtFull(s.daily);
     elArtistLink.innerHTML =
       '<a class="as-chip" href="artist.html?artist=' + qg + '">' + g.name + '</a>' +
@@ -193,18 +224,42 @@
     elArtistBtn.href = 'artist.html?artist=' + qg;
   }
 
-  /* ---------- Stat boxes ---------- */
-  function renderStats(g, s, h) {
+  /* ---------- Stat boxes (mengikuti platform) ---------- */
+  function renderStats(g, s, h, plat) {
     var melon = melonOf(g, s.title);
+
+    /* Tampilan MelOn: semua kotak berisi data MelOn */
+    if (plat === 'melon') {
+      var mList = (g.melon && g.melon.songs) || [];
+      var byTotalM = mList.slice().sort(function (a, b) { return (b.total || 0) - (a.total || 0); });
+      var mRank = '—';
+      for (var j = 0; j < byTotalM.length; j++) { if (byTotalM[j] === melon) { mRank = j + 1; break; } }
+      var t100 = melon && melon.peakTop100 != null ? melon.peakTop100 : (melon && melon.peak);
+      var h100 = melon && melon.peakHot100;
+      elStats.innerHTML =
+        statBox(ICONS.eye, 'Total Streaming MelOn', melon ? fmtFull(melon.total || 0) : '—',
+          melon ? '+' + fmtFull(melonDailyOf(melon)) + '/hari · ' + fmtFull(melon.listeners) + ' pendengar' : 'tidak dipantau di MelOn', 'vs-yt') +
+        statBox(ICONS.calendar, 'Peringkat di MelOn', '#' + mRank,
+          'dari ' + mList.length + ' lagu yang dipantau', 'vs-age') +
+        statBox(ICONS.pulse, 'Posisi Real-Time', melon ? '#' + (melon.latest || '—') : '—',
+          'chart harian MelOn hari ini', 'vs-daily') +
+        statBox(ICONS.up, 'Puncak Chart', melon ? melonPeakTxt(melon) : '—',
+          'peringkat tertinggi TOP 100 & HOT 100', 'vs-like');
+      return;
+    }
+
+    /* Tampilan Spotify (default) */
     var songs = (g.spotify && g.spotify.songs) || [];
     var byTotal = songs.slice().sort(function (a, b) { return b.total - a.total; });
     var byDaily = songs.slice().sort(function (a, b) { return b.daily - a.daily; });
     var rankTotal = '—', rankDaily = '—';
-    for (var i = 0; i < byTotal.length; i++) { if (byTotal[i] === s) { rankTotal = i + 1; break; } }
+    var i;
+    for (i = 0; i < byTotal.length; i++) { if (byTotal[i] === s) { rankTotal = i + 1; break; } }
     for (i = 0; i < byDaily.length; i++) { if (byDaily[i] === s) { rankDaily = i + 1; break; } }
 
     var avg7 = Math.round(avg(h.daily, 7));
     var avg28 = Math.round(avg(h.daily, 28));
+    var ms = T.songMilestones(effSong(g, s));
 
     elStats.innerHTML =
       statBox(ICONS.eye, 'Total Streaming', fmtFull(s.total),
@@ -213,8 +268,8 @@
         'dari ' + songs.length + ' lagu se-artis · harian ke-' + rankDaily, 'vs-age') +
       statBox(ICONS.pulse, 'Pertumbuhan 7 Hari', '+' + fmtFull(avg7),
         'rata-rata harian minggu ini', 'vs-daily', trendBadge(avg7, avg28)) +
-      statBox(ICONS.melon, 'Pendengar MelOn', melon ? fmtFull(melon.listeners) : '—',
-        melon ? 'Real-Time #' + melon.latest + ' · ' + melonPeakTxt(melon) : 'tidak masuk chart harian', 'vs-like');
+      statBox(ICONS.target, 'Target Berikutnya', ms.target ? fmtCompact(ms.target.step) + ' streaming' : '—',
+        ms.target ? 'sisa ' + fmtFull(ms.target.remain) + ' streaming lagi' : 'semua milestone tercapai', 'vs-like');
   }
 
   function statBox(icon, label, value, note, cls, extra) {
@@ -232,98 +287,104 @@
     }).join('');
   }
 
-  /* ---------- Grafik ganda: Spotify + YouTube MV ---------- */
-  function renderChart(g, s, mv) {
-    var hSp = T.songMilestones(effSong(g, s)).history;
-    var hYt = mv ? T.genHistory(mv) : null;
+  /* ---------- Grafik platform asal (Spotify / MelOn saja) ---------- */
+  function renderChart(g, s, mv, plat) {
+    var isMelon = plat === 'melon';
+    var h = isMelon ? melonHistory(g, s, mv)
+                    : T.songMilestones(effSong(g, s)).history;
+    if (!h || !h.dates || !h.dates.length) return;
 
-    /* kedua seri berakhir hari ini; jendela tampilan = `take` hari
-       terakhir, seri yang lebih pendek diberi null di depan agar
-       garisnya baru muncul sejak tanggal rilisnya */
-    var n = Math.max(hSp.dates.length, hYt ? hYt.dates.length : 0);
+    var n = h.dates.length;
     var take = range === 'all' ? n : Math.min(range, n);
+    var dates = h.dates.slice(n - take);
+    var cum = h.cum.slice(n - take);
 
-    function slice(h) {
-      var len = h.dates.length;
-      var t = Math.min(take, len);
-      var dates = h.dates.slice(len - t);
-      var cum = h.cum.slice(len - t);
-      var miss = take - t;
-      for (var i = 0; i < miss; i++) { dates.unshift(null); cum.unshift(null); }
-      return { dates: dates, cum: cum };
-    }
-
-    var sp = slice(hSp);
-    var yt = slice(hYt);
-
-    var series = [{ name: 'Spotify', color: SP_COLOR, data: sp.cum }];
-    if (yt) series.push({ name: 'YouTube', color: YT_COLOR, data: yt.cum });
-
-    /* label sumbu X: pakai seri dengan titik nyata terbanyak */
-    var dates = sp.dates;
-    if (yt) {
-      var realYt = 0, realSp = 0, i;
-      for (i = 0; i < take; i++) {
-        if (yt.dates[i]) realYt++;
-        if (sp.dates[i]) realSp++;
-      }
-      if (realYt > realSp) dates = yt.dates;
+    /* Judul, legenda & catatan mengikuti platform — tanpa kurva
+       platform lain (permintaan: buka Spotify ya tampil Spotify). */
+    if (elChartTitle) elChartTitle.textContent = isMelon ? 'Pertumbuhan Streaming MelOn' : 'Pertumbuhan Streaming Spotify';
+    if (elLgSp) elLgSp.hidden = isMelon;
+    if (elLgYt) elLgYt.hidden = true;
+    if (elLgMelon) elLgMelon.hidden = !isMelon;
+    if (elNote) {
+      elNote.textContent = isMelon
+        ? 'Kurva MelOn berakhir di angka terkini hari ini — direkonstruksi dari total streaming & pendengar harian lagu ini.'
+        : 'Kurva Spotify berakhir di angka terkini hari ini — direkonstruksi sejak lagu ini dirilis.';
     }
 
     /* header rentang tanggal ala tracker: "23 Okt – 28 Nov 2026 · 38 hari" */
     var elRange2 = document.getElementById('shRange2');
-    if (elRange2) {
-      var firstD = null, lastD = null, k;
-      for (k = 0; k < take; k++) {
-        if (dates[k]) { if (firstD === null) firstD = dates[k]; lastD = dates[k]; }
-      }
-      if (firstD) {
-        var yearTxt = firstD.getFullYear() !== lastD.getFullYear() ? ' ' + firstD.getFullYear() : '';
-        var lastYear = ' ' + lastD.getFullYear();
-        elRange2.innerHTML = '<b>' + firstD.getDate() + ' ' + BULAN[firstD.getMonth()] + yearTxt +
-          ' – ' + lastD.getDate() + ' ' + BULAN[lastD.getMonth()] + lastYear + '</b> · ' +
-          take + ' hari sejak rilis · <span class="rg-latest">TERBARU</span>';
-        elRange2.hidden = false;
-      } else {
-        elRange2.hidden = true;
-      }
+    if (elRange2 && dates.length) {
+      var firstD = dates[0], lastD = dates[dates.length - 1];
+      var yearTxt = firstD.getFullYear() !== lastD.getFullYear() ? ' ' + firstD.getFullYear() : '';
+      var lastYear = ' ' + lastD.getFullYear();
+      elRange2.innerHTML = '<b>' + firstD.getDate() + ' ' + BULAN[firstD.getMonth()] + yearTxt +
+        ' – ' + lastD.getDate() + ' ' + BULAN[lastD.getMonth()] + lastYear + '</b> · ' +
+        take + ' hari sejak rilis · <span class="rg-latest">TERBARU</span>';
+      elRange2.hidden = false;
+    } else if (elRange2) {
+      elRange2.hidden = true;
     }
 
     T.chart(document.getElementById('shCanvas'), {
-      series: series,
+      series: [isMelon
+        ? { name: 'MelOn', color: MELON_COLOR, data: cum }
+        : { name: 'Spotify', color: SP_COLOR, data: cum }],
       dates: dates,
       fill: true,
       onHover: function (i) {
         if (i < 0) { elTooltip.hidden = true; return; }
-        var d = (yt && yt.dates[i]) || sp.dates[i];
-        var spVal = sp.cum[i];
-        var spDelta = spVal != null && i > 0 && sp.cum[i - 1] != null ? spVal - sp.cum[i - 1] : (spVal != null ? spVal : null);
-        var ytVal = yt ? yt.cum[i] : null;
-        var ytDelta = ytVal != null && i > 0 && yt.cum[i - 1] != null ? ytVal - yt.cum[i - 1] : (ytVal != null ? ytVal : null);
-        var html = '<b>' + (d ? fmtDateShort(d) : '—') + '</b>';
-        if (yt) {
-          html += '<span class="tt-row"><i class="lg-views"></i>YouTube <b>' + (ytVal == null ? 'belum rilis' : fmtFull(ytVal)) + '</b></span>' +
-            '<span class="tt-row tt-delta"><i></i>Hari itu <b>' + (ytDelta == null ? '—' : '+' + fmtFull(ytDelta)) + '</b></span>';
-        }
-        html += '<span class="tt-row"><i class="lg-sp"></i>Spotify <b>' + (spVal == null ? 'belum dipantau' : fmtFull(spVal)) + '</b></span>' +
-          '<span class="tt-row tt-delta"><i></i>Hari itu <b>' + (spDelta == null ? '—' : '+' + fmtFull(spDelta)) + '</b></span>';
-        elTooltip.innerHTML = html;
+        var val = cum[i];
+        var delta = val != null && i > 0 && cum[i - 1] != null ? val - cum[i - 1] : (val != null ? val : null);
+        elTooltip.innerHTML =
+          '<b>' + (dates[i] ? fmtDateShort(dates[i]) : '—') + '</b>' +
+          '<span class="tt-row"><i class="' + (isMelon ? 'lg-melon' : 'lg-sp') + '"></i>' + (isMelon ? 'MelOn' : 'Spotify') +
+          ' <b>' + (val == null ? '—' : fmtFull(val)) + '</b></span>' +
+          '<span class="tt-row tt-delta"><i></i>Hari itu <b>' + (delta == null ? '—' : '+' + fmtFull(delta)) + '</b></span>';
         elTooltip.hidden = false;
-        var pct = take <= 1 ? 0 : (i / (take - 1)) * 100;
-        elTooltip.style.left = Math.max(0, Math.min(pct, 88)) + '%';
+        T.placeTooltip(elTooltip, take <= 1 ? 0 : (i / (take - 1)) * 100);
       }
     });
   }
 
   /* ---------- Grid bawah: milestone + versi ---------- */
-  function renderGrid(g, s) {
+  function renderGrid(g, s, plat) {
     var eff = effSong(g, s);
     var ms = T.songMilestones(eff);
     var base = String(s.title).toLowerCase().trim();
 
-    var h = ms.history;
+    /* panel kiri: milestone Spotify (tampilan Spotify) atau
+       ringkasan chart MelOn (tampilan MelOn) */
+    var msHTML;
+    if (plat === 'melon') {
+      var melon = melonOf(g, s.title);
+      var t100 = melon && melon.peakTop100 != null ? melon.peakTop100 : (melon && melon.peak);
+      var h100 = melon && melon.peakHot100;
+      msHTML = '<div class="ms-panel vh-panel">' +
+        '<p class="ms-title">' + ICONS.melon + 'Performa Chart MelOn</p>' +
+        '<div class="vh-target-row"><span>Posisi Real-Time hari ini</span><b>' + (melon ? '#' + (melon.latest || '—') : '—') + '</b></div>' +
+        '<div class="vh-target-row"><span>Puncak TOP 100</span><b>' + (t100 != null ? '#' + t100 : '—') + '</b></div>' +
+        '<div class="vh-target-row"><span>Puncak HOT 100</span><b>' + (h100 != null ? '#' + h100 : '—') + '</b></div>' +
+        '<div class="vh-target-row"><span>Pendengar harian</span><b>' + (melon ? fmtFull(melon.listeners) : '—') + '</b></div>' +
+        '<div class="vh-target-row"><span>Total streaming</span><b>' + (melon ? fmtFull(melon.total || 0) : '—') + '</b></div>' +
+      '</div>';
+    } else {
+      msHTML = '<div class="ms-panel vh-panel">' +
+        '<p class="ms-title">' + ICONS.target + 'Milestone Streaming</p>' +
+        (ms.target ?
+          '<div class="vh-target">' +
+            '<div class="vh-target-row"><span>Target berikutnya</span><b>' + fmtCompact(ms.target.step) + ' streaming</b></div>' +
+            '<div class="ms-bar"><i style="--w:' + Math.min(100, (s.total / ms.target.step) * 100).toFixed(1) + '%"></i></div>' +
+            '<div class="vh-target-meta"><span>Sisa <b>' + fmtFull(ms.target.remain) + '</b> streaming</span></div>' +
+          '</div>' : '') +
+        '<div class="vh-ms-list">' +
+          ms.achieved.slice().reverse().map(function (m) {
+            return '<div class="vh-ms-item"><span class="vh-ms-check">✓</span><b>' + fmtCompact(m.step) + '</b><span class="vh-ms-date">' + m.date + '</span></div>';
+          }).join('') +
+        '</div>' +
+      '</div>';
+    }
 
-    /* video resmi dengan judul lagu yang sama */
+    /* video resmi dengan judul lagu yang sama (versi MV/PV/DP) */
     var related = ((g.yt && g.yt.videos) || []).filter(function (x) {
       var t = x.title.toLowerCase();
       return t === base ||
@@ -331,22 +392,6 @@
         t.indexOf(base + ' (') === 0 ||
         t.replace(/\s*\((m\/v|mv|music video)\)\s*$/i, '').trim() === base;
     }).sort(function (a, b) { return b.total - a.total; });
-
-    /* panel milestone — target berikutnya & yang sudah tercapai */
-    var msHTML = '<div class="ms-panel vh-panel">' +
-      '<p class="ms-title">' + ICONS.target + 'Milestone Streaming</p>' +
-      (ms.target ?
-        '<div class="vh-target">' +
-          '<div class="vh-target-row"><span>Target berikutnya</span><b>' + fmtCompact(ms.target.step) + ' streaming</b></div>' +
-          '<div class="ms-bar"><i style="--w:' + Math.min(100, (s.total / ms.target.step) * 100).toFixed(1) + '%"></i></div>' +
-          '<div class="vh-target-meta"><span>Sisa <b>' + fmtFull(ms.target.remain) + '</b> streaming</span></div>' +
-        '</div>' : '') +
-      '<div class="vh-ms-list">' +
-        ms.achieved.slice().reverse().map(function (m) {
-          return '<div class="vh-ms-item"><span class="vh-ms-check">✓</span><b>' + fmtCompact(m.step) + '</b><span class="vh-ms-date">' + m.date + '</span></div>';
-        }).join('') +
-      '</div>' +
-    '</div>';
 
     /* panel semua versi & muncul juga — dengan thumbnail resmi */
     function verRow(v) {
@@ -368,14 +413,11 @@
         '<span class="vid-date">' + fmtCompact(vr.total) + ' views · +' + fmtFull(vr.daily) + '/hari</span></div>';
     }).join('');
 
-    var melon = melonOf(g, s.title);
-    var melonHTML = melon ?
-      '<div class="vh-ver-item"><span class="lc-badge b-dp">MELON</span><b>Chart MelOn</b>' +
-      '<span class="vid-date">' + fmtFull(melon.listeners) + ' pendengar/hari · ' + melonPeakTxt(melon) + '</span></div>' : '';
-
+    /* Baris MelOn tidak lagi dicampur di daftar versi — data MelOn
+       tampil murni di panel/kotak khusus MelOn (tampilan MelOn). */
     var verHTML = '<div class="ms-panel vh-panel">' +
       '<p class="ms-title">' + ICONS.film + 'Semua Versi &amp; Muncul Juga</p>' +
-      (relHTML || altHTML || melonHTML ? '<div class="vh-ver-list">' + melonHTML + relHTML + altHTML + '</div>' :
+      (relHTML || altHTML ? '<div class="vh-ver-list">' + relHTML + altHTML + '</div>' :
         '<p class="panel-empty">Belum ada video resmi dengan judul lagu ini.</p>') +
     '</div>';
 
@@ -389,13 +431,14 @@
     currentGroup = r.g;
     currentSong = r.s;
     currentMv = mvOf(r.g, r.s.title);
+    var plat = effPlat(r.g, r.s);
     var eff = effSong(r.g, r.s);
     var h = T.songMilestones(eff).history;
-    renderHead(r.g, r.s, currentMv);
-    renderStats(r.g, r.s, h);
+    renderHead(r.g, r.s, currentMv, plat);
+    renderStats(r.g, r.s, h, plat);
     renderRanges();
-    renderChart(r.g, r.s, currentMv);
-    renderGrid(r.g, r.s);
+    renderChart(r.g, r.s, currentMv, plat);
+    renderGrid(r.g, r.s, plat);
   }
 
   renderAll();
@@ -406,7 +449,7 @@
     var val = btn.getAttribute('data-range');
     range = val === 'all' ? 'all' : parseInt(val, 10);
     renderRanges();
-    if (currentSong) renderChart(currentGroup, currentSong, currentMv);
+    if (currentSong) renderChart(currentGroup, currentSong, currentMv, effPlat(currentGroup, currentSong));
   });
 
   document.addEventListener('kp:data', function () {

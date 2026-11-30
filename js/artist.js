@@ -241,10 +241,10 @@
 
   /* ---------- Grafik total (Week / Month / Year / All) ---------- */
   var RANGES = [
-    { key: 'week', label: 'Week', size: 7 },
-    { key: 'month', label: 'Month', size: 30 },
-    { key: 'year', label: 'Year', size: 365 },
-    { key: 'all', label: 'All', size: 'all' }
+    { key: 'week', label: 'Minggu', size: 7 },
+    { key: 'month', label: 'Bulan', size: 30 },
+    { key: 'year', label: 'Tahun', size: 365 },
+    { key: 'all', label: 'Semua', size: 'all' }
   ];
   var trendCache = null;
   var chartInst = null;
@@ -321,7 +321,8 @@
             '</b> <small>' + (md == null ? '' : '(+' + fmtCompact(md) + ')') + '</small></span>';
         elTooltip.hidden = false;
         var pct = n <= 1 ? 0 : (i / (n - 1)) * 100;
-        elTooltip.style.left = Math.max(0, Math.min(pct, 88)) + '%';
+        /* Tooltip di bawah grafik agar kurva tetap terlihat penuh */
+        T.placeTooltip(elTooltip, pct);
       }
     });
   }
@@ -479,7 +480,7 @@
       }
       rows = rows.map(function (s, i) {
         var hot = i === 0;
-        var href = T.songUrl(gid, s.title);
+        var href = T.songUrl(gid, s.title, 'spotify');
         return '<tr' + (hot ? ' class="is-hot"' : '') + '>' +
           '<td class="col-rank">' + (i + 1) + '</td>' +
           '<td class="vid-title">' + thumbForSong(g, s) + artistChip(s) + '<a href="' + href + '" class="row-link">' + s.title + '</a></td>' +
@@ -535,7 +536,7 @@
       var hot = i === 0;
       return '<tr' + (hot ? ' class="is-hot"' : '') + '>' +
         '<td class="col-rank">' + (i + 1) + '</td>' +
-        '<td class="vid-title">' + thumbForSong(g, s) + artistChip(s) + '<a href="' + T.songUrl(gid, s.title) + '" class="row-link">' + s.title + '</a></td>' +
+        '<td class="vid-title">' + thumbForSong(g, s) + artistChip(s) + '<a href="' + T.songUrl(gid, s.title, 'melon') + '" class="row-link">' + s.title + '</a></td>' +
         '<td class="num vt-total">' + fmtFull(s.total || 0) + '</td>' +
         '<td class="num vt-daily">' + fmtFull(s.listeners) + ' pendengar</td>' +
         '<td class="num vid-date">TOP 100 ' + peakOf(s, 'peakTop100') + '</td>' +
@@ -577,11 +578,13 @@
 
   /* Dropdown platform: tampilkan hanya data platform terpilih */
   var elPlatSel = document.getElementById('artistPlatSel');
+  var elPlatBlock = document.querySelector('.plat-block');
   if (elPlatSel) {
     elPlatSel.addEventListener('change', function () {
       platView = elPlatSel.value || 'yt';
       applyPlat();
-      var target = document.getElementById(PLAT_SECTIONS[platView]);
+      /* Gulir ke atas kartu blok agar header dropdown tetap terlihat */
+      var target = elPlatBlock || document.getElementById(PLAT_SECTIONS[platView]);
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
