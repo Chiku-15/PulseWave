@@ -44,7 +44,7 @@
   var melonSort = 'harian';
   var spTab = 'songs';
   var spSort = 'total';
-  var range = 'month';
+  var range = 'all';   /* langsung ALL saat halaman dibuka */
 
   /* ---------- Dropdown platform (YouTube / Spotify / MelOn) ----------
      Bagian data detail ditampilkan satu platform saja supaya tidak
@@ -122,13 +122,21 @@
     elCounts.textContent = videos + ' video · ' + songs + ' lagu · ' + albums + ' album';
     document.title = g.name + ' — Totals Artis — K-POP PULSE';
 
-    /* tombol ganti artis */
+    /* dropdown ganti artis (gabungan + 3 artis) */
     var opts = [{ id: 'all', label: 'Gabungan' }].concat(T.ORDER.map(function (id) {
       return { id: id, label: DATA.groups[id].name };
     }));
-    elSwitch.innerHTML = opts.map(function (o) {
-      return '<a class="as-chip' + (o.id === gid ? ' active' : '') + '" href="artist.html?artist=' + o.id + '">' + o.label + '</a>';
-    }).join('');
+    elSwitch.innerHTML =
+      '<label class="select-label" for="artistSwitchSel">Pilih Artis</label>' +
+      '<select class="pulse-select" id="artistSwitchSel" aria-label="Pilih artis">' +
+        opts.map(function (o) {
+          return '<option value="' + o.id + '"' + (o.id === gid ? ' selected' : '') + '>' + o.label + '</option>';
+        }).join('') +
+      '</select>';
+    var sel = document.getElementById('artistSwitchSel');
+    if (sel) sel.addEventListener('change', function () {
+      window.location.href = 'artist.html?artist=' + sel.value;
+    });
   }
 
   /* Agregat seri harian dipindah ke js/tracker.js (KP_TRACKER.aggSeries)
@@ -302,14 +310,15 @@
         var yd = deltaAt(y, i) || 0;
         var sd = deltaAt(s, i);
         var md = deltaAt(m, i);
+        /* ringkas: total + (+harian) dalam kurung, tanpa baris terpisah */
         elTooltip.innerHTML =
           '<b>' + (d ? fmtDateShort(d) : '—') + '</b>' +
-          '<span class="tt-row"><i class="lg-views"></i>YouTube <b>' + fmtFull(y.cum[i]) + '</b></span>' +
-          '<span class="tt-row tt-delta"><i></i>Hari itu <b>+' + fmtFull(yd) + '</b></span>' +
-          '<span class="tt-row"><i class="lg-sp"></i>Spotify <b>' + (s.cum[i] == null ? '—' : fmtFull(s.cum[i])) + '</b></span>' +
-          '<span class="tt-row tt-delta"><i></i>Hari itu <b>' + (sd == null ? '—' : '+' + fmtFull(sd)) + '</b></span>' +
-          '<span class="tt-row"><i class="lg-melon"></i>MelOn <b>' + (m.cum[i] == null ? '—' : fmtFull(m.cum[i])) + '</b></span>' +
-          '<span class="tt-row tt-delta"><i></i>Hari itu <b>' + (md == null ? '—' : '+' + fmtFull(md)) + '</b></span>';
+          '<span class="tt-row"><i class="lg-views"></i>YouTube <b>' + fmtFull(y.cum[i]) +
+            '</b> <small>(+' + fmtCompact(yd) + ')</small></span>' +
+          '<span class="tt-row"><i class="lg-sp"></i>Spotify <b>' + (s.cum[i] == null ? '—' : fmtFull(s.cum[i])) +
+            '</b> <small>' + (sd == null ? '' : '(+' + fmtCompact(sd) + ')') + '</small></span>' +
+          '<span class="tt-row"><i class="lg-melon"></i>MelOn <b>' + (m.cum[i] == null ? '—' : fmtFull(m.cum[i])) +
+            '</b> <small>' + (md == null ? '' : '(+' + fmtCompact(md) + ')') + '</small></span>';
         elTooltip.hidden = false;
         var pct = n <= 1 ? 0 : (i / (n - 1)) * 100;
         elTooltip.style.left = Math.max(0, Math.min(pct, 88)) + '%';
@@ -527,8 +536,8 @@
       return '<tr' + (hot ? ' class="is-hot"' : '') + '>' +
         '<td class="col-rank">' + (i + 1) + '</td>' +
         '<td class="vid-title">' + thumbForSong(g, s) + artistChip(s) + '<a href="' + T.songUrl(gid, s.title) + '" class="row-link">' + s.title + '</a></td>' +
-        '<td class="num vt-daily">' + fmtFull(s.listeners) + '</td>' +
         '<td class="num vt-total">' + fmtFull(s.total || 0) + '</td>' +
+        '<td class="num vt-daily">' + fmtFull(s.listeners) + ' pendengar</td>' +
         '<td class="num vid-date">TOP 100 ' + peakOf(s, 'peakTop100') + '</td>' +
         '<td class="num vid-date">HOT 100 ' + peakOf(s, 'peakHot100') + '</td>' +
         '<td class="num vid-date">Kini ' + (s.latest != null ? '#' + s.latest : '—') + '</td>' +
@@ -536,7 +545,7 @@
     }).join('');
     elMelon.innerHTML = '<div class="plat-head">' +
         '<span class="plat-icon pi-melon">' + ICONS.melon + '</span>' +
-        '<div class="plat-name"><strong>' + g.name + '</strong><small>Chart harian MelOn — pendengar/hari, total streaming, puncak TOP 100 &amp; HOT 100 tertinggi, posisi kini</small></div>' +
+        '<div class="plat-name"><strong>' + g.name + '</strong><small>Chart MelOn — total streaming, pendengar/hari, puncak TOP 100 &amp; HOT 100 tertinggi, posisi kini</small></div>' +
         '<span class="chip-live"><span class="live-dot"></span>LIVE</span>' +
       '</div>' +
       '<div class="vid-controls"><span class="vid-controls-label">Urutkan</span>' +
@@ -546,7 +555,7 @@
           }).join('') +
         '</select></div>' +
       '<div class="vid-table-wrap"><table class="vid-table melon-table">' +
-        '<thead><tr><th class="col-rank">#</th><th>Lagu</th><th class="num">Pendengar/Hari</th><th class="num">Total Streaming</th><th class="num">Puncak TOP 100</th><th class="num">Puncak HOT 100</th><th class="num">Posisi Kini</th></tr></thead>' +
+        '<thead><tr><th class="col-rank">#</th><th>Lagu</th><th class="num">Total Streaming</th><th class="num">Pendengar/Hari</th><th class="num">Puncak TOP 100</th><th class="num">Puncak HOT 100</th><th class="num">Posisi Kini</th></tr></thead>' +
         '<tbody>' + rows + '</tbody></table></div>';
   }
 
