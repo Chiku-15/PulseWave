@@ -82,8 +82,13 @@
     }
     return null;
   }
-  function songUrl(gid, title) {
-    return 'song.html?g=' + gid + '&s=' + slug(title);
+  /* URL halaman lagu; `plat` opsional ("spotify"/"melon") supaya
+     halaman lagu tahu dari platform mana pengunjung datang dan
+     menampilkan grafik platform itu saja. */
+  function songUrl(gid, title, plat) {
+    var u = 'song.html?g=' + gid + '&s=' + slug(title);
+    if (plat) u += '&from=' + plat;
+    return u;
   }
   function findGroupIdOf(v) {
     for (var i = 0; i < ORDER.length; i++) {
@@ -678,6 +683,20 @@
   });
   new MutationObserver(redrawAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
+  /* ---------- Tooltip grafik ---------- */
+  /* Posisikan tooltip di bawah canvas mengikuti titik hover, dengan
+     clamp piksel agar tidak keluar dari area grafik. Dipanggil dari
+     semua halaman (beranda, stats, artis, lagu, video). */
+  function placeTooltip(el, pct) {
+    if (!el || !el.parentElement) return;
+    var wrap = el.parentElement;
+    var ww = wrap.clientWidth || 1;
+    var half = ((el.offsetWidth || 220) / 2) + 6;
+    var px = (Math.max(0, Math.min(pct, 100)) / 100) * ww;
+    px = Math.max(half, Math.min(px, ww - half));
+    el.style.left = px + 'px';
+  }
+
   window.KP_TRACKER = {
     ORDER: ORDER,
     SHORT: SHORT,
@@ -700,6 +719,7 @@
     aggSeries: aggSeries,
     videoMilestones: videoMilestones,
     nextChase: nextChase,
+    placeTooltip: placeTooltip,
     chart: chart
   };
 })();
