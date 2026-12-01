@@ -632,6 +632,15 @@
     { key: 'new',    label: 'Terbaru' },
     { key: 'old',    label: 'Terlama' }
   ];
+
+  /* Sortir Album & Single di tampilan MelOn — dropdown seperti tab Lagu */
+  var MELON_REL_SORTS = [
+    { key: 'total',  label: 'Terbanyak / Total' },
+    { key: 'harian', label: 'Terbanyak Harian' },
+    { key: 'new',    label: 'Terbaru' },
+    { key: 'old',    label: 'Terlama' }
+  ];
+  var melonRelSort = 'total';
   var melonTab = 'songs';   /* songs | album | single — seperti Spotify */
 
   function melonList(melon) {
@@ -688,7 +697,13 @@
     var bodyHTML = '';
     if (melonTab === 'album' || melonTab === 'single') {
       var isSingle = melonTab === 'single';
-      var rowsR = melonReleaseRows(isSingle).map(function (row, i) {
+      var relRows = melonReleaseRows(isSingle).slice().sort(function (a, b) {
+        if (melonRelSort === 'harian') return b.meL - a.meL;
+        if (melonRelSort === 'new') return String(b.r.released || '').localeCompare(String(a.r.released || ''));
+        if (melonRelSort === 'old') return String(a.r.released || '').localeCompare(String(b.r.released || ''));
+        return b.meT - a.meT;
+      });
+      var rowsR = relRows.map(function (row, i) {
         var a = row.r;
         var cover = a.cover
           ? '<img class="vid-thumb is-cover" loading="lazy" alt="Cover resmi ' + esc(a.name) + '" src="' + a.cover + '">'
@@ -704,6 +719,12 @@
         '</tr>';
       }).join('');
       bodyHTML =
+        '<div class="vid-controls"><span class="vid-controls-label">Urutkan</span>' +
+          '<select class="pulse-select" id="melonRelSortSel" aria-label="Urutkan ' + (isSingle ? 'single' : 'album') + ' MelOn">' +
+            MELON_REL_SORTS.map(function (o) {
+              return '<option value="' + o.key + '"' + (o.key === melonRelSort ? ' selected' : '') + '>' + o.label + '</option>';
+            }).join('') +
+          '</select></div>' +
         '<div class="vid-controls"><span class="vid-controls-label">Catatan</span>' +
           '<small class="vid-controls-note">Total streaming MelOn dijumlahkan dari lagu rilisan ini yang dipantau. Klik rilisan untuk halaman detail (komposisi, streaming Spotify &amp; MelOn, pendengar).</small></div>' +
         '<div class="vid-table-wrap"><table class="vid-table melon-table">' +
@@ -788,9 +809,9 @@
   });
 
   elMelon.addEventListener('change', function (e) {
-    if (!e.target || e.target.id !== 'melonSortSel') return;
-    melonSort = e.target.value || 'total';
-    renderMelon();
+    if (!e.target) return;
+    if (e.target.id === 'melonSortSel') { melonSort = e.target.value || 'total'; renderMelon(); }
+    else if (e.target.id === 'melonRelSortSel') { melonRelSort = e.target.value || 'total'; renderMelon(); }
   });
 
   elMelon.addEventListener('click', function (e) {
