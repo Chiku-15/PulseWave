@@ -8,7 +8,7 @@
      1 Bulan / 6 Bulan / 1 Tahun / Semua (langsung terbuka "Semua")
    - Milestone streaming: target berikutnya + yang sudah tercapai
    - Semua versi & muncul juga: hanya versi platform yang dilihat
-     (Video MV / Spotify / MelOn), dipindah lewat tab kecil panel
+     (Spotify / MelOn) — tanpa tab lintas platform
    ============================================================ */
 (function () {
   'use strict';
@@ -51,7 +51,6 @@
   var currentSong = null;
   var currentGroup = null;
   var currentMv = null;
-  var verTab = null;   /* platform daftar versi: 'mv' | 'spotify' | 'melon' */
   var SP_COLOR = '#1DB954';
   var MELON_COLOR = '#FFB020';
 
@@ -182,18 +181,12 @@
     return null;
   }
 
-  /* Rilisan bertipe LIVE (album konser) grup ini — dipakai untuk
-     badge LIVE & cover resmi trek yang dirilis lewat album live. */
+  /* LIVE hanya jika ditandai eksplisit: flag live, judul "Live
+     Version", atau note live — bukan karena tanggal sama dengan
+     rilisan live (versi (Japanese Ver.) bukan versi live). */
   function isLiveTrack(g, s) {
     if (!s) return false;
-    if (s.live || /live version/i.test(String(s.title || '')) || (s.note && /live/i.test(s.note))) return true;
-    var lists = [(g.spotify && g.spotify.albums) || [], (g.spotify && g.spotify.singles) || []];
-    for (var li = 0; li < lists.length; li++) {
-      for (var i = 0; i < lists[li].length; i++) {
-        if (lists[li][i].type === 'live' && lists[li][i].released === s.released) return true;
-      }
-    }
-    return false;
+    return !!(s.live || /live version/i.test(String(s.title || '')) || (s.note && /live/i.test(s.note)));
   }
 
   function liveReleaseOf(g, s) {
@@ -484,25 +477,12 @@
       '</div>';
     }
 
-    /* ---- Panel "Semua versi & muncul juga" — hanya menampilkan
-       versi dari platform yang sedang dilihat (MV / Spotify /
-       MelOn); pindah lewat tab kecil di dalam panel. ---- */
-    var active = verTab || (from === 'melon' ? 'melon' : from === 'mv' ? 'mv' : 'spotify');
-    var tabsHTML = [['mv', 'Video MV'], ['spotify', 'Spotify'], ['melon', 'MelOn']].map(function (t) {
-      return '<button type="button" class="sp-tab' + (t[0] === active ? ' active' : '') + '" data-vtab="' + t[0] + '">' + t[1] + '</button>';
-    }).join('');
+    /* ---- Panel "Semua versi & muncul juga" — HANYA versi di
+       platform yang sedang dilihat (Spotify / MelOn), tanpa tab
+       lintas platform. Di Spotify biasanya versi LIVE; versi
+       YouTube (MV/Dance) tidak ditampilkan di sini. ---- */
 
-    /* video resmi dengan judul lagu yang sama (versi MV/PV/DP) */
-    function verRow(v) {
-      var badge = T.CAT_BADGE[v.cat] || 'VIDEO';
-      var bcls = v.cat === 'mv' ? 'b-mv' : (v.cat === 'pv' ? 'b-pv' : 'b-dp');
-      var tmb = v.id ? '<img class="vid-thumb" loading="lazy" alt="" src="https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg">' : '';
-      return '<a class="vh-ver-item is-link" href="' + T.videoUrl(v) + '">' + tmb +
-        '<span class="lc-badge ' + bcls + '">' + badge + '</span><b>' + v.title + '</b>' +
-        '<span class="vid-date">' + fmtCompact(v.total) + ' views · +' + fmtFull(v.daily) + '/hari</span>' + ICONS.arrow + '</a>';
-    }
-
-    /* cover/thumb resmi untuk baris versi Spotify & MelOn */
+    /* cover/thumb resmi untuk kartu versi Spotify & MelOn */
     function coverThumbOf(g, v) {
       var rel = null;
       if (isLiveTrack(g, v)) rel = liveReleaseOf(g, v);
@@ -513,44 +493,36 @@
       if (mv2 && mv2.id) return '<img class="vid-thumb" loading="lazy" alt="" src="https://i.ytimg.com/vi/' + mv2.id + '/mqdefault.jpg">';
       return '<span class="vid-thumb thumb-fallback">' + (String(v.title).trim()[0] || '?').toUpperCase() + '</span>';
     }
-
+    var isMelonView = plat === 'melon';
     var bodyHTML = '';
-    if (active === 'mv') {
-      var related = ((g.yt && g.yt.videos) || []).filter(function (x) {
-        var t = x.title.toLowerCase();
-        return t === base ||
-          t.indexOf(base + ' ') === 0 ||
-          t.indexOf(base + ' (') === 0 ||
-          t.replace(/\s*\((m\/v|mv|music video)\)\s*$/i, '').trim() === base;
-      }).sort(function (a, b) { return b.total - a.total; });
-      bodyHTML = related.map(verRow).join('');
-      if (!bodyHTML) bodyHTML = '<p class="panel-empty">Belum ada video resmi dengan judul lagu ini.</p>';
-    } else if (active === 'spotify') {
+    if (isMelonView) {
+      var meVers = ((g.melon && g.melon.songs) || []).filter(function (x) { return baseOf(x.title) === base; })
+        .sort(function (a, b) { return (b.total || 0) - (a.total || 0); });
+      var meCards = meVers.map(function (v) {
+        var vbadge = isLiveTrack(g, v) ? '<span class="lc-badge b-live">LIVE</span>' : (/japanese ver\.?\)/i.test(String(v.title)) ? '<span class="lc-badge b-jp">VERSI JP</span>' : '');
+        return '<a class="vh-ver-item is-link' + (String(v.title).toLowerCase() === String(s.title).toLowerCase() ? ' is-current' : '') + '" href="' + T.songUrl(qg, v.title, 'melon') + '">' +
+          coverThumbOf(g, v) + vbadge + '<b>' + esc(v.title) + '</b>' +
+          '<span class="vid-date">' + fmtCompact(v.total || 0) + ' streaming · ' + fmtFull(v.listeners) + ' pendengar/hari</span>' + ICONS.arrow + '</a>';
+      });
+      if (meCards.length > 1) bodyHTML = meCards.join('');
+    } else {
       var spVers = ((g.spotify && g.spotify.songs) || []).filter(function (x) { return baseOf(x.title) === base; })
         .sort(function (a, b) { return b.total - a.total; });
-      bodyHTML = spVers.map(function (v) {
+      var spCards = spVers.map(function (v) {
         var vbadge = isLiveTrack(g, v) ? '<span class="lc-badge b-live">LIVE</span>' : (/japanese ver\.?\)/i.test(String(v.title)) ? '<span class="lc-badge b-jp">VERSI JP</span>' : '');
         return '<a class="vh-ver-item is-link' + (v === s ? ' is-current' : '') + '" href="' + T.songUrl(qg, v.title, 'spotify') + '">' +
           coverThumbOf(g, v) + vbadge + '<b>' + esc(v.title) + '</b>' +
           '<span class="vid-date">' + fmtCompact(v.total) + ' streaming · +' + fmtFull(v.daily) + '/hari · ' + chgTxt(v.daily, v.total) + '</span>' + ICONS.arrow + '</a>';
-      }).join('');
-      if (!bodyHTML) bodyHTML = '<p class="panel-empty">Belum ada versi lain di Spotify.</p>';
-    } else {
-      var meVers = ((g.melon && g.melon.songs) || []).filter(function (x) { return baseOf(x.title) === base; })
-        .sort(function (a, b) { return (b.total || 0) - (a.total || 0); });
-      bodyHTML = meVers.map(function (v) {
-        var vbadge = /japanese ver\.?\)/i.test(String(v.title)) ? '<span class="lc-badge b-jp">VERSI JP</span>' : '';
-        return '<a class="vh-ver-item is-link' + (String(v.title).toLowerCase() === String(s.title).toLowerCase() ? ' is-current' : '') + '" href="' + T.songUrl(qg, v.title, 'melon') + '">' +
-          coverThumbOf(g, v) + vbadge + '<b>' + esc(v.title) + '</b>' +
-          '<span class="vid-date">' + fmtCompact(v.total || 0) + ' streaming · ' + fmtFull(v.listeners) + ' pendengar/hari</span>' + ICONS.arrow + '</a>';
-      }).join('');
-      if (!bodyHTML) bodyHTML = '<p class="panel-empty">Belum ada versi lain yang dipantau di MelOn.</p>';
+      });
+      if (spCards.length > 1) bodyHTML = spCards.join('');
     }
 
     var verHTML = '<div class="ms-panel vh-panel">' +
       '<p class="ms-title">' + ICONS.film + 'Semua Versi &amp; Muncul Juga</p>' +
-      '<div class="sp-tabs ver-tabs">' + tabsHTML + '</div>' +
-      '<div class="vh-ver-list">' + bodyHTML + '</div>' +
+      '<p class="vh-note">' + (isMelonView
+        ? 'Hanya versi yang dipantau di MelOn — versi Spotify/YouTube tidak ditampilkan di sini.'
+        : 'Hanya versi di Spotify — biasanya versi LIVE. Versi YouTube (MV/Dance) &amp; MelOn tidak ditampilkan di sini.') + '</p>' +
+      '<div class="vh-ver-list">' + (bodyHTML || '<p class="panel-empty">' + (isMelonView ? 'Belum ada versi lain yang dipantau di MelOn.' : 'Belum ada versi lain di Spotify.') + '</p>') + '</div>' +
     '</div>';
 
     elGrid.innerHTML = msHTML + verHTML;
@@ -585,13 +557,6 @@
   });
 
   /* Tab platform di panel versi: hanya versi platform terpilih */
-  elGrid.addEventListener('click', function (e) {
-    var btn = e.target.closest('[data-vtab]');
-    if (!btn) return;
-    verTab = btn.getAttribute('data-vtab') || null;
-    if (currentSong) renderGrid(currentGroup, currentSong, effPlat(currentGroup, currentSong));
-  });
-
   document.addEventListener('kp:data', function () {
     renderAll();
   });
