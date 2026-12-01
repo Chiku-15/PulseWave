@@ -64,9 +64,10 @@
   var qAlbum = (params.get('album') || '').toLowerCase();
   if (!DATA.groups[qg]) qg = 'babymonster';
 
-  /* Platform tabel lagu: "spotify" (default) atau "melon" — hanya
-     kolom platform terpilih yang tampil (tanpa pencampuran platform) */
-  var abPlat = 'spotify';
+  /* Platform tabel lagu mengikuti platform tempat rilisan dibuka:
+     ?plat=spotify (default) atau ?plat=melon. Hanya platform itu
+     yang tampil — tanpa tab pindah platform. */
+  var abPlat = (params.get('plat') || 'spotify').toLowerCase() === 'melon' ? 'melon' : 'spotify';
 
   var elTitle = document.getElementById('abTitle');
   var elSub = document.getElementById('abSub');
@@ -85,18 +86,13 @@
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  /* Trek LIVE: flag live, judul/note live, atau dirilis lewat
-     rilisan bertipe LIVE (album konser) dengan tanggal yang sama */
+  /* Trek LIVE: hanya jika ditandai eksplisit — flag live, judul
+     berisi "Live Version", atau note live. Bukan karena tanggal
+     yang sama dengan album live (versi (Japanese Ver.) bukan
+     versi live). */
   function isLiveTrack(g, s) {
     if (!s) return false;
-    if (s.live || /live version/i.test(String(s.title || '')) || (s.note && /live/i.test(s.note))) return true;
-    var lists = [(g.spotify && g.spotify.albums) || [], (g.spotify && g.spotify.singles) || []];
-    for (var li = 0; li < lists.length; li++) {
-      for (var i = 0; i < lists[li].length; i++) {
-        if (lists[li][i].type === 'live' && lists[li][i].released === s.released) return true;
-      }
-    }
-    return false;
+    return !!(s.live || /live version/i.test(String(s.title || '')) || (s.note && /live/i.test(s.note)));
   }
 
   function liveReleaseOf(g, s) {
@@ -123,6 +119,21 @@
   }
   function chgHTML(daily, total) {
     return '<span class="chg-pct ' + ((chgPct(daily, total) || 0) >= 0 ? 'up' : 'down') + '">' + chgTxt(daily, total) + '</span>';
+  }
+
+  /* Selisih harian: angka hari ini dikurangi hari sebelumnya.
+     Contoh: kemarin 300, hari ini 200 → -100. Nilai kemarin
+     diambil dari kurva harian deterministik (genHistory) agar
+     konsisten dengan grafik halaman lagu. */
+  function yesterdayDaily(s) {
+    var h = T.genHistory({ title: s.title, released: s.released || '2026-01-01', total: s.total || 0, daily: s.daily || 1, cat: 'song', _g: qg });
+    var d = h.daily || [];
+    return d.length >= 2 ? d[d.length - 2] : (d[0] || 0);
+  }
+  function selisihOf(s) { return (s.daily || 0) - yesterdayDaily(s); }
+  function selisihHTML(n) {
+    var cls = n >= 0 ? 'up' : 'down';
+    return '<span class="chg-pct ' + cls + '">' + (n >= 0 ? '+' : '-') + fmtFull(Math.abs(n)) + '</span>';
   }
 
   function findRelease(g, slug) {
@@ -297,6 +308,7 @@
       var href = r.s ? T.songUrl(qg, r.s.title, isSp ? 'spotify' : 'melon') : '#';
       var mid = isSp
         ? '<td class="num vt-daily">' + (r.s ? '+' + fmtFull(r.s.daily) : '—') + '</td>' +
+          '<td class="num vt-selisih">' + (r.s ? selisihHTML(selisihOf(r.s)) : '—') + '</td>' +
           '<td class="num vt-chg">' + (r.s ? chgHTML(r.s.daily, r.s.total) : '<span class="chg-pct">±0,00%</span>') + '</td>' +
           '<td class="num vt-total">' + (r.s ? fmtFull(r.s.total) : '—') + '</td>'
         : '<td class="num vt-total">' + (r.m ? fmtFull(r.m.total || 0) : '—') + '</td>' +
@@ -310,10 +322,13 @@
     }).join('');
 
     /* baris TOTAL di bagian paling bawah, setelah lagu terakhir */
+    var sumYest = 0;
+    rows.forEach(function (r) { if (r.s) sumYest += yesterdayDaily(r.s); });
     var tfoot = isSp
       ? '<tfoot><tr class="ab-total-row">' +
         '<td colspan="3" class="ab-total-label">Total — ' + found + ' lagu</td>' +
         '<td class="num">+' + fmtFull(spD) + '</td>' +
+        '<td class="num">' + selisihHTML(spD - sumYest) + '</td>' +
         '<td class="num">' + (spT ? chgHTML(spD, spT) : '<span class="chg-pct">±0,00%</span>') + '</td>' +
         '<td class="num">' + fmtFull(spT) + '</td>' +
       '</tr></tfoot>'
@@ -324,33 +339,21 @@
       '</tr></tfoot>';
 
     elTrackPanel.innerHTML =
-      '<div class="sp-tabs ab-plat-tabs">' +
-        '<button type="button" class="sp-tab' + (isSp ? ' active' : '') + '" data-abplat="spotify">' + ICONS.spotify + 'Spotify</button>' +
-        '<button type="button" class="sp-tab' + (!isSp ? ' active' : '') + '" data-abplat="melon">' + ICONS.melon + 'MelOn</button>' +
-      '</div>' +
       '<div class="vid-table-wrap"><table class="vid-table">' +
       '<thead><tr><th class="col-rank">#</th><th>Lagu</th><th>Rilis</th>' +
       (isSp
-        ? '<th class="num">Harian</th><th class="num">Perubahan</th><th class="num">Total Spotify</th>'
+        ? '<th class="num">Harian</th><th class="num">Selisih Harian</th><th class="num">Perubahan</th><th class="num">Total Spotify</th>'
         : '<th class="num">Total MelOn</th><th class="num">Pendengar/Hari</th>') +
       '</tr></thead>' +
       '<tbody>' + trs + '</tbody>' + tfoot + '</table></div>' +
       '<p class="vh-note">' + (isSp
-        ? 'Tampilan Spotify: hanya data Spotify — harian, perubahan harian (angka &amp; persen +/-), dan total streaming. Klik tab MelOn untuk melihat data MelOn.'
-        : 'Tampilan MelOn: hanya data MelOn — total streaming &amp; pendengar harian lagu yang dipantau di chart MelOn. Klik tab Spotify untuk melihat data Spotify.') + '</p>';
+        ? 'Tampilan Spotify: hanya data Spotify — harian, selisih harian (angka +/- dibanding hari sebelumnya), perubahan, dan total streaming. Data MelOn tampil saat rilisan ini dibuka dari bagian MelOn.'
+        : 'Tampilan MelOn: hanya data MelOn — total streaming &amp; pendengar harian lagu yang dipantau di chart MelOn. Data Spotify tampil saat rilisan ini dibuka dari bagian Spotify.') + '</p>';
 
     renderTypes(rel.type);
   }
 
   render();
-
-  /* Tab platform halaman rilisan: Spotify / MelOn */
-  elTrackPanel.addEventListener('click', function (e) {
-    var btn = e.target.closest('[data-abplat]');
-    if (!btn) return;
-    abPlat = btn.getAttribute('data-abplat') || 'spotify';
-    render();
-  });
 
   document.addEventListener('kp:data', function () {
     render();

@@ -75,11 +75,22 @@
     return { g: g, v: v };
   }
 
+  /* Judul dasar lagu dari judul video — buang kualifier versi agar
+     MV / Performance / Dance Practice dari lagu sama saling
+     terhubung. Menangani: "(M/V White Horizon Ver.)", "(Debut
+     Special)", "(Space Set Ver.)", "Exclusive/Special/White
+     Performance Video", "Dance Practice", "(M/V)", dst. */
   function baseSong(v) {
-    var t = v.title;
-    if (v.cat === 'pv') return t.replace(/ Performance Video$/i, '');
-    if (v.cat === 'dp') return t.replace(/ Dance Practice$/i, '');
-    return t;
+    var t = String(v.title || '');
+    var reParen = /\s*\([^)]*\)\s*$/i;
+    var reSuffix = /\s+(?:exclusive\s+|special\s+|white\s+)?(?:dance\s+)?(?:performance\s+video|dance\s+performance|dance\s+practice)\s*$/i;
+    var prev;
+    do {
+      prev = t;
+      t = t.replace(reSuffix, '');
+      t = t.replace(reParen, '');
+    } while (t !== prev);
+    return t.trim();
   }
 
   /* ---------- Render head ---------- */
