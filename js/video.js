@@ -2,7 +2,8 @@
    K-POP PULSE — js/video.js
    Halaman Detail Video (?g=<grup>&v=<slug>):
    - Stat box: total views, likes, harian, usia video
-   - Grafik pertumbuhan views + likes (rentang 7/14/38/90/all)
+   - Grafik pertumbuhan views + likes (rentang 1 Minggu / 1 Bulan /
+     6 Bulan / 1 Tahun / Semua — langsung terbuka "Semua")
    - Milestone: yang sudah tercapai + target berikutnya
    - Versi & video terkait (lagu sama, kategori lain)
    ============================================================ */
@@ -31,14 +32,14 @@
   };
 
   var RANGES = [
-    { key: 7, label: '7 Hari' },
-    { key: 14, label: '14 Hari' },
-    { key: 38, label: '38 Hari' },
-    { key: 90, label: '90 Hari' },
-    { key: 'all', label: 'Sejak Rilis' }
+    { key: 7, label: '1 Minggu' },
+    { key: 30, label: '1 Bulan' },
+    { key: 180, label: '6 Bulan' },
+    { key: 365, label: '1 Tahun' },
+    { key: 'all', label: 'Semua' }
   ];
 
-  var range = 38;
+  var range = 'all';   /* grafik langsung terbuka penuh (Semua) saat halaman dibuka */
   var chartInst = null;
   var currentVideo = null;
   var currentGroup = null;
