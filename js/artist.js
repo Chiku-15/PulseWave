@@ -364,18 +364,12 @@
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  /* Trek LIVE: flag live, judul/note live, atau dirilis lewat
-     rilisan bertipe LIVE (album konser) dengan tanggal yang sama */
+  /* LIVE hanya jika ditandai eksplisit: flag live, judul "Live
+     Version", atau note live — bukan karena tanggal sama dengan
+     rilisan live (versi (Japanese Ver.) bukan versi live). */
   function isLiveTrack(g, s) {
     if (!s) return false;
-    if (s.live || /live version/i.test(String(s.title || '')) || (s.note && /live/i.test(s.note))) return true;
-    var lists = [(g.spotify && g.spotify.albums) || [], (g.spotify && g.spotify.singles) || []];
-    for (var li = 0; li < lists.length; li++) {
-      for (var i = 0; i < lists[li].length; i++) {
-        if (lists[li][i].type === 'live' && lists[li][i].released === s.released) return true;
-      }
-    }
-    return false;
+    return !!(s.live || /live version/i.test(String(s.title || '')) || (s.note && /live/i.test(s.note)));
   }
 
   function liveReleaseOf(g, s) {
@@ -410,6 +404,24 @@
   }
   function chgHTML(daily, total) {
     return '<span class="chg-pct ' + ((chgPct(daily, total) || 0) >= 0 ? 'up' : 'down') + '">' + chgTxt(daily, total) + '</span>';
+  }
+
+  /* Selisih harian: angka hari ini dikurangi hari sebelumnya.
+     Contoh: kemarin 300, hari ini 200 → -100. Nilai kemarin
+     diambil dari kurva harian deterministik (genHistory) sehingga
+     konsisten dengan grafik. */
+  function yesterdayDaily(s) {
+    var h = T.genHistory({ title: s.title, released: s.released || '2026-01-01', total: s.total || 0, daily: s.daily || 1, cat: 'song', _g: gid });
+    var d = h.daily || [];
+    return d.length >= 2 ? d[d.length - 2] : (d[0] || 0);
+  }
+  function selisihOf(s) {
+    return (s.daily || 0) - yesterdayDaily(s);
+  }
+  function selisihHTML(s) {
+    var n = selisihOf(s);
+    var cls = n >= 0 ? 'up' : 'down';
+    return '<span class="chg-pct ' + cls + '">' + (n >= 0 ? '+' : '-') + fmtFull(Math.abs(n)) + '</span>';
   }
 
   function thumbForSong(g, s) {
@@ -522,22 +534,23 @@
     single: 'SINGLE DIGITAL',
     live: 'ALBUM LIVE'
   };
-  function releaseCard(a, isSingle) {
-    var trend = { up: 'Naik', stable: 'Stabil', down: 'Turun' }[a.trend] || 'Stabil';
-    var tcls = a.type === 'single-album' ? 'b-pv' : (a.type === 'live' ? 'b-live' : 'b-mv');
-    var href = 'album.html?artist=' + gidOf(a) + '&album=' + T.slug(a.name);
+  /* Baris tabel rilisan (Album & Single di tampilan Spotify) —
+     gaya baris sama seperti tampilan MelOn: thumbnail + badge +
+     nama, tanggal rilis, harian, total streaming, lagu dipantau.
+     Bukan kartu kotak. */
+  function releaseRow(a, i, isSingle) {
     var cover = a.cover
-      ? '<img class="album-cover" loading="lazy" alt="Cover resmi ' + esc(a.name) + '" src="' + a.cover + '">'
-      : '<span class="album-cover thumb-fallback">' + (String(a.name).trim()[0] || '?').toUpperCase() + '</span>';
-    return '<a class="album-card is-link" href="' + href + '">' +
-      cover +
-      '<div class="album-info">' +
-        '<div class="album-top"><strong>' + artistChip(a) + esc(a.name) + '</strong><span class="trend ' + a.trend + '">' + trend + '</span></div>' +
-        '<small><span class="lc-badge ' + tcls + '">' + (REL_TYPE_LABEL[a.type] || (isSingle ? 'SINGLE' : 'ALBUM')) + '</span> <span>Rilis ' + fmtDate(a.released) + ' · ' + (a.tracks || []).length + ' lagu</span></small>' +
-        '<p class="album-total">' + fmtFull(a.total) + '</p>' +
-        '<p class="album-daily">+' + fmtFull(a.daily) + ' / hari' + (a.listeners ? ' · ±' + fmtCompact(a.listeners) + ' pendengar/hari' : '') + '</p>' +
-      '</div>' + ICONS.arrow +
-    '</a>';
+      ? '<img class="vid-thumb is-cover" loading="lazy" alt="Cover resmi ' + esc(a.name) + '" src="' + a.cover + '">'
+      : '<span class="vid-thumb thumb-fallback">' + (String(a.name).trim()[0] || '?').toUpperCase() + '</span>';
+    var tcls = a.type === 'single-album' ? 'b-pv' : (a.type === 'live' ? 'b-live' : 'b-mv');
+    return '<tr' + (i === 0 ? ' class="is-hot"' : '') + '>' +
+      '<td class="col-rank">' + (i + 1) + '</td>' +
+      '<td class="vid-title">' + cover + artistChip(a) + '<a href="album.html?artist=' + gidOf(a) + '&album=' + T.slug(a.name) + '&plat=spotify" class="row-link">' + esc(a.name) + '</a> <span class="lc-badge ' + tcls + '">' + (REL_TYPE_LABEL[a.type] || (isSingle ? 'SINGLE DIGITAL' : 'ALBUM')) + '</span></td>' +
+      '<td class="num vid-date">' + fmtDate(a.released) + '</td>' +
+      '<td class="num vt-daily">+' + fmtFull(a.daily || 0) + '</td>' +
+      '<td class="num vt-total">' + fmtFull(a.total || 0) + '</td>' +
+      '<td class="num vid-date">' + (a.tracks || []).length + ' lagu</td>' +
+    '</tr>';
   }
 
   function renderSpTabs() {
@@ -575,8 +588,8 @@
         if (relSort === 'old') return String(a.released || '').localeCompare(String(b.released || ''));
         return (b.total || 0) - (a.total || 0);
       });
-      var cards = list.map(function (a) {
-        return releaseCard(a, isSingle);
+      var rowsR = list.map(function (a, i) {
+        return releaseRow(a, i, isSingle);
       }).join('');
       html += '<div class="vid-controls"><span class="vid-controls-label">Urutkan</span>' +
         '<select class="pulse-select" id="relSortSel" aria-label="Urutkan ' + (isSingle ? 'single' : 'album') + '">' +
@@ -584,11 +597,15 @@
             return '<option value="' + o.key + '"' + (o.key === relSort ? ' selected' : '') + '>' + o.label + '</option>';
           }).join('') +
         '</select></div>' +
-        (isSingle
-        ? '<p class="plat-note">Single digital &amp; single album resmi — kategori mengikuti discografi resmi (single album seperti “THE FIRST STEP : CHAPTER ONE” masuk di sini, bukan di Album). Klik untuk halaman detail rilisan.</p>' +
-          (cards ? '<div class="album-grid">' + cards + '</div>'
-                 : '<p class="panel-empty">' + esc(g.name) + ' belum merilis single terpisah — seluruh lagu dirilis lewat album/EP di tab Album.</p>')
-        : '<p class="plat-note">Album penuh, mini album (EP) &amp; album live resmi — klik untuk halaman detail: komposisi lagu, total streaming, dan pendengar album.</p><div class="album-grid">' + cards + '</div>');
+        '<div class="vid-controls"><span class="vid-controls-label">Catatan</span>' +
+          '<small class="vid-controls-note">' + (isSingle
+            ? 'Single digital &amp; single album resmi — kategori mengikuti discografi resmi (single album seperti “THE FIRST STEP : CHAPTER ONE” masuk di sini, bukan di Album).'
+            : 'Album penuh, mini album (EP) &amp; album live resmi — daftar baris seperti tampilan MelOn, bukan kartu kotak.') + ' Klik untuk halaman detail: komposisi lagu, total streaming, dan pendengar album.</small></div>' +
+        '<div class="vid-table-wrap"><table class="vid-table">' +
+          '<thead><tr><th class="col-rank">#</th><th>' + (isSingle ? 'Single' : 'Album') + '</th><th class="num">Rilis</th><th class="num">Harian</th><th class="num">Total Streaming Spotify</th><th class="num">Lagu Dipantau</th></tr></thead>' +
+          '<tbody>' + (rowsR || '<tr><td colspan="6" class="panel-empty">' + (isSingle
+            ? esc(g.name) + ' belum merilis single terpisah — seluruh lagu dirilis lewat album/EP di tab Album.'
+            : 'Belum ada album yang dipantau.') + '</td></tr>') + '</tbody></table></div>';
     } else {
       var rows = sp.songs.slice();
       if (spSort === 'harian') {
@@ -608,6 +625,7 @@
           '<td class="vid-title">' + thumbForSong(g, s) + artistChip(s) + '<a href="' + href + '" class="row-link">' + esc(s.title) + '</a>' + variantBadge(g, s) + '</td>' +
           '<td class="vid-date">' + fmtDate(s.released) + '</td>' +
           '<td class="num vt-daily">+' + fmtFull(s.daily) + '</td>' +
+          '<td class="num vt-selisih">' + selisihHTML(s) + '</td>' +
           '<td class="num vt-chg">' + chgHTML(s.daily, s.total) + '</td>' +
           '<td class="num vt-total">' + fmtFull(s.total) + '</td>' +
         '</tr>';
@@ -619,7 +637,7 @@
           }).join('') +
         '</select></div>' +
         '<div class="vid-table-wrap"><table class="vid-table">' +
-        '<thead><tr><th class="col-rank">#</th><th>Lagu</th><th>Rilis</th><th class="num">Harian</th><th class="num">Perubahan</th><th class="num">Total Streaming</th></tr></thead>' +
+        '<thead><tr><th class="col-rank">#</th><th>Lagu</th><th>Rilis</th><th class="num">Harian</th><th class="num">Selisih Harian</th><th class="num">Perubahan</th><th class="num">Total Streaming</th></tr></thead>' +
         '<tbody>' + rows + '</tbody></table></div>';
     }
     elSpPanel.innerHTML = html;
@@ -711,7 +729,7 @@
         var tcls = a.type === 'single-album' ? 'b-pv' : (a.type === 'live' ? 'b-live' : 'b-mv');
         return '<tr>' +
           '<td class="col-rank">' + (i + 1) + '</td>' +
-          '<td class="vid-title">' + cover + artistChip(a) + '<a href="album.html?artist=' + gidOf(a) + '&album=' + T.slug(a.name) + '" class="row-link">' + esc(a.name) + '</a> <span class="lc-badge ' + tcls + '">' + (REL_TYPE_LABEL[a.type] || 'RILISAN') + '</span></td>' +
+          '<td class="vid-title">' + cover + artistChip(a) + '<a href="album.html?artist=' + gidOf(a) + '&album=' + T.slug(a.name) + '&plat=melon" class="row-link">' + esc(a.name) + '</a> <span class="lc-badge ' + tcls + '">' + (REL_TYPE_LABEL[a.type] || 'RILISAN') + '</span></td>' +
           '<td class="num vid-date">' + fmtDate(a.released) + '</td>' +
           '<td class="num vt-daily">+' + fmtFull(Math.round(row.meL * 3.05)) + '</td>' +
           '<td class="num vt-total">' + fmtFull(row.meT) + '</td>' +
