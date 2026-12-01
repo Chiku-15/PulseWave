@@ -2,8 +2,10 @@
    K-POP PULSE — css/album.css
    Dimuat PALING AKHIR: gaya halaman detail rilisan (album.html),
    kartu rilisan baru (cover + tipe + pendengar), badge varian
-   lagu (LIVE / VERSI JP), tab MelOn, dan PERBAIKAN VISIBILITAS
-   dropdown artis (opsi terbaca di tema terang maupun gelap).
+   lagu (LIVE / VERSI JP), tab MelOn, tab platform (Spotify/
+   MelOn), baris TOTAL, kolom perubahan harian, thumbnail cover
+   persegi, dan PERBAIKAN VISIBILITAS dropdown artis (opsi
+   terbaca di tema terang maupun gelap).
    ============================================================ */
 
 /* ============================================================
@@ -113,8 +115,12 @@ span.album-cover {
 }
 .album-info strong {
   font-size: 0.9rem;
-  line-height: 1.3;
+  line-height: 1.35;
   overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .album-info .trend { flex: none; }
 .album-info small {
@@ -238,6 +244,50 @@ span.ab-cover {
   font-variant-numeric: tabular-nums;
 }
 .vt-melon { color: var(--melon); }
+
+/* ============================================================
+   Perubahan harian (+/- persen) & thumbnail cover persegi
+   ============================================================ */
+.chg-pct { color: #0AA574; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chg-pct.down { color: var(--red); }
+.vt-chg { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Cover resmi di tabel: persegi kecil ala Spotify (bukan potongan 16:9) */
+.vid-thumb.is-cover {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+}
+
+/* ============================================================
+   Tab platform (Spotify / MelOn) halaman rilisan & panel versi
+   ============================================================ */
+.ab-plat-tabs, .ver-tabs { margin-bottom: 12px; }
+.ab-plat-tabs .sp-tab { display: inline-flex; align-items: center; gap: 7px; }
+.ab-plat-tabs .sp-tab svg { width: 14px; height: 14px; }
+.vh-ver-item.is-current { border-color: var(--pink); background: rgba(255, 62, 142, 0.08); }
+
+/* ============================================================
+   Halaman detail rilisan: tabel lebih rapat + baris TOTAL
+   ============================================================ */
+#abTrackPanel .vid-table thead th { padding: 9px 12px; }
+#abTrackPanel .vid-table td { padding: 7px 12px; }
+#abTrackPanel .vid-thumb { width: 40px; height: 40px; border-radius: 9px; }
+.ab-total-row td {
+  border-top: 2px solid var(--line);
+  background: var(--hover-bg);
+  font-weight: 800;
+  color: var(--text);
+}
+.ab-total-row:hover td { background: var(--hover-bg); }
+.ab-total-label {
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.72rem;
+  color: var(--pink);
+}
+html[data-theme="dark"] .ab-total-row td { background: rgba(255, 255, 255, 0.05); }
 
 /* ---------- Panduan tipe rilisan ---------- */
 .ab-types {
