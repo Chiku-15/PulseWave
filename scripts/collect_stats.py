@@ -580,7 +580,7 @@ CAT_ALIAS = {"mv": "mv", "performance video": "pv", "dance practice": "dp"}
 
 def update_stats(stats, idmap, views, channels, sp_songs=None, sp_albums=None, sp_followers=None,
                  kw_songs=None, kw_artists=None):
-    now = datetime.datetime.utcnow()
+    now = datetime.datetime.now(datetime.timezone.utc)
     ts = now.strftime("%Y-%m-%dT%H:%M:00Z")
     today = now.strftime("%d %b %Y").lstrip("0")
 
