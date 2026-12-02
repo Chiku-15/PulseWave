@@ -76,3 +76,65 @@ html[data-theme="dark"] .vid-table tfoot td { background: rgba(255, 255, 255, 0.
   /* Kolom sekunder disembunyikan agar tabel tetap muat */
   .vid-table .col-opt { display: none; }
 }
+
+/* ---------- 5. Badge TITLE TRACK, posisi chart, likes & judul MelOn ---------- */
+/* Ditambahkan untuk desain "Urutan Terbaik yang Saya Sarankan" (MelOn),
+   penanda title track (semua artis) & kolom Likes katalog YouTube. */
+.lc-badge.b-tt {
+  background: linear-gradient(135deg, #FF3E8E, #FF8FB8);
+  color: #fff;
+}
+.row-sub {
+  display: block;
+  color: var(--muted);
+  font-size: 0.74rem;
+  margin-top: 3px;
+}
+.pos-out, .pos-flat { color: var(--muted); font-weight: 600; }
+.chg-pct.flat { color: var(--muted); }
+.ms-done { color: #0AA574; font-weight: 800; margin-left: 4px; }
+.melon-best-head { margin: 2px 0 14px; }
+.melon-best-head h3 {
+  font-family: var(--font-head);
+  font-size: 1.08rem;
+  margin: 0 0 4px;
+  color: var(--text);
+}
+.melon-best-head p { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+@media (max-width: 640px) {
+  /* Tanggal rilis di bawah judul disembunyikan di layar kecil agar baris tetap ringkas */
+  .vid-table td.vid-title .row-sub { display: none; }
+  .melon-best-head h3 { font-size: 0.95rem; }
+}
+/* Kolom peringkat: padding kiri/kanan direm agar angka 2-3 digit
+   tidak terpotong ellipsis di tabel ber-kolom banyak (MelOn dlsb.). */
+.vid-table th.col-rank, .vid-table td.col-rank {
+  padding-left: 8px;
+  padding-right: 8px;
+  text-overflow: clip;
+}
+/* Kotak angka chart & likes (MelOn "Urutan Terbaik") — sesuai desain
+   referensi: nilai TOP 100 / HOT 100 / DAILY CHART / LIKES di dalam
+   kotak kecil dengan sudut membulat. */
+.vid-table .m-chip {
+  display: inline-block;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--hover-bg);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+html[data-theme="dark"] .vid-table .m-chip {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.vid-table .pos-delta {
+  font-style: italic;
+  font-weight: 600;
+  margin-left: 5px;
+  font-size: 0.72rem;
+}

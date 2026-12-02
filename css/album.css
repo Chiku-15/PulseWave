@@ -334,7 +334,15 @@ html[data-theme="dark"] .ab-share-bar i.is-bside { background: rgba(139, 92, 246
 @media (max-width: 640px) {
   .album-hero { flex-direction: column; align-items: center; text-align: center; }
   .ab-cover { width: 150px; height: 150px; }
-  .ab-hero-info { display: flex; flex-direction: column; align-items: center; }
+  .ab-hero-info { display: flex; flex-direction: column; align-items: center; text-align: center; }
   .ab-hero-desc { text-align: left; }
   .album-card > svg { display: none; }
 }
+
+/* ---------- HARIAN konsisten (halaman Artis & Album) ----------
+   Kolom HARIAN memakai warna teks normal seperti kolom angka lain —
+   sebelumnya hijau sendiri (beda sendiri dari RILIS/TOTAL STREAMING).
+   Rule ini menimpa .vt-daily hijau dari style.css karena album.css
+   dimuat SETELAH style.css di artist.html & album.html. */
+.vt-daily { color: var(--text); font-weight: 600; }
+.vid-table tr.is-hot .vt-daily { color: var(--text); font-weight: 600; }
