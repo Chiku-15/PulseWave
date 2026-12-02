@@ -478,24 +478,25 @@
   function rankOrNull(v) {
     return v != null ? mChip('#' + v) : mChip('-');
   }
-  /* Penanda TITLE TRACK: lagu yang punya Music Video resmi sendiri,
-     dibaca otomatis dari katalog YouTube (berlaku semua artis). */
-  var mvTitleCache = null;
-  var mvTitleCacheGid = null;
-  function mvTitleSetOf(g) {
-    if (mvTitleCache && mvTitleCacheGid === gid) return mvTitleCache;
+  /* Penanda TITLE TRACK: berdasarkan album Spotify — lagu yang menjadi
+     judul resmi rilisannya (lagu utama album/EP/single album, atau single
+     yang dinamai sesuai lagunya). BUKAN karena lagu punya MV.
+     Daftarnya di spotify.titleTracks tiap artis (js/data.js & data/stats.json). */
+  var ttCache = null;
+  var ttCacheGid = null;
+  function titleTrackSetOf(g) {
+    if (ttCache && ttCacheGid === gid) return ttCache;
     var set = {};
-    ((g && g.yt && g.yt.videos) || []).forEach(function (v) {
-      if (v.cat !== 'mv') return;
-      set[String(v.title).toLowerCase().trim().replace(/\s*\(m\/v\)\s*$/i, '').trim()] = true;
+    ((g && g.spotify && g.spotify.titleTracks) || []).forEach(function (t) {
+      set[String(t).toLowerCase().trim()] = true;
     });
-    mvTitleCache = set;
-    mvTitleCacheGid = gid;
+    ttCache = set;
+    ttCacheGid = gid;
     return set;
   }
   function titleTrackBadge(g, s) {
     var key = String(s.title || '').toLowerCase().trim();
-    return mvTitleSetOf(g)[key] ? '<span class="lc-badge b-tt">TITLE TRACK</span>' : '';
+    return titleTrackSetOf(g)[key] ? '<span class="lc-badge b-tt">TITLE TRACK</span>' : '';
   }
 
   /* Lebar kolom tetap (table-layout: fixed) supaya tabel tidak pernah
@@ -689,10 +690,6 @@
             return '<option value="' + o.key + '"' + (o.key === relSort ? ' selected' : '') + '>' + o.label + '</option>';
           }).join('') +
         '</select></div>' +
-        '<div class="vid-controls"><span class="vid-controls-label">Catatan</span>' +
-          '<small class="vid-controls-note">' + (isSingle
-            ? 'Single digital &amp; single album resmi — kategori mengikuti discografi resmi (single album seperti “THE FIRST STEP : CHAPTER ONE” masuk di sini, bukan di Album).'
-            : 'Album penuh, mini album (EP) &amp; album live resmi — daftar baris seperti tampilan MelOn, bukan kartu kotak.') + ' Klik untuk halaman detail: komposisi lagu, total streaming, dan pendengar album.</small></div>' +
         '<div class="vid-table-wrap"><table class="vid-table">' + CG.rel6 +
           '<thead><tr><th class="col-rank">#</th><th>' + (isSingle ? 'Single' : 'Album') + '</th><th class="num col-opt">Rilis</th><th class="num">Harian</th><th class="num">Total Streaming</th><th class="num col-opt">Lagu Dipantau</th></tr></thead>' +
           '<tbody>' + (rowsR || '<tr><td colspan="6" class="panel-empty">' + (isSingle
@@ -843,8 +840,6 @@
               return '<option value="' + o.key + '"' + (o.key === melonRelSort ? ' selected' : '') + '>' + o.label + '</option>';
             }).join('') +
           '</select></div>' +
-        '<div class="vid-controls"><span class="vid-controls-label">Catatan</span>' +
-          '<small class="vid-controls-note">Total streaming MelOn dijumlahkan dari lagu rilisan ini yang dipantau. Klik rilisan untuk halaman detail (komposisi, streaming Spotify &amp; MelOn, pendengar).</small></div>' +
         '<div class="vid-table-wrap"><table class="vid-table melon-table">' + CG.rel6 +
           '<thead><tr><th class="col-rank">#</th><th>' + (isSingle ? 'Single' : 'Album') + '</th><th class="num col-opt">Rilis</th><th class="num">Streaming/Hari</th><th class="num">Total Streaming</th><th class="num col-opt">Lagu Dipantau</th></tr></thead>' +
           '<tbody>' + (rowsR || '<tr><td colspan="6" class="panel-empty">Belum ada lagu rilisan ini yang dipantau di MelOn.</td></tr>') + '</tbody>' +
@@ -884,8 +879,6 @@
               return '<option value="' + o.key + '"' + (o.key === melonSort ? ' selected' : '') + '>' + o.label + '</option>';
             }).join('') +
           '</select></div>' +
-        '<div class="vid-controls"><span class="vid-controls-label">Catatan</span>' +
-          '<small class="vid-controls-note">TOP 100 &amp; HOT 100 = puncak chart resmi MelOn · DAILY CHART = posisi real-time + perubahan posisi vs kemarin (▲ naik, ▼ turun) · LIKES = suka MelOn (sebagian estimasi deterministik) · ✓ = sudah menembus 50 juta streaming. TOTAL STREAMS (EST.) adalah estimasi kumulatif kurasi data publik, diselaraskan dengan tonggak terverifikasi. Detail puncak ada di halaman lagu.</small></div>' +
         '<div class="vid-table-wrap"><table class="vid-table melon-table">' + CG.melonBest +
           '<thead><tr><th class="col-rank">#</th><th>Lagu</th><th>Rilis</th><th class="num col-opt">TOP 100</th><th class="num col-opt">HOT 100</th><th class="num">DAILY CHART</th><th class="num">LIKES (♥)</th><th class="num">TOTAL STREAMS (EST.)</th></tr></thead>' +
           '<tbody>' + rows + '</tbody>' +
