@@ -180,6 +180,18 @@
     return '';
   }
 
+  /* Penanda TITLE TRACK di halaman album: dari spotify.titleTracks artis —
+     sama seperti halaman artis (berdasarkan album Spotify, bukan karena
+     lagu punya MV). */
+  function titleBadgeOf(g, title) {
+    var list = (g && g.spotify && g.spotify.titleTracks) || [];
+    var t = String(title || '').toLowerCase().trim();
+    for (var i = 0; i < list.length; i++) {
+      if (String(list[i]).toLowerCase().trim() === t) return '<span class="lc-badge b-tt">TITLE TRACK</span>';
+    }
+    return '';
+  }
+
   function statBox(icon, label, value, note, cls) {
     return '<div class="vh-stat ' + cls + '">' +
       '<span class="vh-stat-icon">' + icon + '</span>' +
@@ -315,7 +327,7 @@
           '<td class="num vt-melon">' + (r.m ? fmtFull(r.m.listeners) + ' pendengar' : '—') + '</td>';
       return '<tr>' +
         '<td class="col-rank">' + (i + 1) + '</td>' +
-        '<td class="vid-title">' + thumb + (r.s ? '<a href="' + href + '" class="row-link">' + esc(r.title) + '</a>' : esc(r.title)) + badgeOf(g, r.s) + '</td>' +
+        '<td class="vid-title">' + thumb + (r.s ? '<a href="' + href + '" class="row-link">' + esc(r.title) + '</a>' : esc(r.title)) + titleBadgeOf(g, r.title) + badgeOf(g, r.s) + '</td>' +
         '<td class="vid-date">' + (r.s ? fmtDate(r.s.released) : fmtDate(rel.released)) + '</td>' +
         mid +
       '</tr>';
