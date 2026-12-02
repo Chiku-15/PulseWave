@@ -44,6 +44,43 @@
     "I LIKE IT": 6869000, "GHOST": 3635000, "DESERVE": 5773000
   };
 
+  /* ---------- Kurasi chart manual (dipatch tiap kali data masuk) ----------
+     a) TITLE TRACK resmi per artis — ditentukan berdasarkan album/single
+        di Spotify (lagu utama album/EP/single album, atau single yang
+        dinamai sesuai lagunya), BUKAN karena lagu punya MV. Dipakai badge
+        "TITLE TRACK" di halaman artis (Spotify & MelOn) dan halaman album.
+     b) Koreksi angka chart MelOn mengikuti chart resmi Melon — contoh:
+        DRIP TOP 100 #11 (puncak), HOT 100 #9 (puncak), DAILY #13 (posisi
+        harian kini). Kolom lain memakai kurasi yang sudah ada.
+     patchData() dijalankan saat halaman dibuka DAN setiap kali
+     stats.json masuk, jadi kurasi ini selalu aktif. */
+  var CHART_CURATIONS = {
+    babymonster: {
+      titleTracks: [
+        "BATTER UP", "SHEESH", "FOREVER", "STUCK IN THE MIDDLE", "DREAM",
+        "DRIP", "HOT SAUCE", "WE GO UP", "CHOOM", "SUGAR HONEY ICE TEA",
+        "DESERVE"
+      ],
+      melonPatches: { "DRIP": { "peakHot100": 9, "latest": 13 } }
+    },
+    treasure: {
+      titleTracks: [
+        "BOY", "I LOVE YOU", "MMM", "MY TREASURE", "JIKJIN", "HELLO",
+        "BONA BONA", "MOVE", "KING KONG", "LAST NIGHT", "YELLOW",
+        "PARADISE", "IF I", "SHOCK"
+      ],
+      melonPatches: {}
+    },
+    hearts2hearts: {
+      titleTracks: [
+        "THE CHASE", "STYLE", "FOCUS", "RUDE!", "PRETTY PLEASE",
+        "LEMON TANG", "ICONIC HEART", "ICONIC HEART (Korean Ver.)",
+        "MOONRIDE", "NEXT CHAPTER", "CANDY BOX LOVER"
+      ],
+      melonPatches: {}
+    }
+  };
+
   function patchData() {
     var D = window.KP_DATA;
     if (!D || !D.groups) return;
@@ -61,6 +98,18 @@
           sum += s.total || 0;
         });
         g.melon.total = sum;
+      }
+      /* Kurasi chart manual: title track resmi (album Spotify) + koreksi
+         angka chart MelOn (lihat CHART_CURATIONS di atas). */
+      var cur = CHART_CURATIONS[gid];
+      if (cur) {
+        if (g.spotify) g.spotify.titleTracks = cur.titleTracks;
+        if (g.melon && Array.isArray(g.melon.songs) && cur.melonPatches) {
+          g.melon.songs.forEach(function (s) {
+            var p = cur.melonPatches[s.title];
+            if (p) Object.keys(p).forEach(function (k) { s[k] = p[k]; });
+          });
+        }
       }
     });
   }
