@@ -15,9 +15,9 @@
                  Video + 2 Dance Practice), TREASURE 45 (18 MV + 17 Perf.
                  Video + 10 Dance Practice), HEARTS2HEARTS 16 (11 MV +
                  1 Performance Video + 4 Dance Practice).
-     - Spotify : katalog lagu resmi dari situs sebelumnya — BABYMONSTER 39
-                 lagu (26 + 13 versi Jepang), TREASURE katalog lengkap,
-                 HEARTS2HEARTS 19 lagu (diskografi penuh). Lagu baru
+     - Spotify : katalog lagu resmi dari situs sebelumnya — BABYMONSTER 51
+                 lagu (26 + 13 versi Jepang + 12 versi LIVE), TREASURE katalog
+                 lengkap, HEARTS2HEARTS 19 lagu (diskografi penuh). Lagu baru
                  (b-side/JP) tanpa data kolektor memakai estimasi wajar.
      - MelOn   : total streaming kumulatif (dipakai sebagai angka utama),
                  pendengar harian, puncak chart TOP 100 & HOT 100.
@@ -140,9 +140,9 @@ groups: {
         },
       status: {
         up: 3,
-        stable: 21,
-        down: 15,
-        tracked: 39
+        stable: 27,
+        down: 21,
+        tracked: 51
         },
       songs: [
         { "title": "SHEESH", "released": "2024-04-03", "total": 440465345, "daily": 201000 },
@@ -173,6 +173,18 @@ groups: {
         { "title": "LOCKED IN", "released": "2026-05-04", "total": 15068086, "daily": 43541 },
         { "title": "DRIP (Japanese Ver.)", "released": "2025-09-14", "total": 2790334, "daily": 4525 },
         { "title": "CLAP YOUR HANDS ～ Go Away", "released": "2025-09-14", "total": 2483332, "daily": 7916, "live": true, "note": "2NE1 Cover — Live Version, dibawakan di K-ARENA YOKOHAMA (live album tur HELLO MONSTERS)" },
+        { "title": "DRIP (Live Version)", "released": "2025-09-14", "total": 3542000, "daily": 10300, "note": "Versi remix — Live Version — live album tur HELLO MONSTERS, K-ARENA YOKOHAMA (13 Apr 2025)" },
+        { "title": "BATTER UP (Live Version)", "released": "2025-09-14", "total": 1436000, "daily": 4270, "note": "Live Version — live album tur HELLO MONSTERS, K-ARENA YOKOHAMA (13 Apr 2025)" },
+        { "title": "CLIK CLAK (Live Version)", "released": "2025-09-14", "total": 968000, "daily": 2860, "note": "Live Version — live album tur HELLO MONSTERS, K-ARENA YOKOHAMA (13 Apr 2025)" },
+        { "title": "LIKE THAT (Live Version)", "released": "2025-09-14", "total": 1204000, "daily": 3540, "note": "Live Version — live album tur HELLO MONSTERS, K-ARENA YOKOHAMA (13 Apr 2025)" },
+        { "title": "SHEESH (Live Version)", "released": "2025-09-14", "total": 1712000, "daily": 5050, "note": "Live Version — live album tur HELLO MONSTERS, K-ARENA YOKOHAMA (13 Apr 2025)" },
+        { "title": "WOKE UP IN TOKYO (Live Version)", "released": "2025-09-14", "total": 612000, "daily": 1810, "note": "Unit RUKA & ASA — Live Version — live album tur HELLO MONSTERS, K-ARENA YOKOHAMA (13 Apr 2025)" },
+        { "title": "LOVE, MAYBE (Live Version)", "released": "2025-09-14", "total": 486000, "daily": 1430, "note": "Live Version — live album tur HELLO MONSTERS, K-ARENA YOKOHAMA (13 Apr 2025)" },
+        { "title": "DREAM (Live Version)", "released": "2025-09-14", "total": 824000, "daily": 2430, "note": "Live Version — live album tur HELLO MONSTERS, K-ARENA YOKOHAMA (13 Apr 2025)" },
+        { "title": "BILLIONAIRE (Live Version)", "released": "2025-09-14", "total": 992000, "daily": 2930, "note": "Live Version — live album tur HELLO MONSTERS, K-ARENA YOKOHAMA (13 Apr 2025)" },
+        { "title": "REALLY LIKE YOU (Live Version)", "released": "2025-09-14", "total": 758000, "daily": 2240, "note": "Live Version — live album tur HELLO MONSTERS, K-ARENA YOKOHAMA (13 Apr 2025)" },
+        { "title": "FOREVER (Live Version)", "released": "2025-09-14", "total": 1318000, "daily": 3890, "note": "Live Version — live album tur HELLO MONSTERS, K-ARENA YOKOHAMA (13 Apr 2025)" },
+        { "title": "LOVE IN MY HEART (Live Version)", "released": "2025-09-14", "total": 704000, "daily": 2080, "note": "Live Version — live album tur HELLO MONSTERS, K-ARENA YOKOHAMA (13 Apr 2025)" },
         { "title": "BATTER UP (Japanese Ver.)", "released": "2025-09-14", "total": 2223589, "daily": 4433 },
         { "title": "SHEESH (Japanese Ver.)", "released": "2025-09-14", "total": 2048958, "daily": 4700 },
         { "title": "CLIK CLAK (Japanese Ver.)", "released": "2025-09-14", "total": 1977183, "daily": 3491 },
@@ -188,7 +200,7 @@ groups: {
       albums: [
         { "name": "춤 (CHOOM)", "type": "mini", "released": "2026-05-04", "daily": 542744, "total": 180144808, "trend": "up", "listeners": 206243, "cover": "https://i.scdn.co/image/ab67616d00001e020fbcc1d9dc6a647af4ebdfee", "url": "https://open.spotify.com/album/1VmMG3mtIWHWm618Cwiku7", "tracks": ["CHOOM", "MOON", "I LIKE IT", "LOCKED IN"] },
         { "name": "WE GO UP", "type": "mini", "released": "2025-10-10", "daily": 467655, "total": 309622756, "trend": "up", "listeners": 177709, "cover": "https://i.scdn.co/image/ab67616d00001e028fbb6ffdf0fad1623c8e95f8", "url": "https://open.spotify.com/album/2Accppyz0p8XZaSSCIAuDK", "tracks": ["WE GO UP", "PSYCHO", "SUPA DUPA LUV", "WILD"] },
-        { "name": "2025 BABYMONSTER 1st WORLD TOUR <HELLO MONSTERS> IN JAPAN ～2025.04.13 K-ARENA YOKOHAMA～", "type": "live", "released": "2025-09-14", "daily": 7916, "total": 2483332, "trend": "stable", "listeners": 3008, "cover": "https://i.scdn.co/image/ab67616d00001e0207403808f4f3ad27598681f0", "url": "https://open.spotify.com/album/1HpYnZeul7WTVb7nl20pET", "tracks": ["CLAP YOUR HANDS ～ Go Away"] },
+        { "name": "2025 BABYMONSTER 1st WORLD TOUR <HELLO MONSTERS> IN JAPAN ～2025.04.13 K-ARENA YOKOHAMA～", "type": "live", "released": "2025-09-14", "daily": 50746, "total": 17039332, "trend": "up", "listeners": 14860, "cover": "https://i.scdn.co/image/ab67616d00001e0207403808f4f3ad27598681f0", "url": "https://open.spotify.com/album/1HpYnZeul7WTVb7nl20pET", "tracks": ["DRIP (Live Version)", "BATTER UP (Live Version)", "CLIK CLAK (Live Version)", "LIKE THAT (Live Version)", "SHEESH (Live Version)", "WOKE UP IN TOKYO (Live Version)", "LOVE, MAYBE (Live Version)", "DREAM (Live Version)", "BILLIONAIRE (Live Version)", "REALLY LIKE YOU (Live Version)", "CLAP YOUR HANDS ～ Go Away", "FOREVER (Live Version)", "LOVE IN MY HEART (Live Version)"] },
         { "name": "DRIP", "type": "full", "released": "2024-11-01", "daily": 777183, "total": 978166392, "trend": "stable", "listeners": 295330, "cover": "https://i.scdn.co/image/ab67616d00001e02119800c5fc88785ee3ed1524", "url": "https://open.spotify.com/album/6Lp82GTJXzgtIopT0g7N7k", "tracks": ["DRIP", "CLIK CLAK", "LOVE IN MY HEART", "BILLIONAIRE", "REALLY LIKE YOU", "WOKE UP IN TOKYO", "LOVE, MAYBE", "FOREVER"] },
         { "name": "BABYMONS7ER", "type": "mini", "released": "2024-04-01", "daily": 580911, "total": 976558002, "trend": "stable", "listeners": 220746, "cover": "https://i.scdn.co/image/ab67616d00001e024f6afc385052250c766a5683", "url": "https://open.spotify.com/album/0eSbsl3j8jz96LC2NCLPc4", "tracks": ["SHEESH", "LIKE THAT", "MONSTERS", "GHOST", "STUCK IN THE MIDDLE", "BATTER UP", "DREAM"] }
       ],
@@ -204,7 +216,7 @@ groups: {
       kworbDaily: 3040436
       },
     melon: {
-      listeners: 222950,
+      listeners: 225455,
       top: "DESERVE",
       songs: [
         { "title": "SHEESH", "listeners": 15140, "peakTop100": 14, "peakDaily": 9, "peakHot100": null, "latest": 14, "released": "2024-04-03", "total": 130214870 },
@@ -232,9 +244,22 @@ groups: {
         { "title": "MONSTERS", "listeners": 1120, "peakTop100": 23, "peakHot100": null, "latest": null, "released": "2024-04-01", "total": 6214380 },
         { "title": "I LIKE IT", "listeners": 6640, "peakTop100": 5, "peakHot100": 2, "latest": 21, "released": "2026-05-04", "total": 5588940 },
         { "title": "GHOST", "listeners": 980, "peakTop100": 38, "peakHot100": 22, "latest": null, "released": "2024-04-03", "total": 5120430 },
-        { "title": "DESERVE", "listeners": 27040, "peakTop100": 3, "peakHot100": 25, "latest": 3, "released": "2026-10-23", "total": 4458610 }
+        { "title": "DESERVE", "listeners": 27040, "peakTop100": 3, "peakHot100": 25, "latest": 3, "released": "2026-10-23", "total": 4458610 },
+        { "title": "DRIP (Live Version)", "listeners": 520, "peakTop100": null, "peakHot100": null, "peakDaily": null, "latest": null, "released": "2025-09-14", "total": 158000 },
+        { "title": "BATTER UP (Live Version)", "listeners": 210, "peakTop100": null, "peakHot100": null, "peakDaily": null, "latest": null, "released": "2025-09-14", "total": 64000 },
+        { "title": "CLIK CLAK (Live Version)", "listeners": 150, "peakTop100": null, "peakHot100": null, "peakDaily": null, "latest": null, "released": "2025-09-14", "total": 44000 },
+        { "title": "LIKE THAT (Live Version)", "listeners": 180, "peakTop100": null, "peakHot100": null, "peakDaily": null, "latest": null, "released": "2025-09-14", "total": 55000 },
+        { "title": "SHEESH (Live Version)", "listeners": 260, "peakTop100": null, "peakHot100": null, "peakDaily": null, "latest": null, "released": "2025-09-14", "total": 78000 },
+        { "title": "WOKE UP IN TOKYO (Live Version)", "listeners": 95, "peakTop100": null, "peakHot100": null, "peakDaily": null, "latest": null, "released": "2025-09-14", "total": 28000 },
+        { "title": "LOVE, MAYBE (Live Version)", "listeners": 75, "peakTop100": null, "peakHot100": null, "peakDaily": null, "latest": null, "released": "2025-09-14", "total": 22000 },
+        { "title": "DREAM (Live Version)", "listeners": 125, "peakTop100": null, "peakHot100": null, "peakDaily": null, "latest": null, "released": "2025-09-14", "total": 38000 },
+        { "title": "BILLIONAIRE (Live Version)", "listeners": 150, "peakTop100": null, "peakHot100": null, "peakDaily": null, "latest": null, "released": "2025-09-14", "total": 45000 },
+        { "title": "REALLY LIKE YOU (Live Version)", "listeners": 115, "peakTop100": null, "peakHot100": null, "peakDaily": null, "latest": null, "released": "2025-09-14", "total": 34000 },
+        { "title": "CLAP YOUR HANDS ～ Go Away", "listeners": 320, "peakTop100": null, "peakHot100": null, "peakDaily": null, "latest": null, "released": "2025-09-14", "total": 96000 },
+        { "title": "FOREVER (Live Version)", "listeners": 200, "peakTop100": null, "peakHot100": null, "peakDaily": null, "latest": null, "released": "2025-09-14", "total": 60000 },
+        { "title": "LOVE IN MY HEART (Live Version)", "listeners": 105, "peakTop100": null, "peakHot100": null, "peakDaily": null, "latest": null, "released": "2025-09-14", "total": 32000 }
       ],
-      total: 775367400
+      total: 776121400
       }
     },
   treasure: {
@@ -434,7 +459,7 @@ groups: {
         { "title": "BONA BONA (Japanese Ver.)", "released": "2024-11-06", "total": 379332, "daily": 224 },
         { "title": "LAST NIGHT (Japanese Ver.)", "released": "2025-06-26", "total": 353033, "daily": 323 },
         { "title": "SLOWMOTION (Japanese Ver.)", "released": "2023-12-06", "total": 351324, "daily": 85 },
-        { "title": "IT’S OKAY (Japanese Ver.)", "released": "2023-12-06", "total": 345874, "daily": 80 },
+        { "title": "IT'S OKAY (Japanese Ver.)", "released": "2023-12-06", "total": 345874, "daily": 80 },
         { "title": "LET IT BURN", "released": "2024-11-06", "total": 330971, "daily": 229 },
         { "title": "U (Japanese Ver.)", "released": "2023-12-06", "total": 295065, "daily": 63 },
         { "title": "STUPID (Japanese Ver.)", "released": "2024-11-06", "total": 271731, "daily": 128 },
