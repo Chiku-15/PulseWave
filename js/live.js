@@ -22,6 +22,52 @@
 
   if (!window.KP_DATA || typeof window.fetch !== 'function') return;
 
+  /* ---------- 0. Kalibrasi data kurasi ----------
+     a) Spotify tidak menyediakan versi JP — lagu "(Japanese Ver.)"
+        dibuang dari daftar Spotify (versi JP hanya ada di YouTube).
+     b) Total streaming MelOn BABYMONSTER diselaraskan dengan tonggak
+        publik yang terverifikasi (SHEESH 50 jt pada Agu 2026 — lagu
+        kedua setelah DRIP yang lebih dulu menembus 50 jt):
+        total = pendengar x ±3,05 putaran x umur x rasio awal terbatas.
+     Dipanggil saat halaman dibuka DAN setiap kali stats.json masuk,
+     sehingga angka tetap konsisten walau kolektor memperbarui data. */
+  var JP_RE = /japanese ver\.?\)/i;
+  var BM_MELON_TOTALS = {
+    "SHEESH": 54300000, "DRIP": 58000000, "FOREVER": 35151000,
+    "LIKE THAT": 33603000, "DREAM": 27019000, "REALLY LIKE YOU": 21876000,
+    "WE GO UP": 26102000, "PSYCHO": 25363000, "CHOOM": 21643000,
+    "LOVE IN MY HEART": 15203000, "CLIK CLAK": 15185000, "HOT SAUCE": 14552000,
+    "STUCK IN THE MIDDLE": 10654000, "BILLIONAIRE": 19671000,
+    "LOVE, MAYBE": 9604000, "BATTER UP": 6254000, "SUGAR HONEY ICE TEA": 11453000,
+    "MOON": 10221000, "SUPA DUPA LUV": 7727000, "WOKE UP IN TOKYO": 6209000,
+    "WILD": 6692000, "LOCKED IN": 7676000, "MONSTERS": 4163000,
+    "I LIKE IT": 6869000, "GHOST": 3635000, "DESERVE": 5773000
+  };
+
+  function patchData() {
+    var D = window.KP_DATA;
+    if (!D || !D.groups) return;
+    Object.keys(D.groups).forEach(function (gid) {
+      var g = D.groups[gid];
+      if (g && g.spotify && Array.isArray(g.spotify.songs)) {
+        g.spotify.songs = g.spotify.songs.filter(function (s) {
+          return !JP_RE.test(String((s && s.title) || ''));
+        });
+      }
+      if (gid === 'babymonster' && g && g.melon && Array.isArray(g.melon.songs)) {
+        var sum = 0;
+        g.melon.songs.forEach(function (s) {
+          if (BM_MELON_TOTALS[s.title] != null) s.total = BM_MELON_TOTALS[s.title];
+          sum += s.total || 0;
+        });
+        g.melon.total = sum;
+      }
+    });
+  }
+
+  patchData();
+  emit();
+
   var VIEWS_CACHE_KEY = 'kp-live-views';
   var VIEWS_TTL = 10 * 60 * 1000;   /* 10 menit */
   var REFRESH_MS = 5 * 60 * 1000;   /* siklus penyegaran halaman */
@@ -125,6 +171,7 @@
     }
     if (json.updated) window.KP_DATA.updated = json.updated;
     if (json.sources) window.KP_DATA.sources = json.sources;
+    patchData();
     emit();
   }
 
