@@ -355,134 +355,13 @@ def fetch_channels_api(handles, key):
         time.sleep(0.3)
     return out
 
-
 # ------------------------------------------------------------
-# 3c. Spotify Web API (client credentials) — followers artis +
-#     playcount lagu/album via endpoint metadata (best-effort)
+# util judul untuk pencocokan lagu (dipakai kworb)
 # ------------------------------------------------------------
-B62 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
-
-
-def b62_to_hex(tid):
-    n = 0
-    for ch in str(tid):
-        idx = B62.find(ch)
-        if idx < 0:
-            return None
-        n = n * 62 + idx
-    return "%032x" % n
-
-
-def spotify_token(cid, sec):
-    import base64
-    req = urllib.request.Request(
-        "https://accounts.spotify.com/api/token",
-        data=urllib.parse.urlencode({"grant_type": "client_credentials"}).encode(),
-        headers={
-            "Authorization": "Basic " + base64.b64encode((cid + ":" + sec).encode()).decode(),
-            "Content-Type": "application/x-www-form-urlencoded",
-        })
-    with urllib.request.urlopen(req, timeout=15) as r:
-        return json.loads(r.read().decode()).get("access_token")
-
-
-def sp_get(url, tok, timeout=15):
-    req = urllib.request.Request(url, headers={"Authorization": "Bearer " + tok})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode())
-
-
-def sp_playcount(track_id, tok):
-    """Playcount via endpoint metadata internal (unofficial,
-    best-effort — None bila gagal)."""
-    hexid = b62_to_hex(track_id)
-    if not hexid:
-        return None
-    try:
-        d = sp_get("https://spclient.wg.spotify.com/metadata/4/track/"
-                   + hexid + "?market=US", tok, timeout=12)
-        pc = d.get("playcount")
-        return int(pc) if pc else None
-    except Exception:
-        return None
-
-
 def norm_title(s):
     s = (s or "").lower()
     s = re.sub(r"\s*\((m\s*/\s*v|mv|music video|performance video)\)\s*$", "", s)
     return re.sub(r"\s+", " ", s).strip()
-
-
-def fetch_spotify(stats, cid, sec):
-    """Kembalikan (song_updates, album_updates, artist_followers).
-    song_updates: (gid, judul lagu) -> playcount
-    album_updates: (gid, nama album) -> playcount gabungan
-    artist_followers: gid -> followers.total"""
-    tok = spotify_token(cid, sec)
-    songs, albums, followers = {}, {}, {}
-    for gid, g in stats["groups"].items():
-        name = g.get("name", "")
-        # 1) cari artis
-        try:
-            d = sp_get("https://api.spotify.com/v1/search?q="
-                       + urllib.parse.quote(name) + "&type=artist&limit=1", tok)
-            items = d.get("artists", {}).get("items", [])
-            if not items:
-                continue
-            aid = items[0]["id"]
-            fol = items[0].get("followers", {}).get("total")
-            if fol:
-                followers[gid] = fol
-        except Exception as e:
-            print("  spotify search gagal:", name, e)
-            continue
-        time.sleep(0.3)
-
-        # 2) top tracks artis -> playcount per lagu katalog
-        try:
-            d = sp_get("https://api.spotify.com/v1/artists/" + aid
-                       + "/top-tracks?market=US", tok)
-            tracks = d.get("tracks", [])
-            known = {norm_title(s["title"]): s["title"]
-                     for s in g.get("spotify", {}).get("songs", [])}
-            for t in tracks:
-                nt = norm_title(t.get("name", ""))
-                if nt in known:
-                    pc = sp_playcount(t["id"], tok)
-                    if pc:
-                        songs[(gid, known[nt])] = pc
-                time.sleep(0.15)
-        except Exception as e:
-            print("  spotify top-tracks gagal:", name, e)
-        time.sleep(0.3)
-
-        # 3) album artis -> playcount gabungan per album
-        try:
-            d = sp_get("https://api.spotify.com/v1/artists/" + aid
-                       + "/albums?include_groups=album,single&limit=50&market=US", tok)
-            known_alb = {norm_title(a["name"]): a["name"]
-                         for a in g.get("spotify", {}).get("albums", [])}
-            for alb in d.get("items", []):
-                na = norm_title(alb.get("name", ""))
-                if na not in known_alb:
-                    continue
-                det = sp_get("https://api.spotify.com/v1/albums/" + alb["id"]
-                             + "?market=US", tok)
-                total = 0
-                for t in det.get("tracks", {}).get("items", []):
-                    pc = sp_playcount(t["id"], tok)
-                    if pc:
-                        total += pc
-                        if t.get("name") and norm_title(t["name"]) in known:
-                            songs.setdefault((gid, known[norm_title(t["name"])]), pc)
-                    time.sleep(0.15)
-                if total:
-                    albums[(gid, known_alb[na])] = total
-        except Exception as e:
-            print("  spotify albums gagal:", name, e)
-        time.sleep(0.3)
-    print("spotify: lagu", len(songs), "· album", len(albums), "· artis", len(followers))
-    return songs, albums, followers
 
 
 # ------------------------------------------------------------
@@ -762,8 +641,6 @@ def update_stats(stats, idmap, views, channels, sp_songs=None, sp_albums=None, s
 def main():
     force = "--full" in sys.argv
     yt_key = os.environ.get("YOUTUBE_API_KEY", "").strip()
-    sp_cid = os.environ.get("SPOTIFY_CLIENT_ID", "").strip()
-    sp_sec = os.environ.get("SPOTIFY_CLIENT_SECRET", "").strip()
 
     with open(STATS_PATH) as f:
         stats = json.load(f)
@@ -793,16 +670,6 @@ def main():
         views = fetch_views(idmap)
         channels = fetch_channels(stats)
 
-    sp_songs, sp_albums, sp_followers = {}, {}, {}
-    if sp_cid and sp_sec:
-        try:
-            print("Mode Spotify Web API (client terpasang)")
-            sp_songs, sp_albums, sp_followers = fetch_spotify(stats, sp_cid, sp_sec)
-        except Exception as e:
-            print("Spotify API gagal (angka kurasi dipakai):", e)
-    else:
-        print("Spotify: tanpa client — kworb.net dipakai (pasang SPOTIFY_CLIENT_ID/SECRET utk playcount API)")
-
     # kworb.net: sumber publik per-lagu + total artis (tanpa key)
     kw_songs, kw_artists = {}, {}
     try:
@@ -811,7 +678,7 @@ def main():
     except Exception as e:
         print("kworb gagal (angka kurasi dipakai):", e)
 
-    stats = update_stats(stats, idmap, views, channels, sp_songs, sp_albums, sp_followers,
+    stats = update_stats(stats, idmap, views, channels,
                          kw_songs=kw_songs, kw_artists=kw_artists)
 
     with open(IDS_PATH, "w") as f:
