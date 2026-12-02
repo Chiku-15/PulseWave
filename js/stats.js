@@ -3,6 +3,8 @@
    Halaman Stats (versi ringkas):
    - Dropdown pemilih artis (3 grup + gabungan) untuk kartu
      statistik karier.
+   - Kartu totals 3 platform (real-time) — pindahan dari halaman
+     Artis, tampil SEBELUM pilihan artis.
    - Kartu profil artis lengkap (3 platform) — klik untuk
      membuka halaman artis.
    - Total Chart (YouTube · Spotify · MelOn) di atas kartu artis.
@@ -50,6 +52,7 @@
   var groupSelWrap = document.getElementById('groupSelect');
   var grid = document.getElementById('statsGrid');
   var artistCards = document.getElementById('artistCards');
+  var elStatTotals = document.getElementById('statTotals');
 
   /* ---------- Dropdown generik ---------- */
   function selectHTML(id, current, withAll, allLabel) {
@@ -76,6 +79,7 @@
       if (s1) s1.addEventListener('change', function () {
         cardGid = s1.value;
         renderCards(cardGid);
+        renderStatTotals();
         renderTc();
       });
     }
@@ -125,6 +129,86 @@
     }).join('');
 
     requestAnimationFrame(function () { runCounters(grid); });
+  }
+
+  /* ---------- Kartu totals 3 platform (real-time) ----------
+     Pindahan dari halaman Artis: YouTube · Spotify · MelOn dengan
+     delta harian + tren 7 vs 28 hari. Ikut pilihan artis di atas. */
+  var ST_UP = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ST_DOWN = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14m6-6-6 6-6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function stMelonDailyOf(s) { return Math.round((s.listeners || 0) * 3.05); }
+
+  function stAvg(arr, n) {
+    if (!arr || !arr.length) return 0;
+    var slice = arr.slice(-n), s = 0;
+    slice.forEach(function (x) { s += x; });
+    return s / slice.length;
+  }
+
+  function stTrendBadge(last7, last28) {
+    if (!last28) return '';
+    var pct = Math.round((last7 - last28) / last28 * 100);
+    var up = pct >= 0;
+    return '<span class="at-trend ' + (up ? 'up' : 'down') + '">' + (up ? ST_UP : ST_DOWN) +
+      Math.abs(pct) + '% vs 28 hari</span>';
+  }
+
+  function stTotalBlock(cls, icon, label, big, delta, extra, trendHTML) {
+    return '<article class="art-total ' + cls + '">' +
+        '<header class="at-head">' +
+          '<span class="at-icon">' + icon + '</span>' +
+          '<small>' + label + '</small>' +
+          '<span class="chip-live"><span class="live-dot"></span>LIVE</span>' +
+        '</header>' +
+        '<strong class="at-big">' + fmtFull(big) + '</strong>' +
+        '<div class="at-meta">' +
+          '<span class="at-delta">' + delta + '</span>' +
+          trendHTML +
+        '</div>' +
+        '<p class="at-extra">' + extra + '</p>' +
+      '</article>';
+  }
+
+  function renderStatTotals() {
+    if (!elStatTotals) return;
+    var g = T.getGroup(cardGid);
+    if (!g) return;
+    var yt = g.yt || {}, sp = g.spotify || {}, melon = g.melon || {};
+    var videos = (yt.videos || []);
+    var songs = (sp.songs || []);
+    var dailyYt = videos.reduce(function (a, v) { return a + (v.daily || 0); }, 0);
+    var topVideo = videos.slice().sort(function (a, b) { return b.total - a.total; })[0];
+    var topSong = songs.slice().sort(function (a, b) { return b.daily - a.daily; })[0];
+    var topAlbum = (sp.albums || []).slice().sort(function (a, b) { return b.daily - a.daily; })[0];
+    var dailySp = sp.kworbDaily || songs.reduce(function (a, s) { return a + (s.daily || 0); }, 0);
+
+    var sYt = T.aggSeries(videos.map(function (v) {
+      return { title: v.title, released: v.released, total: v.total, daily: v.daily, cat: v.cat };
+    }), '2023-11-01', cardGid);
+    var sSp = T.aggSeries(songs.map(function (s) {
+      return { title: s.title, released: s.released, total: s.total, daily: s.daily };
+    }), '2024-01-01', cardGid);
+    var sMe = T.aggSeries((melon.songs || []).map(function (s) {
+      return { title: s.title, released: s.released, total: s.total || 0, daily: stMelonDailyOf(s) };
+    }), '2023-11-01', cardGid);
+
+    elStatTotals.innerHTML =
+      stTotalBlock('a-yt', ICONS.yt, 'YouTube — Total Views Kanal',
+        (yt.totalViews || {}).value || 0,
+        '+' + fmtFull(dailyYt) + ' views/hari',
+        topVideo ? 'MV teratas: <b>' + topVideo.title + '</b> ' + fmtFull(topVideo.total) + ' (+' + fmtFull(topVideo.daily) + '/hari)' : '',
+        stTrendBadge(stAvg(sYt.daily, 7), stAvg(sYt.daily, 28))) +
+      stTotalBlock('a-sp', ICONS.spotify, 'Spotify — Total Streaming (kworb)',
+        (sp.totalStreams || {}).value || 0,
+        '+' + fmtFull(dailySp) + ' streaming/hari',
+        topSong ? 'Lagu terhangat: <b>' + topSong.title + '</b> ' + fmtFull(topSong.total) + ' (+' + fmtFull(topSong.daily) + '/hari)' : '',
+        stTrendBadge(stAvg(sSp.daily, 7), stAvg(sSp.daily, 28))) +
+      stTotalBlock('a-melon', ICONS.melon, 'MelOn — Total Streaming',
+        (melon.songs || []).reduce(function (a, s) { return a + (s.total || 0); }, 0),
+        '+' + fmtFull((melon.songs || []).reduce(function (a, s) { return a + stMelonDailyOf(s); }, 0)) + ' streaming/hari',
+        'Lagu teratas: <b>' + (melon.top || '—') + '</b> · ' + (melon.songs || []).length + ' lagu dipantau · pendengar gabungan ±' + fmtCompact((melon.songs || []).reduce(function (a, s) { return a + (s.listeners || 0); }, 0)) + '/hari' + (topAlbum ? ' · Album: <b>' + topAlbum.name + '</b> +' + fmtFull(topAlbum.daily) + '/hari' : ''),
+        stTrendBadge(stAvg(sMe.daily, 7), stAvg(sMe.daily, 28)));
   }
 
   /* ---------- Kartu profil artis lengkap (3 platform) ---------- */
@@ -355,6 +439,7 @@
   /* ---------- Render & interaksi ---------- */
   function renderAll() {
     renderSelects();
+    renderStatTotals();
     renderCards(cardGid);
     renderArtistCards();
     renderTc();
