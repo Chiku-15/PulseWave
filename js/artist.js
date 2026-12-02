@@ -482,16 +482,14 @@
      judul resmi rilisannya (lagu utama album/EP/single album, atau single
      yang dinamai sesuai lagunya). BUKAN karena lagu punya MV.
      Daftarnya di spotify.titleTracks tiap artis (js/data.js & data/stats.json). */
-  var ttCache = null;
-  var ttCacheGid = null;
+  /* Sengaja TANPA cache: js/live.js (patchData) memasang
+     spotify.titleTracks SETELAH render pertama halaman artis —
+     cache lama akan membuat badge tidak pernah muncul. */
   function titleTrackSetOf(g) {
-    if (ttCache && ttCacheGid === gid) return ttCache;
     var set = {};
     ((g && g.spotify && g.spotify.titleTracks) || []).forEach(function (t) {
       set[String(t).toLowerCase().trim()] = true;
     });
-    ttCache = set;
-    ttCacheGid = gid;
     return set;
   }
   function titleTrackBadge(g, s) {
