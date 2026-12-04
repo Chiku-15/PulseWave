@@ -1,5 +1,5 @@
 {
-  "updated": "03 Dec 2026, 08:04 UTC",
+  "updated": "04 Dec 2026, 04:17 UTC",
   "sources": [
     "YouTube",
     "Spotify (kworb)",
@@ -33,7 +33,7 @@
       "dot": "#FF3E8E",
       "stats": {
         "ytViews": {
-          "value": 10911956087,
+          "value": 10919026809,
           "note": "Akumulasi kanal · real-time"
         },
         "ytSubs": {
@@ -42,7 +42,7 @@
         },
         "spotifyStreams": {
           "value": 2640530459,
-          "note": "kworb — 3 Dec 2026 · seluruh lagu"
+          "note": "kworb — 4 Dec 2026 · seluruh lagu"
         },
         "spotifyFollowers": {
           "value": 9530214,
@@ -76,296 +76,296 @@
           "note": "YouTube kanal resmi · real-time"
         },
         "totalViews": {
-          "value": 10911956087,
-          "note": "YouTube kanal resmi · 3 Dec 2026"
+          "value": 10919026809,
+          "note": "YouTube kanal resmi · 4 Dec 2026"
         },
         "videos": [
           {
             "title": "BATTER UP",
             "cat": "mv",
             "released": "2023-11-26",
-            "daily": 30410,
-            "total": 355147484,
+            "daily": 52878,
+            "total": 355192026,
             "id": "olDWm2veCrM"
           },
           {
             "title": "STUCK IN THE MIDDLE",
             "cat": "mv",
             "released": "2024-01-31",
-            "daily": 9794,
-            "total": 142563069,
+            "daily": 16754,
+            "total": 142577182,
             "id": "GsV1i0QHi-o"
           },
           {
             "title": "SHEESH",
             "cat": "mv",
             "released": "2024-03-31",
-            "daily": 57110,
-            "total": 427890622,
+            "daily": 101244,
+            "total": 427975906,
             "id": "2wA_b6YHjqQ"
           },
           {
             "title": "FOREVER",
             "cat": "mv",
             "released": "2024-06-30",
-            "daily": 62908,
-            "total": 273915716,
+            "daily": 106636,
+            "total": 274005542,
             "id": "eJCHKjt0MPw"
           },
           {
             "title": "CLIK CLAK",
             "cat": "mv",
             "released": "2024-10-30",
-            "daily": 15309,
-            "total": 138861972,
+            "daily": 29701,
+            "total": 138886991,
             "id": "o0oW3lPoOXM"
           },
           {
             "title": "DRIP",
             "cat": "mv",
             "released": "2024-11-01",
-            "daily": 145627,
-            "total": 426380111,
+            "daily": 255942,
+            "total": 426595707,
             "id": "Zp-Jhuhq0bQ"
           },
           {
             "title": "LOVE IN MY HEART",
             "cat": "mv",
             "released": "2024-12-15",
-            "daily": 20019,
-            "total": 90721576,
+            "daily": 35279,
+            "total": 90751294,
             "id": "1kXLsrun51s"
           },
           {
             "title": "REALLY LIKE YOU",
             "cat": "mv",
             "released": "2025-01-16",
-            "daily": 40735,
-            "total": 136363169,
+            "daily": 68675,
+            "total": 136421018,
             "id": "XShaIZs7J7M"
           },
           {
             "title": "HOT SAUCE",
             "cat": "mv",
             "released": "2025-07-01",
-            "daily": 36805,
-            "total": 181735482,
+            "daily": 74684,
+            "total": 181798393,
             "id": "xn8mQqz2xmM"
           },
           {
             "title": "WE GO UP",
             "cat": "mv",
             "released": "2025-10-10",
-            "daily": 39058,
-            "total": 231103063,
+            "daily": 78540,
+            "total": 231169222,
             "id": "wlHwjkYpSr0"
           },
           {
             "title": "PSYCHO",
             "cat": "mv",
             "released": "2025-11-18",
-            "daily": 122072,
-            "total": 238887503,
+            "daily": 231543,
+            "total": 239082546,
             "id": "yd_uG3TtREs"
           },
           {
             "title": "SUPA DUPA LUV",
             "cat": "mv",
             "released": "2025-12-18",
-            "daily": 23849,
-            "total": 86529471,
+            "daily": 40544,
+            "total": 86563624,
             "id": "SbdOIdg2McI"
           },
           {
             "title": "CHOOM",
             "cat": "mv",
             "released": "2026-05-04",
-            "daily": 179656,
-            "total": 216074860,
+            "daily": 328960,
+            "total": 216351963,
             "id": "x3eqqoZPV_E"
           },
           {
             "title": "SUGAR HONEY ICE TEA",
             "cat": "mv",
             "released": "2026-06-07",
-            "daily": 125201,
-            "total": 155760375,
+            "daily": 235989,
+            "total": 155959163,
             "id": "naoGk-Zjc1s"
           },
           {
             "title": "I LIKE IT",
             "cat": "mv",
             "released": "2026-07-05",
-            "daily": 78109,
-            "total": 107381214,
+            "daily": 131023,
+            "total": 107491583,
             "id": "9cS2wv6AfHk"
           },
           {
             "title": "MOON",
             "cat": "mv",
             "released": "2026-08-02",
-            "daily": 63132,
-            "total": 94663663,
+            "daily": 120250,
+            "total": 94764957,
             "id": "xXZwZ0DolJc"
           },
           {
             "title": "DESERVE",
             "cat": "mv",
             "released": "2026-10-23",
-            "daily": 154823,
-            "total": 125817016,
+            "daily": 295198,
+            "total": 126065679,
             "id": "oC6brLXQe4I"
           },
           {
             "title": "BATTER UP Dance Performance (Debut Special)",
             "cat": "pv",
             "released": "2023-12-03",
-            "daily": 9827,
-            "total": 84380305,
+            "daily": 20561,
+            "total": 84397625,
             "id": "B17yoLxkbPA"
           },
           {
             "title": "SHEESH Performance Video",
             "cat": "pv",
             "released": "2024-04-04",
-            "daily": 25713,
-            "total": 241494327,
+            "daily": 59961,
+            "total": 241544836,
             "id": "kOanBE5Wg24"
           },
           {
             "title": "LIKE THAT Exclusive Performance Video",
             "cat": "pv",
             "released": "2024-05-30",
-            "daily": 56924,
-            "total": 259075103,
+            "daily": 100521,
+            "total": 259159778,
             "id": "M8r3x4Re8-I"
           },
           {
             "title": "LIKE THAT Dance Performance Video",
             "cat": "pv",
             "released": "2024-06-08",
-            "daily": 5050,
-            "total": 53312094,
+            "daily": 10264,
+            "total": 53320740,
             "id": "gnJOBNz1q0A"
           },
           {
             "title": "FOREVER Dance Performance Video",
             "cat": "pv",
             "released": "2024-07-04",
-            "daily": 12935,
-            "total": 77867454,
+            "daily": 25570,
+            "total": 77888993,
             "id": "tDt7X6coxvs"
           },
           {
             "title": "CLIK CLAK Performance Video",
             "cat": "pv",
             "released": "2024-11-03",
-            "daily": 21455,
-            "total": 85954299,
+            "daily": 49347,
+            "total": 85995867,
             "id": "frV8cZ_yA_4"
           },
           {
             "title": "DRIP Performance Video",
             "cat": "pv",
             "released": "2024-11-05",
-            "daily": 55276,
-            "total": 216865063,
+            "daily": 188728,
+            "total": 217024040,
             "id": "cxhqqpVk65Q"
           },
           {
             "title": "CLIK CLAK Special Performance Video",
             "cat": "pv",
             "released": "2024-11-08",
-            "daily": 7121,
-            "total": 31306434,
+            "daily": 14642,
+            "total": 31318768,
             "id": "B1gDCOTpDzA"
           },
           {
             "title": "DRIP Special Performance Video",
             "cat": "pv",
             "released": "2024-11-08",
-            "daily": 3573,
-            "total": 27250184,
+            "daily": 6605,
+            "total": 27255748,
             "id": "IApenpQjcuI"
           },
           {
             "title": "BILLIONAIRE Exclusive Performance Video",
             "cat": "pv",
             "released": "2025-02-06",
-            "daily": 47599,
-            "total": 165887304,
+            "daily": 86102,
+            "total": 165959833,
             "id": "Gz_yRl6703c"
           },
           {
             "title": "BILLIONAIRE Performance Video",
             "cat": "pv",
             "released": "2025-02-13",
-            "daily": 14632,
-            "total": 74438812,
+            "daily": 30835,
+            "total": 74464786,
             "id": "MN2RlOy8y8k"
           },
           {
             "title": "HOT SAUCE Dance Performance Video (M/V White Horizon Ver.)",
             "cat": "pv",
             "released": "2025-07-15",
-            "daily": 1548,
-            "total": 27234630,
+            "daily": 3389,
+            "total": 27237485,
             "id": "4iw45qO3OsE"
           },
           {
             "title": "WE GO UP Exclusive Performance Video",
             "cat": "pv",
             "released": "2025-10-13",
-            "daily": 73656,
-            "total": 204862194,
+            "daily": 133933,
+            "total": 204975014,
             "id": "o9V8HrgJgIg"
           },
           {
             "title": "PSYCHO Performance Video",
             "cat": "pv",
             "released": "2025-12-05",
-            "daily": 24347,
-            "total": 97024959,
+            "daily": 48797,
+            "total": 97066064,
             "id": "yAXnEHFKKaY"
           },
           {
             "title": "CHOOM Performance Video",
             "cat": "pv",
             "released": "2026-05-05",
-            "daily": 59380,
-            "total": 101887670,
+            "daily": 115859,
+            "total": 101985265,
             "id": "wqSHogLRtJI"
           },
           {
             "title": "SUGAR HONEY ICE TEA Performance Video",
             "cat": "pv",
             "released": "2026-06-10",
-            "daily": 29286,
-            "total": 73743288,
+            "daily": 57666,
+            "total": 73791864,
             "id": "SsuCimm5BIU"
           },
           {
             "title": "MOON Performance Video",
             "cat": "pv",
             "released": "2026-08-04",
-            "daily": 17176,
-            "total": 41247180,
+            "daily": 35549,
+            "total": 41277125,
             "id": "LYbHsAsj6i8"
           },
           {
             "title": "BATTER UP Dance Practice",
             "cat": "dp",
             "released": "2023-12-12",
-            "daily": 7582,
-            "total": 40716239,
+            "daily": 19118,
+            "total": 40732343,
             "id": "buFQulSu-C4"
           },
           {
             "title": "HOT SAUCE Dance Practice",
             "cat": "dp",
             "released": "2025-07-03",
-            "daily": 7839,
-            "total": 67662503,
+            "daily": 18201,
+            "total": 67677835,
             "id": "8W5TWR74Mms"
           }
         ]
@@ -381,7 +381,7 @@
         },
         "totalStreams": {
           "value": 2640530459,
-          "dailyNote": "+3.028.337 · 3 Dec 2026 (kworb)",
+          "dailyNote": "+3.028.337 · 4 Dec 2026 (kworb)",
           "kworbDaily": 3028337
         },
         "status": {
@@ -1297,7 +1297,7 @@
       "dot": "#00C9A7",
       "stats": {
         "ytViews": {
-          "value": 4350872494,
+          "value": 4351851291,
           "note": "Akumulasi kanal · real-time"
         },
         "ytSubs": {
@@ -1306,7 +1306,7 @@
         },
         "spotifyStreams": {
           "value": 1741838113,
-          "note": "kworb — 3 Dec 2026 · seluruh lagu"
+          "note": "kworb — 4 Dec 2026 · seluruh lagu"
         },
         "spotifyFollowers": {
           "value": 4000000,
@@ -1340,368 +1340,368 @@
           "note": "YouTube kanal resmi · real-time"
         },
         "totalViews": {
-          "value": 4350872494,
-          "note": "YouTube kanal resmi · 3 Dec 2026"
+          "value": 4351851291,
+          "note": "YouTube kanal resmi · 4 Dec 2026"
         },
         "videos": [
           {
             "title": "BOY",
             "cat": "mv",
             "released": "2020-08-07",
-            "daily": 3735,
-            "total": 130076944,
+            "daily": 4883,
+            "total": 130081057,
             "id": "JSAfPh1A25E"
           },
           {
             "title": "I LOVE YOU",
             "cat": "mv",
             "released": "2020-09-18",
-            "daily": 4839,
-            "total": 122446072,
+            "daily": 6897,
+            "total": 122451882,
             "id": "_hFarg-Obuc"
           },
           {
             "title": "MMM",
             "cat": "mv",
             "released": "2020-11-06",
-            "daily": 3602,
-            "total": 72888716,
+            "daily": 4669,
+            "total": 72892649,
             "id": "RjbNMogQw8s"
           },
           {
             "title": "MY TREASURE",
             "cat": "mv",
             "released": "2021-01-11",
-            "daily": 2448,
-            "total": 55031541,
+            "daily": 3142,
+            "total": 55034188,
             "id": "p9LLoijPQfg"
           },
           {
             "title": "BEAUTIFUL",
             "cat": "mv",
             "released": "2021-03-31",
-            "daily": 2560,
-            "total": 32503509,
+            "daily": 3509,
+            "total": 32506465,
             "id": "UKXeico0yeI"
           },
           {
             "title": "JIKJIN",
             "cat": "mv",
             "released": "2022-02-15",
-            "daily": 10138,
-            "total": 155951399,
+            "daily": 13700,
+            "total": 155962939,
             "id": "ZJaKdBBzUYk"
           },
           {
             "title": "HELLO",
             "cat": "mv",
             "released": "2022-10-04",
-            "daily": 6673,
-            "total": 97410115,
+            "daily": 8067,
+            "total": 97416910,
             "id": "aPd9exmH17o"
           },
           {
             "title": "VolKno",
             "cat": "mv",
             "released": "2022-11-09",
-            "daily": 1046,
-            "total": 26619729,
+            "daily": 1239,
+            "total": 26620773,
             "id": "Dbs3l_ZJR6o"
           },
           {
             "title": "MOVE (T5)",
             "cat": "mv",
             "released": "2023-06-28",
-            "daily": 3743,
-            "total": 71188911,
+            "daily": 5422,
+            "total": 71193478,
             "id": "IR8gXjm507Y"
           },
           {
             "title": "BONA BONA",
             "cat": "mv",
             "released": "2023-07-28",
-            "daily": 3444,
-            "total": 76021154,
+            "daily": 4529,
+            "total": 76024969,
             "id": "gxeyC1cPJsA"
           },
           {
             "title": "KING KONG",
             "cat": "mv",
             "released": "2024-05-28",
-            "daily": 3847,
-            "total": 68545837,
+            "daily": 4706,
+            "total": 68549801,
             "id": "RiLdxgHYzU8"
           },
           {
             "title": "LAST NIGHT",
             "cat": "mv",
             "released": "2024-12-05",
-            "daily": 5167,
-            "total": 63914570,
+            "daily": 6891,
+            "total": 63920375,
             "id": "eBrvBlnhR9c"
           },
           {
             "title": "YELLOW",
             "cat": "mv",
             "released": "2025-03-07",
-            "daily": 20592,
-            "total": 83139620,
+            "daily": 22154,
+            "total": 83158282,
             "id": "R55VGD7aYUI"
           },
           {
             "title": "PARADISE",
             "cat": "mv",
             "released": "2025-09-01",
-            "daily": 4955,
-            "total": 78344205,
+            "daily": 7056,
+            "total": 78350149,
             "id": "gZNQs3jA7aE"
           },
           {
             "title": "EVERYTHING",
             "cat": "mv",
             "released": "2025-09-18",
-            "daily": 2361,
-            "total": 33399162,
+            "daily": 3204,
+            "total": 33401861,
             "id": "KcW1_wI6rsc"
           },
           {
             "title": "IF I",
             "cat": "mv",
             "released": "2026-06-01",
-            "daily": 29427,
-            "total": 127249388,
+            "daily": 34683,
+            "total": 127278604,
             "id": "QERKD90hG98"
           },
           {
             "title": "NALLY-NA (HYUNHAYO)",
             "cat": "mv",
             "released": "2026-06-22",
-            "daily": 4129,
-            "total": 58084390,
+            "daily": 5080,
+            "total": 58088669,
             "id": "GCedXwbwMfQ"
           },
           {
             "title": "SHOCK",
             "cat": "mv",
             "released": "2026-11-02",
-            "daily": 39681,
-            "total": 113164743,
+            "daily": 50182,
+            "total": 113207014,
             "id": "u_hpZueWI9g"
           },
           {
             "title": "BOY Special Performance Video",
             "cat": "pv",
             "released": "2020-08-20",
-            "daily": 166,
-            "total": 5496309,
+            "daily": 135,
+            "total": 5496423,
             "id": "EKHd0OgwabY"
           },
           {
             "title": "I LOVE YOU Special Performance Video",
             "cat": "pv",
             "released": "2020-10-02",
-            "daily": 581,
-            "total": 8593010,
+            "daily": 496,
+            "total": 8593428,
             "id": "g2i5hKKMaS0"
           },
           {
             "title": "MMM Dance Performance Video (Space Set Ver.)",
             "cat": "pv",
             "released": "2020-11-12",
-            "daily": 245,
-            "total": 9063830,
+            "daily": 380,
+            "total": 9064150,
             "id": "GCPK6u39ZK0"
           },
           {
             "title": "MMM Dance Performance Video (Halloween Ver.)",
             "cat": "pv",
             "released": "2020-11-13",
-            "daily": 394,
-            "total": 8856372,
+            "daily": 786,
+            "total": 8857034,
             "id": "HBzzYDSDI-U"
           },
           {
             "title": "JIKJIN Dance Performance Video",
             "cat": "pv",
             "released": "2022-02-23",
-            "daily": 1162,
-            "total": 18699489,
+            "daily": 1603,
+            "total": 18700839,
             "id": "Q5SIYzCRRv4"
           },
           {
             "title": "DARARI (REMIX) Exclusive Performance Video",
             "cat": "pv",
             "released": "2022-05-12",
-            "daily": 3976,
-            "total": 65465301,
+            "daily": 5217,
+            "total": 65469696,
             "id": "4bBczzrciP0"
           },
           {
             "title": "HELLO Special Performance Video",
             "cat": "pv",
             "released": "2022-10-20",
-            "daily": 340,
-            "total": 5912184,
+            "daily": 478,
+            "total": 5912587,
             "id": "nDhIZIGz0xo"
           },
           {
             "title": "B.O.M.B (Kaboom Ver.) White Dance Performance Video",
             "cat": "pv",
             "released": "2023-10-20",
-            "daily": 2199,
-            "total": 35873575,
+            "daily": 2920,
+            "total": 35876035,
             "id": "ehOVBOAtxU4"
           },
           {
             "title": "B.O.M.B (Kaboom Ver.) Dance Performance Video",
             "cat": "pv",
             "released": "2023-10-20",
-            "daily": 3988,
-            "total": 48918835,
+            "daily": 4896,
+            "total": 48922959,
             "id": "uxmzwbGpH30"
           },
           {
             "title": "KING KONG Dance Performance Video",
             "cat": "pv",
             "released": "2024-06-06",
-            "daily": 938,
-            "total": 10069046,
+            "daily": 962,
+            "total": 10069856,
             "id": "GC0FRaUlsNQ"
           },
           {
             "title": "LAST NIGHT Dance Performance Video",
             "cat": "pv",
             "released": "2024-12-12",
-            "daily": 1519,
-            "total": 19048218,
+            "daily": 2424,
+            "total": 19050260,
             "id": "1662wSi7nes"
           },
           {
             "title": "YELLOW Dance Performance Video",
             "cat": "pv",
             "released": "2025-03-09",
-            "daily": 4602,
-            "total": 26753244,
+            "daily": 5831,
+            "total": 26758156,
             "id": "bQN4aoknQg4"
           },
           {
             "title": "PARADISE Dance Performance Video",
             "cat": "pv",
             "released": "2025-09-03",
-            "daily": 3170,
-            "total": 29481254,
+            "daily": 4511,
+            "total": 29485054,
             "id": "9v32bIz4WGs"
           },
           {
             "title": "NOW FOREVER Dance Performance Video",
             "cat": "pv",
             "released": "2025-09-25",
-            "daily": 3980,
-            "total": 32449400,
+            "daily": 5208,
+            "total": 32453787,
             "id": "-3NRu9GB8zs"
           },
           {
             "title": "IF I Dance Performance Video",
             "cat": "pv",
             "released": "2026-06-02",
-            "daily": 3772,
-            "total": 42650669,
+            "daily": 4857,
+            "total": 42654760,
             "id": "WL5PnZkZ7oM"
           },
           {
             "title": "NALLY-NA (HYUNHAYO) Dance Performance Video",
             "cat": "pv",
             "released": "2026-06-24",
-            "daily": 1809,
-            "total": 29102038,
+            "daily": 2263,
+            "total": 29103944,
             "id": "vW-FVdrv_8Q"
           },
           {
             "title": "DANGER Dance Performance Video",
             "cat": "pv",
             "released": "2026-08-23",
-            "daily": 4801,
-            "total": 30885921,
+            "daily": 5825,
+            "total": 30890828,
             "id": "DIxRlfHq9Fo"
           },
           {
             "title": "BOY Dance Practice",
             "cat": "dp",
             "released": "2020-08-10",
-            "daily": 847,
-            "total": 16791062,
+            "daily": 913,
+            "total": 16791831,
             "id": "jMuos6u0cFg"
           },
           {
             "title": "I LOVE YOU Dance Practice",
             "cat": "dp",
             "released": "2020-09-28",
-            "daily": 660,
-            "total": 14115003,
+            "daily": 746,
+            "total": 14115631,
             "id": "5-UzO747ruM"
           },
           {
             "title": "MY TREASURE Dance Practice",
             "cat": "dp",
             "released": "2021-01-18",
-            "daily": 216,
-            "total": 6829146,
+            "daily": 376,
+            "total": 6829463,
             "id": "x0tW4mqmLyU"
           },
           {
             "title": "DARARI Dance Practice",
             "cat": "dp",
             "released": "2022-04-15",
-            "daily": 27895,
-            "total": 91584878,
+            "daily": 34260,
+            "total": 91613737,
             "id": "2bCdVnoztc8"
           },
           {
             "title": "HELLO Dance Practice",
             "cat": "dp",
             "released": "2022-10-08",
-            "daily": 1540,
-            "total": 12654007,
+            "daily": 2365,
+            "total": 12655999,
             "id": "kDkdtNoW9Rw"
           },
           {
             "title": "MOVE (T5) Dance Practice",
             "cat": "dp",
             "released": "2023-06-20",
-            "daily": 486,
-            "total": 40255464,
+            "daily": 973,
+            "total": 40256284,
             "id": "w9bDxez7YgE"
           },
           {
             "title": "BONA BONA Dance Practice",
             "cat": "dp",
             "released": "2023-08-01",
-            "daily": 1224,
-            "total": 26760675,
+            "daily": 1449,
+            "total": 26761896,
             "id": "SkyQR3Tdl_E"
           },
           {
             "title": "SARURU Dance Practice",
             "cat": "dp",
             "released": "2025-03-12",
-            "daily": 4366,
-            "total": 22725194,
+            "daily": 5282,
+            "total": 22729643,
             "id": "NkO_8gCLMZ0"
           },
           {
             "title": "EVERYTHING Dance Practice",
             "cat": "dp",
             "released": "2025-08-18",
-            "daily": 2133,
-            "total": 17444863,
+            "daily": 2497,
+            "total": 17446966,
             "id": "zjJs3I4hsCg"
           },
           {
             "title": "ZOOM ZOOM Dance Practice",
             "cat": "dp",
             "released": "2026-06-16",
-            "daily": 8005,
-            "total": 31652121,
+            "daily": 9192,
+            "total": 31659864,
             "id": "nSKPJ2UmnqU"
           }
         ]
@@ -1717,7 +1717,7 @@
         },
         "totalStreams": {
           "value": 1741838113,
-          "dailyNote": "+662.553 · 3 Dec 2026 (kworb)",
+          "dailyNote": "+662.553 · 4 Dec 2026 (kworb)",
           "kworbDaily": 662553
         },
         "status": {
@@ -2900,16 +2900,16 @@
       "dot": "#8B5CF6",
       "stats": {
         "ytViews": {
-          "value": 2643219823,
+          "value": 2655685109,
           "note": "Akumulasi kanal · real-time"
         },
         "ytSubs": {
-          "value": 4570000,
-          "note": "4,57 jt subscriber YouTube"
+          "value": 4580000,
+          "note": "4,58 jt subscriber YouTube"
         },
         "spotifyStreams": {
-          "value": 871147676,
-          "note": "kworb — 3 Dec 2026 · seluruh lagu"
+          "value": 880487806,
+          "note": "kworb — 4 Dec 2026 · seluruh lagu"
         },
         "spotifyFollowers": {
           "value": 3100000,
@@ -2939,140 +2939,140 @@
       "yt": {
         "handle": "@hearts2hearts.official",
         "subs": {
-          "value": 4570000,
+          "value": 4580000,
           "note": "YouTube kanal resmi · real-time"
         },
         "totalViews": {
-          "value": 2643219823,
-          "note": "YouTube kanal resmi · 3 Dec 2026"
+          "value": 2655685109,
+          "note": "YouTube kanal resmi · 4 Dec 2026"
         },
         "videos": [
           {
             "title": "Moonride",
             "cat": "mv",
             "released": "2026-09-09",
-            "daily": 16927,
-            "total": 5870374,
+            "daily": 27640,
+            "total": 5893657,
             "id": "gNUMxMuxH20"
           },
           {
             "title": "Next Chapter",
             "cat": "mv",
             "released": "2026-10-16",
-            "daily": 13209,
-            "total": 8048593,
+            "daily": 24910,
+            "total": 8069576,
             "id": "lu9GinsuyUQ"
           },
           {
             "title": "ICONIC HEART",
             "cat": "mv",
             "released": "2026-08-10",
-            "daily": 60144,
-            "total": 20747851,
+            "daily": 103552,
+            "total": 20835079,
             "id": "chl0R8C4NJ8"
           },
           {
             "title": "Lemon Tang",
             "cat": "mv",
             "released": "2026-06-22",
-            "daily": 64692,
-            "total": 57804433,
+            "daily": 102797,
+            "total": 57891025,
             "id": "1VqxWNwgf5Q"
           },
           {
             "title": "RUDE!",
             "cat": "mv",
             "released": "2026-02-20",
-            "daily": 244485,
-            "total": 170028855,
+            "daily": 359027,
+            "total": 170331285,
             "id": "F7sGJVUrkjQ"
           },
           {
             "title": "FOCUS",
             "cat": "mv",
             "released": "2025-10-20",
-            "daily": 45420,
-            "total": 63998956,
+            "daily": 68218,
+            "total": 64056420,
             "id": "Ur7aK4FvK-U"
           },
           {
             "title": "STYLE",
             "cat": "mv",
             "released": "2025-06-18",
-            "daily": 68024,
-            "total": 83408887,
+            "daily": 98195,
+            "total": 83491603,
             "id": "n7kFRxFIPrI"
           },
           {
             "title": "Pretty Please",
             "cat": "mv",
             "released": "2025-09-24",
-            "daily": 19691,
-            "total": 20916132,
+            "daily": 28056,
+            "total": 20939765,
             "id": "ufwB9Uja_wM"
           },
           {
             "title": "Butterflies",
             "cat": "mv",
             "released": "2025-06-18",
-            "daily": 4569,
-            "total": 6230140,
+            "daily": 7147,
+            "total": 6236160,
             "id": "hJ9Wp3PO3c8"
           },
           {
             "title": "The Chase",
             "cat": "mv",
             "released": "2025-02-24",
-            "daily": 35971,
-            "total": 47368462,
+            "daily": 53894,
+            "total": 47413860,
             "id": "kxUA2wwYiME"
           },
           {
             "title": "ICONIC HEART (Korean Ver.)",
             "cat": "mv",
             "released": "2026-10-05",
-            "daily": 4557,
-            "total": 1352162,
+            "daily": 9006,
+            "total": 1359748,
             "id": "DK_dr_n2rM4"
           },
           {
             "title": "The Chase Performance Video",
             "cat": "pv",
             "released": "2025-03-03",
-            "daily": 4739,
-            "total": 18577927,
+            "daily": 8462,
+            "total": 18585055,
             "id": "GtPPT-qSXj8"
           },
           {
             "title": "ICONIC HEART Dance Practice",
             "cat": "dp",
             "released": "2026-11-13",
-            "daily": 10491,
-            "total": 5449317,
+            "daily": 23657,
+            "total": 5469245,
             "id": "An0vA4ZLqkk"
           },
           {
             "title": "Lemon Tang Dance Practice",
             "cat": "dp",
             "released": "2026-06-29",
-            "daily": 6822,
-            "total": 5114815,
+            "daily": 17032,
+            "total": 5129162,
             "id": "Mp6phSXWv-U"
           },
           {
             "title": "RUDE! Dance Practice",
             "cat": "dp",
             "released": "2026-02-27",
-            "daily": 9964,
-            "total": 8537835,
+            "daily": 21931,
+            "total": 8556309,
             "id": "RXQCY_zxz-E"
           },
           {
             "title": "The Chase Dance Practice",
             "cat": "dp",
             "released": "2025-03-10",
-            "daily": 3054,
-            "total": 6092550,
+            "daily": 7809,
+            "total": 6099128,
             "id": "38bNr6gy4CE"
           }
         ]
@@ -3087,9 +3087,9 @@
           "note": "Pendengar bulanan Spotify"
         },
         "totalStreams": {
-          "value": 871147676,
-          "dailyNote": "+1.850.918 · 3 Dec 2026 (kworb)",
-          "kworbDaily": 1850918
+          "value": 880487806,
+          "dailyNote": "+1.868.014 · 4 Dec 2026 (kworb)",
+          "kworbDaily": 1868014
         },
         "status": {
           "up": 0,
@@ -3101,80 +3101,80 @@
           {
             "title": "RUDE!",
             "released": "2026-02-20",
-            "total": 204750525,
-            "daily": 505220
+            "total": 207338491,
+            "daily": 517593
           },
           {
             "title": "STYLE",
             "released": "2025-06-18",
-            "total": 145190553,
-            "daily": 151990
+            "total": 145967630,
+            "daily": 155415
           },
           {
             "title": "THE CHASE",
             "released": "2025-02-24",
-            "total": 142867054,
-            "daily": 136891
+            "total": 143555851,
+            "daily": 137759
           },
           {
             "title": "FOCUS",
             "released": "2025-10-20",
-            "total": 106071130,
-            "daily": 173900
+            "total": 106905541,
+            "daily": 166882
           },
           {
             "title": "LEMON TANG",
             "released": "2026-06-22",
-            "total": 55305001,
-            "daily": 179146
+            "total": 56217053,
+            "daily": 182410
           },
           {
             "title": "BUTTERFLIES",
             "released": "2025-02-24",
-            "total": 43948917,
-            "daily": 55750
+            "total": 44245396,
+            "daily": 59295
           },
           {
             "title": "PRETTY PLEASE",
             "released": "2025-09-24",
-            "total": 44510610,
-            "daily": 64819
+            "total": 44833230,
+            "daily": 64524
           },
           {
             "title": "ICONIC HEART",
             "released": "2026-08-10",
-            "total": 25099809,
-            "daily": 183243
+            "total": 26009864,
+            "daily": 182011
           },
           {
             "title": "15-LOVE",
             "released": "2026-06-22",
-            "total": 7605020,
-            "daily": 41512
+            "total": 7813126,
+            "daily": 41621
           },
           {
             "title": "APPLE PIE",
             "released": "2025-10-20",
-            "total": 28876281,
-            "daily": 48820
+            "total": 29128755,
+            "daily": 50494
           },
           {
             "title": "FLUTTER",
             "released": "2025-10-20",
-            "total": 12896668,
-            "daily": 23542
+            "total": 13017569,
+            "daily": 24180
           },
           {
             "title": "BLUE MOON",
             "released": "2025-10-20",
-            "total": 11430326,
-            "daily": 22494
+            "total": 11541388,
+            "daily": 22212
           },
           {
             "title": "BABY STEPS",
             "released": "2026-06-22",
-            "total": 5200647,
-            "daily": 21062
+            "total": 5308371,
+            "daily": 21544
           },
           {
             "title": "HEART EMOJI (♡)",
@@ -3185,20 +3185,20 @@
           {
             "title": "SECRET RECIPE",
             "released": "2026-06-22",
-            "total": 4143886,
-            "daily": 16640
+            "total": 4227055,
+            "daily": 16633
           },
           {
             "title": "MOONRIDE",
             "released": "2026-09-09",
-            "total": 9567653,
-            "daily": 104323
+            "total": 10077920,
+            "daily": 102053
           },
           {
             "title": "NEXT CHAPTER",
             "released": "2026-10-16",
-            "total": 2207603,
-            "daily": 32309
+            "total": 2376049,
+            "daily": 33689
           },
           {
             "title": "ICONIC HEART (Korean Ver.)",
@@ -3209,8 +3209,8 @@
           {
             "title": "CANDY BOX LOVER",
             "released": "2026-10-11",
-            "total": 1001724,
-            "daily": 17145
+            "total": 1087048,
+            "daily": 17064
           }
         ],
         "albums": [
@@ -3949,15 +3949,15 @@
     "trend": [
       {
         "title": "BABYMONSTER — DRIP",
-        "views": 426380111
+        "views": 426595707
       },
       {
         "title": "TREASURE — SHOCK",
-        "views": 113164743
+        "views": 113207014
       },
       {
         "title": "Hearts2Hearts — ICONIC HEART",
-        "views": 20747851
+        "views": 20835079
       }
     ],
     "melonChip": {
@@ -3990,107 +3990,107 @@
     ],
     "milestone": "TREASURE — SHOCK menembus 100 jt views hanya dalam 11 hari 21 jam sejak rilis."
   },
-  "generatedAt": "2026-12-03T08:04:00Z",
+  "generatedAt": "2026-12-04T04:17:00Z",
   "meta": {
-    "prevTs": "2026-12-03T08:04:00Z",
+    "prevTs": "2026-12-04T04:17:00Z",
     "prev": {
-      "babymonster|BATTER UP Dance Performance (Debut Special)|pv": 84380305,
-      "babymonster|BATTER UP Dance Practice|dp": 40716239,
-      "babymonster|BATTER UP|mv": 355147484,
-      "babymonster|BILLIONAIRE Exclusive Performance Video|pv": 165887304,
-      "babymonster|BILLIONAIRE Performance Video|pv": 74438812,
-      "babymonster|CHOOM Performance Video|pv": 101887670,
-      "babymonster|CHOOM|mv": 216074860,
-      "babymonster|CLIK CLAK Performance Video|pv": 85954299,
-      "babymonster|CLIK CLAK Special Performance Video|pv": 31306434,
-      "babymonster|CLIK CLAK|mv": 138861972,
-      "babymonster|DESERVE|mv": 125817016,
-      "babymonster|DRIP Performance Video|pv": 216865063,
-      "babymonster|DRIP Special Performance Video|pv": 27250184,
-      "babymonster|DRIP|mv": 426380111,
-      "babymonster|FOREVER Dance Performance Video|pv": 77867454,
-      "babymonster|FOREVER|mv": 273915716,
-      "babymonster|HOT SAUCE Dance Performance Video (M/V White Horizon Ver.)|pv": 27234630,
-      "babymonster|HOT SAUCE Dance Practice|dp": 67662503,
-      "babymonster|HOT SAUCE|mv": 181735482,
-      "babymonster|I LIKE IT|mv": 107381214,
-      "babymonster|LIKE THAT Dance Performance Video|pv": 53312094,
-      "babymonster|LIKE THAT Exclusive Performance Video|pv": 259075103,
-      "babymonster|LOVE IN MY HEART|mv": 90721576,
-      "babymonster|MOON Performance Video|pv": 41247180,
-      "babymonster|MOON|mv": 94663663,
-      "babymonster|PSYCHO Performance Video|pv": 97024959,
-      "babymonster|PSYCHO|mv": 238887503,
-      "babymonster|REALLY LIKE YOU|mv": 136363169,
-      "babymonster|SHEESH Performance Video|pv": 241494327,
-      "babymonster|SHEESH|mv": 427890622,
-      "babymonster|STUCK IN THE MIDDLE|mv": 142563069,
-      "babymonster|SUGAR HONEY ICE TEA Performance Video|pv": 73743288,
-      "babymonster|SUGAR HONEY ICE TEA|mv": 155760375,
-      "babymonster|SUPA DUPA LUV|mv": 86529471,
-      "babymonster|WE GO UP Exclusive Performance Video|pv": 204862194,
-      "babymonster|WE GO UP|mv": 231103063,
-      "hearts2hearts|Butterflies|mv": 6230140,
-      "hearts2hearts|FOCUS|mv": 63998956,
-      "hearts2hearts|ICONIC HEART (Korean Ver.)|mv": 1352162,
-      "hearts2hearts|ICONIC HEART Dance Practice|dp": 5449317,
-      "hearts2hearts|ICONIC HEART|mv": 20747851,
-      "hearts2hearts|Lemon Tang Dance Practice|dp": 5114815,
-      "hearts2hearts|Lemon Tang|mv": 57804433,
-      "hearts2hearts|Moonride|mv": 5870374,
-      "hearts2hearts|Next Chapter|mv": 8048593,
-      "hearts2hearts|Pretty Please|mv": 20916132,
-      "hearts2hearts|RUDE! Dance Practice|dp": 8537835,
-      "hearts2hearts|RUDE!|mv": 170028855,
-      "hearts2hearts|STYLE|mv": 83408887,
-      "hearts2hearts|The Chase Dance Practice|dp": 6092550,
-      "hearts2hearts|The Chase Performance Video|pv": 18577927,
-      "hearts2hearts|The Chase|mv": 47368462,
-      "treasure|B.O.M.B (Kaboom Ver.) Dance Performance Video|pv": 48918835,
-      "treasure|B.O.M.B (Kaboom Ver.) White Dance Performance Video|pv": 35873575,
-      "treasure|BEAUTIFUL|mv": 32503509,
-      "treasure|BONA BONA Dance Practice|dp": 26760675,
-      "treasure|BONA BONA|mv": 76021154,
-      "treasure|BOY Dance Practice|dp": 16791062,
-      "treasure|BOY Special Performance Video|pv": 5496309,
-      "treasure|BOY|mv": 130076944,
-      "treasure|DANGER Dance Performance Video|pv": 30885921,
-      "treasure|DARARI (REMIX) Exclusive Performance Video|pv": 65465301,
-      "treasure|DARARI Dance Practice|dp": 91584878,
-      "treasure|EVERYTHING Dance Practice|dp": 17444863,
-      "treasure|EVERYTHING|mv": 33399162,
-      "treasure|HELLO Dance Practice|dp": 12654007,
-      "treasure|HELLO Special Performance Video|pv": 5912184,
-      "treasure|HELLO|mv": 97410115,
-      "treasure|I LOVE YOU Dance Practice|dp": 14115003,
-      "treasure|I LOVE YOU Special Performance Video|pv": 8593010,
-      "treasure|I LOVE YOU|mv": 122446072,
-      "treasure|IF I Dance Performance Video|pv": 42650669,
-      "treasure|IF I|mv": 127249388,
-      "treasure|JIKJIN Dance Performance Video|pv": 18699489,
-      "treasure|JIKJIN|mv": 155951399,
-      "treasure|KING KONG Dance Performance Video|pv": 10069046,
-      "treasure|KING KONG|mv": 68545837,
-      "treasure|LAST NIGHT Dance Performance Video|pv": 19048218,
-      "treasure|LAST NIGHT|mv": 63914570,
-      "treasure|MMM Dance Performance Video (Halloween Ver.)|pv": 8856372,
-      "treasure|MMM Dance Performance Video (Space Set Ver.)|pv": 9063830,
-      "treasure|MMM|mv": 72888716,
-      "treasure|MOVE (T5) Dance Practice|dp": 40255464,
-      "treasure|MOVE (T5)|mv": 71188911,
-      "treasure|MY TREASURE Dance Practice|dp": 6829146,
-      "treasure|MY TREASURE|mv": 55031541,
-      "treasure|NALLY-NA (HYUNHAYO) Dance Performance Video|pv": 29102038,
-      "treasure|NALLY-NA (HYUNHAYO)|mv": 58084390,
-      "treasure|NOW FOREVER Dance Performance Video|pv": 32449400,
-      "treasure|PARADISE Dance Performance Video|pv": 29481254,
-      "treasure|PARADISE|mv": 78344205,
-      "treasure|SARURU Dance Practice|dp": 22725194,
-      "treasure|SHOCK|mv": 113164743,
-      "treasure|VolKno|mv": 26619729,
-      "treasure|YELLOW Dance Performance Video|pv": 26753244,
-      "treasure|YELLOW|mv": 83139620,
-      "treasure|ZOOM ZOOM Dance Practice|dp": 31652121
+      "babymonster|BATTER UP Dance Performance (Debut Special)|pv": 84397625,
+      "babymonster|BATTER UP Dance Practice|dp": 40732343,
+      "babymonster|BATTER UP|mv": 355192026,
+      "babymonster|BILLIONAIRE Exclusive Performance Video|pv": 165959833,
+      "babymonster|BILLIONAIRE Performance Video|pv": 74464786,
+      "babymonster|CHOOM Performance Video|pv": 101985265,
+      "babymonster|CHOOM|mv": 216351963,
+      "babymonster|CLIK CLAK Performance Video|pv": 85995867,
+      "babymonster|CLIK CLAK Special Performance Video|pv": 31318768,
+      "babymonster|CLIK CLAK|mv": 138886991,
+      "babymonster|DESERVE|mv": 126065679,
+      "babymonster|DRIP Performance Video|pv": 217024040,
+      "babymonster|DRIP Special Performance Video|pv": 27255748,
+      "babymonster|DRIP|mv": 426595707,
+      "babymonster|FOREVER Dance Performance Video|pv": 77888993,
+      "babymonster|FOREVER|mv": 274005542,
+      "babymonster|HOT SAUCE Dance Performance Video (M/V White Horizon Ver.)|pv": 27237485,
+      "babymonster|HOT SAUCE Dance Practice|dp": 67677835,
+      "babymonster|HOT SAUCE|mv": 181798393,
+      "babymonster|I LIKE IT|mv": 107491583,
+      "babymonster|LIKE THAT Dance Performance Video|pv": 53320740,
+      "babymonster|LIKE THAT Exclusive Performance Video|pv": 259159778,
+      "babymonster|LOVE IN MY HEART|mv": 90751294,
+      "babymonster|MOON Performance Video|pv": 41277125,
+      "babymonster|MOON|mv": 94764957,
+      "babymonster|PSYCHO Performance Video|pv": 97066064,
+      "babymonster|PSYCHO|mv": 239082546,
+      "babymonster|REALLY LIKE YOU|mv": 136421018,
+      "babymonster|SHEESH Performance Video|pv": 241544836,
+      "babymonster|SHEESH|mv": 427975906,
+      "babymonster|STUCK IN THE MIDDLE|mv": 142577182,
+      "babymonster|SUGAR HONEY ICE TEA Performance Video|pv": 73791864,
+      "babymonster|SUGAR HONEY ICE TEA|mv": 155959163,
+      "babymonster|SUPA DUPA LUV|mv": 86563624,
+      "babymonster|WE GO UP Exclusive Performance Video|pv": 204975014,
+      "babymonster|WE GO UP|mv": 231169222,
+      "hearts2hearts|Butterflies|mv": 6236160,
+      "hearts2hearts|FOCUS|mv": 64056420,
+      "hearts2hearts|ICONIC HEART (Korean Ver.)|mv": 1359748,
+      "hearts2hearts|ICONIC HEART Dance Practice|dp": 5469245,
+      "hearts2hearts|ICONIC HEART|mv": 20835079,
+      "hearts2hearts|Lemon Tang Dance Practice|dp": 5129162,
+      "hearts2hearts|Lemon Tang|mv": 57891025,
+      "hearts2hearts|Moonride|mv": 5893657,
+      "hearts2hearts|Next Chapter|mv": 8069576,
+      "hearts2hearts|Pretty Please|mv": 20939765,
+      "hearts2hearts|RUDE! Dance Practice|dp": 8556309,
+      "hearts2hearts|RUDE!|mv": 170331285,
+      "hearts2hearts|STYLE|mv": 83491603,
+      "hearts2hearts|The Chase Dance Practice|dp": 6099128,
+      "hearts2hearts|The Chase Performance Video|pv": 18585055,
+      "hearts2hearts|The Chase|mv": 47413860,
+      "treasure|B.O.M.B (Kaboom Ver.) Dance Performance Video|pv": 48922959,
+      "treasure|B.O.M.B (Kaboom Ver.) White Dance Performance Video|pv": 35876035,
+      "treasure|BEAUTIFUL|mv": 32506465,
+      "treasure|BONA BONA Dance Practice|dp": 26761896,
+      "treasure|BONA BONA|mv": 76024969,
+      "treasure|BOY Dance Practice|dp": 16791831,
+      "treasure|BOY Special Performance Video|pv": 5496423,
+      "treasure|BOY|mv": 130081057,
+      "treasure|DANGER Dance Performance Video|pv": 30890828,
+      "treasure|DARARI (REMIX) Exclusive Performance Video|pv": 65469696,
+      "treasure|DARARI Dance Practice|dp": 91613737,
+      "treasure|EVERYTHING Dance Practice|dp": 17446966,
+      "treasure|EVERYTHING|mv": 33401861,
+      "treasure|HELLO Dance Practice|dp": 12655999,
+      "treasure|HELLO Special Performance Video|pv": 5912587,
+      "treasure|HELLO|mv": 97416910,
+      "treasure|I LOVE YOU Dance Practice|dp": 14115631,
+      "treasure|I LOVE YOU Special Performance Video|pv": 8593428,
+      "treasure|I LOVE YOU|mv": 122451882,
+      "treasure|IF I Dance Performance Video|pv": 42654760,
+      "treasure|IF I|mv": 127278604,
+      "treasure|JIKJIN Dance Performance Video|pv": 18700839,
+      "treasure|JIKJIN|mv": 155962939,
+      "treasure|KING KONG Dance Performance Video|pv": 10069856,
+      "treasure|KING KONG|mv": 68549801,
+      "treasure|LAST NIGHT Dance Performance Video|pv": 19050260,
+      "treasure|LAST NIGHT|mv": 63920375,
+      "treasure|MMM Dance Performance Video (Halloween Ver.)|pv": 8857034,
+      "treasure|MMM Dance Performance Video (Space Set Ver.)|pv": 9064150,
+      "treasure|MMM|mv": 72892649,
+      "treasure|MOVE (T5) Dance Practice|dp": 40256284,
+      "treasure|MOVE (T5)|mv": 71193478,
+      "treasure|MY TREASURE Dance Practice|dp": 6829463,
+      "treasure|MY TREASURE|mv": 55034188,
+      "treasure|NALLY-NA (HYUNHAYO) Dance Performance Video|pv": 29103944,
+      "treasure|NALLY-NA (HYUNHAYO)|mv": 58088669,
+      "treasure|NOW FOREVER Dance Performance Video|pv": 32453787,
+      "treasure|PARADISE Dance Performance Video|pv": 29485054,
+      "treasure|PARADISE|mv": 78350149,
+      "treasure|SARURU Dance Practice|dp": 22729643,
+      "treasure|SHOCK|mv": 113207014,
+      "treasure|VolKno|mv": 26620773,
+      "treasure|YELLOW Dance Performance Video|pv": 26758156,
+      "treasure|YELLOW|mv": 83158282,
+      "treasure|ZOOM ZOOM Dance Practice|dp": 31659864
     }
   }
 }
