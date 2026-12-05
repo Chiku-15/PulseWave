@@ -49,7 +49,14 @@
         di Spotify (lagu utama album/EP/single album, atau single yang
         dinamai sesuai lagunya), BUKAN karena lagu punya MV. Dipakai badge
         "TITLE TRACK" di halaman artis (Spotify & MelOn) dan halaman album.
-     b) Koreksi angka chart MelOn mengikuti chart resmi Melon — contoh:
+     b) PRE-RELEASE (lagu sebelum album) per artis — single yang dirilis
+        lebih dulu sebagai pengantar album berikutnya & secara resmi
+        ditetapkan sebagai pre-release (contoh: FOREVER — pre-release
+        single album DRIP BABYMONSTER). Lagu di daftar ini TIDAK dihitung
+        title track, meskipun punya MV. Dipakai badge "PRE-RELEASE" di
+        halaman artis (Spotify & MelOn), halaman album & detail lagu —
+        berlaku untuk SEMUA artis.
+     c) Koreksi angka chart MelOn mengikuti chart resmi Melon — contoh:
         DRIP TOP 100 #11 (puncak), HOT 100 #9 (puncak), DAILY #13 (posisi
         harian kini). Kolom lain memakai kurasi yang sudah ada.
      patchData() dijalankan saat halaman dibuka DAN setiap kali
@@ -57,9 +64,11 @@
   var CHART_CURATIONS = {
     babymonster: {
       titleTracks: [
-        "BATTER UP", "SHEESH", "FOREVER", "STUCK IN THE MIDDLE", "DREAM",
-        "DRIP", "HOT SAUCE", "WE GO UP", "CHOOM", "SUGAR HONEY ICE TEA",
-        "DESERVE"
+        "BATTER UP", "SHEESH", "DRIP", "HOT SAUCE", "WE GO UP", "CHOOM",
+        "SUGAR HONEY ICE TEA", "DESERVE"
+      ],
+      preReleases: [
+        "DREAM", "STUCK IN THE MIDDLE", "FOREVER", "CLIK CLAK"
       ],
       melonPatches: { "DRIP": { "peakHot100": 9, "latest": 13 } }
     },
@@ -69,13 +78,17 @@
         "BONA BONA", "MOVE", "KING KONG", "LAST NIGHT", "YELLOW",
         "PARADISE", "IF I", "SHOCK"
       ],
+      preReleases: [],
       melonPatches: {}
     },
     hearts2hearts: {
       titleTracks: [
-        "THE CHASE", "STYLE", "FOCUS", "RUDE!", "PRETTY PLEASE",
+        "THE CHASE", "STYLE", "FOCUS", "RUDE!",
         "LEMON TANG", "ICONIC HEART", "ICONIC HEART (Korean Ver.)",
         "MOONRIDE", "NEXT CHAPTER", "CANDY BOX LOVER"
+      ],
+      preReleases: [
+        "PRETTY PLEASE"
       ],
       melonPatches: {}
     }
@@ -99,11 +112,12 @@
         });
         g.melon.total = sum;
       }
-      /* Kurasi chart manual: title track resmi (album Spotify) + koreksi
-         angka chart MelOn (lihat CHART_CURATIONS di atas). */
+      /* Kurasi chart manual: title track resmi & pre-release (album
+         Spotify) + koreksi angka chart MelOn (lihat CHART_CURATIONS). */
       var cur = CHART_CURATIONS[gid];
       if (cur) {
         if (g.spotify) g.spotify.titleTracks = cur.titleTracks;
+        if (g.spotify) g.spotify.preReleases = cur.preReleases || [];
         if (g.melon && Array.isArray(g.melon.songs) && cur.melonPatches) {
           g.melon.songs.forEach(function (s) {
             var p = cur.melonPatches[s.title];
