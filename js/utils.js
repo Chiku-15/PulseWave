@@ -27,6 +27,13 @@
     return String(Math.round(n));
   }
 
+  /* Delta harian bertanda untuk tooltip grafik: "+12 rb" / "-3,1 jt".
+     Tanda mengikuti nilai — sebelumnya tooltip selalu menampilkan "+"
+     walau selisihnya negatif. */
+  function sgnDelta(n) {
+    return (n >= 0 ? '+' : '-') + fmtCompact(Math.abs(n));
+  }
+
   function fmtViews(n) {
     return (n / 1e6).toLocaleString('id-ID', {
       minimumFractionDigits: 1,
@@ -123,6 +130,7 @@
     BULAN: BULAN,
     fmtFull: fmtFull,
     fmtCompact: fmtCompact,
+    sgnDelta: sgnDelta,
     fmtViews: fmtViews,
     fmtDate: fmtDate,
     eventDateTime: eventDateTime,
