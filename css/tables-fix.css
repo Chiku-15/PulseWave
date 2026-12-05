@@ -84,6 +84,15 @@ html[data-theme="dark"] .vid-table tfoot td { background: rgba(255, 255, 255, 0.
   background: linear-gradient(135deg, #FF3E8E, #FF8FB8);
   color: #fff;
 }
+/* Badge PRE-RELEASE (lagu sebelum album — semua artis): tosca,
+   kontras dengan badge TITLE TRACK pink & badge LIVE oranye. */
+.lc-badge.b-pre {
+  background: linear-gradient(135deg, #10C8B8, #0A9C86);
+  color: #fff;
+}
+/* Jarak antar badge saat muncul berdampingan (TITLE + PRE-RELEASE,
+   PRE-RELEASE + LIVE, dsb.) agar tidak saling menempel. */
+.lc-badge.b-tt, .lc-badge.b-pre { margin-left: 6px; margin-right: 6px; }
 .row-sub {
   display: block;
   color: var(--muted);

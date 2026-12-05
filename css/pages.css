@@ -800,3 +800,15 @@ html[data-theme="dark"] .vid-thumb { border-color: rgba(255, 255, 255, 0.1); }
 /* ---------- Mode gelap ---------- */
 html[data-theme="dark"] .art-total { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); }
 html[data-theme="dark"] .art-total:hover { box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55); }
+
+/* ============================================================
+   Badge TITLE TRACK (pink) & PRE-RELEASE (tosca) — didefinisikan
+   di sini agar warnanya konsisten di halaman artis, album & lagu
+   (pages.css dimuat oleh ketiganya, css/tables-fix.css hanya di
+   halaman artis). Badge PRE-RELEASE dipakai untuk lagu sebelum
+   album (contoh: FOREVER sebelum album DRIP BABYMONSTER,
+   PRETTY PLEASE sebelum EP FOCUS Hearts2Hearts) — SEMUA artis.
+   ============================================================ */
+.lc-badge.b-tt { background: linear-gradient(135deg, #FF3E8E, #FF8FB8); }
+.lc-badge.b-pre { background: linear-gradient(135deg, #10C8B8, #0A9C86); }
+.lc-badge.b-tt, .lc-badge.b-pre { margin-left: 6px; margin-right: 6px; }
