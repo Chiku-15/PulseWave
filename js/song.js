@@ -285,10 +285,29 @@
   }
 
   /* ---------- Render head ---------- */
+  /* Badge TITLE TRACK & PRE-RELEASE: dari spotify.titleTracks /
+     spotify.preReleases artis (kurasi di js/live.js) — berlaku untuk
+     SEMUA artis, konsisten dengan halaman artis & album. */
+  function titleTrackBadgeOf(g, s) {
+    var key = String((s && s.title) || '').toLowerCase().trim();
+    var list = (g && g.spotify && g.spotify.titleTracks) || [];
+    for (var i = 0; i < list.length; i++) {
+      if (String(list[i]).toLowerCase().trim() === key) return '<span class="lc-badge b-tt">TITLE TRACK</span>';
+    }
+    return '';
+  }
+  function preReleaseBadgeOf(g, s) {
+    var key = String((s && s.title) || '').toLowerCase().trim();
+    var list = (g && g.spotify && g.spotify.preReleases) || [];
+    for (var i = 0; i < list.length; i++) {
+      if (String(list[i]).toLowerCase().trim() === key) return '<span class="lc-badge b-pre">PRE-RELEASE</span>';
+    }
+    return '';
+  }
   function renderHead(g, s, mv, plat) {
     elThumb.innerHTML = thumbHTML(mv, s, g);
     var vbadge = isLiveTrack(g, s) ? '<span class="lc-badge b-live">LIVE</span>' : (/japanese ver\.?\)/i.test(String(s.title)) ? '<span class="lc-badge b-jp">VERSI JP</span>' : '');
-    elBadge.innerHTML = '<span class="pulse-dot"></span>Detail Lagu — ' + g.name + (vbadge ? ' ' + vbadge : '');
+    elBadge.innerHTML = '<span class="pulse-dot"></span>Detail Lagu — ' + g.name + ' ' + titleTrackBadgeOf(g, s) + preReleaseBadgeOf(g, s) + (vbadge ? ' ' + vbadge : '');
     elTitle.textContent = s.title;
     elSub.textContent = g.name + ' · Streaming ' + (plat === 'melon' ? 'MelOn' : 'Spotify') + ' · ' + (g.agency || '');
     var alb = albumOf(g, s.title);
