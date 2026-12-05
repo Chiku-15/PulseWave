@@ -19,6 +19,7 @@
 
   var fmtFull = T.fmtFull;
   var fmtCompact = T.fmtCompact;
+  var sgnDelta = T.sgnDelta;
   var SHORT = T.SHORT;
 
   var ICONS = {
@@ -405,15 +406,15 @@
         var yd = tcDelta(y, i) || 0;
         var sd = tcDelta(s, i);
         var md = tcDelta(m, i);
-        /* ringkas: total + (+harian) dalam kurung, tanpa baris terpisah */
+        /* ringkas: total + (±harian) dalam kurung — tanda mengikuti nilai */
         elTcTooltip.innerHTML =
           '<b>' + (d ? T.fmtDateShort(d) : '—') + '</b>' +
           '<span class="tt-row"><i class="lg-views"></i>YouTube <b>' + fmtFull(y.cum[i]) +
-            '</b> <small>(+' + fmtCompact(yd) + ')</small></span>' +
+            '</b> <small>(' + sgnDelta(yd) + ')</small></span>' +
           '<span class="tt-row"><i class="lg-sp"></i>Spotify <b>' + (s.cum[i] == null ? '—' : fmtFull(s.cum[i])) +
-            '</b> <small>' + (sd == null ? '' : '(+' + fmtCompact(sd) + ')') + '</small></span>' +
+            '</b> <small>' + (sd == null ? '' : '(' + sgnDelta(sd) + ')') + '</small></span>' +
           '<span class="tt-row"><i class="lg-melon"></i>MelOn <b>' + (m.cum[i] == null ? '—' : fmtFull(m.cum[i])) +
-            '</b> <small>' + (md == null ? '' : '(+' + fmtCompact(md) + ')') + '</small></span>';
+            '</b> <small>' + (md == null ? '' : '(' + sgnDelta(md) + ')') + '</small></span>';
         elTcTooltip.hidden = false;
         /* Tooltip di bawah grafik agar kurva tetap terlihat penuh */
         T.placeTooltip(elTcTooltip, n <= 1 ? 0 : (i / (n - 1)) * 100);
