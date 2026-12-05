@@ -24,6 +24,7 @@
 
   var fmtFull = T.fmtFull;
   var fmtCompact = T.fmtCompact;
+  var sgnDelta = T.sgnDelta;
   var fmtDate = T.fmtDate;
   var fmtDateShort = T.fmtDateShort;
   var SHORT = T.SHORT;
@@ -316,15 +317,15 @@
         var yd = deltaAt(y, i) || 0;
         var sd = deltaAt(s, i);
         var md = deltaAt(m, i);
-        /* ringkas: total + (+harian) dalam kurung, tanpa baris terpisah */
+        /* ringkas: total + (±harian) dalam kurung — tanda mengikuti nilai */
         elTooltip.innerHTML =
           '<b>' + (d ? fmtDateShort(d) : '—') + '</b>' +
           '<span class="tt-row"><i class="lg-views"></i>YouTube <b>' + fmtFull(y.cum[i]) +
-            '</b> <small>(+' + fmtCompact(yd) + ')</small></span>' +
+            '</b> <small>(' + sgnDelta(yd) + ')</small></span>' +
           '<span class="tt-row"><i class="lg-sp"></i>Spotify <b>' + (s.cum[i] == null ? '—' : fmtFull(s.cum[i])) +
-            '</b> <small>' + (sd == null ? '' : '(+' + fmtCompact(sd) + ')') + '</small></span>' +
+            '</b> <small>' + (sd == null ? '' : '(' + sgnDelta(sd) + ')') + '</small></span>' +
           '<span class="tt-row"><i class="lg-melon"></i>MelOn <b>' + (m.cum[i] == null ? '—' : fmtFull(m.cum[i])) +
-            '</b> <small>' + (md == null ? '' : '(+' + fmtCompact(md) + ')') + '</small></span>';
+            '</b> <small>' + (md == null ? '' : '(' + sgnDelta(md) + ')') + '</small></span>';
         elTooltip.hidden = false;
         var pct = n <= 1 ? 0 : (i / (n - 1)) * 100;
         /* Tooltip di bawah grafik agar kurva tetap terlihat penuh */
@@ -496,6 +497,26 @@
     var key = String(s.title || '').toLowerCase().trim();
     return titleTrackSetOf(g)[key] ? '<span class="lc-badge b-tt">TITLE TRACK</span>' : '';
   }
+  /* Penanda PRE-RELEASE (lagu sebelum album): dari spotify.preReleases
+     tiap artis — single yang dirilis lebih dulu sebagai pengantar album
+     (contoh: FOREVER sebelum album DRIP). Berlaku untuk SEMUA artis. */
+  function preReleaseSetOf(g) {
+    var set = {};
+    ((g && g.spotify && g.spotify.preReleases) || []).forEach(function (t) {
+      set[String(t).toLowerCase().trim()] = true;
+    });
+    return set;
+  }
+  function preReleaseBadge(g, s) {
+    var key = String((s && s.title) || '').toLowerCase().trim();
+    return preReleaseSetOf(g)[key] ? '<span class="lc-badge b-pre">PRE-RELEASE</span>' : '';
+  }
+  /* Badge PRE-RELEASE untuk baris rilisan (single/album) di tab Single &
+     Album: muncul jika rilisan itu sendiri adalah pre-release — yakni
+     judul rilisannya ada di daftar spotify.preReleases artis. */
+  function releasePreBadge(g, a) {
+    return preReleaseBadge(g, { title: a && a.name });
+  }
 
   /* Lebar kolom tetap (table-layout: fixed) supaya tabel tidak pernah
      melebar/scroll ke samping; kolom judul otomatis mengambil sisa. */
@@ -627,14 +648,14 @@
      gaya baris sama seperti tampilan MelOn: thumbnail + badge +
      nama, tanggal rilis, harian, total streaming, lagu dipantau.
      Bukan kartu kotak. */
-  function releaseRow(a, i, isSingle) {
+  function releaseRow(g, a, i, isSingle) {
     var cover = a.cover
       ? '<img class="vid-thumb is-cover" loading="lazy" alt="Cover resmi ' + esc(a.name) + '" src="' + a.cover + '">'
       : '<span class="vid-thumb thumb-fallback">' + (String(a.name).trim()[0] || '?').toUpperCase() + '</span>';
     var tcls = a.type === 'single-album' ? 'b-pv' : (a.type === 'live' ? 'b-live' : 'b-mv');
     return '<tr' + (i === 0 ? ' class="is-hot"' : '') + '>' +
       '<td class="col-rank">' + (i + 1) + '</td>' +
-      '<td class="vid-title">' + cover + artistChip(a) + '<a href="album.html?artist=' + gidOf(a) + '&album=' + T.slug(a.name) + '&plat=spotify" class="row-link">' + esc(a.name) + '</a> <span class="lc-badge ' + tcls + '">' + (REL_TYPE_LABEL[a.type] || (isSingle ? 'SINGLE DIGITAL' : 'ALBUM')) + '</span></td>' +
+      '<td class="vid-title">' + cover + artistChip(a) + '<a href="album.html?artist=' + gidOf(a) + '&album=' + T.slug(a.name) + '&plat=spotify" class="row-link">' + esc(a.name) + '</a> <span class="lc-badge ' + tcls + '">' + (REL_TYPE_LABEL[a.type] || (isSingle ? 'SINGLE DIGITAL' : 'ALBUM')) + '</span>' + releasePreBadge(g, a) + '</td>' +
       '<td class="num vid-date col-opt">' + fmtDate(a.released) + '</td>' +
       '<td class="num vt-daily">+' + fmtFull(a.daily || 0) + '</td>' +
       '<td class="num vt-total">' + fmtFull(a.total || 0) + '</td>' +
@@ -680,7 +701,7 @@
       var relD = 0, relT = 0, relTr = 0;
       list.forEach(function (a) { relD += a.daily || 0; relT += a.total || 0; relTr += (a.tracks || []).length; });
       var rowsR = list.map(function (a, i) {
-        return releaseRow(a, i, isSingle);
+        return releaseRow(g, a, i, isSingle);
       }).join('');
       html += '<div class="vid-controls"><span class="vid-controls-label">Urutkan</span>' +
         '<select class="pulse-select" id="relSortSel" aria-label="Urutkan ' + (isSingle ? 'single' : 'album') + '">' +
@@ -716,7 +737,7 @@
         var href = T.songUrl(gid, s.title, 'spotify');
         return '<tr' + (hot ? ' class="is-hot"' : '') + '>' +
           '<td class="col-rank">' + (i + 1) + '</td>' +
-          '<td class="vid-title">' + thumbForSong(g, s) + artistChip(s) + '<a href="' + href + '" class="row-link">' + esc(s.title) + '</a>' + titleTrackBadge(g, s) + variantBadge(g, s) + '</td>' +
+          '<td class="vid-title">' + thumbForSong(g, s) + artistChip(s) + '<a href="' + href + '" class="row-link">' + esc(s.title) + '</a>' + titleTrackBadge(g, s) + preReleaseBadge(g, s) + variantBadge(g, s) + '</td>' +
           '<td class="vid-date">' + fmtDate(s.released) + '</td>' +
           '<td class="num vt-daily">+' + fmtFull(s.daily) + '</td>' +
           '<td class="num vt-selisih col-opt">' + selisihHTML(s) + '</td>' +
@@ -824,7 +845,7 @@
         var tcls = a.type === 'single-album' ? 'b-pv' : (a.type === 'live' ? 'b-live' : 'b-mv');
         return '<tr>' +
           '<td class="col-rank">' + (i + 1) + '</td>' +
-          '<td class="vid-title">' + cover + artistChip(a) + '<a href="album.html?artist=' + gidOf(a) + '&album=' + T.slug(a.name) + '&plat=melon" class="row-link">' + esc(a.name) + '</a> <span class="lc-badge ' + tcls + '">' + (REL_TYPE_LABEL[a.type] || 'RILISAN') + '</span></td>' +
+          '<td class="vid-title">' + cover + artistChip(a) + '<a href="album.html?artist=' + gidOf(a) + '&album=' + T.slug(a.name) + '&plat=melon" class="row-link">' + esc(a.name) + '</a> <span class="lc-badge ' + tcls + '">' + (REL_TYPE_LABEL[a.type] || 'RILISAN') + '</span>' + releasePreBadge(g, a) + '</td>' +
           '<td class="num vid-date col-opt">' + fmtDate(a.released) + '</td>' +
           '<td class="num vt-daily">+' + fmtFull(Math.round(row.meL * 3.05)) + '</td>' +
           '<td class="num vt-total">' + fmtFull(row.meT) + '</td>' +
@@ -856,7 +877,7 @@
         return '<tr' + (hot ? ' class="is-hot"' : '') + '>' +
           '<td class="col-rank">' + (i + 1) + '</td>' +
           '<td class="vid-title">' + thumbForSong(g, s) + artistChip(s) +
-            '<a href="' + T.songUrl(gid, s.title, 'melon') + '" class="row-link">' + esc(s.title) + '</a>' + titleTrackBadge(g, s) + variantBadge(g, s) +
+            '<a href="' + T.songUrl(gid, s.title, 'melon') + '" class="row-link">' + esc(s.title) + '</a>' + titleTrackBadge(g, s) + preReleaseBadge(g, s) + variantBadge(g, s) +
           '</td>' +
           '<td class="vid-date">' + fmtDate(s.released) + '</td>' +
           '<td class="num col-opt">' + rankOrNull(t100) + '</td>' +
