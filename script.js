@@ -818,6 +818,49 @@ function pwEngineApply(){
 }
 pwEngineApply();
 
+/* Opsional: baca data-yt-live.json jika sudah terisi angka nyata dari GitHub Action */
+window.PW_LIVE_YT = null;
+(function pwLoadLiveStats(){
+  if(typeof fetch !== "function" || !/^https?:$/.test(location.protocol)) return;
+  fetch("data-yt-live.json", { cache: "no-store" })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(live){
+      if(!live || !live.artists) return;
+      window.PW_LIVE_YT = live;
+      var byKey = {}, changed = false;
+      Object.keys(live.artists).forEach(function(artist){
+        var info = live.artists[artist] || {};
+        (info.releases || []).forEach(function(rel){
+          if(!rel.song || !(rel.views > 0)) return;
+          var k = artist + "|" + rel.song;
+          if(!byKey[k]) byKey[k] = { v: 0, l: 0, d: 0 };
+          byKey[k].v += Number(rel.views || 0);
+          byKey[k].l += Number(rel.likes || 0);
+          byKey[k].d += Number(rel.dayDelta || 0);
+        });
+      });
+      ALL_SONGS.forEach(function(rec){
+        var hit = byKey[rec.artist + "|" + rec.song];
+        if(hit && hit.v > 0){
+          rec.yt = hit.v;
+          if(hit.l > 0) rec.ytl = hit.l;
+          if(hit.d > 0) rec.ytg = hit.d * 7;
+          changed = true;
+        }
+      });
+      if(changed){
+        artistAll().forEach(function(a){
+          var t = { yt: 0, sp: 0, me: 0 };
+          songsOfArtist(a.name).forEach(function(s){ t.yt += s.yt || 0; t.sp += s.sp || 0; t.me += s.me || 0; });
+          if(t.yt > 0){
+            ARTIST_TOTALS[a.name] = t;
+            a.yt = fmtBig(t.yt);
+          }
+        });
+      }
+    }).catch(function(){});
+})();
+
 /* Skor bot prediksi awards — dihitung OTOMATIS dari hasil resmi (win/wins +
    demo: true di data-awards.js). Deterministik per bot (hash nama bot + kategori),
    aturan poin sama persis dengan klaim pemain (peclaim): Daesang +100 · Bonsang

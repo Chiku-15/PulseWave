@@ -91,3 +91,15 @@ website menjalankan sendiri datanya:
 - Fitur Fandom: Kartu Prediksi PNG, Fan Pass PNG, backup `PW1.` base64,
   panel helper `fandom.html#admin` tetap berfungsi seperti sebelumnya.
 - Mesin data bekerja tanpa backend/API — murni JS deterministik di browser.
+
+## Sinkronisasi Data YouTube Asli (Opsional · Ala BM Tracker)
+
+Selain mesin simulasi di browser, repositori ini kini menyertakan:
+- `data-yt-live.json`: skema data video YouTube per artis (`MV`, `PF`, `MS`, `DP`, `CV`, `DC`, `BE`, `views`, `dayDelta`, `likes`, `subscribers`).
+- `scripts/update-yt-stats.mjs`: skrip Node.js tanpa dependency eksternal untuk mengambil statistik nyata dari YouTube Data API v3.
+- `.github/workflows/update-yt-stats.yml`: GitHub Action harian (`00:00 UTC` / `07:00 WIB`) yang memperbarui `data-yt-live.json` lalu commit otomatis ke repo agar Vercel langsung redeploy.
+
+**Cara mengaktifkan:**
+1. Buat API Key **YouTube Data API v3** di Google Cloud Console.
+2. Di repositori GitHub Anda, buka **Settings → Secrets and variables → Actions → New repository secret**, beri nama `YT_API_KEY`.
+3. Isi `channelId` dan daftar `videoId` di `data-yt-live.json`, lalu jalankan workflow **Update YouTube Stats** di tab **Actions**.
