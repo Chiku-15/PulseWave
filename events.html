@@ -114,7 +114,7 @@
         <!-- Daftar kartu acara (nama, tanggal, status, jumlah artis, tombol) -->
         <div id="evGridWrap">
           <div class="ev-grid" id="evGrid" aria-label="Grid kartu acara awards &amp; festival 2026–2027"></div>
-          <p class="chart-note">📌 Kartu berlabel <b>Selesai</b> sudah memuat stage chart lengkap — klik <b>Lihat Stage Chart →</b> untuk membukanya. Kartu <b>Upcoming</b> menampilkan panel penantian berisi venue, tanggal tayang, dan lineup terkonfirmasi. Status <b>Upcoming</b> otomatis berubah menjadi <b>Selesai</b> dengan stage chart penuh begitu acaranya tayang. Angka merupakan simulasi demo.</p>
+          <p class="chart-note">📌 Kartu berlabel <b>Selesai</b> sudah memuat stage chart lengkap — klik <b>Lihat Stage Chart →</b> untuk membukanya. Kartu <b>Upcoming</b> menampilkan panel penantian berisi venue, tanggal tayang, dan lineup terkonfirmasi. Status <b>Upcoming</b> otomatis berubah menjadi <b>Selesai</b> dengan stage chart penuh begitu acaranya tayang. Views klip panggung dimulai dari 0 di awal Musim 2027 dan terisi setelah acara tayang.</p>
         </div>
 
         <!-- Tampilan detail acara (terbuka saat kartu diklik) —
@@ -180,7 +180,7 @@
           <div class="empty-state" id="edEmpty"></div>
           <!-- Catatan sumber video resmi (Official Channel Only) — kanal diisi dinamis per acara -->
           <div class="src-note" id="srcNote" hidden></div>
-          <p class="chart-note">📌 Grafik Sebaran di atas menggambarkan urutan tampil (kiri → kanan) dengan tinggi titik mengikuti total views dan <b>ukuran titik seragam</b> (tidak ada titik yang dibuat membesar berbeda-beda) — klik titiknya untuk melompat ke detail artis. Dropdown <b>Rentang Waktu</b> di kanan atas grafik menghitung views pada periode terpilih (1 Hari · 1 Minggu · 1 Bulan · 6 Bulan · 1 Tahun · Semua) dan langsung memperbarui grafik, tooltip, serta peringkat di bawahnya. Saat toggle <b>Sertakan Artis Kolaborasi</b> dimatikan, titik tiap artis tampil terpisah tanpa garis dan views panggung kolaborasi hanya dihitung ke artis pertama; saat diaktifkan, views kolaborasi ditambahkan ke semua artis yang berkolaborasi dan garis tipis putus-putus otomatis menghubungkan titik mereka. Gunakan dropdown <b>Urutkan</b> untuk mengganti urutan daftar: Views Terbanyak atau Urutan Tampil (penampil pertama → penutup acara). Satuan views ditampilkan penuh (contoh: <b>22.637.425 views · 5 videos</b>) — total akumulasi seluruh klip video resmi penampilan tersebut dari kanal YouTube resmi penyelenggara (lihat catatan 🔒 di bawah daftar). Setiap baris peringkat memuat judul tema panggung dan setlist lagu berurutan; grid di kanan memuat klip siaran langsung, cut panggung, dan fancam beserta durasi, label kanal resmi, dan views per video. Mengunci satu artis di Direktori Artis menyaring detail ini secara otomatis. Angka merupakan simulasi demo.</p>
+          <p class="chart-note">📌 Grafik Sebaran di atas menggambarkan urutan tampil (kiri → kanan) dengan tinggi titik mengikuti total views dan <b>ukuran titik seragam</b> (tidak ada titik yang dibuat membesar berbeda-beda) — klik titiknya untuk melompat ke detail artis. Dropdown <b>Rentang Waktu</b> di kanan atas grafik menghitung views pada periode terpilih (1 Hari · 1 Minggu · 1 Bulan · 6 Bulan · 1 Tahun · Semua) dan langsung memperbarui grafik, tooltip, serta peringkat di bawahnya. Saat toggle <b>Sertakan Artis Kolaborasi</b> dimatikan, titik tiap artis tampil terpisah tanpa garis dan views panggung kolaborasi hanya dihitung ke artis pertama; saat diaktifkan, views kolaborasi ditambahkan ke semua artis yang berkolaborasi dan garis tipis putus-putus otomatis menghubungkan titik mereka. Gunakan dropdown <b>Urutkan</b> untuk mengganti urutan daftar: Views Terbanyak atau Urutan Tampil (penampil pertama → penutup acara). Satuan views ditampilkan penuh (contoh: <b>22.637.425 views · 5 videos</b>) — total akumulasi seluruh klip video resmi penampilan tersebut dari kanal YouTube resmi penyelenggara (lihat catatan 🔒 di bawah daftar). Setiap baris peringkat memuat judul tema panggung dan setlist lagu berurutan; grid di kanan memuat klip siaran langsung, cut panggung, dan fancam beserta durasi, label kanal resmi, dan views per video. Mengunci satu artis di Direktori Artis menyaring detail ini secara otomatis. Seluruh views dimulai dari 0 di awal Musim 2027 — total akumulasi terisi otomatis setelah klip resmi diunggah.</p>
         </div>
 
       </div>
@@ -238,6 +238,8 @@
     </div>
   </div>
 </footer>
+<script src="data-artists.js"></script>
+<script src="data-events.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

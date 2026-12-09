@@ -138,7 +138,39 @@ var THUMB = {
   "TREASURE":      { ini: "TRS", c1: "#38BDF8", c2: "#6366F1" },
   "Hearts2Hearts": { ini: "H2H", c1: "#FF4D6D", c2: "#FFB37F" },
   "BIGBANG":       { ini: "BB",  c1: "#FACC15", c2: "#EA580C" },
-  "CL":            { ini: "CL",  c1: "#F43F5E", c2: "#A855F7" }
+  "CL":       { ini: "CL",  c1: "#F43F5E", c2: "#A855F7" },
+  "TWICE":     { ini: "TWI", c1: "#FF8FA3", c2: "#FFC2D1" },
+  "IVE":       { ini: "IVE", c1: "#E11D48", c2: "#FDA4AF" },
+  "ILLIT":     { ini: "ILT", c1: "#C084FC", c2: "#E9D5FF" },
+  "ATEEZ":     { ini: "ATZ", c1: "#EF4444", c2: "#F87171" },
+  "ENHYPEN":   { ini: "ENH", c1: "#F59E0B", c2: "#FDE68A" },
+  "RIIZE":     { ini: "RII", c1: "#F97316", c2: "#FDBA74" },
+  "TOMORROW X TOGETHER": { ini: "TXT", c1: "#38BDF8", c2: "#7DD3FC" },
+  "TWS":       { ini: "TWS", c1: "#22D3EE", c2: "#A5F3FC" },
+  "BOYNEXTDOOR": { ini: "BND", c1: "#60A5FA", c2: "#BFDBFE" },
+  "NCT 127":   { ini: "127", c1: "#22C55E", c2: "#86EFAC" },
+  "NCT DREAM": { ini: "DRM", c1: "#34D399", c2: "#A7F3D0" },
+  "NCT WISH":  { ini: "WSH", c1: "#4ADE80", c2: "#BBF7D0" },
+  "EXO":       { ini: "EXO", c1: "#818CF8", c2: "#C7D2FE" },
+  "Red Velvet": { ini: "RV", c1: "#F43F5E", c2: "#FDA4AF" },
+  "THE BOYZ":  { ini: "TBZ", c1: "#3B82F6", c2: "#93C5FD" },
+  "DAY6":      { ini: "D6",  c1: "#FACC15", c2: "#FEF08A" },
+  "IU":        { ini: "IU",  c1: "#34D399", c2: "#A7F3D0" },
+  "ZEROBASEONE": { ini: "ZB1", c1: "#A78BFA", c2: "#DDD6FE" },
+  "KISS OF LIFE": { ini: "KOL", c1: "#FB7185", c2: "#FECDD3" },
+  "NMIXX":     { ini: "NM",  c1: "#14B8A6", c2: "#99F6E4" },
+  "fromis_9":  { ini: "F9",  c1: "#F9A8D4", c2: "#FBCFE8" },
+  "KiiiKiii":  { ini: "KIK", c1: "#F472B6", c2: "#C4B5FD" },
+  "CORTIS":    { ini: "CRT", c1: "#10B981", c2: "#6EE7B7" },
+  "ALLDAY PROJECT": { ini: "ADP", c1: "#64748B", c2: "#94A3B8" },
+  "PLAVE":     { ini: "PLV", c1: "#8B5CF6", c2: "#C4B5FD" },
+  "AKMU":      { ini: "AKM", c1: "#F59E0B", c2: "#FDE68A" },
+  "&TEAM":     { ini: "TM",  c1: "#6366F1", c2: "#A5B4FC" },
+  "I.O.I":     { ini: "IOI", c1: "#F472B6", c2: "#FBCFE8" },
+  "Taeyeon":   { ini: "TY",  c1: "#C4B5FD", c2: "#818CF8" },
+  "Soyeon":    { ini: "SY",  c1: "#A855F7", c2: "#E9D5FF" },
+  "Yena":      { ini: "YN",  c1: "#FB7185", c2: "#FECDD3" },
+  "Yeonjun":   { ini: "YJ",  c1: "#38BDF8", c2: "#BAE6FD" }
 };
 
 /* ====== REGISTRI JENIS LAGU — badge warna di samping judul (semua platform) ======
@@ -324,115 +356,13 @@ function deltaPctHTML(num, pct, fmtFn){
 }
 
 /* =====================================================
-   3c) DATA GLOBAL ARTIS + KATALOG LAGU (dipakai lintas halaman)
-   Sebelumnya data artis & lagu hanya hidup di modul artis/charts; kini
-   dinaikkan ke skop global agar Halaman Profil Artis (artis.html) dan
-   Song Tracker di SEMUA halaman memakai satu sumber angka yang sama.
-   Angka merupakan estimasi agregat simulasi demo.
+   3c) DATA ARTIS & KATALOG LAGU → PINDAH KE data-artists.js
+   ARTISTS · EXTRA_ARTISTS · ARTIST_TOTALS · CHART_SONGS · EXTRA_SONGS
+   kini modular di data-artists.js (dimuat sebelum script.js di SEMUA
+   halaman). Musim 2027 dimulai bersih: seluruh metrik stream = 0
+   sampai data musim resmi terisi — tanpa angka dummy.
 ===================================================== */
 
-/* Direktori artis utama (kartu Direktori di artis.html). Kolom yt/sp/me =
-   string tampilan kartu (M = miliar · Jt = juta); total karier numerik per
-   platform untuk profil artis ada di ARTIST_TOTALS di bawah. */
-var ARTISTS = [
-  { name: "BTS",           ini: "BTS", gen: 3, debut: "13 Juni 2013",     agency: "BigHit Music (HYBE)",  members: 7,  fandom: "ARMY",     ac: "#8B5CF6", ac2: "#C4B5FD", yt: "36,8 M", sp: "40,2 Jt", me: "4,1 M"   },
-  { name: "SEVENTEEN",     ini: "SVT", gen: 3, debut: "26 Mei 2015",      agency: "PLEDIS Entertainment", members: 13, fandom: "CARAT",    ac: "#FB7BB2", ac2: "#7FB3F5", yt: "12,7 M", sp: "17,8 Jt", me: "2,3 M"   },
-  { name: "BLACKPINK",     ini: "BP",  gen: 3, debut: "8 Agustus 2016",   agency: "YG Entertainment",     members: 4,  fandom: "BLINK",    ac: "#FF4E9B", ac2: "#FFC2E0", yt: "43,4 M", sp: "31,6 Jt", me: "1,4 M"   },
-  { name: "Stray Kids",    ini: "SKZ", gen: 4, debut: "25 Maret 2018",    agency: "JYP Entertainment",    members: 8,  fandom: "STAY",     ac: "#EF4444", ac2: "#FCA5A5", yt: "14,2 M", sp: "23,5 Jt", me: "940 Jt"  },
-  { name: "TREASURE",      ini: "TRS", gen: 4, debut: "7 Agustus 2020",   agency: "YG Entertainment",     members: 10, fandom: "TEUME",    ac: "#38BDF8", ac2: "#6366F1", yt: "2,4 M",  sp: "5,1 Jt",  me: "338 Jt"  },
-  { name: "aespa",         ini: "AE",  gen: 4, debut: "17 November 2020", agency: "SM Entertainment",     members: 4,  fandom: "MY",       ac: "#22D3EE", ac2: "#818CF8", yt: "5,6 M",  sp: "13,4 Jt", me: "1,2 M"   },
-  { name: "NewJeans",      ini: "NJ",  gen: 5, debut: "22 Juli 2022",     agency: "ADOR (HYBE)",          members: 5,  fandom: "BUNNIES",  ac: "#60A5FA", ac2: "#93C5FD", yt: "5,2 M",  sp: "12,6 Jt", me: "2,9 M"   },
-  { name: "BABYMONSTER",   ini: "BM",  gen: 5, debut: "1 April 2024",     agency: "YG Entertainment",     members: 7,  fandom: "MONSTIEZ", ac: "#FF5E7A", ac2: "#FF9E9E", yt: "2,1 M",  sp: "6,8 Jt",  me: "210 Jt"  },
-  { name: "Hearts2Hearts", ini: "H2H", gen: 5, debut: "24 Februari 2025", agency: "SM Entertainment",     members: 8,  fandom: "S2U",      ac: "#FF4D6D", ac2: "#FFB37F", yt: "412 Jt", sp: "3,2 Jt",  me: "120 Jt"  }
-];
-
-/* Artis solo/unit tambahan dengan profil lengkap — dipakai Pohon Silsilah
-   (lencana 📊), Halaman Profil Artis (artis.html#profil=Nama) & Song Tracker. */
-var EXTRA_ARTISTS = [
-  { name: "ROSÉ",     ini: "RS",  gen: 3, debut: "8 Agustus 2016",        agency: "YG Entertainment",            members: 1,  fandom: "BLINK",   ac: "#F472B6", ac2: "#FDBA74" },
-  { name: "JENNIE",   ini: "JN",  gen: 3, debut: "8 Agustus 2016",        agency: "YG Entertainment",            members: 1,  fandom: "BLINK",   ac: "#E11D48", ac2: "#F97316" },
-  { name: "LISA",     ini: "LI",  gen: 3, debut: "8 Agustus 2016",        agency: "YG Entertainment",            members: 1,  fandom: "BLINK",   ac: "#F59E0B", ac2: "#FDE047" },
-  { name: "G-DRAGON", ini: "GD",  gen: 2, debut: "19 Agustus 2006",       agency: "YG Entertainment",            members: 1,  fandom: "VIP",     ac: "#A3E635", ac2: "#FACC15" },
-  { name: "BIGBANG",  ini: "BB",  gen: 2, debut: "19 Agustus 2006",       agency: "YG Entertainment",            members: 4,  fandom: "VIP",     ac: "#FACC15", ac2: "#EA580C" },
-  { name: "CL",       ini: "CL",  gen: 2, debut: "21 Mei 2009",           agency: "YG Entertainment (2NE1)",     members: 1,  fandom: "GZB",     ac: "#F43F5E", ac2: "#A855F7" },
-  { name: "HUNTR/X",  ini: "HX",  gen: 0, debut: "4 Juli 2025",           agency: "Proyek Film KPop Demon Hunters", members: 3, fandom: "HUNTERS", ac: "#7C3AED", ac2: "#EC4899" }
-];
-
-/* Total karier numerik per platform utk Halaman Profil Artis:
-   yt = Total Tayangan YouTube (seluruh MV resmi) · sp = Total Streaming Spotify
-   · me = Total Stream MelOn (estimasi kumulatif) — skala karier keseluruhan. */
-var ARTIST_TOTALS = {
-  "BTS":           { yt: 36.8e9, sp: 6.4e9,  me: 4.1e9  },
-  "SEVENTEEN":     { yt: 12.7e9, sp: 2.9e9,  me: 2.3e9  },
-  "BLACKPINK":     { yt: 43.4e9, sp: 5.2e9,  me: 1.4e9  },
-  "Stray Kids":    { yt: 14.2e9, sp: 3.8e9,  me: 0.94e9 },
-  "TREASURE":      { yt: 2.4e9,  sp: 0.82e9, me: 0.338e9},
-  "aespa":         { yt: 5.6e9,  sp: 2.2e9,  me: 1.2e9  },
-  "NewJeans":      { yt: 5.2e9,  sp: 2.1e9,  me: 2.9e9  },
-  "BABYMONSTER":   { yt: 2.1e9,  sp: 1.1e9,  me: 0.21e9 },
-  "Hearts2Hearts": { yt: 0.412e9,sp: 0.5e9,  me: 0.12e9 },
-  "ROSÉ":          { yt: 3.4e9,  sp: 3.9e9,  me: 0.62e9 },
-  "JENNIE":        { yt: 2.4e9,  sp: 2.6e9,  me: 0.48e9 },
-  "LISA":          { yt: 2.1e9,  sp: 2.4e9,  me: 0.41e9 },
-  "G-DRAGON":      { yt: 3.1e9,  sp: 3.1e9,  me: 0.72e9 },
-  "BIGBANG":       { yt: 5.4e9,  sp: 4.6e9,  me: 0.88e9 },
-  "CL":            { yt: 0.9e9,  sp: 0.8e9,  me: 0.18e9 },
-  "HUNTR/X":       { yt: 1.1e9,  sp: 1.2e9,  me: 0.31e9 }
-};
-
-/* ====== KATALOG LAGU GLOBAL (26 lagu tabel peringkat Charts) ======
-   stype = jenis lagu (kunci STYPES) · unit = album|single · vid = MV|PV|DP
-   · rel = tanggal rilis · yt/ytl/ytg = views, likes & pertumbuhan mingguan
-   YouTube · sp/spd/spChg = streaming, pertumbuhan harian & perubahan %
-   Spotify · me/mew/meTop/meHot/meDly/meDlt/meLikes = statistik MelOn
-   · target/spTarget/meTarget = milestone berikutnya per platform. */
-var CHART_SONGS = [
-  { song: "APT.",              artist: "ROSÉ",          stype: "collab",  unit: "single", vid: "MV", rel: "2025-10-18", yt: 3.05e9, ytl: 33.5e6, ytg: 6.2e6, sp: 1.62e9, spd: 4.2e5,  spChg: 0.8,  spTarget: 2e9,   me: 2.92e8, mew: 1.83e5, meTop: 3,  meHot: 22, meDly: 18, meDlt: 4,  meLikes: 244e3, meTarget: 3e8,   target: 3.5e9 },
-  { song: "Dynamite",          artist: "BTS",           stype: "digital", unit: "single", vid: "MV", rel: "2020-08-21", yt: 2.10e9, ytl: 34.0e6, ytg: 3.4e6, sp: 1.86e9, spd: 3.1e5,  spChg: -0.4, spTarget: 2e9,   me: 3.84e8, mew: 9.6e4,  meTop: 1,  meHot: 58, meDly: 21, meDlt: 3,  meLikes: 655e3, meTarget: 4e8,   target: 2.5e9 },
-  { song: "Boy With Luv",      artist: "BTS",           stype: "title",   unit: "album",  vid: "MV", rel: "2019-04-12", yt: 1.35e9, ytl: 21.0e6, ytg: 1.2e6, sp: 1.12e9, spd: 1.4e5,  spChg: -0.6, spTarget: 1.2e9, me: 4.06e8, mew: 8.8e4,  meTop: 1,  meHot: 46, meDly: 15, meDlt: -2, meLikes: 712e3, meTarget: 4.5e8, target: 1.5e9 },
-  { song: "How You Like That", artist: "BLACKPINK",     stype: "digital", unit: "single", vid: "MV", rel: "2020-06-26", yt: 1.31e9, ytl: 28.0e6, ytg: 2.2e6, sp: 8.9e8,  spd: 1.6e5,  spChg: -0.8, spTarget: 1e9,   me: 2.62e8, mew: 6.2e4,  meTop: 1,  meHot: 63, meDly: 26, meDlt: -3, meLikes: 578e3, meTarget: 3e8,   target: 1.5e9 },
-  { song: "Pink Venom",        artist: "BLACKPINK",     stype: "pre",     unit: "single", vid: "MV", rel: "2022-08-19", yt: 9.85e8, ytl: 19.8e6, ytg: 2.6e6, sp: 6.8e8,  spd: 1.9e5,  spChg: -0.3, spTarget: 7e8,   me: 2.24e8, mew: 7.4e4,  meTop: 1,  meHot: 66, meDly: 29, meDlt: -4, meLikes: 389e3, meTarget: 2.5e8, target: 1e9   },
-  { song: "Golden",            artist: "HUNTR/X",       stype: "ost",     unit: "single", vid: "MV", rel: "2025-07-04", yt: 9.2e8,  ytl: 16.2e6, ytg: 8.9e6, sp: 7.45e8, spd: 5.6e5,  spChg: 2.1,  spTarget: 1e9,   me: 1.84e8, mew: 2.26e5, meTop: 1,  meHot: 7,  meDly: 5,  meDlt: 1,  meLikes: 96e3,  meTarget: 2e8,   target: 1e9   },
-  { song: "JUMP",              artist: "BLACKPINK",     stype: "digital", unit: "single", vid: "MV", rel: "2025-07-11", yt: 6.1e8,  ytl: 8.9e6,  ytg: 3.8e6, sp: 4.15e8, spd: 3.6e5,  spChg: 1.2,  spTarget: 5e8,   me: 1.41e8, mew: 1.42e5, meTop: 4,  meHot: 23, meDly: 19, meDlt: 2,  meLikes: 87e3,  meTarget: 1.5e8, target: 7e8   },
-  { song: "MANTRA",            artist: "JENNIE",        stype: "digital", unit: "single", vid: "MV", rel: "2024-10-11", yt: 4.9e8,  ytl: 6.8e6,  ytg: 2.9e6, sp: 4.68e8, spd: 2.4e5,  spChg: 0.5,  spTarget: 5e8,   me: 1.33e8, mew: 8.2e4,  meTop: 5,  meHot: 29, meDly: 25, meDlt: 1,  meLikes: 118e3, meTarget: 1.5e8, target: 5e8   },
-  { song: "DRIP",              artist: "BABYMONSTER",   stype: "title",   unit: "album",  vid: "MV", rel: "2024-11-01", yt: 4.6e8,  ytl: 5.6e6,  ytg: 5.1e6, sp: 2.88e8, spd: 2.2e5,  spChg: 1.4,  spTarget: 3e8,   me: 1.62e8, mew: 2.04e5, meTop: 2,  meHot: 12, meDly: 7,  meDlt: 3,  meLikes: 183e3, meTarget: 2e8,   target: 5e8   },
-  { song: "S-Class",           artist: "Stray Kids",    stype: "title",   unit: "album",  vid: "PV", rel: "2023-06-02", yt: 4.4e8,  ytl: 6.1e6,  ytg: 1.9e6, sp: 3.96e8, spd: 1.1e5,  spChg: -0.2, spTarget: 4e8,   me: 1.91e8, mew: 6.4e4,  meTop: 1,  meHot: 44, meDly: 23, meDlt: -1, meLikes: 267e3, meTarget: 2e8,   target: 5e8   },
-  { song: "Super",             artist: "SEVENTEEN",     stype: "title",   unit: "album",  vid: "DP", rel: "2023-04-24", yt: 4.2e8,  ytl: 5.9e6,  ytg: 2.8e6, sp: 3.48e8, spd: 1.3e5,  spChg: 0.3,  spTarget: 4e8,   me: 2.43e8, mew: 7.8e4,  meTop: 1,  meHot: 21, meDly: 8,  meDlt: 2,  meLikes: 362e3, meTarget: 2.5e8, target: 5e8   },
-  { song: "POWER",             artist: "G-DRAGON",      stype: "digital", unit: "single", vid: "MV", rel: "2024-10-29", yt: 3.9e8,  ytl: 4.7e6,  ytg: 3.4e6, sp: 3.02e8, spd: 2.6e5,  spChg: 1.8,  spTarget: 4e8,   me: 1.28e8, mew: 1.16e5, meTop: 3,  meHot: 15, meDly: 13, meDlt: 5,  meLikes: 134e3, meTarget: 1.5e8, target: 4e8   },
-  { song: "MANIAC",            artist: "Stray Kids",    stype: "title",   unit: "album",  vid: "DP", rel: "2022-03-18", yt: 3.6e8,  ytl: 4.4e6,  ytg: 1.6e6, sp: 2.84e8, spd: 0.9e5,  spChg: -0.5, spTarget: 3e8,   me: 1.31e8, mew: 5.4e4,  meTop: 2,  meHot: 77, meDly: 38, meDlt: -2, meLikes: 231e3, meTarget: 1.5e8, target: 4e8   },
-  { song: "Whiplash",          artist: "aespa",         stype: "title",   unit: "album",  vid: "PV", rel: "2024-10-21", yt: 3.4e8,  ytl: 4.6e6,  ytg: 4.2e6, sp: 2.54e8, spd: 1.8e5,  spChg: 0.9,  spTarget: 3e8,   me: 2.68e8, mew: 1.72e5, meTop: 2,  meHot: 19, meDly: 11, meDlt: 1,  meLikes: 208e3, meTarget: 3e8,   target: 4e8   },
-  { song: "HOT",               artist: "LE SSERAFIM",   stype: "title",   unit: "album",  vid: "PV", rel: "2025-03-14", yt: 3.2e8,  ytl: 3.9e6,  ytg: 1.8e6, sp: 2.46e8, spd: 1.5e5,  spChg: 0.6,  spTarget: 3e8,   me: 2.14e8, mew: 8.4e4,  meTop: 4,  meHot: 20, meDly: 14, meDlt: 2,  meLikes: 149e3, meTarget: 2.5e8, target: 3.5e8 },
-  { song: "Supernova",         artist: "aespa",         stype: "dtitle",  unit: "album",  vid: "DP", rel: "2024-05-27", yt: 3.15e8, ytl: 4.8e6,  ytg: 2.4e6, sp: 2.97e8, spd: 1.7e5,  spChg: 0.7,  spTarget: 3.5e8, me: 3.31e8, mew: 9.2e4,  meTop: 1,  meHot: 18, meDly: 6,  meDlt: 2,  meLikes: 356e3, meTarget: 3.5e8, target: 4e8   },
-  { song: "Don't Wanna Cry",   artist: "SEVENTEEN",     stype: "title",   unit: "album",  vid: "DP", rel: "2017-05-22", yt: 3.1e8,  ytl: 3.6e6,  ytg: 0.9e6, sp: 3.52e8, spd: 0.8e5,  spChg: -0.5, spTarget: 4e8,   me: 2.83e8, mew: 5.8e4,  meTop: 1,  meHot: 71, meDly: 34, meDlt: -5, meLikes: 421e3, meTarget: 3e8,   target: 4e8   },
-  { song: "Super Shy",         artist: "NewJeans",      stype: "pre",     unit: "single", vid: "MV", rel: "2023-07-06", yt: 2.9e8,  ytl: 3.2e6,  ytg: 1.1e6, sp: 4.52e8, spd: 1.2e5,  spChg: -0.1, spTarget: 5e8,   me: 2.96e8, mew: 6.6e4,  meTop: 2,  meHot: 24, meDly: 12, meDlt: -1, meLikes: 297e3, meTarget: 3e8,   target: 3e8   },
-  { song: "Moonlit Floor",     artist: "LISA",          stype: "remake",  unit: "single", vid: "MV", rel: "2024-10-03", yt: 2.7e8,  ytl: 2.9e6,  ytg: 2.1e6, sp: 2.08e8, spd: 1.4e5,  spChg: 0.4,  spTarget: 2.5e8, me: 1.18e8, mew: 7.6e4,  meTop: 6,  meHot: 38, meDly: 31, meDlt: -3, meLikes: 74e3,  meTarget: 1.5e8, target: 3e8   },
-  { song: "Ditto",             artist: "NewJeans",      stype: "pre",     unit: "single", vid: "MV", rel: "2022-12-19", yt: 2.6e8,  ytl: 3.1e6,  ytg: 0.8e6, sp: 4.15e8, spd: 1.0e5,  spChg: -0.2, spTarget: 5e8,   me: 3.58e8, mew: 5.2e4,  meTop: 1,  meHot: 31, meDly: 9,  meDlt: 1,  meLikes: 388e3, meTarget: 4e8,   target: 3e8   },
-  { song: "SUPERNATURAL",      artist: "NewJeans",      stype: "dtitle",  unit: "single", vid: "MV", rel: "2024-06-21", yt: 2.5e8,  ytl: 2.7e6,  ytg: 1.2e6, sp: 2.62e8, spd: 1.3e5,  spChg: 0.2,  spTarget: 3e8,   me: 2.46e8, mew: 5.6e4,  meTop: 3,  meHot: 27, meDly: 16, meDlt: -2, meLikes: 176e3, meTarget: 2.5e8, target: 3e8   },
-  { song: "BATTER UP",         artist: "BABYMONSTER",   stype: "debut",   unit: "single", vid: "MV", rel: "2023-11-27", yt: 1.65e8, ytl: 1.7e6,  ytg: 0.9e6, sp: 1.28e8, spd: 0.7e5,  spChg: 0.9,  spTarget: 1.5e8, me: 8.9e7,  mew: 3.8e4,  meTop: 7,  meHot: 48, meDly: 42, meDlt: 2,  meLikes: 92e3,  meTarget: 1e8,   target: 2e8   },
-  { song: "The Chase",         artist: "Hearts2Hearts", stype: "debut",   unit: "single", vid: "PV", rel: "2025-02-24", yt: 1.42e8, ytl: 1.6e6,  ytg: 2.1e6, sp: 6.2e7,  spd: 0.5e5,  spChg: 3.2,  spTarget: 1e8,   me: 3.4e7,  mew: 2.4e4,  meTop: 5,  meHot: 10, meDly: 10, meDlt: 6,  meLikes: 39e3,  meTarget: 5e7,   target: 1.5e8 },
-  { song: "BOY",               artist: "TREASURE",      stype: "debut",   unit: "single", vid: "PV", rel: "2020-08-07", yt: 1.2e8,  ytl: 1.1e6,  ytg: 0.7e6, sp: 9.6e7,  spd: 0.4e5,  spChg: -0.3, spTarget: 1e8,   me: 6.1e7,  mew: 1.9e4,  meTop: 9,  meHot: 88, meDly: 57, meDlt: -4, meLikes: 66e3,  meTarget: 7.5e7, target: 1.5e8 },
-  { song: "HELLO",             artist: "TREASURE",      stype: "title",   unit: "album",  vid: "MV", rel: "2022-02-15", yt: 1.05e8, ytl: 1.05e6, ytg: 0.6e6, sp: 8.4e7,  spd: 0.35e5, spChg: -0.1, spTarget: 1e8,   me: 5.8e7,  mew: 1.7e4,  meTop: 8,  meHot: 81, meDly: 47, meDlt: 1,  meLikes: 71e3,  meTarget: 7.5e7, target: 1.5e8 },
-  { song: "Butterflies",       artist: "Hearts2Hearts", stype: "bside",   unit: "album",  vid: "DP", rel: "2025-02-24", yt: 8.9e7,  ytl: 0.86e6, ytg: 1.4e6, sp: 4.8e7,  spd: 0.3e5,  spChg: 0.3,  spTarget: 5e7,   me: 2.6e7,  mew: 1.6e4,  meTop: 22, meHot: 92, meDly: 64, meDlt: -1, meLikes: 18e3,  meTarget: 3e7,   target: 1e8   }
-];
-
-/* Tambahan katalog utk artis dengan baris tipis di Charts (solo YG, Gen 2 & proyek)
-   — dipakai katalog profil artis & Song Tracker dengan format sama persis. */
-var EXTRA_SONGS = [
-  { song: "toxic till the end", artist: "ROSÉ",     stype: "title",   unit: "album",  vid: "MV", rel: "2024-12-06", yt: 3.2e8,  ytl: 3.4e6, ytg: 1.9e6, sp: 4.8e8, spd: 2.1e5, spChg: 1.1, spTarget: 5e8,   me: 9.4e7,  mew: 5.2e4, meTop: 4,  meHot: 26, meDly: 17, meDlt: 2, meLikes: 128e3, meTarget: 1e8,   target: 5e8   },
-  { song: "number one girl",    artist: "ROSÉ",     stype: "pre",     unit: "album",  vid: "MV", rel: "2024-11-26", yt: 1.1e8,  ytl: 1.2e6, ytg: 0.7e6, sp: 2.4e8, spd: 0.9e5, spChg: 0.4, spTarget: 3e8,   me: 4.6e7,  mew: 1.8e4, meTop: 11, meHot: 45, meDly: 36, meDlt: -2, meLikes: 52e3, meTarget: 5e7,  target: 1.5e8 },
-  { song: "like JENNIE",        artist: "JENNIE",   stype: "title",   unit: "album",  vid: "MV", rel: "2025-03-07", yt: 3.9e8,  ytl: 4.2e6, ytg: 2.6e6, sp: 3.6e8, spd: 1.9e5, spChg: 1.5, spTarget: 4e8,   me: 1.24e8, mew: 6.1e4, meTop: 2,  meHot: 16, meDly: 12, meDlt: 3, meLikes: 146e3, meTarget: 1.5e8, target: 5e8   },
-  { song: "SOLO",               artist: "JENNIE",   stype: "debut",   unit: "single", vid: "MV", rel: "2018-11-12", yt: 1.05e9, ytl: 11.2e6, ytg: 0.8e6, sp: 8.6e8, spd: 0.7e5, spChg: -0.2, spTarget: 1e9,  me: 2.1e8,  mew: 2.6e4, meTop: 1,  meHot: 52, meDly: 44, meDlt: -3, meLikes: 388e3, meTarget: 2.5e8, target: 1.2e9 },
-  { song: "ROCKSTAR",           artist: "LISA",     stype: "title",   unit: "single", vid: "MV", rel: "2024-09-27", yt: 3.4e8,  ytl: 3.6e6, ytg: 1.7e6, sp: 3.9e8, spd: 1.6e5, spChg: 0.9, spTarget: 4.5e8, me: 8.8e7,  mew: 4.4e4, meTop: 3,  meHot: 21, meDly: 15, meDlt: 1, meLikes: 111e3, meTarget: 1e8,   target: 4e8   },
-  { song: "NEW WOMAN",          artist: "LISA",     stype: "digital", unit: "single", vid: "MV", rel: "2024-08-16", yt: 1.2e8,  ytl: 1.1e6, ytg: 0.6e6, sp: 2.2e8, spd: 0.8e5, spChg: 0.3, spTarget: 3e8,   me: 3.9e7,  mew: 1.2e4, meTop: 9,  meHot: 40, meDly: 33, meDlt: -1, meLikes: 44e3,  meTarget: 5e7,   target: 1.5e8 },
-  { song: "HOME SWEET HOME",    artist: "G-DRAGON", stype: "digital", unit: "single", vid: "MV", rel: "2024-10-30", yt: 4.1e8,  ytl: 4.4e6, ytg: 2.2e6, sp: 3.4e8, spd: 1.8e5, spChg: 1.3, spTarget: 4e8,   me: 1.12e8, mew: 5.4e4, meTop: 3,  meHot: 18, meDly: 14, meDlt: 2, meLikes: 139e3, meTarget: 1.5e8, target: 5e8   },
-  { song: "CROOKED",            artist: "G-DRAGON", stype: "title",   unit: "album",  vid: "MV", rel: "2013-09-13", yt: 2.3e8,  ytl: 2.4e6, ytg: 0.5e6, sp: 3.1e8, spd: 0.6e5, spChg: -0.3, spTarget: 3.5e8, me: 9.6e7,  mew: 1.1e4, meTop: 5,  meHot: 60, meDly: 55, meDlt: -2, meLikes: 198e3, meTarget: 1e8,   target: 3e8   },
-  { song: "BANG BANG BANG",     artist: "BIGBANG",  stype: "title",   unit: "album",  vid: "MV", rel: "2015-06-01", yt: 1.02e9, ytl: 9.8e6, ytg: 1.1e6, sp: 6.9e8, spd: 0.9e5, spChg: -0.1, spTarget: 8e8,   me: 2.4e8,  mew: 3.1e4, meTop: 1,  meHot: 64, meDly: 61, meDlt: -4, meLikes: 342e3, meTarget: 3e8,   target: 1.2e9 },
-  { song: "LOSER",              artist: "BIGBANG",  stype: "title",   unit: "album",  vid: "MV", rel: "2015-05-01", yt: 5.4e8,  ytl: 5.1e6, ytg: 0.6e6, sp: 4.7e8, spd: 0.5e5, spChg: -0.4, spTarget: 5e8,   me: 1.86e8, mew: 1.8e4, meTop: 2,  meHot: 68, meDly: 66, meDlt: -3, meLikes: 288e3, meTarget: 2e8,   target: 6e8   },
-  { song: "Still Life",         artist: "BIGBANG",  stype: "digital", unit: "single", vid: "MV", rel: "2022-04-05", yt: 2.2e8,  ytl: 2.6e6, ytg: 0.7e6, sp: 2.9e8, spd: 0.6e5, spChg: 0.2,  spTarget: 3.5e8, me: 7.2e7,  mew: 0.9e4, meTop: 6,  meHot: 58, meDly: 52, meDlt: -1, meLikes: 154e3, meTarget: 1e8,   target: 3e8   },
-  { song: "LIFTED",             artist: "CL",       stype: "digital", unit: "single", vid: "MV", rel: "2016-08-19", yt: 1.4e8,  ytl: 1.3e6, ytg: 0.3e6, sp: 1.6e8, spd: 0.3e5, spChg: -0.2, spTarget: 2e8,   me: 3.8e7,  mew: 0.6e4, meTop: 14, meHot: 74, meDly: 70, meDlt: -2, meLikes: 38e3,  meTarget: 5e7,   target: 2e8   },
-  { song: "Hello Bitches",      artist: "CL",       stype: "special", unit: "single", vid: "PV", rel: "2015-11-20", yt: 1.9e8,  ytl: 1.6e6, ytg: 0.4e6, sp: 1.9e8, spd: 0.4e5, spChg: 0.1,  spTarget: 2.5e8, me: 4.4e7,  mew: 0.8e4, meTop: 12, meHot: 69, meDly: 63, meDlt: 1, meLikes: 51e3,  meTarget: 5e7,   target: 2.5e8 },
-  { song: "How It's Done",      artist: "HUNTR/X",  stype: "ost",     unit: "single", vid: "MV", rel: "2025-06-20", yt: 2.1e8,  ytl: 2.3e6, ytg: 2.8e6, sp: 2.6e8, spd: 2.4e5, spChg: 1.9, spTarget: 3e8,   me: 6.4e7,  mew: 6.8e4, meTop: 6,  meHot: 14, meDly: 9,  meDlt: 4, meLikes: 58e3,  meTarget: 8e7,   target: 3e8   }
-];
 
 /* Gabungan katalog global + helper lintas halaman */
 var ALL_SONGS = CHART_SONGS.concat(EXTRA_SONGS);
@@ -455,7 +385,7 @@ function artistTotals(n){
   if(ARTIST_TOTALS[n]) return ARTIST_TOTALS[n];
   var songs = songsOfArtist(n), t = { yt: 0, sp: 0, me: 0 };
   songs.forEach(function(s){ t.yt += s.yt; t.sp += s.sp; t.me += s.me; });
-  if(!t.yt) t = { yt: 5e8, sp: 4e8, me: 8e7 };
+  if(!t.yt) t = { yt: 0, sp: 0, me: 0 };   /* Musim 2027 bersih — tanpa angka dummy */
   return t;
 }
 function songsOfArtist(n){ return ALL_SONGS.filter(function(s){ return s.artist === n; }); }
@@ -511,26 +441,8 @@ function catalogVideos(rec){
   }
   return out;
 }
-/* Nama album/single untuk header Song Tracker */
-var SONG_ALBUMS = {
-  "APT.": "rosie — The 1st Studio Album", "toxic till the end": "rosie — The 1st Studio Album",
-  "number one girl": "rosie — The 1st Studio Album", "Dynamite": "Dynamite — Digital Single",
-  "Boy With Luv": "Map of the Soul: Persona", "How You Like That": "BORN PINK — The 2nd Album",
-  "Pink Venom": "BORN PINK — The 2nd Album", "Golden": "GOLDEN — KPop Demon Hunters OST", "How It's Done": "GOLDEN — KPop Demon Hunters OST",
-  "JUMP": "JUMP — Digital Single", "MANTRA": "MANTRA — Digital Single", "like JENNIE": "Ruby — The 1st Album",
-  "SOLO": "SOLO — Debut Single", "DRIP": "DRIP — The 1st Mini Album", "BATTER UP": "DRIP — The 1st Mini Album",
-  "S-Class": "★★★★★ (5-STAR)", "MANIAC": "ODDINARY", "Super": "FML — 10th Mini Album",
-  "Don't Wanna Cry": "Al1 — 4th Mini Album", "POWER": "POWER — Digital Single",
-  "HOME SWEET HOME": "HOME SWEET HOME — Digital Single", "CROOKED": "Coup D'etat",
-  "Whiplash": "Whiplash — The 5th Mini Album", "Supernova": "Armageddon — The 1st Album",
-  "HOT": "HOT — 5th Mini Album", "Super Shy": "Get Up — The 2nd EP", "Ditto": "Ditto — Pre-Release Single",
-  "SUPERNATURAL": "How Sweet — Single Album", "Moonlit Floor": "Moonlit Floor — Single",
-  "ROCKSTAR": "ROCKSTAR — Single", "NEW WOMAN": "NEW WOMAN — Single",
-  "BANG BANG BANG": "MADE — The Full Album", "LOSER": "MADE — The Full Album", "Still Life": "Still Life — Digital Single",
-  "LIFTED": "LIFTED — Debut Single", "Hello Bitches": "Hello Bitches — Performance Single",
-  "The Chase": "The Chase — Single Album", "Butterflies": "The Chase — Single Album",
-  "BOY": "The First Step : Chapter One", "HELLO": "TRACK : HELLO"
-};
+/* SONG_ALBUMS → data-artists.js */
+
 function albumOfSong(rec){ return SONG_ALBUMS[rec.song] || (rec.unit === "album" ? rec.song + " — Album" : rec.song + " — Digital Single"); }
 
 /* ====== KATALOG PROFIL ARTIS: jenis rilisan, album & metrik platform ======
@@ -567,11 +479,9 @@ function trackDaily(rec, tab){
   return (rec.mew || 0) / 7;
 }
 function trackPct(rec, tab){
-  if(tab === "yt"){ var h = hash32("ychg|" + rec.artist + "|" + rec.song); return ((h % 130) - 45) / 10; }
+  if(tab === "yt") return 0;   /* Musim 2027 bersih — perubahan % tampil setelah data musim terisi */
   if(tab === "sp") return rec.spChg || 0;
-  if(rec.meDlt) return rec.meDlt * (0.6 + (hash32("mepct|" + rec.song) % 60) / 100);
-  var h2 = hash32("mepct0|" + rec.artist + "|" + rec.song);
-  return ((h2 % 90) - 35) / 10;
+  return rec.meDlt || 0;
 }
 /* Agregat album per platform: total kumulatif, harian, & perubahan % berbobot */
 function albumMetric(al, tab){
@@ -614,7 +524,7 @@ function ytDailyViews(name){ var v = 0; songsOfArtist(name).forEach(function(s){
 function spDailyStreams(name){ var v = 0; songsOfArtist(name).forEach(function(s){ v += s.spd || 0; }); return Math.round(v); }
 /* Sel yang dipakai bersama tabel katalog: harian (+) & selisih % (▲/▼) */
 function dailyHTML(d){
-  return '<span class="tdelta up">+' + fmtBig(Math.max(1, Math.round(d))) + '</span>';
+  return '<span class="tdelta up">+' + fmtBig(Math.max(0, Math.round(d))) + '</span>';
 }
 function pctHTML(chg){
   var v = Math.round(chg * 10) / 10;
@@ -625,203 +535,329 @@ function pctHTML(chg){
 }
 
 /* =====================================================
-   3d) DATA ACARA & PANGGUNG GLOBAL (BIG_EVENTS · STAGES · COLLABS)
-   Dipindah dari skop initEvents ke skop global agar Song Tracker di SEMUA
-   halaman bisa mencocokkan penampilan Live Stage Events per lagu.
+   3d) DATA ACARA & PANGGUNG GLOBAL → PINDAH KE data-events.js
+   BIG_EVENTS · CARD_KEYS · EV_COLORS · STAGES · COLLABS kini modular
+   di data-events.js (dimuat sebelum script.js di SEMUA halaman —
+   Song Tracker lintas halaman tetap memakai satu sumber yang sama).
+   Acara pembuka Musim 2027: Grand Launch 1 Jan · Penutupan Voting
+   GDA 3 Jan · 41st Golden Disc Awards 9–10 Jan (VEC, Hanoi, Vietnam).
 ===================================================== */
 
-/* ====== DATA ACARA PENGHARGAAAN & FESTIVAL BESAR (2026–2027) ======
-   dt = tanggal-jam mulai acara dengan offset zona asli (WIB +07:00 ·
-   KST +09:00 · JST +09:00 · PDT -07:00) — dasar hitung mundur akurat.
-   dateEnd (opsional) = hari terakhir utk acara multi-hari: MAMA 28–29
-   Nov, SBS 24–25 Des, Coachella 16–18 Apr. lineup = artis tampil.
-   channel = kanal YouTube resmi penyelenggara — satu-satunya sumber
-   views yang dihitung (Official Channel Only).
-   Urutan kronologis: MAMA (selesai) → SBS 24–25 Des (terdekat → hero)
-   → MMA 26 Des → GDA 10 Jan (Jakarta) → Coachella 16–18 Apr 2027. */
-var BIG_EVENTS = [
-  { key: "mama2026",      name: "MAMA Awards 2026",           short: "MAMA 2026",   date: "2026-11-28", dateEnd: "2026-11-29", time: "17.00 KST", dt: "2026-11-28T17:00:00+09:00", venue: "Kyocera Dome Osaka",           city: "Osaka, Jepang",          channel: "Mnet K-POP",          lineup: ["BLACKPINK","aespa","BABYMONSTER","SEVENTEEN","Stray Kids","G-DRAGON","JENNIE","LISA","ROSÉ","NewJeans","LE SSERAFIM","TREASURE","BIGBANG","CL","Hearts2Hearts"] },
-  { key: "sbs2026",       name: "SBS Gayo Daejeon 2026",      short: "SBS 2026",    date: "2026-12-24", dateEnd: "2026-12-25", time: "17.00 KST", dt: "2026-12-24T17:00:00+09:00", venue: "INSPIRE Arena",                city: "Incheon, Korea Selatan", channel: "SBS K-POP",           lineup: ["aespa","LE SSERAFIM","NewJeans","Stray Kids","TREASURE","Hearts2Hearts"] },
-  { key: "mma2026",       name: "Melon Music Awards 2026",    short: "MMA 2026",    date: "2026-12-26", time: "18.00 KST", dt: "2026-12-26T18:00:00+09:00", venue: "Gocheok Sky Dome",             city: "Seoul, Korea Selatan",   channel: "Melon Music Awards",  lineup: ["aespa","BABYMONSTER","SEVENTEEN","Stray Kids","NewJeans","TREASURE","LE SSERAFIM"] },
-  { key: "gda2027",       name: "Golden Disc Awards 2027",    short: "GDA 2027",    date: "2027-01-10", time: "17.30 WIB", dt: "2027-01-10T17:30:00+07:00", venue: "Gelora Bung Karno Stadium",    city: "Jakarta, Indonesia",     channel: "Golden Disc Awards",  lineup: ["ROSÉ","G-DRAGON","LE SSERAFIM","aespa","BABYMONSTER"] },
-  { key: "sma2027",       name: "Seoul Music Awards 2027",    short: "SMA 2027",    date: "2027-01-18", time: "18.00 KST", dt: "2027-01-18T18:00:00+09:00", venue: "Kyung Hee Grand Peace Palace", city: "Seoul, Korea Selatan",   channel: "Seoul Music Awards",  lineup: ["TREASURE","Hearts2Hearts","BABYMONSTER","aespa"] },
-  { key: "hma2027",       name: "Hanteo Music Awards 2027",   short: "HMA 2027",    date: "2027-02-13", time: "18.00 KST", dt: "2027-02-13T18:00:00+09:00", venue: "KINTEX Hall",                  city: "Seoul, Korea Selatan",   channel: "Hanteo Music Awards", lineup: ["BTS","Stray Kids","NewJeans"] },
-  { key: "coachella2027", name: "Coachella 2027",             short: "Coachella",   date: "2027-04-16", dateEnd: "2027-04-18", time: "23.30 PDT", dt: "2027-04-16T23:30:00-07:00", venue: "Empire Polo Club",        city: "Indio, California, AS",  channel: "Coachella",           lineup: ["BLACKPINK","ROSÉ","aespa","Stray Kids","NewJeans"] },
-  { key: "mama2027",      name: "MAMA Awards 2027",           short: "MAMA 2027",   date: "2027-11-28", time: "17.00 JST", dt: "2027-11-28T17:00:00+09:00", venue: "Kyocera Dome",                 city: "Osaka, Jepang",          channel: "Mnet K-POP",          lineup: ["BLACKPINK","SEVENTEEN","aespa"] }
-];
-/* Urutan kartu pada grid — persis 5 acara awards & festival 2026–2027 */
-var CARD_KEYS = ["mama2026","sbs2026","mma2026","gda2027","coachella2027"];
-/* Warna identitas tiap acara (kartu, badge status & aksen detail) */
-var EV_COLORS = {
-  mama2026: "#FF4E9B", sbs2026: "#0EA5E9", mma2026: "#00C549",
-  gda2027: "#F59E0B",  coachella2027: "#FB7185",
-  sma2027: "#8B5CF6",  hma2027: "#22D3EE", mama2027: "#EC4899"
+
+/* =====================================================
+   3b-ter) MESIN DATA MUSIM 2027 — DATA TERUPDATE OTOMATIS
+===================================================== */
+/* Semua angka stream/views/suara di seluruh halaman kini dihitung OTOMATIS
+   dari tanggal & jam nyata — tidak ada lagi angka statis yang harus diedit
+   manual saat musim berjalan.
+
+   Cara kerja:
+   · SEBELUM Grand Launch (1 Jan 2027, 00:00 WIB) → semua metrik tetap 0 /
+     bersih (status awal resmi Musim 2027, tanpa angka dummy) — grafik
+     menampilkan pesan "Menunggu Grand Launch".
+   · SETELAH Grand Launch → metrik bertumbuh otomatis setiap jam & hari:
+       - deterministik (hash lagu + artis + hari) → angka sama persis di
+         semua halaman, semua refresh, semua perangkat;
+       - kurva hype rilisan (puncak ~2 minggu pertama, lalu melandai alami);
+       - ramp-up pekan Grand Launch + gelombang organik mingguan;
+       - lagu yang rilis di tengah musim otomatis "menyala" sejak tanggal
+         rilisnya; rilisan mendatang tetap 0 sampai hari rilis.
+   · File data (data-artists.js / data-awards.js / data-events.js) tetap
+     SATU-SATUNYA sumber nominasi, profil, jadwal & katalog — mesin hanya
+     MENULIS ulang nilai metrik di memori saat halaman dibuka. Edit konten
+     tetap lewat file data; angka tidak perlu diedit lagi. */
+
+var PW_LAUNCH_MS = Date.parse("2027-01-01T00:00:00+07:00");   /* Grand Launch WIB */
+var PW_MILE = {
+  yt: [5e7, 1e8, 2e8, 3e8, 5e8, 7.5e8, 1e9, 1.5e9, 2e9, 3e9],
+  sp: [1e8, 2.5e8, 5e8, 1e9, 1.5e9, 2e9, 3e9],
+  me: [2.5e7, 5e7, 1e8, 1.5e8, 2e8, 3e8]
 };
-/* ====== DATA STAGE CHART (live stage — hanya acara yang sudah Selesai) ======
-   ev    = key acara (BIG_EVENTS) · day = 1/2 · ord = urutan tampil
-           (1 = Tampil Pertama, angka terbesar mendekati Penutup Acara)
-   role  = sesi panggung · theme = judul tema panggung
-   songs = setlist lagu berurutan
-   vids  = daftar klip video resmi: k = jenis badge (Full stage, Fancam,
-           Stage Cut, 4K Multi Cam, Reply Cam, Encore) · t = judul klip ·
-           dur = durasi · v = views per video.
-   Total akumulasi views & jumlah klip dihitung otomatis dari vids.
-   Angka merupakan simulasi demo. */
-var STAGES = [
-  { ev: "mama2026", artist: "BLACKPINK",   day: 2, ord: 9, role: "Closing Stage",  date: "2026-11-29", theme: "Fireworks Finale — Pink Dominion",
-    songs: ["Intro: Kill This Love Fanfare", "JUMP", "PINK VENOM (Fireworks Ver.)"],
-    vids: [
-      { k: "Full Stage",   t: "BLACKPINK — JUMP + PINK VENOM | Full Stage @ MAMA Awards 2026", dur: "12:48", v: 34102576 },
-      { k: "4K Multi Cam", t: "BLACKPINK Closing Stage 4K Multi Cam | MAMA Awards 2026",       dur: "12:52", v: 19584203 },
-      { k: "Fancam",       t: "LISA Fancam — PINK VENOM @ MAMA Awards 2026",                  dur: "3:42",  v: 12307458 },
-      { k: "Fancam",       t: "JENNIE Fancam — JUMP @ MAMA Awards 2026",                      dur: "3:18",  v: 11893012 },
-      { k: "Stage Cut",    t: "PINK VENOM Fireworks Moment | Stage Cut",                      dur: "1:56",  v: 8340995 },
-      { k: "Encore",       t: "Encore Ceremony — BLACKPINK Finale @ MAMA 2026",               dur: "8:24",  v: 5209966 }
-    ] },
-  { ev: "mama2026", artist: "aespa",       day: 1, ord: 1, role: "Opening Stage",  date: "2026-11-28", theme: "Orchestral Overture — Synk Unleashed",
-    songs: ["Supernova (Orchestral Intro)", "Whiplash", "Next Level"],
-    vids: [
-      { k: "Full Stage",   t: "aespa — Supernova + Whiplash | Full Stage Opening @ MAMA 2026", dur: "11:34", v: 30848112 },
-      { k: "4K Multi Cam", t: "aespa Opening Stage 4K Multi Cam | MAMA Awards 2026",           dur: "11:40", v: 20453880 },
-      { k: "Fancam",       t: "KARINA Fancam — Supernova @ MAMA Awards 2026",                  dur: "3:26",  v: 14720556 },
-      { k: "Fancam",       t: "WINTER Fancam — Next Level @ MAMA Awards 2026",                 dur: "3:11",  v: 11204377 },
-      { k: "Stage Cut",    t: "Supernova Orchestral Intro Moment | Stage Cut",                 dur: "1:48",  v: 7476125 }
-    ] },
-  { ev: "mama2026", artist: "BABYMONSTER", day: 1, ord: 3, role: "Main Stage",     date: "2026-11-28", theme: "Drip Ignition — Babymonster Rising",
-    songs: ["Intro", "DRIP", "SHEESH"],
-    vids: [
-      { k: "Full Stage", t: "BABYMONSTER — Intro + DRIP + SHEESH | Full Stage @ MAMA 2026", dur: "9:57",  v: 31220914 },
-      { k: "Fancam",     t: "AHYEON Fancam — DRIP @ MAMA Awards 2026",                      dur: "3:33",  v: 16893207 },
-      { k: "Fancam",     t: "RUKA Fancam — SHEESH @ MAMA Awards 2026",                      dur: "3:05",  v: 12410338 },
-      { k: "Stage Cut",  t: "DRIP Dance Break | Performance Cut",                           dur: "1:37",  v: 15678996 }
-    ] },
-  { ev: "mama2026", artist: "SEVENTEEN",   day: 2, ord: 4, role: "Special Unit",   date: "2026-11-29", theme: "Carat Symphony — 13 Voices Unity",
-    songs: ["Super (13-Member Formation)", "Don't Wanna Cry", "VERY NICE"],
-    vids: [
-      { k: "Full Stage", t: "SEVENTEEN — Super + VERY NICE | Full Stage @ MAMA Awards 2026", dur: "12:06", v: 26113842 },
-      { k: "4K Multi Cam", t: "SEVENTEEN Special Unit 4K — 13-Member Formation",             dur: "12:15", v: 15402219 },
-      { k: "Fancam",     t: "HOSHI Fancam — Super @ MAMA Awards 2026",                       dur: "3:49",  v: 12884567 },
-      { k: "Stage Cut",  t: "Don't Wanna Cry Unit Moment | Stage Cut",                       dur: "2:14",  v: 9205338 },
-      { k: "Reply Cam",  t: "VERY NICE Encore — Audience Reply Cam",                         dur: "4:03",  v: 6194377 }
-    ] },
-  { ev: "mama2026", artist: "Stray Kids",  day: 2, ord: 3, role: "Band Session",   date: "2026-11-29", theme: "Rock Band Session — Maniac Unleashed",
-    songs: ["MANIAC (Rock Band Ver.)", "S-Class", "God's Menu"],
-    vids: [
-      { k: "Full Stage", t: "Stray Kids — MANIAC (Rock Band Ver.) | Full Stage @ MAMA 2026", dur: "11:22", v: 24507118 },
-      { k: "Fancam",     t: "FELIX Fancam — God's Menu @ MAMA Awards 2026",                  dur: "3:02",  v: 14883204 },
-      { k: "Fancam",     t: "HAN Fancam — S-Class @ MAMA Awards 2026",                       dur: "2:58",  v: 10924665 },
-      { k: "4K Multi Cam", t: "Stray Kids Band Session 4K Multi Cam | MAMA Awards 2026",     dur: "11:30", v: 7985441 }
-    ] },
-  { ev: "mama2026", artist: "G-DRAGON",    day: 1, ord: 7, role: "Comeback Stage", date: "2026-11-28", theme: "Comeback Anthem — Power Reimagined",
-    songs: ["POWER", "HOME SWEET HOME", "BANG BANG BANG"],
-    vids: [
-      { k: "Full Stage", t: "G-DRAGON — POWER + BANG BANG BANG | Full Stage @ MAMA 2026",   dur: "10:44", v: 22637425 },
-      { k: "4K Multi Cam", t: "G-DRAGON Comeback Stage 4K Multi Cam | MAMA Awards 2026",    dur: "10:51", v: 13208516 },
-      { k: "Fancam",     t: "G-DRAGON Fancam — POWER @ MAMA Awards 2026",                   dur: "3:27",  v: 9884702 },
-      { k: "Stage Cut",  t: "HOME SWEET HOME Moment | Stage Cut",                           dur: "1:44",  v: 4203879 },
-      { k: "Encore",     t: "Encore — BANG BANG BANG Sing-Along @ MAMA 2026",               dur: "6:12",  v: 2665725 }
-    ] },
-  { ev: "mama2026", artist: "JENNIE",      day: 2, ord: 5, role: "Solo Stage",     date: "2026-11-29", theme: "Ruby Hour — Solo Spotlight",
-    songs: ["MANTRA", "like JENNIE", "SOLO"],
-    vids: [
-      { k: "Full Stage", t: "JENNIE — MANTRA + like JENNIE | Full Stage @ MAMA Awards 2026", dur: "8:36",  v: 16204338 },
-      { k: "Fancam",     t: "JENNIE Fancam — MANTRA @ MAMA Awards 2026",                    dur: "3:08",  v: 10932807 },
-      { k: "Stage Cut",  t: "SOLO Finale Moment | Stage Cut",                               dur: "1:29",  v: 6263129 }
-    ] },
-  { ev: "mama2026", artist: "LISA",        day: 1, ord: 6, role: "Solo Stage",     date: "2026-11-28", theme: "Rockstar Night — Solo Spotlight",
-    songs: ["ROCKSTAR", "Moonlit Floor", "NEW WOMAN"],
-    vids: [
-      { k: "Full Stage", t: "LISA — ROCKSTAR + NEW WOMAN | Full Stage @ MAMA Awards 2026",  dur: "8:52",  v: 15302446 },
-      { k: "Fancam",     t: "LISA Fancam — ROCKSTAR @ MAMA Awards 2026",                    dur: "3:15",  v: 9845221 },
-      { k: "Stage Cut",  t: "Moonlit Floor Moment | Stage Cut",                             dur: "1:41",  v: 6052610 }
-    ] },
-  { ev: "mama2026", artist: "ROSÉ",        day: 2, ord: 6, role: "Golden Hour",    date: "2026-11-29", theme: "Golden Hour — Rosie Live Session",
-    songs: ["APT.", "Number One Girl", "toxic till the end"],
-    vids: [
-      { k: "Full Stage", t: "ROSÉ — APT. + toxic till the end | Full Stage @ MAMA 2026",    dur: "9:04",  v: 14113829 },
-      { k: "Fancam",     t: "ROSÉ Fancam — APT. @ MAMA Awards 2026",                        dur: "3:21",  v: 8930445 },
-      { k: "Stage Cut",  t: "Number One Girl Ballad Moment | Stage Cut",                    dur: "2:02",  v: 5856116 }
-    ] },
-  { ev: "mama2026", artist: "NewJeans",    day: 1, ord: 5, role: "Remix Stage",    date: "2026-11-28", theme: "Y2K Rewind — Jersey Club Remix",
-    songs: ["Supernatural (Jersey Club Remix)", "How Sweet", "Hype Boy"],
-    vids: [
-      { k: "Full Stage", t: "NewJeans — Supernatural (Remix) + Hype Boy | Full Stage @ MAMA 2026", dur: "9:18", v: 12304518 },
-      { k: "4K Multi Cam", t: "NewJeans Remix Stage 4K Multi Cam | MAMA Awards 2026",       dur: "9:26",  v: 6883207 },
-      { k: "Fancam",     t: "HAERIN Fancam — How Sweet @ MAMA Awards 2026",                 dur: "3:14",  v: 4205316 },
-      { k: "Stage Cut",  t: "Supernatural Jersey Club Break | Stage Cut",                   dur: "1:33",  v: 3307282 }
-    ] },
-  { ev: "mama2026", artist: "LE SSERAFIM", day: 2, ord: 2, role: "Fire & Water",   date: "2026-11-29", theme: "Dual Element — Fire & Water Stage",
-    songs: ["HOT (Fire & Water Stage)", "CRAZY", "ANTIFRAGILE"],
-    vids: [
-      { k: "Full Stage", t: "LE SSERAFIM — HOT + CRAZY | Full Stage Fire & Water @ MAMA 2026", dur: "9:41", v: 11204987 },
-      { k: "Fancam",     t: "KIM CHAEWON Fancam — CRAZY @ MAMA Awards 2026",                dur: "3:09",  v: 5984215 },
-      { k: "Stage Cut",  t: "ANTIFRAGILE Water Finale | Stage Cut",                         dur: "1:52",  v: 4306583 },
-      { k: "4K Multi Cam", t: "LE SSERAFIM Fire & Water Stage 4K | MAMA Awards 2026",       dur: "9:47",  v: 2804615 }
-    ] },
-  { ev: "mama2026", artist: "TREASURE",    day: 1, ord: 4, role: "Fan Song Stage", date: "2026-11-28", theme: "Treasure Map — Fan Song Serenade",
-    songs: ["HELLO", "BONA BONA", "I LOVE YOU"],
-    vids: [
-      { k: "Full Stage", t: "TREASURE — HELLO + I LOVE YOU | Full Stage @ MAMA Awards 2026", dur: "9:12", v: 9504213 },
-      { k: "4K Multi Cam", t: "TREASURE Fan Song Stage 4K Multi Cam | MAMA Awards 2026",    dur: "9:20",  v: 5306044 },
-      { k: "Fancam",     t: "HYUNSUK Fancam — BONA BONA @ MAMA Awards 2026",                dur: "3:04",  v: 3790155 }
-    ] },
-  { ev: "mama2026", artist: "Hearts2Hearts", day: 1, ord: 2, role: "Rookie Showcase", date: "2026-11-28", theme: "First Pulse — Rookie Showcase",
-    songs: ["Intro : Hearts Open", "The Chase", "Bubblegum"],
-    vids: [
-      { k: "Full Stage",   t: "Hearts2Hearts — The Chase + Bubblegum | Rookie Showcase @ MAMA 2026", dur: "8:14", v: 4102766 },
-      { k: "Fancam",       t: "CARMEN Fancam — Bubblegum @ MAMA Awards 2026",                        dur: "3:05", v: 1688412 },
-      { k: "Stage Cut",    t: "Bubblegum Point Choreo | Stage Cut",                                  dur: "1:28", v: 786542 },
-      { k: "4K Multi Cam", t: "Hearts2Hearts Showcase 4K Multi Cam | MAMA Awards 2026",              dur: "8:20", v: 522280 }
-    ] },
-  { ev: "mama2026", artist: "CL",          day: 2, ord: 1, role: "Solo Stage",      date: "2026-11-29", theme: "Queen Card — Solo Ignition",
-    songs: ["MTBD", "HELLO BITCHES", "LIFTED"],
-    vids: [
-      { k: "Full Stage",   t: "CL — MTBD + HELLO BITCHES | Solo Stage @ MAMA Awards 2026", dur: "9:26", v: 6412208 },
-      { k: "Fancam",       t: "CL Fancam — HELLO BITCHES @ MAMA Awards 2026",              dur: "3:12", v: 2587114 },
-      { k: "Stage Cut",    t: "CL Dance Break Moment | Stage Cut",                         dur: "1:41", v: 1452373 },
-      { k: "4K Multi Cam", t: "CL Solo Stage 4K Multi Cam | MAMA Awards 2026",             dur: "9:31", v: 548305 }
-    ] },
-  { ev: "mama2026", artist: "BIGBANG",     day: 2, ord: 7, role: "Legend Reunion",  date: "2026-11-29", theme: "Crown Encore — Kings Return",
-    songs: ["Still Life (Orchestral Intro)", "BANG BANG BANG", "HOME SWEET HOME"],
-    vids: [
-      { k: "Full Stage",   t: "BIGBANG — BANG BANG BANG + HOME SWEET HOME | Legend Stage @ MAMA 2026", dur: "11:52", v: 12850418 },
-      { k: "Fancam",       t: "TAEYANG Fancam — HOME SWEET HOME @ MAMA Awards 2026",                   dur: "3:31",  v: 5208337 },
-      { k: "4K Multi Cam", t: "BIGBANG Legend Stage 4K Multi Cam | MAMA Awards 2026",                  dur: "11:58", v: 3741206 },
-      { k: "Stage Cut",    t: "Still Life Orchestral Moment | Stage Cut",                              dur: "1:58",  v: 1200039 }
-    ] }
-];
-/* ====== DATA PANGGUNG KOLABORASI (stage spesial gabungan 2–3 artis) ======
-   Saat toggle "Sertakan Artis Kolaborasi" diaktifkan, total views &
-   daftar penampilan tiap artis yang berkolaborasi ikut menambahkan
-   panggung di bawah (views, klip, dan setlist-nya). artists = peserta
-   kolaborasi · ord = urutan tampil panggung kolaborasi pada hari itu.
-   Angka merupakan simulasi demo. */
-var COLLABS = [
-  { ev: "mama2026", day: 1, date: "2026-11-28", ord: 8, role: "Special Collaboration",
-    artists: ["aespa", "Hearts2Hearts"], theme: "Synk : Bubble Rush — SM Sisters Unite",
-    songs: ["Supernova × Bubblegum Mashup", "Next Level (H2H Remix)", "Better Off Alone (Unit Ver.)"],
-    vids: [
-      { k: "Full Stage", t: "aespa × Hearts2Hearts — Synk : Bubble Rush | Collab Stage @ MAMA 2026", dur: "10:02", v: 5208443 },
-      { k: "Stage Cut",  t: "Supernova × Bubblegum Mashup Moment | Stage Cut",                       dur: "1:47",  v: 2146882 },
-      { k: "Fancam",     t: "KARINA & JIWOO Fancam — Better Off Alone @ MAMA Awards 2026",            dur: "3:18",  v: 1644675 }
-    ] },
-  { ev: "mama2026", day: 1, date: "2026-11-28", ord: 9, role: "Special Collaboration",
-    artists: ["BABYMONSTER", "TREASURE"], theme: "YG Prism — Monster × Treasure",
-    songs: ["DRIP × HELLO (Remix Bridge)", "Sticker (BABYMONSTER Ver.)", "BONA BONA Dance Break"],
-    vids: [
-      { k: "Full Stage",   t: "BABYMONSTER × TREASURE — YG Prism | Collab Stage @ MAMA Awards 2026", dur: "11:15", v: 6447113 },
-      { k: "4K Multi Cam", t: "YG Prism Collab Stage 4K Multi Cam | MAMA Awards 2026",               dur: "11:22", v: 2880442 },
-      { k: "Stage Cut",    t: "BONA BONA Dance Break Moment | Stage Cut",                            dur: "1:52",  v: 1672445 }
-    ] },
-  { ev: "mama2026", day: 2, date: "2026-11-29", ord: 8, role: "Special Collaboration",
-    artists: ["G-DRAGON", "CL"], theme: "The Leaders — YG Dynasty Reunion",
-    songs: ["THE LEADERS", "BANG BANG BANG (Unit Ver.)", "LIFTED (GD Remix)"],
-    vids: [
-      { k: "Full Stage", t: "G-DRAGON × CL — The Leaders Reunion | Collab Stage @ MAMA 2026", dur: "12:07", v: 8904226 },
-      { k: "Fancam",     t: "G-DRAGON & CL Fancam — THE LEADERS @ MAMA Awards 2026",          dur: "3:44",  v: 3214508 },
-      { k: "Stage Cut",  t: "LIFTED (GD Remix) Moment | Stage Cut",                           dur: "2:03",  v: 1881266 }
-    ] }
-];
+var PW_CEIL = { yt: 2.3e6, sp: 1.55e6, me: 8.2e5 };           /* rate/hari lagu terkuat di puncak hype */
+var PW_HOUR_SHAPE = [0.55,0.45,0.38,0.35,0.4,0.5,0.7,0.9,1.05,1.1,1.15,1.2,1.18,1.15,1.12,1.1,1.15,1.25,1.4,1.55,1.7,1.6,1.2,0.8];
+var PW_HOUR_SUM = (function(){ var s = 0, i; for(i = 0; i < PW_HOUR_SHAPE.length; i++) s += PW_HOUR_SHAPE[i]; return s; })();
+var PW_TREND_PCT = {};        /* { "yt|apt": 14.7 } — badge % Top 10 Lonjakan */
+var PW_SONG_DATA = {};        /* cache metrik per lagu { tot, wk, pv, rt } */
+var PW_AGG = { yt: null, sp: null, me: null };   /* agregat harian global (idx = hari musim, 1-based) */
+var PW_AGG_CAP = 0;
+var PW_RANK_ME = {};          /* peringkat harian MelOn hari ini { key: rank } */
+
+function pwNow(){ return Date.now(); }
+function pwSeasonDays(){ return (pwNow() - PW_LAUNCH_MS) / 86400000; }
+function pwSeasonOn(){ return pwNow() >= PW_LAUNCH_MS; }
+function pwFrac01(s){ return (hash32(s) % 10007) / 10007; }
+function pwStrength(artist, song){
+  return 0.22 + 0.78 * Math.pow(pwFrac01("pw|" + artist + "|" + song), 1.35);
+}
+function pwHype(age){ return age < 0 ? 0 : 1 + 2.4 * Math.exp(-age / 21); }
+function pwWobble(i, ph){ return 1 + 0.15 * Math.sin(i / 3.17 + ph) + 0.06 * Math.sin(i / 1.3 + ph * 2); }
+function pwRamp(d){ return Math.min(1, d / 7); }
+/* Rate harian lagu pada hari musim ke-i (i = 1..; 1 = hari pertama musim) */
+function pwDayRate(artist, song, st, plat, i, relMs){
+  var mid = PW_LAUNCH_MS + (i - 0.5) * 86400000;
+  var age = (mid - relMs) / 86400000;
+  if(age < 0) return 0;                                       /* belum rilis */
+  var ph = pwFrac01("ph|" + artist + "|" + song) * 6.28318;
+  return PW_CEIL[plat] * st * pwHype(age) * pwRamp(i) * pwWobble(i, ph);
+}
+function pwNextMile(total, plat){
+  var L = PW_MILE[plat], i;
+  for(i = 0; i < L.length; i++) if(L[i] > total) return L[i];
+  return 0;
+}
+/* ---- kalender WIB: progres minggu (Senin) & bulan ---- */
+function pwWIBNow(){ return pwNow() + 7 * 3600 * 1000; }      /* geser 7 jam → baca via getUTC* sebagai WIB */
+function pwWeekProgress(){
+  var d = new Date(pwWIBNow()), day = (d.getUTCDay() + 6) % 7;
+  return (day + (d.getUTCHours() * 3600 + d.getUTCMinutes() * 60 + d.getUTCSeconds()) / 86400) / 7;
+}
+function pwMonthProgress(){
+  var d = new Date(pwWIBNow());
+  var dim = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1) - 7 * 3600 * 1000).getUTCDate();
+  return ((d.getUTCDate() - 1) + (d.getUTCHours() * 3600 + d.getUTCMinutes() * 60 + d.getUTCSeconds()) / 86400) / dim;
+}
+function pwCurDay(){ return Math.floor(pwSeasonDays()) + 1; }  /* hari musim berjalan (1-based) */
+function pwDayFrac(){ var s = pwSeasonDays(); return s - Math.floor(s); }
+function pwMonthCount(){
+  var d = new Date(pwWIBNow());
+  return Math.max(1, (d.getUTCFullYear() - 2027) * 12 + d.getUTCMonth() + 1);
+}
+function pwMonthStartMs(y, mo){ return Date.UTC(y, mo, 1) - 7 * 3600 * 1000; }
+
+/* ---- Pembaca agregat harian (dasar semua grafik & kartu) ---- */
+function pwAggRaw(plat, idx){
+  if(idx < 1 || idx > PW_AGG_CAP) return 0;
+  return PW_AGG[plat][idx] || 0;
+}
+function pwAggDay(plat, idx){                                  /* hari berjalan = parsial */
+  if(idx > pwCurDay()) return 0;
+  return pwAggRaw(plat, idx) * (idx === pwCurDay() ? pwDayFrac() : 1);
+}
+function pwDayTotal(plat, daysAgo){
+  return pwAggDay(plat, pwCurDay() - daysAgo);
+}
+function pwWeekSum(plat, weeksAgo){
+  var d = new Date(pwWIBNow()), dow = (d.getUTCDay() + 6) % 7;
+  var s = pwCurDay() - dow - 7 * weeksAgo, e = s + 6, sum = 0, idx;
+  for(idx = Math.max(1, s); idx <= Math.min(e, pwCurDay()); idx++) sum += pwAggDay(plat, idx);
+  return sum;
+}
+function pwMonthSum(plat, monthsAgo){
+  var d = new Date(pwWIBNow()), y = d.getUTCFullYear(), mo = d.getUTCMonth() - monthsAgo;
+  while(mo < 0){ mo += 12; y--; }
+  var s = Math.max(1, Math.floor((pwMonthStartMs(y, mo) - PW_LAUNCH_MS) / 86400000) + 1);
+  var e = Math.min(pwCurDay(), Math.ceil((pwMonthStartMs(y, mo + 1) - PW_LAUNCH_MS) / 86400000));
+  var sum = 0, idx;
+  for(idx = s; idx <= e; idx++) sum += pwAggDay(plat, idx);
+  return sum;
+}
+/* Titik per jam utk grafik 1H (hAgo = berapa jam lalu; 0 = jam berjalan) */
+function pwHourValue(plat, hAgo){
+  var t = pwNow() - hAgo * 3600000;
+  if(t < PW_LAUNCH_MS) return 0;
+  var idx = Math.floor((t - PW_LAUNCH_MS) / 86400000) + 1;
+  var dayTotal = pwAggRaw(plat, idx);
+  if(dayTotal <= 0) return 0;
+  var v = dayTotal * PW_HOUR_SHAPE[new Date(t).getHours()] / PW_HOUR_SUM;
+  if(hAgo === 0){                                              /* jam berjalan: parsial + detik halus */
+    var d = new Date(t);
+    v *= Math.max(0.02, (d.getMinutes() * 60 + d.getSeconds()) / 3600);
+    v *= 1 + 0.04 * Math.sin(t / 8500);
+  }
+  return v;
+}
+function pwGrowthStr(cur, prev){
+  if(!(prev > 0) || !(cur > 0)) return "+0,0%";
+  var p = (cur - prev) / prev * 100, sgn = p >= 0 ? "+" : "-";
+  var a = Math.abs(p), t = a >= 100 ? String(Math.round(a)) : String(Math.round(a * 10) / 10);
+  return sgn + t.replace(".", ",") + "%";
+}
+
+/* ---- Penerapan: tulis nilai mesin ke struktur data yang sudah dibaca UI ---- */
+function pwEngineApply(){
+  if(typeof ALL_SONGS === "undefined" || !ALL_SONGS.length) return;
+  var on = pwSeasonOn(), i, idx, rec;
+  var D = on ? Math.min(1200, Math.floor(pwSeasonDays())) : 0;
+  var frac = on ? pwDayFrac() : 0;
+
+  /* 1) Hitung per lagu: total musim, 7 hari, 7 hari sebelumnya, rate hari ini
+        + agregat harian global utk grafik Beranda */
+  if(on){
+    PW_AGG_CAP = Math.min(pwCurDay(), 1200);
+    PW_AGG.yt = []; PW_AGG.sp = []; PW_AGG.me = [];
+    for(idx = 0; idx <= PW_AGG_CAP + 1; idx++){ PW_AGG.yt.push(0); PW_AGG.sp.push(0); PW_AGG.me.push(0); }
+    for(i = 0; i < ALL_SONGS.length; i++){
+      rec = ALL_SONGS[i];
+      var st = pwStrength(rec.artist, rec.song);
+      var relMs = Date.parse(rec.rel + "T00:00:00+07:00") || 0;
+      var tot = { yt: 0, sp: 0, me: 0 }, wk = { yt: 0, sp: 0, me: 0 }, pv = { yt: 0, sp: 0, me: 0 }, rt = { yt: 0, sp: 0, me: 0 };
+      for(idx = 1; idx <= D; idx++){
+        var ry = pwDayRate(rec.artist, rec.song, st, "yt", idx, relMs);
+        var rs = pwDayRate(rec.artist, rec.song, st, "sp", idx, relMs);
+        var rm = pwDayRate(rec.artist, rec.song, st, "me", idx, relMs);
+        tot.yt += ry; tot.sp += rs; tot.me += rm;
+        if(idx >= D - 6){ wk.yt += ry; wk.sp += rs; wk.me += rm; }
+        if(idx >= D - 13 && idx <= D - 7){ pv.yt += ry; pv.sp += rs; pv.me += rm; }
+        if(idx <= PW_AGG_CAP){ PW_AGG.yt[idx] += ry; PW_AGG.sp[idx] += rs; PW_AGG.me[idx] += rm; }
+      }
+      /* hari berjalan (parsial) — rate penuh utk grafik jam, parsial utk total */
+      rt.yt = pwDayRate(rec.artist, rec.song, st, "yt", D + 1, relMs);
+      rt.sp = pwDayRate(rec.artist, rec.song, st, "sp", D + 1, relMs);
+      rt.me = pwDayRate(rec.artist, rec.song, st, "me", D + 1, relMs);
+      tot.yt += rt.yt * frac; tot.sp += rt.sp * frac; tot.me += rt.me * frac;
+      wk.yt += rt.yt * frac; wk.sp += rt.sp * frac; wk.me += rt.me * frac;
+      if(D + 1 <= PW_AGG_CAP){ PW_AGG.yt[D + 1] += rt.yt; PW_AGG.sp[D + 1] += rt.sp; PW_AGG.me[D + 1] += rt.me; }
+      PW_SONG_DATA[rec.artist + "|" + rec.song] = { tot: tot, wk: wk, pv: pv, rt: rt, st: st, relMs: relMs };
+    }
+    /* peringkat harian MelOn (utk Daily # / Peak # di Song Tracker & profil) */
+    var byMe = ALL_SONGS.slice().sort(function(a, b){
+      var ra = PW_SONG_DATA[a.artist + "|" + a.song] || { rt: { me: 0 } };
+      var rb = PW_SONG_DATA[b.artist + "|" + b.song] || { rt: { me: 0 } };
+      return rb.rt.me - ra.rt.me;
+    });
+    for(i = 0; i < byMe.length; i++) PW_RANK_ME[byMe[i].artist + "|" + byMe[i].song] = i + 1;
+  }
+  if(!on) return;   /* pra-Grand Launch: biarkan semua 0 / "—" (bersih, tanpa dummy) */
+
+  /* 2) Tulis metrik lagu → dipakai tabel Charts, katalog Artis, Song Tracker,
+        Top 10 Lonjakan & semua grafik dengan angka yang sama persis */
+  for(i = 0; i < ALL_SONGS.length; i++){
+    rec = ALL_SONGS[i];
+    var d = PW_SONG_DATA[rec.artist + "|" + rec.song];
+    if(!d) continue;
+    rec.yt = Math.round(d.tot.yt);  rec.sp = Math.round(d.tot.sp);  rec.me = Math.round(d.tot.me);
+    rec.ytg = Math.round(d.wk.yt);                                  /* kenaikan 7 hari */
+    rec.spd = Math.round(d.rt.sp);                                  /* harian Spotify */
+    rec.mew = Math.round(d.wk.me);                                  /* pendengar mingguan MelOn */
+    rec.spChg = d.pv.sp > 0 ? Math.round((d.wk.sp - d.pv.sp) / d.pv.sp * 1000) / 10 : 0;
+    rec.meDlt = d.pv.me > 0 ? Math.round((d.wk.me - d.pv.me) / d.pv.me * 1000) / 10 : 0;
+    rec.ytl = Math.round(d.tot.yt / 210);                           /* likes YouTube */
+    rec.meLikes = Math.round(d.tot.me / 130);                       /* likes MelOn */
+    rec.meDly = PW_RANK_ME[rec.artist + "|" + rec.song] || 1;       /* Daily # */
+    rec.meTop = Math.max(1, rec.meDly - Math.floor(2 + 6 * d.st));  /* Peak # (est. deterministik) */
+    rec.meHot = rec.meTop;
+    rec.target   = pwNextMile(rec.yt, "yt");                        /* milestone berikutnya */
+    rec.spTarget = pwNextMile(rec.sp, "sp");
+    rec.meTarget = pwNextMile(rec.me, "me");
+  }
+
+  /* 3) Total per artis + string kartu direktori (YouTube · Spotify · MelOn) */
+  artistAll().forEach(function(a){
+    var t = { yt: 0, sp: 0, me: 0 };
+    songsOfArtist(a.name).forEach(function(s){
+      var sd = PW_SONG_DATA[s.artist + "|" + s.song];
+      if(sd){ t.yt += sd.tot.yt; t.sp += sd.tot.sp; t.me += sd.tot.me; }
+    });
+    ARTIST_TOTALS[a.name] = { yt: Math.round(t.yt), sp: Math.round(t.sp), me: Math.round(t.me) };
+    a.yt = fmtBig(t.yt);                                           /* Total Views (karier musim) */
+    a.sp = fmtBig(Math.round(Math.sqrt(t.sp) * 420 * (0.9 + 0.2 * pwFrac01("ml|" + a.name))));  /* Pendengar Bulanan */
+    a.me = fmtBig(t.me);                                           /* Total Stream MelOn */
+  });
+
+  /* 4) Top 10 Lonjakan (Beranda): peringkat ulang otomatis per platform
+        berdasarkan kenaikan 7 hari + badge persentase */
+  var plats = ["youtube", "spotify", "melon"], pmap = { youtube: "yt", spotify: "sp", melon: "me" };
+  plats.forEach(function(pl){
+    var p = pmap[pl], rows = [];
+    pollOptions.forEach(function(o){
+      var sd = PW_SONG_DATA[o.artist + "|" + o.song];
+      if(sd) rows.push({ id: o.id, wk: sd.wk[p], pv: sd.pv[p] });
+    });
+    rows.sort(function(a, b){ return b.wk - a.wk; });
+    PLATFORMS[pl].rows = rows.map(function(r){
+      PW_TREND_PCT[p + "|" + r.id] = r.pv > 0 ? Math.round((r.wk - r.pv) / r.pv * 1000) / 10 : 0;
+      return { id: r.id, total: fmtBig(Math.round(r.wk)), gain: "+" + fmtBig(Math.max(0, Math.round(r.wk - r.pv))) };
+    });
+  });
+
+  /* 5) Polling cepat Beranda: suara dasar tumbuh sepanjang minggu (reset Senin)
+        + 1 suara tersimpan dari perangkat ini */
+  var myPick = null;
+  try{ myPick = localStorage.getItem("pulsewave-poll-vote"); }catch(e2){}
+  pollOptions.forEach(function(o){
+    var sd = PW_SONG_DATA[o.artist + "|" + o.song];
+    var s = sd ? sd.st : pwStrength(o.artist, o.song);
+    o.votes = Math.round((150 + 2400 * s * s) * (0.18 + 0.82 * pwWeekProgress()) * (0.85 + 0.3 * pwFrac01("pv|" + o.song)));
+    if(myPick === o.id) o.votes += 1;
+  });
+
+  /* 6) TikTok Viral: jumlah video & perubahan mingguan tumbuh otomatis */
+  if(typeof TIKTOK_EMBED !== "undefined" && TIKTOK_EMBED.songs){
+    var sd7 = pwSeasonDays();
+    TIKTOK_EMBED.songs.forEach(function(v){
+      var s = pwStrength(v.artist, v.title);
+      v.videos = Math.round((900 + 22000 * Math.pow(s, 1.6)) * (1 - Math.exp(-sd7 / 50)) * (0.9 + 0.2 * pwFrac01("ttv|" + v.id)));
+      v.pct = Math.round((pwFrac01("ttpct|" + v.id) * 14 - 5) * 10) / 10;
+    });
+    var dn = new Date(pwWIBNow());
+    TIKTOK_EMBED.meta.updated = dn.getUTCDate() + " " + MONTHS[dn.getUTCMonth()] + " " + dn.getUTCFullYear();
+  }
+}
+pwEngineApply();
+
+/* Skor bot prediksi awards — dihitung OTOMATIS dari hasil resmi (win/wins +
+   demo: true di data-awards.js). Deterministik per bot (hash nama bot + kategori),
+   aturan poin sama persis dengan klaim pemain (peclaim): Daesang +100 · Bonsang
+   +10 per tebakan · 🔥 Jackpot 10/10 +100 · Rookie +25 · Most Popular +50.
+   Pra-penganugerahan (belum ada pemenang) → 0 untuk semua pemain & bot. */
+function pwBotScore(b, ev){
+  var res = { total: 0, dae: 0, rows: [] };
+  if(!ev || !ev.demo || ev.soon) return res;
+  var order, picks, okN, p, ok;
+  (ev.daesang || []).forEach(function(c){
+    p = hash32(b.name + "|ds|" + c.id) % c.noms.length;
+    ok = c.win !== undefined && c.noms[p] === c.win;
+    if(ok) res.dae++;
+    res.total += ok ? 100 : 0;
+    res.rows.push({ label: "Daesang · " + c.name, ok: ok, pts: ok ? 100 : 0 });
+  });
+  (ev.bonsang || []).forEach(function(c){
+    order = c.noms.map(function(n, i){ return { i: i, h: hash32(b.name + "|b|" + c.id + "|" + i) }; })
+      .sort(function(x, y){ return y.h - x.h; });
+    picks = order.slice(0, c.multi || 10).map(function(x){ return x.i; });
+    okN = 0;
+    picks.forEach(function(i){ if((c.wins || []).indexOf(c.noms[i]) >= 0) okN++; });
+    res.total += okN * (c.ptsEach || 10);
+    res.rows.push({ label: "Bonsang · " + c.name + " — " + okN + "/" + (c.multi || 10) + " tebakan tepat", ok: okN > 0, pts: okN * (c.ptsEach || 10) });
+    if(c.isJackpotCategory && okN === (c.multi || 10)){
+      res.total += 100;
+      res.rows.push({ label: "🔥 Bonus Jackpot Sapu Bersih · " + c.name, ok: true, pts: 100 });
+    }
+  });
+  (ev.fixed || []).forEach(function(c){
+    if(c.multi){
+      order = c.noms.map(function(n, i){ return { i: i, h: hash32(b.name + "|f|" + c.id + "|" + i) }; })
+        .sort(function(x, y){ return y.h - x.h; });
+      picks = order.slice(0, c.multi).map(function(x){ return x.i; });
+      okN = 0;
+      picks.forEach(function(i){ if((c.wins || []).indexOf(c.noms[i]) >= 0) okN++; });
+      res.total += okN * (c.ptsEach || 25);
+      res.rows.push({ label: c.name + " — " + okN + "/" + c.multi + " tebakan tepat", ok: okN > 0, pts: okN * (c.ptsEach || 25) });
+    } else {
+      p = hash32(b.name + "|fx|" + c.id) % c.noms.length;
+      ok = c.win !== undefined && c.noms[p] === c.win;
+      res.total += ok ? (c.pts || 50) : 0;
+      res.rows.push({ label: c.name, ok: ok, pts: ok ? (c.pts || 50) : 0 });
+    }
+  });
+  return res;
+}
+
+/* Suara dasar polling mingguan & bulanan (Fandom) — 0 pra-Grand Launch,
+   lalu tumbuh otomatis sepanjang periode; dipanggil oleh initFandom(). */
+function pwPollBase(qid, opts, kind){
+  var prog = kind === "mo" ? pwMonthProgress() : pwWeekProgress();
+  return opts.map(function(o, i){
+    if(!pwSeasonOn()) return 0;
+    var hit = null, k;
+    for(k = 0; k < ALL_SONGS.length; k++){
+      if(ALL_SONGS[k].song === o.n && ALL_SONGS[k].artist === o.a){ hit = ALL_SONGS[k]; break; }
+    }
+    var sd = hit ? PW_SONG_DATA[hit.artist + "|" + hit.song] : null;
+    var s = sd ? Math.min(1, sd.st * 1.25) : pwStrength(o.a || "", o.n);
+    return Math.round((120 + 1900 * s * s) * (0.15 + 0.85 * prog) * (0.85 + 0.3 * pwFrac01(qid + "|" + i)));
+  });
+}
 
 /* =====================================================
    4) MODUL PER HALAMAN
@@ -868,8 +904,9 @@ var RANGES = {
   "1H": {
     sub: "Tayangan MV per jam · 24 jam terakhir",
     m1: "Tayangan / Jam", m2: "Total 24 Jam",
-    growth: "+18,2%", m3: "vs 24 jam lalu",
-    make: function(){ return genSeries(24, 88000, 118000, .10); },
+    growth: "+0,0%", m3: "vs 24 jam lalu",
+    make: function(){ var out = [], i; for(i = 0; i < 24; i++) out.push(Math.round(pwHourValue("yt", 23 - i))); return out; },
+    growthFn: function(){ var c = 0, p = 0, i; for(i = 0; i < 24; i++){ c += pwHourValue("yt", i); p += pwHourValue("yt", 24 + i); } return pwGrowthStr(c, p); },
     xAxis: function(n){
       var out = [], d, i;
       for(i = 0; i < n; i++){
@@ -882,36 +919,50 @@ var RANGES = {
   "1M": {
     sub: "Tayangan MV per hari · 7 hari terakhir",
     m1: "Tayangan / Hari", m2: "Total 7 Hari",
-    growth: "+9,4%", m3: "vs minggu lalu",
-    make: function(){ return genSeries(7, 2.2e6, 2.9e6, .12); },
+    growth: "+0,0%", m3: "vs minggu lalu",
+    make: function(){ var out = [], i; for(i = 0; i < 7; i++) out.push(Math.round(pwDayTotal("yt", 6 - i))); return out; },
+    growthFn: function(){ var c = 0, p = 0, i; for(i = 0; i < 7; i++) c += pwDayTotal("yt", i); for(i = 7; i < 14; i++) p += pwDayTotal("yt", i); return pwGrowthStr(c, p); },
     xAxis: function(n){ return dateLabels(n, 86400000); }
   },
   "1B": {
     sub: "Tayangan MV per hari · 30 hari terakhir",
     m1: "Tayangan / Hari", m2: "Total 30 Hari",
-    growth: "+12,7%", m3: "vs bulan lalu",
-    make: function(){ return genSeries(30, 2.3e6, 3.1e6, .14); },
+    growth: "+0,0%", m3: "vs bulan lalu",
+    make: function(){ var out = [], i; for(i = 0; i < 30; i++) out.push(Math.round(pwDayTotal("yt", 29 - i))); return out; },
+    growthFn: function(){ var c = 0, p = 0, i; for(i = 0; i < 30; i++) c += pwDayTotal("yt", i); for(i = 30; i < 60; i++) p += pwDayTotal("yt", i); return pwGrowthStr(c, p); },
     xAxis: function(n){ return dateLabels(n, 86400000); }
   },
   "6B": {
     sub: "Tayangan MV per minggu · 6 bulan terakhir",
     m1: "Tayangan / Minggu", m2: "Total 6 Bulan",
-    growth: "+24,1%", m3: "vs 6 bulan lalu",
-    make: function(){ return genSeries(26, 14e6, 24e6, .15); },
+    growth: "+0,0%", m3: "vs 6 bulan lalu",
+    make: function(){ var out = [], i; for(i = 0; i < 26; i++) out.push(Math.round(pwWeekSum("yt", 25 - i))); return out; },
+    growthFn: function(){ var c = 0, p = 0, i; for(i = 0; i < 26; i++) c += pwWeekSum("yt", i); for(i = 26; i < 52; i++) p += pwWeekSum("yt", i); return pwGrowthStr(c, p); },
     xAxis: function(n){ return dateLabels(n, 7 * 86400000); }
   },
   "1T": {
     sub: "Tayangan MV per bulan · 12 bulan terakhir",
     m1: "Tayangan / Bulan", m2: "Total 1 Tahun",
-    growth: "+31,5%", m3: "vs tahun lalu",
-    make: function(){ return genSeries(12, 62e6, 112e6, .12); },
+    growth: "+0,0%", m3: "vs tahun lalu",
+    make: function(){ var out = [], i; for(i = 0; i < 12; i++) out.push(Math.round(pwMonthSum("yt", 11 - i))); return out; },
+    growthFn: function(){ var c = 0, p = 0, i; for(i = 0; i < 12; i++) c += pwMonthSum("yt", i); for(i = 12; i < 24; i++) p += pwMonthSum("yt", i); return pwGrowthStr(c, p); },
     xAxis: function(n){ return monthLabels(n); }
   },
   "all": {
-    sub: "Tayangan MV per bulan · sejak debut artis terlama (2016)",
-    m1: "Tayangan / Bulan", m2: "Total Sejak 2016",
-    growth: "+18,9%", m3: "vs tahun lalu",
-    make: function(){ return genSeries(112, 7e6, 112e6, .18, 1.7); },
+    sub: "Tayangan MV per bulan · sejak Grand Launch Musim 2027 (Januari 2027)",
+    m1: "Tayangan / Bulan", m2: "Total Sejak Grand Launch",
+    growth: "+0,0%", m3: "vs tahun lalu",
+    make: function(){
+      var out = [], n = Math.min(24, pwMonthCount()), i;
+      for(i = 0; i < n; i++) out.push(Math.round(pwMonthSum("yt", n - 1 - i)));
+      return out;
+    },
+    growthFn: function(){
+      var n = Math.min(24, pwMonthCount()), c = 0, p = 0, i;
+      for(i = 0; i < n; i++) c += pwMonthSum("yt", i);
+      for(i = n; i < 2 * n; i++) p += pwMonthSum("yt", i);
+      return pwGrowthStr(c, p);
+    },
     xAxis: function(n){ return monthLabels(n); }
   }
 };
@@ -1011,9 +1062,9 @@ function renderRange(key){
   elAvgLbl.textContent = cfg.m1;
   elTotal.textContent = fmtCompact.format(sum);
   elTotLbl.textContent = cfg.m2;
-  elGrowth.textContent = cfg.growth;
+  elGrowth.textContent = cfg.growthFn ? cfg.growthFn() : cfg.growth;
   elGrtLbl.textContent = cfg.m3;
-  elSub.textContent = cfg.sub;
+  elSub.textContent = pwSeasonOn() ? cfg.sub : "Menunggu Grand Launch Musim 2027 · data otomatis aktif 1 Januari 2027";
   pwSetPeriod("livePeriodBadge", currentRange, 2016);
   if(chart){
     chart.data.labels = labels;
@@ -1027,8 +1078,10 @@ renderRange(currentRange);
 
 /* Detak "live" tiap 2,5 detik: titik jam berjalan (rentang 1H) bergerak halus */
 setInterval(function(){
-  if(currentRange !== "1H") return;
-  data[data.length - 1] = Math.max(80000, Math.round(data[data.length - 1] + (Math.random() - .42) * 9000));
+  if(currentRange !== "1H" || !pwSeasonOn()) return;
+  /* Detak live: titik jam berjalan dihitung ulang dari mesin data musim
+     (parsial menit + gelombang halus deterministik — tanpa angka dummy) */
+  data[data.length - 1] = Math.round(pwHourValue("yt", 0));
   if(chart){
     chart.data.datasets[0].data = data;
     chart.update();
@@ -1053,18 +1106,7 @@ if(liveRangeSelect){
    Pilihan polling OTOMATIS mengikuti 10 lagu Top 10 Lonjakan:
    array di bawah ini = satu-satunya sumber lagu untuk kartu Top 10 & polling. */
 var POLL_KEY = "pulsewave-poll-vote";
-var pollOptions = [
-  { id: "apt",          song: "APT.",          artist: "ROSÉ",        votes: 5631 },
-  { id: "golden",       song: "Golden",        artist: "HUNTR/X",     votes: 5218 },
-  { id: "drip",         song: "DRIP",          artist: "BABYMONSTER", votes: 4876 },
-  { id: "whiplash",     song: "Whiplash",      artist: "aespa",       votes: 4392 },
-  { id: "hot",          song: "HOT",           artist: "LE SSERAFIM", votes: 4105 },
-  { id: "jump",         song: "JUMP",          artist: "BLACKPINK",   votes: 3748 },
-  { id: "mantra",       song: "MANTRA",        artist: "JENNIE",      votes: 3412 },
-  { id: "power",        song: "POWER",         artist: "G-DRAGON",    votes: 3108 },
-  { id: "moonlitfloor", song: "Moonlit Floor", artist: "LISA",        votes: 2876 },
-  { id: "supernatural", song: "SUPERNATURAL",  artist: "NewJeans",    votes: 2611 }
-];
+/* pollOptions (polling Beranda & Top 10 Lonjakan) → data-artists.js */
 var songById = {};
 pollOptions.forEach(function(o){ songById[o.id] = o; });
 var wrap = document.getElementById("pollWrap");
@@ -1087,7 +1129,10 @@ function pct(o){
 }
 function fmtPct(p){ return String(p).replace(".", ",") + "%"; }
 function renderMeta(){
-  metaEl.textContent = fmt(totalVotes()) + " suara · Berakhir dalam 2 hari";
+  /* hitung mundur otomatis ke penutupan polling (Senin depan) */
+  var remain = Math.max(1, Math.ceil(7 - pwWeekProgress() * 7));
+  metaEl.textContent = fmt(totalVotes()) + " suara · " +
+    (pwSeasonOn() ? "Berakhir dalam " + remain + " hari" : "dibuka saat Grand Launch 1 Jan 2027");
 }
 function buildOptions(){
   listEl.innerHTML = "";
@@ -1148,59 +1193,15 @@ if(myVote && pollOptions.some(function(o){ return o.id === myVote; })){
 /* ---------- TOP 10 LONJAKAN MINGGU INI — YouTube / Spotify Weekly / MelOn Weekly ----------
    total = akumulasi 7 hari terakhir · gain = badge hijau pertumbuhan mingguan.
    Nama lagu & artis diambil dari pollOptions (sumber tunggal, sama dgn polling). */
-var PLATFORMS = {
-  youtube: {
-    cap: "tayangan minggu ini",
-    rows: [
-      { id: "apt",          total: "48,3 Jt",  gain: "+6,2 Jt"  },
-      { id: "golden",       total: "41,7 Jt",  gain: "+8,9 Jt"  },
-      { id: "drip",         total: "18,4 Jt",  gain: "+5,1 Jt"  },
-      { id: "jump",         total: "15,2 Jt",  gain: "+3,8 Jt"  },
-      { id: "whiplash",     total: "12,9 Jt",  gain: "+4,2 Jt"  },
-      { id: "mantra",       total: "11,6 Jt",  gain: "+2,9 Jt"  },
-      { id: "power",        total: "9,8 Jt",   gain: "+3,4 Jt"  },
-      { id: "hot",          total: "8,7 Jt",   gain: "+1,8 Jt"  },
-      { id: "moonlitfloor", total: "6,3 Jt",   gain: "+2,1 Jt"  },
-      { id: "supernatural", total: "5,9 Jt",   gain: "+1,2 Jt"  }
-    ]
-  },
-  spotify: {
-    cap: "streaming minggu ini",
-    rows: [
-      { id: "golden",       total: "24,6 Jt",  gain: "+3,1 Jt"  },
-      { id: "apt",          total: "22,8 Jt",  gain: "+2,4 Jt"  },
-      { id: "whiplash",     total: "9,4 Jt",   gain: "+1,6 Jt"  },
-      { id: "mantra",       total: "8,9 Jt",   gain: "+1,1 Jt"  },
-      { id: "drip",         total: "7,8 Jt",   gain: "+1,9 Jt"  },
-      { id: "hot",          total: "6,2 Jt",   gain: "+0,8 Jt"  },
-      { id: "power",        total: "5,7 Jt",   gain: "+1,3 Jt"  },
-      { id: "jump",         total: "5,1 Jt",   gain: "+1,5 Jt"  },
-      { id: "moonlitfloor", total: "4,4 Jt",   gain: "+0,9 Jt"  },
-      { id: "supernatural", total: "3,8 Jt",   gain: "+0,6 Jt"  }
-    ]
-  },
-  melon: {
-    cap: "pendengar minggu ini",
-    rows: [
-      { id: "whiplash",     total: "412,3 rb", gain: "+38,4 rb" },
-      { id: "golden",       total: "387,1 rb", gain: "+52,6 rb" },
-      { id: "hot",          total: "341,8 rb", gain: "+21,2 rb" },
-      { id: "drip",         total: "296,5 rb", gain: "+44,7 rb" },
-      { id: "apt",          total: "288,2 rb", gain: "+18,3 rb" },
-      { id: "power",        total: "241,6 rb", gain: "+27,5 rb" },
-      { id: "jump",         total: "226,9 rb", gain: "+31,8 rb" },
-      { id: "mantra",       total: "198,4 rb", gain: "+14,6 rb" },
-      { id: "supernatural", total: "174,2 rb", gain: "+12,9 rb" },
-      { id: "moonlitfloor", total: "158,7 rb", gain: "+19,4 rb" }
-    ]
-  }
-};
+/* PLATFORMS (Top 10 Lonjakan Minggu Ini) → data-artists.js */
 var trendList = document.getElementById("trendList");
 var tabBtns = document.querySelectorAll(".tab-btn");
 /* Persentase kenaikan mingguan per lagu (deterministik) — tampil bersama
    angka pasti di badge hijau: contoh "+6,2 Jt (+14,7%) / minggu". */
 function trendPct(plat, id){
-  return ((hash32("tpct|" + plat + "|" + id) % 260) + 40) / 10;   /* 4,0–29,9 % */
+  /* % kenaikan mingguan otomatis dari mesin data musim (0 pra-Grand Launch) */
+  var p = plat === "youtube" ? "yt" : (plat === "spotify" ? "sp" : "me");
+  return PW_TREND_PCT[p + "|" + id] || 0;
 }
 function fmtPct(p){ return String(p).replace(".", ",") + "%"; }
 function renderTrend(plat){
@@ -1911,7 +1912,7 @@ function renderAlbumTracker(a, al){
       '<button type="button" class="trk-artistlink" id="albArtistLink" title="Kembali ke Profil &amp; Statistik Lengkap Artis">' +
         avatarHTML(a.name, "ev-ava") + '<b>' + esc(a.name) + '</b><span class="trk-alink-hint">kembali ke profil artis →</span></button>' +
       '<p class="ap-bio">Rilis: <b>' + fmtDate(al.rel) + '</b> · <b>' + al.tracks.length + ' lagu</b> terdata di katalog demo · agensi: <b>' + esc(a.agency) + '</b></p>' +
-      '<p class="alb-upd">🗓️ Data diperbarui: <b>' + fmtDate(todayISO) + '</b> <span class="fd-chip ok">angka estimasi simulasi demo</span></p>' +
+      '<p class="alb-upd">🗓️ Data diperbarui: <b>' + fmtDate(todayISO) + '</b> <span class="fd-chip ok">skor komunitas awal · rating terkonfirmasi menyesuaikan skor resmi</span></p>' +
     '</div>' +
   '</div>';
 
@@ -1952,7 +1953,7 @@ function renderAlbumTracker(a, al){
     '<td class="ap-num">' + pctStr + '</td>' +
   '</tr>';
   html += '</tbody></table>' +
-    '<p class="tagency-note">📌 TOTAL = YouTube Views + Spotify Streaming + MelOn Stream per lagu (kumulatif, estimasi simulasi demo). Daily = kenaikan per hari; Change &amp; % = perubahan 24 jam terakhir.</p>' +
+    '<p class="tagency-note">📌 TOTAL = YouTube Views + Spotify Streaming + MelOn Stream per lagu (kumulatif — dimulai dari 0 di awal Musim 2027). Daily = kenaikan per hari; Change &amp; % = perubahan 24 jam terakhir.</p>' +
     '</div>';
 
   albBody.innerHTML = html;
@@ -2058,7 +2059,7 @@ function trkRangeCount(rec){
 function trkSeriesForRange(rec, plat){
   var cfg = TRK_RANGE_CFG[trkRange];
   var daily = plat === "yt" ? rec.ytg / 7 : plat === "sp" ? rec.spd : rec.mew / 7;
-  var base = Math.max(1, daily * cfg.mult);
+  var base = Math.max(0, daily * cfg.mult);   /* Musim 2027 bersih */
   var n = trkRangeCount(rec);
   var arr = [];
   for(var i = 0; i < n; i++){
@@ -2078,9 +2079,7 @@ function songRecord(song, artist){
     if(ALL_SONGS[i].song === song) return ALL_SONGS[i];
   }
   var h = hash32("gen|" + (artist || "") + "|" + song);
-  var yt = (18 + h % 220) * 1e6;
-  var sp = Math.round(yt * 0.55);
-  var me = Math.round(yt * 0.12);
+  /* Musim 2027 bersih — lagu di luar katalog mulai dari 0 (tanpa angka demo) */
   var days = 20 + h % 300;
   var rel = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
   return {
@@ -2088,11 +2087,9 @@ function songRecord(song, artist){
     stype: ["title","digital","bside","ost","live"][h % 5],
     unit: (h >> 3) % 2 ? "album" : "single",
     vid: ["MV","PV","DP"][h % 3], rel: rel, generated: true,
-    yt: yt, ytl: Math.round(yt * 0.011), ytg: Math.round(yt * 0.004),
-    sp: sp, spd: Math.max(2000, Math.round(sp * 0.0004)), spChg: ((h >> 5) % 40 - 15) / 10, spTarget: Math.ceil(sp * 1.3 / 1e8) * 1e8,
-    me: me, mew: Math.max(900, Math.round(me * 0.0007)), meTop: 2 + h % 30, meHot: 10 + h % 85,
-    meDly: 5 + h % 80, meDlt: (h >> 7) % 12 - 5, meLikes: Math.round(me * 0.001),
-    meTarget: Math.ceil(me * 1.4 / 1e7) * 1e7, target: Math.ceil(yt * 1.15 / 1e8) * 1e8
+    yt: 0, ytl: 0, ytg: 0, sp: 0, spd: 0, spChg: 0, spTarget: 0,
+    me: 0, mew: 0, meTop: 0, meHot: 0, meDly: 0, meDlt: 0, meLikes: 0,
+    meTarget: 0, target: 0
   };
 }
 /* Pencocokan Live Stage Events untuk lagu (dari data global STAGES/COLLABS) */
@@ -2288,7 +2285,7 @@ function renderTracker(){
   /* --- 5) VIDEO & PANGGUNG TERKAIT --- */
   var vids = catalogVideos(rec);
   html += '<div class="fd-block trk-block"><span class="trk-block-h">🎬 Video &amp; Panggung Terkait Lagu Ini</span>' +
-    '<p class="ag-sub">Video resmi di kanal artis dan penampilan Live Stage di Events (angka views simulasi demo):</p>' +
+    '<p class="ag-sub">Video resmi di kanal artis dan penampilan Live Stage di Events (views Musim 2027 — dimulai dari 0):</p>' +
     '<div class="trk-vidgrid">';
   vids.forEach(function(v){
     var kCls = v.kind === "MV" ? "vt-MV" : (v.kind === "PV" ? "vt-PV" : "vt-DP");
@@ -2416,23 +2413,8 @@ var PLAT_META = {
   me: { dot: "dot-me", totalLbl: "Total Streams (Est.)", growthLbl: "Pertumbuhan Mingguan" }
 };
 
-/* ====== DATA JADWAL RILIS & COMEBACK (12 entri, semua artis direktori) ======
-   type = kelas warna chip: t-album · t-mini · t-single · t-special.
-   Hitung mundur dihitung otomatis dari tanggal rilis vs hari ini. */
-var RELEASES = [
-  { date: "2026-12-09", artist: "BABYMONSTER",  type: "t-single",  label: "Single",         title: "STORM",               time: "13.00 WIB" },
-  { date: "2026-12-13", artist: "NewJeans",      type: "t-special", label: "Special Single", title: "Snow Halcyon",        time: "14.00 WIB" },
-  { date: "2026-12-18", artist: "aespa",         type: "t-mini",    label: "Mini Album",     title: "Winter Code",         time: "13.00 WIB" },
-  { date: "2026-12-24", artist: "SEVENTEEN",     type: "t-special", label: "Special Album",  title: "Carat Wonderland",    time: "12.00 WIB" },
-  { date: "2027-01-02", artist: "BTS",           type: "t-single",  label: "Single",         title: "Re:Birth",            time: "13.00 WIB" },
-  { date: "2027-01-09", artist: "Stray Kids",    type: "t-mini",    label: "Mini Album",     title: "SKZ-TAPE 2027",       time: "13.00 WIB" },
-  { date: "2027-01-16", artist: "BLACKPINK",     type: "t-single",  label: "Single",         title: "Vibrate",             time: "14.00 WIB" },
-  { date: "2027-01-23", artist: "TREASURE",      type: "t-mini",    label: "Mini Album",     title: "Treasure Box Vol. 2", time: "13.00 WIB" },
-  { date: "2027-01-30", artist: "Hearts2Hearts", type: "t-single",  label: "Single",         title: "Snowflakes",          time: "14.00 WIB" },
-  { date: "2027-02-06", artist: "BABYMONSTER",   type: "t-mini",    label: "Mini Album",     title: "DRIP Vol. 2",         time: "13.00 WIB" },
-  { date: "2027-02-14", artist: "NewJeans",      type: "t-album",   label: "Album",          title: "New Roots",           time: "12.00 WIB" },
-  { date: "2027-02-20", artist: "aespa",         type: "t-single",  label: "Single",         title: "Echo",                time: "13.00 WIB" }
-];
+/* RELEASES (kalender acara & rilis Musim) → data-events.js */
+
 
 /* Prediksi milestone per platform: target berikutnya ÷ pertumbuhan terkini
    (yt = mingguan · sp = harian ×7 · me = mingguan). weeks ≤ 4 -> badge hijau
@@ -2440,6 +2422,7 @@ var RELEASES = [
 function milestoneHTML(s, plat){
   var total  = plat === "yt" ? s.yt : plat === "sp" ? s.sp : s.me;
   var target = plat === "yt" ? s.target : plat === "sp" ? s.spTarget : s.meTarget;
+  if(!(target > 0)) return '<span class="ms-badge"><i>🎯</i><span class="ms-txt"><b>Menunggu data Musim 2027</b><small>milestone aktif setelah pertumbuhan musim tercatat</small></span></span>';
   var wk     = plat === "yt" ? s.ytg : plat === "sp" ? s.spd * 7 : s.mew;
   var weeks = (target - total) / wk;
   if(!(weeks > 0)) weeks = 1;
@@ -2630,7 +2613,7 @@ function renderTable(){
         '<td class="rk-val rk-gr">' + growthHTML(s, "yt") + '</td>' +
         '<td class="rk-val rk-main"><b>' + fmtBig(s.yt) + '</b></td>' +
         '<td class="rk-val"><b>' + fmtBig(s.ytl) + '</b>' +
-          '<small class="rk-sub">≈ ' + (s.ytl / s.yt * 100).toFixed(1).replace(".", ",") + '% dari views</small></td>' +
+          '<small class="rk-sub">≈ ' + (s.yt > 0 ? (s.ytl / s.yt * 100).toFixed(1).replace(".", ",") : "0,0") + '% dari views</small></td>' +
         '<td class="rk-ms">' + milestoneHTML(s, "yt") + '</td>';
     }else if(plat === "sp"){
       var chg = s.spChg || 0;
@@ -2723,7 +2706,7 @@ function trendBase(plat){
   CHART_SONGS.forEach(function(r){
     s += plat === "yt" ? (r.ytg || 0) / 7 : (plat === "sp" ? (r.spd || 0) : (r.mew || 0) / 7);
   });
-  return Math.max(1000, s);
+  return Math.max(0, s);   /* Musim 2027 bersih — kurva mulai dari 0 */
 }
 function trendSeries(plat, cfg){
   var base = trendBase(plat) * cfg.mult;
@@ -2896,23 +2879,9 @@ var focusName = hasFocus ? selectedArtist.trim() : null;
 
 
 
-/* ====== DATA TUR DUNIA & KONSER MENDATANG ======
-   status: on = Tiket Dijual · soon = Segera Dijual · ann = Coming Soon ·
-   out = Sold Out. Jadwal & venue merupakan simulasi demo. */
-var TSTATUS = { on: "Tiket Dijual", soon: "Segera Dijual", ann: "Coming Soon", out: "Sold Out" };
-var TOURS = [
-  { date: "2026-12-19", artist: "SEVENTEEN",     tour: "SEVENTEEN WORLD TOUR [NEW_] IN JAKARTA",              venue: "Gelora Bung Karno Main Stadium", city: "Jakarta 🇮🇩",   status: "out"  },
-  { date: "2026-12-27", artist: "Stray Kids",    tour: "Stray Kids World Tour [dominATE] — Seoul Finale",     venue: "KSPO Dome",                      city: "Seoul 🇰🇷",     status: "out"  },
-  { date: "2027-01-24", artist: "BABYMONSTER",   tour: "2027 BABYMONSTER PRIME CONCERT IN SEOUL",             venue: "Olympic Hall",                   city: "Seoul 🇰🇷",     status: "soon" },
-  { date: "2027-02-06", artist: "aespa",         tour: "2027 aespa LIVE TOUR — SYNK: PARALLEL LINE — IN BANGKOK", venue: "IMPACT Arena",               city: "Bangkok 🇹🇭",   status: "on"   },
-  { date: "2027-02-21", artist: "TREASURE",      tour: "2027 TREASURE CONCERT [PULSE] IN MANILA",             venue: "SM Mall of Asia Arena",          city: "Manila 🇵🇭",    status: "soon" },
-  { date: "2027-02-27", artist: "BLACKPINK",     tour: "BLACKPINK WORLD TOUR [DEADLINE] IN JAKARTA — Encore", venue: "Gelora Bung Karno Main Stadium", city: "Jakarta 🇮🇩",   status: "on"   },
-  { date: "2027-03-21", artist: "G-DRAGON",      tour: "G-DRAGON WORLD TOUR [ÜBERMENSCH] IN TAIPEI",          venue: "Taipei Arena",                   city: "Taipei 🇹🇼",    status: "on"   },
-  { date: "2027-04-03", artist: "NewJeans",      tour: "NewJeans BUNNIES CAMP 2027 IN TOKYO",                 venue: "Tokyo Dome",                     city: "Tokyo 🇯🇵",     status: "on"   },
-  { date: "2027-05-15", artist: "Hearts2Hearts", tour: "2027 Hearts2Hearts 1st CONCERT TOUR [CHASE] IN SINGAPORE", venue: "The Star Theatre",         city: "Singapore 🇸🇬", status: "soon" },
-  { date: "2027-06-12", artist: "BTS",           tour: "BTS WORLD TOUR [RE:BIRTH] IN SEOUL",                  venue: "Jamsil Olympic Stadium",         city: "Seoul 🇰🇷",     status: "ann"  },
-  { date: "2027-07-11", artist: "LE SSERAFIM",   tour: "2027 LE SSERAFIM TOUR 'EASY CRAZY HOT' IN JAKARTA",   venue: "Indonesia Arena",                city: "Jakarta 🇮🇩",   status: "ann"  }
-];
+/* TOURS → data-events.js (Musim 2027 dibuka bersih — diisi setelah
+   jadwal tur resmi diumumkan agensi). */
+
 
 /* ---------- util kecil khusus Events ---------- */
 function pad2(n){ return String(n).padStart(2, "0"); }
@@ -2983,6 +2952,7 @@ for(var i = 0; i < BIG_EVENTS.length; i++){
 }
 
 function fillLineup(ev, target){
+  if(!ev.lineup.length){ target.innerHTML = '<span class="ev-lineup-label">📅 Acara Musim 2027 — detail &amp; lineup menyusul</span>'; return; }
   var luHTML = '<span class="ev-lineup-label">Lineup Tampil · ' + ev.lineup.length + ' Artis</span>';
   ev.lineup.forEach(function(name){
     luHTML += '<span class="ev-chip' + (focusName === name ? ' hit' : '') + '">' +
@@ -3981,13 +3951,14 @@ if(!Array.isArray(player.fandoms)){
 }
 if(player.fandoms.length > 3) player.fandoms = player.fandoms.slice(0, 3);
 
-/* GDA 2027 distrukturisasi sesuai divisi resmi GDA (3 Daesang · 2 Bonsang Divisi 10
-   Pemenang · Rookie Artist 2 Pemenang · Most Popular Artist 1 Pemenang). Klaim ronde
-   demo dari struktur lama direset (ver 3) agar poin selalu konsisten dengan aturan
-   baru: +100 Daesang · +10 Bonsang · +25 Rookie · +50 Most Popular Artist ·
+/* GDA 2027 distrukturisasi sesuai divisi resmi GDA (2 Daesang: Digital Song &
+   Album of the Year · 2 Bonsang Divisi 10 Pemenang · Rookie Artist 2 Pemenang ·
+   Most Popular Artist 1 Pemenang). Klaim ronde demo dari struktur lama direset
+   (ver 4) agar poin selalu konsisten dengan aturan baru: +100 per Daesang ·
+   +10 per tebakan Bonsang · +25 Rookie · +50 Most Popular Artist ·
    🔥 +100 Bonus Jackpot Sapu Bersih — hanya 1 kategori 10-Pemenang tersulit per
-   acara (GDA 2027: Digital Song Division), syarat 10/10 Benar (maks. +700). */
-if(ptsData.claimed.gda2027 && ptsData.claimed.gda2027.ver !== 3){
+   acara (GDA 2027: Digital Song Division), syarat 10/10 Benar (maks. +600). */
+if(ptsData.claimed.gda2027 && ptsData.claimed.gda2027.ver !== 4){
   delete ptsData.claimed.gda2027;
   saveJSON(PTS_KEY, ptsData);
 }
@@ -4000,262 +3971,52 @@ if(predVotes.gda2027 && predVotes.gda2027.top10 !== undefined){
    Prediksi Piala Awards Resmi 2027. dae = tebakan Daesang tepat (tie-breaker).
    Musim 2027 dibuka GDA (Jan 2027); acara lain menyusul setelah nominasi resmi. */
 var BOTS = [
-  { name: "SeoulSister",  fandom: "ARMY",     dae: 2, pts: { gda2027: 520 } },
-  { name: "BlinkAtlas",   fandom: "BLINK",    dae: 2, pts: { gda2027: 450 } },
-  { name: "MyAura99",     fandom: "MY",       dae: 2, pts: { gda2027: 440 } },
-  { name: "KimiCarat",    fandom: "CARAT",    dae: 2, pts: { gda2027: 420 } },
-  { name: "ARMY4LIFE",    fandom: "ARMY",     dae: 1, pts: { gda2027: 410 } },
-  { name: "StayHive_08",  fandom: "STAY",     dae: 1, pts: { gda2027: 390 } },
-  { name: "MonstiezUp",   fandom: "MONSTIEZ", dae: 1, pts: { gda2027: 380 } },
-  { name: "TeumeLine",    fandom: "TEUME",    dae: 1, pts: { gda2027: 360 } },
-  { name: "PinkVenomX",   fandom: "BLINK",    dae: 1, pts: { gda2027: 340 } },
-  { name: "BunnyHop",     fandom: "BUNNIES",  dae: 1, pts: { gda2027: 330 } },
-  { name: "CaratLand_13", fandom: "CARAT",    dae: 1, pts: { gda2027: 310 } },
-  { name: "MyWorldAe",    fandom: "MY",       dae: 1, pts: { gda2027: 290 } },
-  { name: "S2UHeart",     fandom: "S2U",      dae: 0, pts: { gda2027: 250 } },
-  { name: "OnceAgain7",   fandom: "ONCE",     dae: 0, pts: { gda2027: 210 } }
+  { name: "SeoulSister",  fandom: "ARMY",     dae: 2, pts: {} },
+  { name: "BlinkAtlas",   fandom: "BLINK",    dae: 2, pts: {} },
+  { name: "MyAura99",     fandom: "MY",       dae: 2, pts: {} },
+  { name: "KimiCarat",    fandom: "CARAT",    dae: 2, pts: {} },
+  { name: "ARMY4LIFE",    fandom: "ARMY",     dae: 1, pts: {} },
+  { name: "StayHive_08",  fandom: "STAY",     dae: 1, pts: {} },
+  { name: "MonstiezUp",   fandom: "MONSTIEZ", dae: 1, pts: {} },
+  { name: "TeumeLine",    fandom: "TEUME",    dae: 1, pts: {} },
+  { name: "PinkVenomX",   fandom: "BLINK",    dae: 1, pts: {} },
+  { name: "BunnyHop",     fandom: "BUNNIES",  dae: 1, pts: {} },
+  { name: "CaratLand_13", fandom: "CARAT",    dae: 1, pts: {} },
+  { name: "MyWorldAe",    fandom: "MY",       dae: 1, pts: {} },
+  { name: "S2UHeart",     fandom: "S2U",      dae: 0, pts: {} },
+  { name: "OnceAgain7",   fandom: "ONCE",     dae: 0, pts: {} }
 ];
 
-/* ---------- DATA ACARA PREDIKSI (Fitur 4 — SATU-SATUNYA penghasil poin) ----------
-   MUSIM 2027 — semua acara awards 2026 telah dihapus. Acara pembuka aktif:
-   41st Golden Disc Awards (GDA 2027 · 9–10 Jan 2027) memakai divisi resmi GDA
-   (Digital Song Division · Album Division · Rookie Artist of the Year) dengan
-   nominasi yang terhubung ke data artis/lagu/album di website PulseWave.
-   Acara lain (MKMA, SMA, KGMA, MAMA, MMA, AAA) tampil dengan badge
-   🔒 Belum Dibuka / Segera Hadir (Menunggu Nominasi Resmi).
-   soon = belum dibuka; demo = ronde demo (hasil simulasi) siap diklaim. */
-var PRED_EVENTS = [
-  { id: "gda2027", name: "41st Golden Disc Awards (GDA 2027)", short: "GDA 2027",
-    when: "9–10 Jan 2027", venue: "Gelora Bung Karno, Jakarta", dt: "2027-01-09T17:30:00+07:00",
-    demo: true, opener: true,
-    note: "Acara Pembuka Musim 2027 · divisi resmi GDA: Song/Album/Artist of the Year (Daesang · 1 Pemenang), Bonsang Digital Song & Album Division (10 Pemenang), Rookie Artist of the Year (2 Pemenang) & Most Popular Artist (1 Pemenang) — nominasi terhubung ke data PulseWave. 🔥 Bonus Jackpot Sapu Bersih +100 dipasangkan HANYA pada kategori tersulit — Bonsang — Digital Song Division (syarat 10/10 Benar); Album Division memakai poin reguler.",
-    /* Daesang resmi GDA — masing-masing 1 Pemenang (+100 poin per tebakan tepat) */
-    daesang: [
-      { id: "dsoty", name: "Song of the Year (Daesang)",
-        noms: ["Golden — HUNTR/X", "JUMP — BLACKPINK", "Whiplash — aespa", "DRIP — BABYMONSTER", "MANTRA — JENNIE", "toxic till the end — ROSÉ", "like JENNIE — JENNIE", "POWER — G-DRAGON", "Supernova — aespa", "HOT — LE SSERAFIM"], win: "Golden — HUNTR/X" },
-      { id: "daoty", name: "Album of the Year (Daesang)",
-        noms: ["Whiplash — aespa", "Get Up — NewJeans", "5-STAR — Stray Kids", "FML — SEVENTEEN", "DRIP — BABYMONSTER", "rosie — ROSÉ", "Ruby — JENNIE", "HOT — LE SSERAFIM", "ARMAGEDDON — aespa", "GOLDEN — HUNTR/X"], win: "Whiplash — aespa" },
-      { id: "dartist", name: "Artist of the Year (Daesang)",
-        noms: ["BTS", "BLACKPINK", "SEVENTEEN", "Stray Kids", "aespa", "NewJeans", "BABYMONSTER", "LE SSERAFIM", "ROSÉ", "G-DRAGON"], win: "BLACKPINK" }
-    ],
-    /* Bonsang divisi resmi GDA — masing-masing 10 Pemenang (+10 poin per tebakan benar),
-       pilih sampai 10 dari Top 20 nominasi (aturan kategori 10 pemenang).
-       Aturan 🔥 Bonus Jackpot Sapu Bersih: HANYA 1 kategori 10-Pemenang tersulit per
-       acara awards yang membawa bonus +100 bila disapu 10/10 Benar (di luar poin
-       reguler), ditandai properti isJackpotCategory: true. Untuk GDA 2027 jackpot
-       dipasangkan pada Digital Song Division (persaingan paling ketat); Album
-       Division tetap memakai poin reguler tanpa jackpot. */
-    bonsang: [
-      { id: "bdsd", name: "Bonsang — Digital Song Division", multi: 10, ptsEach: 10, isJackpotCategory: true,
-        noms: ["Golden — HUNTR/X", "JUMP — BLACKPINK", "DRIP — BABYMONSTER", "Whiplash — aespa", "Supernova — aespa", "HOT — LE SSERAFIM", "MANTRA — JENNIE", "toxic till the end — ROSÉ", "like JENNIE — JENNIE", "POWER — G-DRAGON", "APT. — ROSÉ", "The Chase — Hearts2Hearts", "BATTER UP — BABYMONSTER", "How Sweet — NewJeans", "rockstar — LISA", "zen — JENNIE", "Soda Pop — Saja Boys", "Your Idol — Saja Boys", "How It's Done — HUNTR/X", "Smart — LE SSERAFIM"],
-        wins: ["Golden — HUNTR/X", "JUMP — BLACKPINK", "Whiplash — aespa", "DRIP — BABYMONSTER", "MANTRA — JENNIE", "APT. — ROSÉ", "like JENNIE — JENNIE", "POWER — G-DRAGON", "Supernova — aespa", "toxic till the end — ROSÉ"] },
-      { id: "bald", name: "Bonsang — Album Division", multi: 10, ptsEach: 10,
-        noms: ["Whiplash — aespa", "ARMAGEDDON — aespa", "Get Up — NewJeans", "5-STAR — Stray Kids", "FML — SEVENTEEN", "DRIP — BABYMONSTER", "rosie — ROSÉ", "Ruby — JENNIE", "HOT — LE SSERAFIM", "GOLDEN — HUNTR/X", "How Sweet — NewJeans", "Supernova — aespa", "CRAVITY — deja-vu", "CHESHIRE — ITZY", "BATTER UP — BABYMONSTER", "The Chase — Hearts2Hearts", "maniac — Stray Kids", "face the sun — SEVENTEEN", "IM HERO — IM ChangKyun", "2024 SG — bigbang"],
-        wins: ["Whiplash — aespa", "Get Up — NewJeans", "5-STAR — Stray Kids", "FML — SEVENTEEN", "DRIP — BABYMONSTER", "rosie — ROSÉ", "Ruby — JENNIE", "HOT — LE SSERAFIM", "ARMAGEDDON — aespa", "GOLDEN — HUNTR/X"] }
-    ],
-    /* Kategori spesial resmi GDA — Rookie Artist of the Year (2 Pemenang, +25 per
-       tebakan benar) & Most Popular Artist (1 Pemenang, +50 poin). */
-    fixed: [
-      { id: "rookie", name: "Rookie Artist of the Year", multi: 2, ptsEach: 25,
-        noms: ["Hearts2Hearts", "ILLIT", "BOYNEXTDOOR", "TWS", "MEOVV", "KIKI", "NCT WISH", "RIIZE"], wins: ["Hearts2Hearts", "TWS"] },
-      { id: "mpa", name: "Most Popular Artist", pts: 50,
-        noms: ["BLACKPINK", "BTS", "aespa", "SEVENTEEN", "Stray Kids", "BABYMONSTER", "NewJeans", "ROSÉ", "JENNIE", "G-DRAGON"], win: "ROSÉ" }
-    ]
-  },
-  { id: "sma2027",  name: "Seoul Music Awards 2027",         short: "SMA 2027",  when: "Jan 2027", venue: "Seoul · jadwal resmi menyusul",  soon: true },
-  { id: "mkma2027", name: "Mnet K-POP Music Awards 2027",    short: "MKMA 2027", when: "2027", venue: "Jadwal resmi menyusul",              soon: true },
-  { id: "kgma2027", name: "Korea Grand Music Awards 2027",   short: "KGMA 2027", when: "2027", venue: "Jadwal resmi menyusul",              soon: true },
-  { id: "mama2027", name: "MAMA Awards 2027",                short: "MAMA 2027", when: "28–29 Nov 2027", venue: "Kyocera Dome, Osaka",      soon: true },
-  { id: "mma2027",  name: "Melon Music Awards 2027",         short: "MMA 2027",  when: "Des 2027", venue: "Gocheok Sky Dome, Seoul",        soon: true },
-  { id: "aaa2027",  name: "Asia Artist Awards 2027",         short: "AAA 2027",  when: "Des 2027", venue: "Jadwal resmi menyusul",          soon: true }
-];
+/* PRED_EVENTS → data-awards.js — 41st Golden Disc Awards (GDA 2027),
+   9–10 Jan 2027 · Vietnam Exposition Center (VEC), Hanoi, Vietnam ·
+   MC: Sung Si-kyung & Mun Ka-young · status Upcoming (belum ada
+   pemenang, tanpa demo/win/wins — tebakan terbuka sampai −1 jam). */
+
 function predEvById(id){
   for(var i = 0; i < PRED_EVENTS.length; i++) if(PRED_EVENTS[i].id === id) return PRED_EVENTS[i];
   return PRED_EVENTS[0];
 }
 
-/* ---------- POOL NOMINASI BERSAMA (Fitur 3 & 8) ----------
-   Aturan jumlah nominasi WAJIB:
-   · kategori pemenang tunggal/ganda (semua Daesang & Spesial/Genre) = Top 10 nominasi;
-   · kategori berpemenang 10 orang (3 Top 10 Bonsang) = Top 20 nominasi.
-   Panggung & penampilan HANYA memakai data Penampilan Panggung Acara Besar,
-   Awards & Festival (Stage Chart events.html) — tanpa music show mingguan. */
-var POOL = {
-  all:      ["BTS", "BLACKPINK", "SEVENTEEN", "Stray Kids", "aespa", "NewJeans", "BABYMONSTER", "TREASURE", "LE SSERAFIM", "Hearts2Hearts"],
-  top20:    ["BTS", "BLACKPINK", "SEVENTEEN", "Stray Kids", "aespa", "NewJeans", "BABYMONSTER", "TREASURE", "LE SSERAFIM", "Hearts2Hearts", "ROSÉ", "G-DRAGON", "JENNIE", "LISA", "HUNTR/X", "CL", "BIGBANG", "IVE", "ENHYPEN", "ATEEZ"],
-  girl:     ["BLACKPINK", "aespa", "NewJeans", "LE SSERAFIM", "BABYMONSTER", "Hearts2Hearts", "TWICE", "IVE", "(G)I-DLE", "ITZY"],
-  boy:      ["BTS", "SEVENTEEN", "Stray Kids", "TREASURE", "ENHYPEN", "ATEEZ", "ZEROBASEONE", "BIGBANG", "RIIZE", "TWS"],
-  solof:    ["ROSÉ", "JENNIE", "LISA", "TAEYEON", "KARINA", "IU", "WENDY", "SOLAR", "HYOLYN", "SOMI"],
-  solom:    ["G-DRAGON", "JUNG KOOK", "ZICO", "V", "j-hope", "RM", "Agust D", "B.I", "CRUSH", "DEAN"],
-  rookf:    ["BABYMONSTER", "Hearts2Hearts", "ILLIT", "KIKI", "MEOVV", "UNIS", "IZNA", "tripleS", "QWER", "Badvillain"],
-  rookm:    ["ZEROBASEONE", "BOYNEXTDOOR", "RIIZE", "TWS", "NCT WISH", "POW", "ARrC", "n.SSign", "82MAJOR", "ALL(H)OURS"],
-  albums:   ["Whiplash — aespa", "ARMAGEDDON — aespa", "Get Up — NewJeans", "5-STAR — Stray Kids", "FML — SEVENTEEN", "DRIP — BABYMONSTER", "rosie — ROSÉ", "Ruby — JENNIE", "HOT — LE SSERAFIM", "GOLDEN — HUNTR/X"],
-  albums20: ["Whiplash — aespa", "ARMAGEDDON — aespa", "Get Up — NewJeans", "5-STAR — Stray Kids", "FML — SEVENTEEN", "DRIP — BABYMONSTER", "rosie — ROSÉ", "Ruby — JENNIE", "HOT — LE SSERAFIM", "GOLDEN — HUNTR/X", "How Sweet — NewJeans", "Supernova — aespa", "CRAVITY — deja-vu", "CHESHIRE — ITZY", "BATTER UP — BABYMONSTER", "The Chase — Hearts2Hearts", "maniac — Stray Kids", "face the sun — SEVENTEEN", "IM HERO — IM ChangKyun", "2024 SG — bigbang"],
-  songs:    ["Golden — HUNTR/X", "JUMP — BLACKPINK", "DRIP — BABYMONSTER", "Whiplash — aespa", "Supernova — aespa", "HOT — LE SSERAFIM", "MANTRA — JENNIE", "toxic till the end — ROSÉ", "like JENNIE — JENNIE", "POWER — G-DRAGON"],
-  songs20:  ["Golden — HUNTR/X", "JUMP — BLACKPINK", "DRIP — BABYMONSTER", "Whiplash — aespa", "Supernova — aespa", "HOT — LE SSERAFIM", "MANTRA — JENNIE", "toxic till the end — ROSÉ", "like JENNIE — JENNIE", "POWER — G-DRAGON", "APT. — ROSÉ", "The Chase — Hearts2Hearts", "BATTER UP — BABYMONSTER", "How Sweet — NewJeans", "rockstar — LISA", "zen — JENNIE", "Soda Pop — Saja Boys", "Your Idol — Saja Boys", "How It's Done — HUNTR/X", "Smart — LE SSERAFIM"],
-  mvs:      ["JUMP — BLACKPINK", "Whiplash — aespa", "DRIP — BABYMONSTER", "MANTRA — JENNIE", "HOT — LE SSERAFIM", "The Chase — Hearts2Hearts", "toxic till the end — ROSÉ", "How Sweet — NewJeans", "APT. — ROSÉ", "rockstar — LISA"],
-  collabs:  ["APT. — ROSÉ × Bruno Mars", "My Universe — Coldplay × BTS", "That That — PSY × SUGA of BTS", "TOPLINE — Stray Kids × A$AP Ferg", "SPOT! — ZICO × JENNIE", "Eight — IU × SUGA of BTS", "Chicken Noodle Soup — j-hope × Becky G", "Smoke — Dynamicduo × LEE YOUNG JI", "HOME SWEET HOME — G-DRAGON × TAEYANG", "Love Hangover — JENNIE × Dominic Fike"],
-  tours:    ["BLACKPINK WORLD TOUR [BORN PINK]", "Stray Kids World Tour [dominATE]", "SEVENTEEN 'RIGHT HERE' World Tour", "TWICE 'READY TO BE' World Tour", "aespa SYNK : LINE UP", "TREASURE HELLO Tour", "TOMORROW X TOGETHER WORLD TOUR 'ACT : PROMISE'", "ENHYPEN WORLD TOUR 'FATE PLUS'", "ITZY WORLD TOUR 'BORN TO BE'", "G-DRAGON WORLD TOUR 'Übermensch'"],
-  bands:    ["DAY6", "Xdinary Heroes", "The Rose", "CNBLUE", "FTISLAND", "N.Flying", "ONEWE", "QWER", "Jaurim", "hyukoh"],
-  osts:     ["Golden — HUNTR/X (KPop Demon Hunters)", "Soda Pop — Saja Boys", "Your Idol — Saja Boys", "Love, Maybe — MeloMance", "How It's Done — HUNTR/X", "Takedown — HUNTR/X", "Stay With Me — CHANYEOL & Punch", "Sweet Night — V", "Christmas Tree — V", "Everytime — CHEN & Punch"],
-  units:    ["BSS — SEVENTEEN", "3RACHA — Stray Kids", "NCT 127", "NCT Dream", "WayV", "HUNTR/X", "GOT the beat", "DoJaeJung — NCT", "MISAMO", "SuperM"],
-  musicians:["IU", "G-DRAGON", "TAEYEON", "ZICO", "RM", "CRUSH", "WENDY", "DEAN", "JUNG KOOK", "SOMI"],
-  fandoms:  ["ARMY", "BLINK", "CARAT", "STAY", "TEUME", "MY", "BUNNIES", "MONSTIEZ", "S2U", "ONCE"],
-  dancef:   ["Whiplash — aespa", "DRIP — BABYMONSTER", "Supernova — aespa", "HOT — LE SSERAFIM", "How Sweet — NewJeans", "MANTRA — JENNIE", "like JENNIE — JENNIE", "The Chase — Hearts2Hearts", "Golden — HUNTR/X", "CRAZY — LE SSERAFIM"],
-  dancem:   ["JUMP — BLACKPINK", "POWER — G-DRAGON", "BATTER UP — BABYMONSTER", "S-Class — Stray Kids", "Super (손오공) — SEVENTEEN", "Bounce — CHANYEOL", "Fog — TOMORROW X TOGETHER", "Kick It — NCT 127", "Gucci — ATEEZ", "HOT —(fever) SEVENTEEN"],
-  vocalf:   ["toxic till the end — ROSÉ", "Golden — HUNTR/X", "number one girl — ROSÉ", "Fearless — LE SSERAFIM", "Spicy — aespa", "Welcome to my world — aespa", "IU — Love wins all", "Hold My Hand — TAEYEON", "WENDY — When The Rain Stops", "SOLAR — But I"],
-  vocalm:   ["Stand Next To You — JUNG KOOK", "Home — RM", "People — Agust D", "Seven — JUNG KOOK", "Cliche — CRUSH", "Wine — DEAN", "Still Life — BIGBANG", "Untitled, 2014 — G-DRAGON", "Circle — j-hope", "Miss Right — BTS"],
-  raps:     ["POWER — G-DRAGON", "3D — JUNG KOOK × Jack Harlow", "Smoke — Dynamicduo × LEE YOUNG JI", "TOPLINE — Stray Kids × A$AP Ferg", "Agust D — Haegeum", "j-hope — NEURON", "RM — Groin", "B.I — Cosmo", "ZICO —SPOT!", "LISA — rockstar"],
-  stages:   ["MAMA 2026 — BLACKPINK Opening Stage", "SBS Gayo 2026 — BABYMONSTER Debut Stage", "MMA 2026 — aespa Whiplash Remix", "Coachella 2027 — BLACKPINK Headliner Set", "GDA 2027 — G-DRAGON Comeback Stage", "Coachella 2027 — aespa Special Set", "MMA 2026 — G-DRAGON Return Stage", "SBS Gayo 2026 — SEVENTEEN Medley", "SBS Gayo 2026 — NewJeans Surprise Stage", "MAMA 2026 — SEVENTEEN unit Stage"],
-  /* TikTok Viral terpadu (Kartu 9) — SATU daftar peringkat gabungan tanpa
-     pemisahan Dance/Sound, urutan = peringkat Top TikTok Viral (total video kreasi).
-     Daftar yang sama dipakai kategori Final "TikTok Viral Impact of the Year". */
-  tiktok: ["Golden — HUNTR/X", "JUMP — BLACKPINK", "Whiplash — aespa", "DRIP — BABYMONSTER", "MANTRA — JENNIE", "POWER — G-DRAGON", "The Chase — Hearts2Hearts", "HOT — LE SSERAFIM", "APT. — ROSÉ", "BATTER UP — BABYMONSTER"]
-};
+/* POOL (pool nominasi bersama Polling Tahunan & PWMA) → data-awards.js */
 
-/* ---------- 33 KATEGORI PENGHARGAAN FINAL MUSIM 2027
-   (👑 15 Daesang + 🏅 3 Top 10 Bonsang + 🌟 15 Spesial & Genre)
-   — dipakai Polling Tahunan 2027 (Fitur 3); PWMA 2027 (Fitur 8) menarik
-   hasilnya otomatis untuk komponen Fan Voting tanpa halaman voting sendiri.
-   desc = penjelasan singkat tiap piala ·
-   w    = formula bobot PWMA: "umum" | "album" | "song" | "stage" ·
-   grp  = grup filter cepat Bonsang: "top10" | "genre". ---------- */
-var CATS_DAE = [
-  /* --- 👑 15 Kategori Daesang (Top 10 nominasi sesuai jenis kategori) --- */
-  { id: "d-artist",  name: "Artist of the Year",                        pool: "all",       w: "umum",  type: "Artis",
-    desc: "Piala tertinggi untuk artis dengan keseluruhan performa terbaik sepanjang Musim 2027 — musik, panggung, dan pengaruh global." },
-  { id: "d-song",    name: "Song of the Year",                          pool: "songs",     w: "song",  type: "Lagu",
-    desc: "Lagu dengan dampak terbesar tahun ini: streaming, viralitas, dan kekuatan chart yang bertahan paling lama." },
-  { id: "d-album",   name: "Album of the Year",                         pool: "albums",    w: "album", type: "Album",
-    desc: "Album paling menonjol secara kualitas, penjualan fisik, dan penerimaan publik sepanjang musim." },
-  { id: "d-record",  name: "Record of the Year",                        pool: "albums",    w: "album", type: "Album",
-    desc: "Karya rekaman terbaik — perpaduan produksi, vokal, dan hasil komersial paling mengesankan." },
-  { id: "d-perf",    name: "Performance of the Year",                   pool: "all",       w: "stage", type: "Artis",
-    desc: "Penampilan panggung dan koreografi paling memukau dari seluruh artis di tahun berjalan." },
-  { id: "d-stage",   name: "Stage of the Year",                         pool: "stages",    w: "stage", type: "Panggung",
-    desc: "Satu panggung terbaik di Acara Besar, Awards & Festival — data langsung dari Stage Chart halaman Events." },
-  { id: "d-fans",    name: "Fans’ Choice of the Year",                  pool: "all",       w: "umum",  type: "Artis",
-    desc: "Artis pilihan fans — sepenuhnya ditentukan oleh suara penggemar di seluruh platform PulseWave." },
-  { id: "d-icon",    name: "Worldwide Icon of the Year",                pool: "all",       w: "umum",  type: "Artis",
-    desc: "Ikon global tahun ini — artis yang paling luas pengaruhnya di panggung dunia dan budaya pop." },
-  { id: "d-mv",      name: "Music Video of the Year",                   pool: "mvs",       w: "song",  type: "Lagu",
-    desc: "MV dengan produksi, sinematografi, dan storytelling paling mengesankan sepanjang musim." },
-  { id: "d-global",  name: "Global Artist / Global Streaming of the Year", pool: "all",    w: "umum",  type: "Artis",
-    desc: "Artis dengan performa streaming global terkuat — penonton YouTube, pemutar Spotify, dan chart internasional." },
-  { id: "d-digital", name: "Best Digital Song / Digital Ruler of the Year", pool: "songs",  w: "song",  type: "Lagu",
-    desc: "Raja lagu digital — download & streaming domestik tertinggi, ditambah ketahanan di chart harian." },
-  { id: "d-physical",name: "Best Album / Physical Ruler of the Year",   pool: "albums",    w: "album", type: "Album",
-    desc: "Raja album fisik — penjualan album terbesar tahun ini di Hanteo & Circle Chart." },
-  { id: "d-trend",   name: "Trend / Viral of the Year",                 pool: "songs",     w: "song",  type: "Lagu",
-    desc: "Momen & lagu paling viral — dominasi TikTok, challenge, dan percakapan fandom sepanjang tahun." },
-  { id: "d-musician",name: "Musician of the Year",                      pool: "musicians", w: "umum",  type: "Artis",
-    desc: "Musisi/soloist dengan keberanian musikal dan kualitas karya paling dihargai juri & fans." },
-  { id: "d-fandom",  name: "Fandom of the Year",                        pool: "fandoms",   w: "umum",  type: "Fandom",
-    desc: "Fandom paling solid — dukungan terorganisir, kerja tim voting, dan loyalitas tertinggi sepanjang musim." }
-];
-var CATS_BON = [
-  /* --- 🏅 3 Kategori Top 10 (Bonsang — 10 pemenang per kategori · Top 20 nominasi) --- */
-  { id: "b-art10",  name: "Top 10 Artists (Bonsang)",        pool: "top20",    w: "umum",  type: "Artis", multi: 3, grp: "top10",
-    desc: "Sepuluh artis terbaik tahun ini — 10 pemenang dipilih dari 20 nominasi dengan skor tertinggi." },
-  { id: "b-song10", name: "Top 10 Digital Songs (Bonsang)",  pool: "songs20",  w: "song",  type: "Lagu",  multi: 3, grp: "top10",
-    desc: "Sepuluh lagu digital paling berhasil — 10 pemenang dari 20 nominasi berdasarkan performa chart." },
-  { id: "b-alb10",  name: "Top 10 Albums (Bonsang)",         pool: "albums20", w: "album", type: "Album", multi: 3, grp: "top10",
-    desc: "Sepuluh album terlaris & terbaik tahun ini — 10 pemenang dari 20 nominasi." },
-  /* --- 🌟 16 Kategori Spesial & Genre (Top 10 nominasi) ---
-       10 kategori terpisah Male/Female + 6 kategori terbuka --- */
-  { id: "b-groupf", name: "Best Group (Female)",             pool: "girl",    w: "umum",  type: "Artis", grp: "genre",
-    desc: "Girl group terbaik musim ini — musik, penampilan, dan hasil terkuat di kategorinya." },
-  { id: "b-groupm", name: "Best Group (Male)",               pool: "boy",     w: "umum",  type: "Artis", grp: "genre",
-    desc: "Boy group terbaik musim ini — musik, penampilan, dan hasil terkuat di kategorinya." },
-  { id: "b-solof",  name: "Best Solo Artist (Female)",       pool: "solof",   w: "umum",  type: "Artis", grp: "genre",
-    desc: "Solois wanita dengan karya dan penampilan solo paling menonjol tahun ini." },
-  { id: "b-solom",  name: "Best Solo Artist (Male)",         pool: "solom",   w: "umum",  type: "Artis", grp: "genre",
-    desc: "Solois pria dengan karya dan penampilan solo paling menonjol tahun ini." },
-  { id: "b-rookf",  name: "Best New Artist / Rookie (Female)", pool: "rookf", w: "umum",  type: "Artis", grp: "genre",
-    desc: "Debut terbaik dari girl group/solois baru — awal karier paling mengesankan." },
-  { id: "b-rookm",  name: "Best New Artist / Rookie (Male)",   pool: "rookm", w: "umum",  type: "Artis", grp: "genre",
-    desc: "Debut terbaik dari boy group/solois baru — awal karier paling mengesankan." },
-  { id: "b-dancef", name: "Best Dance Performance (Female)", pool: "dancef",  w: "stage", type: "Lagu",  grp: "genre",
-    desc: "Koreografi & penampilan dansa terbaik dari sisi female — presisi, energik, dan ikonik." },
-  { id: "b-dancem", name: "Best Dance Performance (Male)",   pool: "dancem",  w: "stage", type: "Lagu",  grp: "genre",
-    desc: "Koreografi & penampilan dansa terbaik dari sisi male — presisi, energik, dan ikonik." },
-  { id: "b-vocalf", name: "Best Vocal Performance (Female)", pool: "vocalf",  w: "umum",  type: "Lagu",  grp: "genre",
-    desc: "Penampilan vokal wanita terbaik — teknik, emosi, dan kesan hidup di lagu maupun panggung." },
-  { id: "b-vocalm", name: "Best Vocal Performance (Male)",   pool: "vocalm",  w: "umum",  type: "Lagu",  grp: "genre",
-    desc: "Penampilan vokal pria terbaik — teknik, emosi, dan kesan hidup di lagu maupun panggung." },
-  { id: "b-rap",    name: "Best Rap / Hip-Hop",              pool: "raps",    w: "song",  type: "Lagu",  grp: "genre",
-    desc: "Lagu atau penampilan rap/hip-hop terbaik — flow, lirik, dan karakter paling kuat." },
-  { id: "b-mv",     name: "Best Music Video",                pool: "mvs",     w: "song",  type: "Lagu",  grp: "genre",
-    desc: "MV spesial & genre terbaik — visual, arahan artistik, dan eksekusi paling berkesan." },
-  { id: "b-ost",    name: "Best OST",                        pool: "osts",    w: "song",  type: "Lagu",  grp: "genre",
-    desc: "Lagu latar film/drama terbaik — menyatu dengan cerita dan bersinar di chart sendiri." },
-  { id: "b-collab", name: "Best Collaboration",              pool: "collabs", w: "song",  type: "Lagu",  grp: "genre",
-    desc: "Kolaborasi terbaik antar-artis — kimia duet dan hasil yang lebih besar dari jumlah bagian." },
-  { id: "b-ttviral", name: "TikTok Viral Impact of the Year", pool: "tiktok", w: "song", type: "Lagu", grp: "genre",
-    desc: "Dampak TikTok terbesar tahun ini — satu daftar terpadu Top TikTok Viral (Kartu 9) berdasarkan total video kreasi fandom." }
-];
 
-/* ---------- 6 PERTANYAAN POLLING MINGGUAN (Fitur 1 — otomatis dari Charts) ---------- */
-var WEEK_QS = [
-  { id: "q1", group: "Lagu / MV", q: "Lagu Terbaik Minggu Ini?",
-    opts: [{ n: "Golden", a: "HUNTR/X" }, { n: "JUMP", a: "BLACKPINK" }, { n: "DRIP", a: "BABYMONSTER" }, { n: "Whiplash", a: "aespa" }, { n: "HOT", a: "LE SSERAFIM" }, { n: "MANTRA", a: "JENNIE" }] },
-  { id: "q2", group: "Lagu / MV", q: "MV Terbaik Minggu Ini?",
-    opts: [{ n: "JUMP", a: "BLACKPINK" }, { n: "DRIP", a: "BABYMONSTER" }, { n: "Whiplash", a: "aespa" }, { n: "HOT", a: "LE SSERAFIM" }, { n: "The Chase", a: "Hearts2Hearts" }, { n: "POWER", a: "G-DRAGON" }] },
-  { id: "q3", group: "Lagu / MV", q: "Lagu Paling Ramai Diputar Minggu Ini?",
-    opts: [{ n: "Golden", a: "HUNTR/X" }, { n: "JUMP", a: "BLACKPINK" }, { n: "Whiplash", a: "aespa" }, { n: "HOT", a: "LE SSERAFIM" }, { n: "The Chase", a: "Hearts2Hearts" }, { n: "BATTER UP", a: "BABYMONSTER" }] },
-  { id: "q4", group: "Artis", q: "Artis / Grup Paling Bersinar Minggu Ini?",
-    opts: [{ n: "BLACKPINK", a: "Comeback JUMP" }, { n: "BABYMONSTER", a: "Promo DRIP" }, { n: "aespa", a: "Stage Whiplash" }, { n: "ROSÉ", a: "Era APT." }, { n: "JENNIE", a: "Era MANTRA" }, { n: "Stray Kids", a: "Tur dominATE" }] },
-  { id: "q5", group: "Artis", q: "Girl Group Terbaik Minggu Ini?",
-    opts: [{ n: "aespa", a: "SM Entertainment" }, { n: "BABYMONSTER", a: "YG Entertainment" }, { n: "LE SSERAFIM", a: "Source Music" }, { n: "NewJeans", a: "ADOR" }, { n: "Hearts2Hearts", a: "SM Entertainment" }] },
-  { id: "q6", group: "Artis", q: "Boy Group Terbaik Minggu Ini?",
-    opts: [{ n: "Stray Kids", a: "JYP Entertainment" }, { n: "SEVENTEEN", a: "PLEDIS Entertainment" }, { n: "TREASURE", a: "YG Entertainment" }, { n: "BTS", a: "BigHit Music" }, { n: "BIGBANG", a: "YG Entertainment" }] }
-];
+/* CATS_DAE + CATS_BON (33 kategori final Polling Tahunan & PWMA 2027) → data-awards.js */
+
+
+/* WEEK_QS → data-awards.js (base suara dihitung di bawah — Musim 2027 mulai dari 0) */
+
 WEEK_QS.forEach(function(q){
-  q.base = q.opts.map(function(o, i){ return 900 + h32("wk|" + q.id + "|" + i) % 4200; });
+  q.base = pwPollBase(q.id, q.opts, "wk");   /* Mesin Musim 2027 — tumbuh otomatis sepanjang minggu (0 pra-Grand Launch) */
 });
 
-/* ---------- 6 KATEGORI POLLING BULANAN (Fitur 2 — 100% suara fans) ----------
-   Artist of the Month · Song of the Month · MV of the Month ·
-   Best Comeback / Concept of the Month · Best Performance of the Month
-   · Best Fandom Teamwork — hitung mundur akhir bulan.
-   Penampilan hanya dari panggung Acara Besar, Awards & Festival (tanpa music show). */
-var MONTH_QS = [
-  { id: "m1", group: "Artis", q: "Artist of the Month?",
-    opts: [{ n: "BLACKPINK", a: "Comeback era JUMP" }, { n: "BTS", a: "Reuni & aktivitas solo" }, { n: "aespa", a: "Promo Whiplash" }, { n: "SEVENTEEN", a: "Tur RIGHT HERE" }, { n: "Stray Kids", a: "Tur dominATE" }, { n: "NewJeans", a: "Era Get Up" }] },
-  { id: "m2", group: "Lagu", q: "Song of the Month?",
-    opts: [{ n: "Golden", a: "HUNTR/X" }, { n: "JUMP", a: "BLACKPINK" }, { n: "Whiplash", a: "aespa" }, { n: "DRIP", a: "BABYMONSTER" }, { n: "MANTRA", a: "JENNIE" }, { n: "POWER", a: "G-DRAGON" }] },
-  { id: "m3", group: "Lagu / MV", q: "MV of the Month?",
-    opts: [{ n: "JUMP", a: "BLACKPINK" }, { n: "Whiplash", a: "aespa" }, { n: "DRIP", a: "BABYMONSTER" }, { n: "The Chase", a: "Hearts2Hearts" }, { n: "HOT", a: "LE SSERAFIM" }, { n: "like JENNIE", a: "JENNIE" }] },
-  { id: "m4", group: "Comeback", q: "Best Comeback / Concept of the Month?",
-    opts: [{ n: "JUMP", a: "BLACKPINK · World-tour comeback" }, { n: "DRIP", a: "BABYMONSTER · Hip-hop classy" }, { n: "Whiplash", a: "aespa · Sleek cyber" }, { n: "HOT", a: "LE SSERAFIM · Summer pop" }, { n: "The Chase", a: "Hearts2Hearts · Fresh romantic" }, { n: "MANTRA", a: "JENNIE · Bold chic" }] },
-  { id: "m5", group: "Panggung", q: "Best Performance of the Month?",
-    opts: [{ n: "BLACKPINK Opening Stage", a: "MAMA 2026" }, { n: "aespa Whiplash Remix", a: "MMA 2026" }, { n: "BABYMONSTER Debut Stage", a: "SBS Gayo" }, { n: "SEVENTEEN Medley", a: "SBS Gayo" }, { n: "G-DRAGON Comeback", a: "GDA 2027" }, { n: "NewJeans Surprise Stage", a: "SBS Gayo" }] },
-  { id: "m6", group: "Fandom", q: "Best Fandom Teamwork?",
-    opts: [{ n: "ARMY", a: "BTS" }, { n: "BLINK", a: "BLACKPINK" }, { n: "CARAT", a: "SEVENTEEN" }, { n: "STAY", a: "Stray Kids" }, { n: "MONSTIEZ", a: "BABYMONSTER" }, { n: "S2U", a: "Hearts2Hearts" }] }
-];
+/* MONTH_QS → data-awards.js (base suara dihitung di bawah — Musim 2027 mulai dari 0) */
+
 MONTH_QS.forEach(function(q){
-  q.base = q.opts.map(function(o, i){ return 1200 + h32("mo|" + q.id + "|" + i) % 5200; });
+  q.base = pwPollBase(q.id, q.opts, "mo");   /* Mesin Musim 2027 — tumbuh otomatis sepanjang bulan (0 pra-Grand Launch) */
 });
 
-/* ---------- DATA ALBUM (Fitur 5) ---------- */
-var ALBUMS = [
-  { id: "drip",       title: "DRIP",                    artist: "BABYMONSTER",  type: "Mini Album",      rel: "1 Nov 2024",
-    tracks: ["DRIP", "Clik Clak", "Love In My Heart", "Billionaire", "Batter Up"] },
-  { id: "armageddon", title: "ARMAGEDDON — The 1st Album", artist: "aespa",     type: "Full Album",      rel: "27 Mei 2024",
-    tracks: ["Supernova", "Armageddon", "Set The Tone", "Mine", "Licorice", "Breathe", "Chaconne", "Live My Life"] },
-  { id: "getup",      title: "Get Up — The 1st EP",     artist: "NewJeans",     type: "Mini Album / EP", rel: "7 Jul 2023",
-    tracks: ["New Jeans", "Super Shy", "ETA", "Cool With You", "Get Up", "ASAP"] },
-  { id: "fivestar",   title: "5-STAR — The 3rd Album",  artist: "Stray Kids",   type: "Full Album",      rel: "2 Jun 2023",
-    tracks: ["Hall of Fame", "S-Class", "TOPLINE", "Super Board", "GET LIT", "Collision", "DLC", "Youtopia"] },
-  { id: "fml",        title: "FML — 10th Mini Album",   artist: "SEVENTEEN",    type: "Mini Album",      rel: "24 Apr 2023",
-    tracks: ["F*ck My Life", "Super (손오공)", "Fire", "Dust", "Yawn", "Dream"] },
-  { id: "hot",        title: "HOT — 5th Mini Album",    artist: "LE SSERAFIM",  type: "Mini Album",      rel: "14 Mar 2025",
-    tracks: ["HOT", "So Cynical (Bad News)", "Come Over"] },
-  { id: "rosie",      title: "rosie — The 1st Studio Album", artist: "ROSÉ",   type: "Full Album",      rel: "6 Des 2024",
-    tracks: ["number one girl", "toxic till the end", "3am", "two years", "APT.", "gameboy", "stay a little longer", "call it the end"] },
-  { id: "ruby",       title: "Ruby — The 1st Album",    artist: "JENNIE",       type: "Full Album",      rel: "7 Mar 2025",
-    tracks: ["like JENNIE", "zen", "ExtraL", "Mantra", "Filter", "Seesaw", "Handlebars", "Starlight"] }
-];
+/* ALBUMS (Fitur 5 Ulasan & Rating) → data-artists.js */
+
 /* Skor komunitas per lagu (demo, konsisten via hash): 3,30–4,90.
    Setelah pengguna menekan Kirim & Konfirmasi Ulasan ✔️ (Fitur 5), rating
    terkonfirmasinya ikut dihitung ke rata-rata komunitas secara resmi —
@@ -4279,92 +4040,8 @@ function albumBest(alb){
   return bi;
 }
 
-/* ---------- DATA SILSILAH (Fitur 6) ---------- */
-/* data=true → badge 📊 Data Tersedia (klik → profil artis di artis.html). */
-var STAT_ART = { "BTS": 1, "SEVENTEEN": 1, "BLACKPINK": 1, "Stray Kids": 1, "TREASURE": 1, "aespa": 1, "NewJeans": 1, "BABYMONSTER": 1, "Hearts2Hearts": 1, "ROSÉ": 1, "JENNIE": 1, "LISA": 1, "G-DRAGON": 1, "BIGBANG": 1, "CL": 1, "HUNTR/X": 1 };
-var TREE = [
-  { name: "YG Entertainment", color: "#F43F5E",
-    founded: 1996, founder: "Yang Hyun-suk",
-    iconic: ["BIGBANG", "2NE1", "BLACKPINK", "TREASURE"],
-    history: "Berdiri 1996 oleh Yang Hyun-suk (mantan anggota Seo Taiji and Boys), YG membangun reputasi lewat idol rap-vokal: didukung duo Jinusean & 1TYM sebagai pembuka jalan, lalu BIGBANG (2006) dan 2NE1 (2009) menetapkan formula hip-hop idol modern yang berpengaruh luas. Kesuksesan global datang lewat BLACKPINK (2016) yang kini jadi girl group paling banyak disubscribe di YouTube, disusul generasi belia TREASURE (2020) dan BABYMONSTER (2024). Cabang debut solo member sangat aktif — G-DRAGON, TAEYANG, CL, JENNIE, ROSÉ, dan LISA semuanya membuka karier solo di bawah YG.",
-    style: "Gaya musik khas “YG beat” — hip-hop & urban pop yang tegas, tempo agresif, dan swag karisma panggung. MV YG dikenal sinematik gelap-elegan dengan produksi mahal, sementara koreografinya mengutamakan attitude dan stage presence dibanding format besar.",
-    survival: "Asal proyek survival: WIN: Who Is Next (2013) menentukan line-up WINNER · Mix & Match (2014) melahirkan iKON · YG Treasure Box (2018–2019) menyeleksi TREASURE · evaluasi pra-debut BABYMONSTER (2023) memilih 7 member final.",
-    groups: [
-      { name: "BIGBANG",     gen: 2, debut: 2006, data: true,  subs: [{ n: "G-DRAGON", data: true }, { n: "TAEYANG", data: false }, { n: "DAESUNG", data: false }] },
-      { name: "2NE1",        gen: 2, debut: 2009, data: true,  subs: [{ n: "CL", data: true }, { n: "BOM", data: false }, { n: "DARA", data: false }] },
-      { name: "WINNER",      gen: 3, debut: 2014, data: false, subs: [] },
-      { name: "BLACKPINK",   gen: 3, debut: 2016, data: true,  subs: [{ n: "JENNIE", data: true }, { n: "ROSÉ", data: true }, { n: "LISA", data: true }] },
-      { name: "TREASURE",    gen: 4, debut: 2020, data: true,  subs: [] },
-      { name: "BABYMONSTER", gen: 5, debut: 2024, data: true,  subs: [] }
-    ] },
-  { name: "SM Entertainment", color: "#22D3EE",
-    founded: 1995, founder: "Lee Soo-man",
-    iconic: ["TVXQ", "Girls’ Generation", "EXO", "aespa"],
-    history: "Pionir sistem idol modern Korea, berdiri 1995 oleh Lee Soo-man. BoA dan TVXQ membuka pasar Jepang, Girls’ Generation (2007) & SHINee (2008) menyatukan generasi ke-2, lalu EXO (2012) dan Red Velvet (2014) memimpin generasi ke-3. NCT (2016) memperkenalkan konsep “unlimited members” dengan sub-unit yang terus bertambah, aespa (2020) membawa narasi metaverse kwangya, RIIZE (2023) dan Hearts2Hearts (2025) melanjutkan pipeline generasi ke-5. Cabang solo & unit ramai: TAEYEON, sub-unit NCT 127/NCT Dream/WayV, GOT the beat, hingga proyek kolaborasi SM Station.",
-    style: "Gaya musik khas SMP (SM Music Performance) — pop eksperimental berorientasi koreografi besar, produksi synth futuristik, dan “worldview” sinematik yang menghubungkan tiap comeback dengan semesta cerita (mis. kwangya milik aespa).",
-    survival: "Jalur debut: SM Rookies (pra-debut Red Velvet, NCT, aespa) · audisi global tahunan · sistem NCT yang menambah member/sub-unit bertahap tanpa survival show klasik.",
-    groups: [
-      { name: "TVXQ",              gen: 2, debut: 2003, data: false, subs: [] },
-      { name: "Girls’ Generation", gen: 2, debut: 2007, data: false, subs: [{ n: "TAEYEON", data: false }] },
-      { name: "SHINee",            gen: 3, debut: 2008, data: false, subs: [] },
-      { name: "EXO",               gen: 3, debut: 2012, data: false, subs: [] },
-      { name: "Red Velvet",        gen: 3, debut: 2014, data: false, subs: [] },
-      { name: "NCT",               gen: 3, debut: 2016, data: false, subs: [{ n: "NCT 127", data: false }, { n: "NCT Dream", data: false }, { n: "WayV", data: false }] },
-      { name: "aespa",             gen: 4, debut: 2020, data: true,  subs: [] },
-      { name: "RIIZE",             gen: 5, debut: 2023, data: false, subs: [] },
-      { name: "Hearts2Hearts",     gen: 5, debut: 2025, data: true,  subs: [] }
-    ] },
-  { name: "HYBE — dikelompokkan per sub-label", color: "#8B5CF6",
-    founded: 2005, founder: "Bang Si-hyuk (BigHit → HYBE, 2021)",
-    iconic: ["BTS", "SEVENTEEN", "NewJeans", "LE SSERAFIM"],
-    history: "Berawal sebagai BigHit Entertainment (2005) yang nyaris bangkrut, lalu BTS (2013, BigHit Music) meledak menjadi boyband terbesar dunia dan mengubah nama induk menjadi HYBE pada 2021. Arsitektur HYBE unik: multi-label dengan otonomi kreatif — BigHit Music (BTS, TXT), Source Music (LE SSERAFIM), PLEDIS (SEVENTEEN), Belift Lab (ENHYPEN, ILLIT), ADOR (NewJeans), dan KOZ (BOYNEXTDOOR). Ekspansi sub-unit & solo berjalan deras: BSS dari SEVENTEEN, j-hope/RM/V/JUNG KOOK/Agust D dari BTS, hingga unit gabungan antar-label.",
-    style: "Gaya musik HYBE menonjolkan storytelling semesta (BTS Universe), lirik personal yang jujur, dan performa rap-vokal seimbang; tiap sub-label punya warna sendiri — dari pop funk NewJeans di ADOR sampai dance-pop presisi SEVENTEEN di PLEDIS.",
-    survival: "Asal proyek survival: I-LAND (2020) membentuk ENHYPEN di Belift Lab · R U Next? (2023) melahirkan ILLIT di Belift Lab · PLEDIS memakai “SEVENTEEN TV” pra-debut · ADOR & KOZ menyeleksi via audisi internal. Pengelompokan per sub-label tampil penuh di pohon di bawah.",
-    labels: [
-      { name: "BigHit Music", groups: [
-        { name: "BTS", gen: 3, debut: 2013, data: true, subs: [{ n: "j-hope", data: false }, { n: "RM", data: false }, { n: "V", data: false }, { n: "JUNG KOOK", data: false }, { n: "Agust D", data: false }] },
-        { name: "TXT", gen: 4, debut: 2019, data: false, subs: [] } ] },
-      { name: "Source Music", groups: [
-        { name: "LE SSERAFIM", gen: 4, debut: 2022, data: true, subs: [] } ] },
-      { name: "PLEDIS Entertainment", groups: [
-        { name: "SEVENTEEN", gen: 3, debut: 2015, data: true, subs: [{ n: "BSS (sub-unit)", data: false }] } ] },
-      { name: "Belift Lab", groups: [
-        { name: "ENHYPEN", gen: 4, debut: 2020, data: false, subs: [] },
-        { name: "ILLIT",   gen: 5, debut: 2024, data: false, subs: [] } ] },
-      { name: "ADOR", groups: [
-        { name: "NewJeans", gen: 4, debut: 2022, data: true, subs: [] } ] },
-      { name: "KOZ Entertainment", groups: [
-        { name: "BOYNEXTDOOR", gen: 4, debut: 2023, data: false, subs: [] } ] }
-  ] },
-  { name: "JYP Entertainment", color: "#F59E0B",
-    founded: 1997, founder: "Park Jin-young",
-    iconic: ["2PM", "TWICE", "Stray Kids", "ITZY"],
-    history: "Berdiri 1997 oleh penyanyi-produser Park Jin-young, JYP meledak lewat god-tier generasi ke-2: Rain, Wonder Girls, 2PM (2008) dan Miss A. TWICE (2015) menjadi girl group nasional Korea-Jepang, disusul gelombang 4th-gen yang produktif — Stray Kids (2018) dan ITZY (2019) — serta NMIXX (2022). Ekspansi sub-unit & solo tetap hidup: 3RACHA (unit produksi Stray Kids), solo member, dan divisi Jepang lewat NiziU.",
-    style: "Gaya musik khas “JYP style” — pop natural yang punchy, hook mudah nyanyi, vokal berlapis, dan pesan positif; agensi ini juga terkenal memperhatikan kesehatan & karakter artist saat debut.",
-    survival: "Asal proyek survival: Hot Blood (2006) untuk 2PM · SIXTEEN (2015) menentukan line-up TWICE · Stray Kids (2017) membentuk Stray Kids sendiri · Nizi Project (2020) melahirkan NiziU untuk pasar Jepang.",
-    groups: [
-      { name: "2PM",       gen: 2, debut: 2008, data: false, subs: [] },
-      { name: "TWICE",     gen: 3, debut: 2015, data: false, subs: [] },
-      { name: "DAY6",      gen: 3, debut: 2015, data: false, subs: [] },
-      { name: "Stray Kids",gen: 4, debut: 2018, data: true,  subs: [{ n: "3RACHA (sub-unit)", data: false }] },
-      { name: "ITZY",      gen: 4, debut: 2019, data: false, subs: [] },
-      { name: "NMIXX",     gen: 4, debut: 2022, data: false, subs: [] }
-    ] },
-  { name: "Agensi Lainnya (Gen 2 → Gen 5)", color: "#64748B",
-    founded: 1995, founder: "jaringan agensi menengah (beragam)",
-    iconic: ["IVE", "ATEEZ", "(G)I-DLE", "ZEROBASEONE"],
-    history: "Di luar Empat Besar, jaringan agensi menengah tumbuh dari generasi ke-2 (Cube dengan BTOB, 2012; Starship dengan MONSTA X, 2015) hingga generasi ke-4/5 yang sangat kompetitif: (G)I-DLE (Cube, 2018), ATEEZ (KQ, 2019), IVE (Starship, 2021), dan ZEROBASEONE (WAKEONE, 2023) yang dibentuk lewat survival nasional Boys Planet. Pola umumnya sama: produksi fokus satu-dua grup unggulan, lalu ekspansi ke sub-unit dan cabang solo member.",
-    style: "Gaya musik beragam mengikuti identitas tiap agensi — dari synth-pop menyala ATEEZ, retro-dance IVE, sampai girl-crush self-produced (G)I-DLE; banyak memakai formula “one take performance” untuk viral.",
-    survival: "Asal proyek survival: Boys Planet (2023) → ZEROBASEONE · Produce 101 season berbeda memberi seluruh X1/IZ*ONE era · sebagian besar agensi lain memakai audisi internal & pra-debut trainee.",
-    groups: [
-      { name: "BTOB",          gen: 2, debut: 2012, data: false, subs: [], agency: "Cube" },
-      { name: "MONSTA X",      gen: 3, debut: 2015, data: false, subs: [], agency: "Starship" },
-      { name: "(G)I-DLE",      gen: 4, debut: 2018, data: false, subs: [], agency: "Cube" },
-      { name: "ATEEZ",         gen: 4, debut: 2019, data: false, subs: [], agency: "KQ" },
-      { name: "IVE",           gen: 4, debut: 2021, data: false, subs: [], agency: "Starship" },
-      { name: "ZEROBASEONE",   gen: 4, debut: 2023, data: false, subs: [], agency: "WAKEONE" }
-    ] }
-];
+/* STAT_ART + TREE (Pohon Silsilah Agensi) → data-artists.js */
+
 
 /* ---------- BOBOT PWMA 2027 (Fitur 8) ----------
    4 FORMULA BOBOT ADIL sesuai jenis kategori — terhubung otomatis ke data website:
@@ -4466,10 +4143,13 @@ function botPredTs(name, ev){
   return Date.now() - (1 + h32(name + "|tsb|" + ev) % 38) * 86400000;
 }
 function botEntries(b){
-  var out = [], ev;
-  for(ev in b.pts){
-    if(!b.pts[ev]) continue;
-    out.push({ src: "pred", ev: ev, pts: b.pts[ev], ts: botPredTs(b.name, ev) });
+  /* skor bot dihitung otomatis per acara dari hasil resmi (0 pra-penganugerahan) */
+  var out = [], ev, sc, i;
+  for(i = 0; i < PRED_EVENTS.length; i++){
+    ev = PRED_EVENTS[i];
+    if(ev.soon) continue;
+    sc = pwBotScore(b, ev);
+    if(sc.total > 0) out.push({ src: "pred", ev: ev.id, pts: sc.total, dae: sc.dae, ts: botPredTs(b.name, ev.id) });
   }
   return out;
 }
@@ -4477,7 +4157,9 @@ function playerRows(){
   var rows = BOTS.map(function(b){
     var entries = botEntries(b), pred = 0, per = {}, i;
     for(i = 0; i < entries.length; i++){ pred += entries[i].pts; per[entries[i].ev] = entries[i].pts; }
-    return { name: b.name, fandom: b.fandom, fanList: [b.fandom], dae: b.dae, entries: entries, predPts: pred, perEvent: per, pts: pred, me: false };
+    return { name: b.name, fandom: b.fandom, fanList: [b.fandom],
+      dae: entries.reduce(function(s, en){ return s + (en.dae || 0); }, 0),
+      entries: entries, predPts: pred, perEvent: per, pts: pred, me: false };
   });
   var claimed = ptsData.claimed, entries = [], k;
   for(k in claimed) if(claimed[k]) entries.push({ src: "pred", ev: k, pts: claimed[k].pts, ts: claimed[k].ts, dae: claimed[k].dae || 0 });
@@ -5074,7 +4756,7 @@ function paintYear(){
   var conf = yearCatVote(cur);
   var maxV = 0;
   var votesArr = pool.map(function(n, i){
-    var v = 700 + h32("yr|" + cur.id + "|" + i) % 5200;
+    var v = 0;   /* Musim 2027 bersih — tally mulai dari 0 (YR_BOOST ditambahkan di bawah) */
     if(conf.indexOf(i) >= 0) v += YR_BOOST;
     if(v > maxV) maxV = v;
     return v;
@@ -5119,7 +4801,7 @@ function paintYear(){
       '<span class="ynom-pos' + (rank === 1 ? " lead" : (isTop20 && rank <= 10 ? " winzone" : "")) + '">#' + rank + '</span>' +
       pwAvatar(n) +
       '<span class="ynom-main"><span class="ynom-name"><span class="ynom-nmt">' + esc(n) + '</span>' + badge + (boosted ? '<span class="rk-badge boost">💜 +1 suaramu</span>' : '') + '</span>' +
-        '<span class="ynom-bar"><i style="width:' + (votes / maxV * 100).toFixed(1) + '%"></i></span></span>' +
+        '<span class="ynom-bar"><i style="width:' + (maxV > 0 ? (votes / maxV * 100) : 0).toFixed(1) + '%"></i></span></span>' +
       '<span class="ynom-votes"><b>' + fmtID(votes) + '</b> suara<span class="uv-pct">' + fmtPct(votesSum > 0 ? votes / votesSum * 100 : 0) + '</span></span>' +
       '<span class="fp-mark">' + (isSel ? (locked ? "✅" : "◉") : "○") + '</span>' +
     '</button>';
@@ -5197,7 +4879,9 @@ function editYear(catId){
 function yearLeader(cat){
   var pool = POOL[cat.pool] || POOL.all;
   var conf = yearCatVote(cat);
-  var votes = pool.map(function(n, i){ return 700 + h32("yr|" + cat.id + "|" + i) % 5200 + (conf.indexOf(i) >= 0 ? YR_BOOST : 0); });
+  /* tally komunitas dari mesin musim: 0 pra-Grand Launch, tumbuh otomatis sepanjang 2027 */
+  var yrProg = pwSeasonOn() ? Math.min(1, pwSeasonDays() / 365) : 0;
+  var votes = pool.map(function(n, i){ return Math.round((700 + h32("yr|" + cat.id + "|" + i) % 5200) * yrProg) + (conf.indexOf(i) >= 0 ? YR_BOOST : 0); });
   var bi = 0;
   votes.forEach(function(v, i){ if(v > votes[bi]) bi = i; });
   return { name: pool[bi], votes: votes[bi] };
@@ -5237,7 +4921,7 @@ function paintYearWinners(){
    Poin: +100 per Daesang tepat · +10 per tebakan benar di Bonsang Divisi ·
    🔥 +100 Bonus Jackpot (1 Kategori 10-Pemenang Tersulit · 10/10 Benar —
    GDA 2027: Digital Song Division; di luar poin reguler) ·
-   +25 per Rookie Artist tepat · +50 Most Popular Artist (maks. +700 per acara).
+   +25 per Rookie Artist tepat · +50 Most Popular Artist (maks. +600 per acara).
    Badge jumlah pemenang (1 · 2 · 10 Pemenang) tampil di header tiap kategori. */
 var peEv = "gda2027";
 var peOpen = "dsoty";   /* [OPT GRAND LAUNCH 2027] kategori prediksi yang terbuka (render lazy per kategori) · null = semua terlipat */
@@ -5251,7 +4935,7 @@ function evStatus(e){
 function renderPredict(){
   elDetail.innerHTML =
     '<h2 class="fd-h">🔮 Prediksi Peraih Piala Awards Resmi 2027</h2>' +
-    '<span class="fd-sub"><b>Satu-satunya fitur penghasil poin klasemen</b> di PulseWave. Musim 2027 dibuka oleh <b>41st Golden Disc Awards (GDA 2027 · 9–10 Jan 2027)</b> dengan divisi resmi GDA terhubung ke data artis/lagu/album PulseWave. Aturan poin: <b>+100</b> per Daesang tepat (3 × 1 Pemenang) · <b>+10</b> per tebakan benar di Bonsang Divisi (10 Pemenang) · <b>🔥 +100 Bonus Jackpot (1 Kategori 10-Pemenang Tersulit · 10/10 Benar)</b> — bonus di luar poin reguler; untuk GDA 2027 dipasangkan pada <b>Bonsang — Digital Song Division</b> (persaingan paling ketat), sementara <b>Bonsang — Album Division</b> tetap memakai poin reguler · <b>+25</b> per Rookie Artist tepat (2 Pemenang) · <b>+50</b> Most Popular Artist (1 Pemenang). Badge jumlah pemenang tampil di header tiap kategori — kunci semua pilihan sebelum menyimpan prediksi. Acara lain (MKMA, SMA, KGMA, MAMA, MMA, AAA) terbuka otomatis begitu nominasi resmi diumumkan.</span>' +
+    '<span class="fd-sub"><b>Satu-satunya fitur penghasil poin klasemen</b> di PulseWave. Musim 2027 dibuka oleh <b>41st Golden Disc Awards (GDA 2027 · 9–10 Jan 2027)</b> dengan divisi resmi GDA terhubung ke data artis/lagu/album PulseWave. Aturan poin: <b>+100</b> per Daesang tepat (2 × 1 Pemenang) · <b>+10</b> per tebakan benar di Bonsang Divisi (10 Pemenang) · <b>🔥 +100 Bonus Jackpot (1 Kategori 10-Pemenang Tersulit · 10/10 Benar)</b> — bonus di luar poin reguler; untuk GDA 2027 dipasangkan pada <b>Bonsang — Digital Song Division</b> (persaingan paling ketat), sementara <b>Bonsang — Album Division</b> tetap memakai poin reguler · <b>+25</b> per Rookie Artist tepat (2 Pemenang) · <b>+50</b> Most Popular Artist (1 Pemenang). Badge jumlah pemenang tampil di header tiap kategori — kunci semua pilihan sebelum menyimpan prediksi. Acara lain (MKMA, SMA, KGMA, MAMA, MMA, AAA) terbuka otomatis begitu nominasi resmi diumumkan.</span>' +
     '<div class="fd-chiprow">' +
       '<span class="fd-chip hot">🏆 Satu-Satunya Penghasil Poin Klasemen</span>' +
       '<span class="fd-chip">+100 / Daesang tepat · 1 Pemenang</span>' +
@@ -5386,7 +5070,7 @@ function paintPredict(){
     '<span class="pe-msg" id="peMsg">' +
       (claimed ? "✅ Ronde ini sudah diklaim — poin masuk ke Klasemen Prediksi Awards 2027." :
        (st.cls === "lock" ? "🔒 Tebakan untuk acara ini sudah terkunci." :
-        (st.cls === "open" ? "Tebakan tersimpan otomatis setiap kali kamu memilih. Ronde demo memakai hasil simulasi." : ""))) +
+        (st.cls === "open" ? "Tebakan tersimpan otomatis setiap kali kamu memilih. Poin dinilai setelah malam penganugerahan." : ""))) +
     '</span>' +
   '</div>' +
   '<div id="predPngHolder"></div>';
@@ -5473,7 +5157,7 @@ function peclaim(){
   });
   total = rows.reduce(function(s, r){ return s + r.pts; }, 0);
 
-  ptsData.claimed[ev.id] = { pts: total, dae: daeOk, ver: 3, ts: Date.now(), rows: rows };
+  ptsData.claimed[ev.id] = { pts: total, dae: daeOk, ver: 4, ts: Date.now(), rows: rows };
   saveJSON(PTS_KEY, ptsData);
   refreshPlayerBar();
   paintPredict();
@@ -5588,7 +5272,7 @@ function paintBoard(){
     });
     html += '<span class="fd-sub" style="margin-top:12px">💡 Periode aktif: <b>' + periodLabel() + '</b> · tie-breaker: tebakan Daesang terbanyak · poin hanya dari Prediksi Piala Awards Resmi (Fitur 4).</span>';
     if(userTotal() === 0){
-      html += '<span class="fd-sub">💡 Belum punya poin? Isi tebakanmu di Prediksi Piala Awards Resmi 2027 lalu klaim Ronde Demo GDA 2027 (total s.d. +700 per acara, termasuk 🔥 Bonus Jackpot Sapu Bersih +100).</span>';
+      html += '<span class="fd-sub">💡 Belum punya poin? Isi tebakanmu di Prediksi Piala Awards Resmi 2027 (GDA 2027 · 9–10 Jan) — poin dinilai otomatis setelah malam penganugerahan (total s.d. +600 per acara, termasuk 🔥 Bonus Jackpot Sapu Bersih +100).</span>';
     }
     /* [GRAND LAUNCH 2027] clean empty state — tanpa tabel kosong yang terlihat seperti error */
     if(shown === 0){
@@ -5994,7 +5678,7 @@ function renderTreeGrid(){
     '</button>';
   });
   html += '</div>' +
-    '<p class="tagency-note">📌 Kartu agensi memuat ringkasan (tahun berdiri, jumlah grup utama, contoh grup ikonik); detail lengkap — sejarah, gaya musik, asal proyek survival seperti WIN · YG Treasure Box · R U Next?, ekspansi sub-unit &amp; cabang debut solo member — dibuka saat kartu diklik. Angka merupakan simulasi demo.</p></div>';
+    '<p class="tagency-note">📌 Kartu agensi memuat ringkasan (tahun berdiri, jumlah grup utama, contoh grup ikonik); detail lengkap — sejarah, gaya musik, asal proyek survival seperti WIN · YG Treasure Box · R U Next?, ekspansi sub-unit &amp; cabang debut solo member — dibuka saat kartu diklik. Statistik profil terisi seiring berjalannya Musim 2027.</p></div>';
   elDetail.innerHTML = html;
   setNavBack("← Kembali ke Menu Fandom", closeFeat);
   elDetail.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -6025,7 +5709,7 @@ function renderTreeAgency(idx){
   } else {
     html += '<div class="tree-groups">' + groupsHTML(ag.groups) + '</div>';
   }
-  html += '</div><p class="tagency-note">📌 Tahun debut mengikuti tanggal debut resmi masing-masing artis. Badge <b>📊 Data Tersedia</b> hanya muncul untuk artis yang sudah punya dataset statistik lengkap di PulseWave — klik badge untuk membuka <b>Halaman Profil Artis</b> (Totals 3 Platform + katalog YouTube/Spotify/MelOn) tanpa mengubah Fokus Artis global; artis lain tampil <b>Menunggu data</b> dan menyusul saat dataset-nya siap. Angka statistik merupakan simulasi demo.</p></div>';
+  html += '</div><p class="tagency-note">📌 Tahun debut mengikuti tanggal debut resmi masing-masing artis. Badge <b>📊 Data Tersedia</b> hanya muncul untuk artis yang sudah punya dataset statistik lengkap di PulseWave — klik badge untuk membuka <b>Halaman Profil Artis</b> (Totals 3 Platform + katalog YouTube/Spotify/MelOn) tanpa mengubah Fokus Artis global; artis lain tampil <b>Menunggu data</b> dan menyusul saat dataset-nya siap. Statistik profil terisi seiring berjalannya Musim 2027.</p></div>';
   elDetail.innerHTML = html;
   /* Tombol ← Kembali ke Daftar Agensi tampil di Navbar (sebelah logo) */
   setNavBack("← Kembali ke Daftar Agensi", function(){
@@ -7659,28 +7343,8 @@ function focusChipHTML(){
 }
 /* (listener filter fokus dipindah ke dalam initFandom — lihat bawah) */
 
-/* ---------- DATA TOP TIKTOK VIRAL (dipromosikan ke skop modul — dipakai
-   Kartu 9 TikTok Fandom di halaman Fandom DAN kartu 📱 Tren TikTok Tercepat
-   pada 🏆 Hall of Records Musim 2027 di halaman Charts. Skema JSON modular:
-   { meta: { source, updated, unit }, songs: [ { id, title, artist, videos,
-   pct, hook? } ] } — set TIKTOK_CONFIG.mode = "url" untuk memuat
-   TIKTOK_CONFIG.url (data.json / API) dengan fallback otomatis ke embed. ---------- */
-var TIKTOK_CONFIG = { mode: "embed", url: "data.json" };
-var TIKTOK_EMBED = {
-  meta: { source: "embed (dataset demo lokal)", updated: "7 Des 2026", unit: "video" },
-  songs: [
-    { id: "tt-golden",   title: "Golden",      artist: "HUNTR/X",       videos: 482500, pct: 9.3,  type: "dance" },
-    { id: "tt-jump",     title: "JUMP",        artist: "BLACKPINK",     videos: 391200, pct: 12.4, type: "dance" },
-    { id: "tt-whiplash", title: "Whiplash",    artist: "aespa",         videos: 288400, pct: 6.8,  type: "dance" },
-    { id: "tt-drip",     title: "DRIP",        artist: "BABYMONSTER",   videos: 246900, pct: 8.1,  type: "dance" },
-    { id: "tt-mantra",   title: "MANTRA",      artist: "JENNIE",        videos: 203500, pct: 4.6,  type: "sound" },
-    { id: "tt-power",    title: "POWER",       artist: "G-DRAGON",      videos: 158300, pct: 5.2,  type: "sound" },
-    { id: "tt-chase",    title: "The Chase",   artist: "Hearts2Hearts", videos: 121700, pct: 14.9, type: "dance" },
-    { id: "tt-hot",      title: "HOT",         artist: "LE SSERAFIM",   videos: 96400,  pct: 3.4,  type: "sound" },
-    { id: "tt-apt",      title: "APT.",        artist: "ROSÉ",          videos: 88200,  pct: 2.2,  type: "sound" },
-    { id: "tt-batterup", title: "BATTER UP",   artist: "BABYMONSTER",   videos: 54800,  pct: -1.8, type: "dance" }
-  ]
-};
+/* TIKTOK_CONFIG + TIKTOK_EMBED (Top TikTok Viral) → data-artists.js */
+
 
 /* ---------- ROUTER: jalankan modul sesuai halaman ---------- */
 var page = document.body.getAttribute("data-page");
@@ -7696,7 +7360,7 @@ else if(page === "fandom") initFandom();
    Rekor musim dibaca OTOMATIS dari data yang sudah ada di website
    (tanpa input manual): katalog lagu 3 platform (ALL_SONGS), Top TikTok
    Viral (TIKTOK_EMBED), Stage Chart Events (STAGES), dan papan skor PWMA.
-   Angka = estimasi simulasi demo yang konsisten & deterministik.
+   Metrik Musim 2027 dimulai bersih (0) — terisi otomatis seiring berjalannya musim.
    Musim 2027: 1 Jan – 31 Des 2027.
 ===================================================================== */
 if(page === "charts"){

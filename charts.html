@@ -92,7 +92,7 @@
           </div>
         </div>
         <div class="trk-chartwrap"><canvas id="trendChartCanvas" role="img" aria-label="Grafik tren streaming 3 platform"></canvas></div>
-        <p class="chart-note">📌 Kurva = estimasi agregat simulasi demo dari seluruh lagu di katalog peringkat di bawah (angka konsisten dengan tabel). Dropdown <b>Rentang Waktu</b> langsung memperbarui data kurva dan label sumbu waktu secara interaktif.</p>
+        <p class="chart-note">📌 Kurva menggambarkan aktivitas streaming agregat seluruh lagu di katalog peringkat di bawah (angka konsisten dengan tabel) — dimulai dari 0 di awal Musim 2027 dan terisi otomatis seiring berjalannya musim. Dropdown <b>Rentang Waktu</b> langsung memperbarui data kurva dan label sumbu waktu secara interaktif.</p>
       </div>
     </div>
   </section>
@@ -152,7 +152,7 @@
         </div>
         <div class="empty-state" id="chartEmpty">Tidak ada lagu yang cocok dengan pencarian, filter kategori, atau fokus artis saat ini. Coba kombinasi lain. 🎵</div>
 
-        <p class="chart-note">📌 Satuan: <b>M = miliar · Jt = juta · rb = ribu</b>. Kolom &amp; tab filter berganti otomatis per platform — <b>YouTube</b>: tab Jenis Video (MV = Music Video · PV = Performance Video · DP = Dance Practice) plus kolom Likes; <b>Spotify</b>: tab Kategori Rilis (Lagu · Album · Single) plus kolom <b>Selisih (± / %)</b> yang menampilkan angka pasti dan persentase sekaligus (contoh: <b>+12.400 (+1,1%)</b> hijau saat naik, merah saat turun) vs hari sebelumnya; <b>MelOn</b>: posisi puncak Top 100, Hot 100, pergerakan ▲/▼ Daily Chart, likes ♥, dan estimasi total streams. Badge warna di samping judul = <b>jenis lagu</b> — arahkan kursor untuk label lengkap (mendukung 29 jenis: Title Track, Pre-Release Single, B-Side, OST, Debut Song, Remix, Live Version, dll). Prediksi milestone dihitung otomatis: <b>target berikutnya ÷ pertumbuhan terkini</b>. Angka merupakan simulasi demo.</p>
+        <p class="chart-note">📌 Satuan: <b>M = miliar · Jt = juta · rb = ribu</b>. Kolom &amp; tab filter berganti otomatis per platform — <b>YouTube</b>: tab Jenis Video (MV = Music Video · PV = Performance Video · DP = Dance Practice) plus kolom Likes; <b>Spotify</b>: tab Kategori Rilis (Lagu · Album · Single) plus kolom <b>Selisih (± / %)</b> yang menampilkan angka pasti dan persentase sekaligus (contoh: <b>+12.400 (+1,1%)</b> hijau saat naik, merah saat turun) vs hari sebelumnya; <b>MelOn</b>: posisi puncak Top 100, Hot 100, pergerakan ▲/▼ Daily Chart, likes ♥, dan estimasi total streams. Badge warna di samping judul = <b>jenis lagu</b> — arahkan kursor untuk label lengkap (mendukung 29 jenis: Title Track, Pre-Release Single, B-Side, OST, Debut Song, Remix, Live Version, dll). Prediksi milestone dihitung otomatis: <b>target berikutnya ÷ pertumbuhan terkini</b>. Per Grand Launch 1 Jan 2027 seluruh angka musim dimulai bersih dari 0 — terisi otomatis begitu data musim tersedia.</p>
       </div>
     </div>
   </section>
@@ -164,7 +164,7 @@
         <div class="chart-head">
           <div>
             <h2 class="chart-title">🏆 Hall of Records <span class="grad">· Musim 2027</span></h2>
-            <span class="chart-sub">Rekor-rekor musim yang dibaca <b>otomatis</b> dari data yang sudah ada di website — katalog lagu Charts, Top TikTok Viral, Stage Chart Events &amp; papan skor PWMA — tanpa input manual tambahan. Angka merupakan estimasi simulasi demo Musim 2027.</span>
+            <span class="chart-sub">Rekor-rekor musim yang dibaca <b>otomatis</b> dari data yang sudah ada di website — katalog lagu Charts, Top TikTok Viral, Stage Chart Events &amp; papan skor PWMA — tanpa input manual tambahan. Rekor terisi otomatis begitu Musim 2027 menghasilkan data — saat ini kartu menampilkan status awal bersih.</span>
           </div>
           <span class="scope-pill">📅 Periode: 2027</span>
         </div>
@@ -224,6 +224,8 @@
     </div>
   </div>
 </footer>
+<script src="data-artists.js"></script>
+<script src="data-events.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
