@@ -170,7 +170,30 @@ var THUMB = {
   "Taeyeon":   { ini: "TY",  c1: "#C4B5FD", c2: "#818CF8" },
   "Soyeon":    { ini: "SY",  c1: "#A855F7", c2: "#E9D5FF" },
   "Yena":      { ini: "YN",  c1: "#FB7185", c2: "#FECDD3" },
-  "Yeonjun":   { ini: "YJ",  c1: "#38BDF8", c2: "#BAE6FD" }
+  "Yeonjun":   { ini: "YJ",  c1: "#38BDF8", c2: "#BAE6FD" },
+  "BoA":       { ini: "BoA", c1: "#F59E0B", c2: "#FDE68A" },
+  "U-KNOW":    { ini: "UK",  c1: "#EF4444", c2: "#FCA5A5" },
+  "NAYEON":    { ini: "NY",  c1: "#38BDF8", c2: "#F472B6" },
+  "MIYEON & MINNIE": { ini: "M&M", c1: "#A855F7", c2: "#F472B6" },
+  "xikers":    { ini: "XK",  c1: "#F97316", c2: "#FDBA74" },
+  "RESCENE":   { ini: "RSC", c1: "#EC4899", c2: "#FBCFE8" },
+  "NEXZ":      { ini: "NXZ", c1: "#10B981", c2: "#6EE7B7" },
+  "izna":      { ini: "IZN", c1: "#8B5CF6", c2: "#DDD6FE" },
+  "KickFlip":  { ini: "KF",  c1: "#0EA5E9", c2: "#7DD3FC" },
+  "Baby DONT Cry": { ini: "BDC", c1: "#E11D48", c2: "#FDA4AF" },
+  "XngHan&Xoul": { ini: "XH", c1: "#6366F1", c2: "#A5B4FC" },
+  "IDID":      { ini: "ID",  c1: "#14B8A6", c2: "#5EEAD4" },
+  "SHINee":    { ini: "SHN", c1: "#2DD4BF", c2: "#99F6E4" },
+  "T-ARA":     { ini: "TAR", c1: "#F59E0B", c2: "#FBBF24" },
+  "JISOO":     { ini: "JS",  c1: "#FB7185", c2: "#FDA4AF" },
+  "ITZY":      { ini: "ITZ", c1: "#F43F5E", c2: "#FB923C" },
+  "MEOVV":     { ini: "MV",  c1: "#475569", c2: "#94A3B8" },
+  "ALPHA DRIVE ONE": { ini: "AD1", c1: "#3B82F6", c2: "#60A5FA" },
+  "AND2BLE":   { ini: "A2B", c1: "#8B5CF6", c2: "#C084FC" },
+  "EVAN":      { ini: "EVN", c1: "#0284C7", c2: "#38BDF8" },
+  "TUIDE":     { ini: "TUD", c1: "#059669", c2: "#34D399" },
+  "A2O SOUL":  { ini: "A2S", c1: "#D946EF", c2: "#F0ABFC" },
+  "A2O LITE":  { ini: "A2L", c1: "#06B6D4", c2: "#67E8F9" }
 };
 
 /* ====== REGISTRI JENIS LAGU — badge warna di samping judul (semua platform) ======
