@@ -6015,14 +6015,14 @@ function fmtExact(n){ return Math.round(n).toLocaleString("id-ID"); }   /* +41.2
    Kartu sorotan di atas daftar viral: satu tantangan aktif per minggu (ganti
    otomatis tiap Senin), bisa diikuti maksimal 1× per minggu per perangkat. */
 var TT_CHALLENGES = [
-  { tag: "#GoldenGateChallenge",   song: "Golden — HUNTR/X",          brief: "Koreo hook “I’m gonna be a golden girl” dengan gerakan gerbang kipas." },
+  { tag: "#APTPartyChallenge",     song: "APT. — ROSÉ",               brief: "Gerakan tepuk tangan ritmik di chorus “Apateu, apateu” bersama teman." },
   { tag: "#JUMPFlipChallenge",     song: "JUMP — BLACKPINK",          brief: "Tantangan lompat serentak pas drop, dipadukan slow-mo kamera." },
-  { tag: "#WhiplashStareDown",     song: "Whiplash — aespa",          brief: "Transition tatapan dingin + hand whip di beat kedua." },
+  { tag: "#likeJENNIEChallenge",   song: "like JENNIE — JENNIE",      brief: "Footwork cepat + pose percaya diri tepat di beat drop utama." },
   { tag: "#DRIPDanceOff",          song: "DRIP — BABYMONSTER",        brief: "Dance-off 2 orang bergantian, bagian terbaik dari tiap kru." },
   { tag: "#MANTRAWalkChallenge",   song: "MANTRA — JENNIE",           brief: "Catwalk pemberani + zoom-in ekspresif di akhir baris." },
   { tag: "#POWERPointChallenge",   song: "POWER — G-DRAGON",          brief: "Koreo power point dengan tanda tangan kepala G-Dragon." },
-  { tag: "#ChaseHeartbeat",        song: "The Chase — Hearts2Hearts", brief: "Gerakan detak jantung yang diikuti sprint ke kamera." },
-  { tag: "#HOTSummerFreeze",       song: "HOT — LE SSERAFIM",         brief: "Freeze frame di hook “hot hot” — kreasikan gayamu sendiri." }
+  { tag: "#ROCKSTARPose",          song: "ROCKSTAR — LISA",           brief: "Transisi outfit rockstar + gerakan tangan khas di hook." },
+  { tag: "#BOYDebutVibe",          song: "BOY — TREASURE",            brief: "Formasi sinkron energi tinggi di bagian chorus pertama." }
 ];
 function chalWeekId(){ return Math.floor(Date.now() / 604800000); }   /* berganti tiap Senin */
 function curChallenge(){ return TT_CHALLENGES[chalWeekId() % TT_CHALLENGES.length]; }

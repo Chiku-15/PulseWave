@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-09T17:07:41.942Z",
+  "updatedAt": null,
   "season": 2027,
   "note": "Tahap 1 — Artis YG Entertainment (12 artis, 46 video resmi MV / Performance Video / Dance Practice). Jalankan workflow 'Update YouTube Stats' dengan secret YT_API_KEY untuk mengisi views, dayDelta, likes, dan subscribers.",
   "artists": {
     "BABYMONSTER": {
       "channelId": "UCqwUnggBBct-AY2lAdI88jQ",
-      "subscribers": 13700000,
+      "subscribers": 0,
       "releases": [
         {
           "videoId": "Zp-Jhuhq0bQ",
@@ -13,10 +13,10 @@
           "title": "BABYMONSTER - 'DRIP' M/V",
           "tag": "MV",
           "channel": "BABYMONSTER",
-          "publishedAt": "2024-11-01",
-          "views": 428109727,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 3413527
+          "likes": 0
         },
         {
           "videoId": "cxhqqpVk65Q",
@@ -24,10 +24,10 @@
           "title": "BABYMONSTER - 'DRIP' PERFORMANCE VIDEO",
           "tag": "PF",
           "channel": "BABYMONSTER",
-          "publishedAt": "2024-11-05",
-          "views": 218054217,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 1474263
+          "likes": 0
         },
         {
           "videoId": "IApenpQjcuI",
@@ -35,10 +35,10 @@
           "title": "BABYMONSTER - 'DRIP' SPECIAL PERFORMANCE VIDEO",
           "tag": "PF",
           "channel": "BABYMONSTER",
-          "publishedAt": "2024-11-08",
-          "views": 27293137,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 526374
+          "likes": 0
         },
         {
           "videoId": "olDWm2veCrM",
@@ -46,10 +46,10 @@
           "title": "BABYMONSTER - 'BATTER UP' M/V",
           "tag": "MV",
           "channel": "BABYMONSTER",
-          "publishedAt": "2023-11-26",
-          "views": 355484135,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 3131179
+          "likes": 0
         },
         {
           "videoId": "B17yoLxkbPA",
@@ -57,10 +57,10 @@
           "title": "BABYMONSTER - 'BATTER UP' DANCE PERFORMANCE (DEBUT SPECIAL)",
           "tag": "PF",
           "channel": "BABYMONSTER",
-          "publishedAt": "2023-12-03",
-          "views": 84510411,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 915367
+          "likes": 0
         },
         {
           "videoId": "buFQulSu-C4",
@@ -68,16 +68,16 @@
           "title": "BABYMONSTER - 'BATTER UP' DANCE PRACTICE VIDEO",
           "tag": "DP",
           "channel": "BABYMONSTER",
-          "publishedAt": "2023-12-12",
-          "views": 40842144,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 684361
+          "likes": 0
         }
       ]
     },
     "BLACKPINK": {
       "channelId": "UCOmHUn--16B90oW2L6FRR3A",
-      "subscribers": 102000000,
+      "subscribers": 0,
       "releases": [
         {
           "videoId": "ioNng23DkIM",
@@ -85,10 +85,10 @@
           "title": "BLACKPINK - 'How You Like That' M/V",
           "tag": "MV",
           "channel": "BLACKPINK",
-          "publishedAt": "2020-06-26",
-          "views": 1385563035,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 25302198
+          "likes": 0
         },
         {
           "videoId": "32si5cfrCNc",
@@ -96,10 +96,10 @@
           "title": "BLACKPINK - 'How You Like That' DANCE PERFORMANCE VIDEO",
           "tag": "PF",
           "channel": "BLACKPINK",
-          "publishedAt": "2020-07-06",
-          "views": 2076436249,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 20480302
+          "likes": 0
         },
         {
           "videoId": "gQlMMD8auMs",
@@ -107,10 +107,10 @@
           "title": "BLACKPINK - 'Pink Venom' M/V",
           "tag": "MV",
           "channel": "BLACKPINK",
-          "publishedAt": "2022-08-19",
-          "views": 1119601297,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 17681676
+          "likes": 0
         },
         {
           "videoId": "RFMi3v0TXP8",
@@ -118,10 +118,10 @@
           "title": "BLACKPINK - 'Pink Venom' DANCE PRACTICE VIDEO",
           "tag": "DP",
           "channel": "BLACKPINK",
-          "publishedAt": "2022-08-24",
-          "views": 325288194,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 5240806
+          "likes": 0
         },
         {
           "videoId": "CgCVZdcKcqY",
@@ -129,16 +129,16 @@
           "title": "BLACKPINK - '뛰어(JUMP)' M/V",
           "tag": "MV",
           "channel": "BLACKPINK",
-          "publishedAt": "2025-07-11",
-          "views": 456874747,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 6917104
+          "likes": 0
         }
       ]
     },
     "TREASURE": {
       "channelId": "UCx9hXYOCvUYwrprEqe4ZQHA",
-      "subscribers": 8090000,
+      "subscribers": 0,
       "releases": [
         {
           "videoId": "JSAfPh1A25E",
@@ -146,10 +146,10 @@
           "title": "TREASURE - 'BOY' M/V",
           "tag": "MV",
           "channel": "TREASURE (트레저)",
-          "publishedAt": "2020-08-07",
-          "views": 130108824,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 2953713
+          "likes": 0
         },
         {
           "videoId": "EKHd0OgwabY",
@@ -157,10 +157,10 @@
           "title": "TREASURE - 'BOY' SPECIAL PERFORMANCE VIDEO",
           "tag": "PF",
           "channel": "TREASURE (트레저)",
-          "publishedAt": "2020-08-20",
-          "views": 5497227,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 417169
+          "likes": 0
         },
         {
           "videoId": "jMuos6u0cFg",
@@ -168,10 +168,10 @@
           "title": "TREASURE - 'BOY' DANCE PRACTICE VIDEO",
           "tag": "DP",
           "channel": "TREASURE (트레저)",
-          "publishedAt": "2020-08-10",
-          "views": 16796935,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 746100
+          "likes": 0
         },
         {
           "videoId": "aPd9exmH17o",
@@ -179,10 +179,10 @@
           "title": "TREASURE - 'HELLO' M/V",
           "tag": "MV",
           "channel": "TREASURE (트레저)",
-          "publishedAt": "2022-10-04",
-          "views": 97464483,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 1450864
+          "likes": 0
         },
         {
           "videoId": "nDhIZIGz0xo",
@@ -190,10 +190,10 @@
           "title": "TREASURE - 'HELLO' SPECIAL PERFORMANCE VIDEO",
           "tag": "PF",
           "channel": "TREASURE (트레저)",
-          "publishedAt": "2022-10-20",
-          "views": 5915338,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 301829
+          "likes": 0
         },
         {
           "videoId": "kDkdtNoW9Rw",
@@ -201,44 +201,44 @@
           "title": "TREASURE - 'HELLO' DANCE PRACTICE VIDEO",
           "tag": "DP",
           "channel": "TREASURE (트레저)",
-          "publishedAt": "2022-10-08",
-          "views": 12669571,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 359817
+          "likes": 0
         }
       ]
     },
     "AKMU": {
       "channelId": "UCIcXK1CI8URMIqNO_1cehiQ",
-      "subscribers": 3570000,
+      "subscribers": 0,
       "releases": [
         {
           "videoId": "0Oi8jDMvd_w",
-          "song": null,
+          "song": "200%",
           "title": "Akdong Musician(AKMU) - 200% M/V",
           "tag": "MV",
           "channel": "AKMU",
-          "publishedAt": "2014-04-06",
-          "views": 72887258,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 678227
+          "likes": 0
         },
         {
           "videoId": "EIz09kLzN9k",
-          "song": null,
+          "song": "Love Lee",
           "title": "AKMU - 'Love Lee' M/V",
           "tag": "MV",
           "channel": "AKMU",
-          "publishedAt": "2023-08-21",
-          "views": 79322281,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 894732
+          "likes": 0
         }
       ]
     },
     "BIGBANG": {
       "channelId": "UCzw-C7fNfs018R1FzIKnlaA",
-      "subscribers": 17000000,
+      "subscribers": 0,
       "releases": [
         {
           "videoId": "2ips2mM7Zqw",
@@ -246,10 +246,10 @@
           "title": "BIGBANG - 뱅뱅뱅 (BANG BANG BANG) M/V",
           "tag": "MV",
           "channel": "BIGBANG",
-          "publishedAt": "2015-06-01",
-          "views": 864852112,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 8174802
+          "likes": 0
         },
         {
           "videoId": "1CTced9CMMk",
@@ -257,10 +257,10 @@
           "title": "BIGBANG - LOSER M/V",
           "tag": "MV",
           "channel": "BIGBANG",
-          "publishedAt": "2015-04-30",
-          "views": 310284889,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 2260392
+          "likes": 0
         },
         {
           "videoId": "eN5mG_yMDiM",
@@ -268,10 +268,10 @@
           "title": "BIGBANG - '봄여름가을겨울 (Still Life)' M/V",
           "tag": "MV",
           "channel": "BIGBANG",
-          "publishedAt": "2022-04-04",
-          "views": 126139331,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 3326537
+          "likes": 0
         },
         {
           "videoId": "B5u8JiGVI_k",
@@ -279,116 +279,116 @@
           "title": "BIGBANG - 'BiiiG' DANCE PRACTICE",
           "tag": "DP",
           "channel": "BIGBANG",
-          "publishedAt": "2026-08-24",
-          "views": 7218362,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 139592
+          "likes": 0
         }
       ]
     },
     "2NE1": {
       "channelId": "UCnsQjCVzmEd-YvlQZbo6zCg",
-      "subscribers": 6080000,
+      "subscribers": 0,
       "releases": [
         {
           "videoId": "j7_lSP8Vc3o",
-          "song": null,
+          "song": "I AM THE BEST",
           "title": "2NE1 - 내가 제일 잘 나가(I AM THE BEST) M/V",
           "tag": "MV",
           "channel": "2NE1",
-          "publishedAt": "2011-06-28",
-          "views": 442680382,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 4224799
+          "likes": 0
         },
         {
           "videoId": "fl19JYqW6MI",
-          "song": null,
+          "song": "I AM THE BEST",
           "title": "2NE1 \"I AM THE BEST\" Choreography Practice (Uncut Ver.)",
           "tag": "DP",
           "channel": "2NE1",
-          "publishedAt": "2011-06-30",
-          "views": 29152532,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 368530
+          "likes": 0
         },
         {
           "videoId": "vLbfv-AAyvQ",
-          "song": null,
+          "song": "COME BACK HOME",
           "title": "2NE1 - COME BACK HOME M/V",
           "tag": "MV",
           "channel": "2NE1",
-          "publishedAt": "2014-03-03",
-          "views": 124143829,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 1331800
+          "likes": 0
         },
         {
           "videoId": "0RUvealeXZ0",
-          "song": null,
+          "song": "COME BACK HOME",
           "title": "2NE1 - 'COME BACK HOME' Dance Practice",
           "tag": "DP",
           "channel": "2NE1",
-          "publishedAt": "2014-03-14",
-          "views": 30540766,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 307462
+          "likes": 0
         }
       ]
     },
     "WINNER": {
       "channelId": "UCayQxFAoFCvGariuQCtHRGQ",
-      "subscribers": 4010000,
+      "subscribers": 0,
       "releases": [
         {
           "videoId": "4tBnF46ybZk",
-          "song": null,
+          "song": "REALLY REALLY",
           "title": "WINNER - 'REALLY REALLY' M/V",
           "tag": "MV",
           "channel": "WINNER",
-          "publishedAt": "2017-04-04",
-          "views": 223865440,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 2436314
+          "likes": 0
         },
         {
           "videoId": "R006vItSMKk",
-          "song": null,
+          "song": "REALLY REALLY",
           "title": "WINNER - 'REALLY REALLY' DANCE PRACTICE VIDEO",
           "tag": "DP",
           "channel": "WINNER",
-          "publishedAt": "2017-04-12",
-          "views": 16314366,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 330974
+          "likes": 0
         },
         {
           "videoId": "d1D1SJ-KqaQ",
-          "song": null,
+          "song": "EVERYDAY",
           "title": "WINNER - 'EVERYDAY' M/V",
           "tag": "MV",
           "channel": "WINNER",
-          "publishedAt": "2018-04-04",
-          "views": 81487960,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 1275904
+          "likes": 0
         },
         {
           "videoId": "PHmBGkEFW78",
-          "song": null,
+          "song": "EVERYDAY",
           "title": "WINNER - 'EVERYDAY' DANCE PRACTICE VIDEO (MOVING VER.)",
           "tag": "DP",
           "channel": "WINNER",
-          "publishedAt": "2018-04-06",
-          "views": 9533022,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 270445
+          "likes": 0
         }
       ]
     },
     "ROSÉ": {
       "channelId": "UCBo1hnzxV9rz3WVsv__Rn1g",
-      "subscribers": 20400000,
+      "subscribers": 0,
       "releases": [
         {
           "videoId": "ekr2nIex040",
@@ -396,10 +396,10 @@
           "title": "ROSÉ & Bruno Mars - APT. (Official Music Video)",
           "tag": "MV",
           "channel": "ROSÉ",
-          "publishedAt": "2024-10-18",
-          "views": 2795566247,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 18738389
+          "likes": 0
         },
         {
           "videoId": "eA0lHNZ1KCA",
@@ -407,10 +407,10 @@
           "title": "ROSÉ - toxic till the end (OFFICIAL MUSIC VIDEO)",
           "tag": "MV",
           "channel": "ROSÉ",
-          "publishedAt": "2024-12-06",
-          "views": 147085958,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 2727965
+          "likes": 0
         },
         {
           "videoId": "pZ1NdE69VTs",
@@ -418,16 +418,16 @@
           "title": "ROSÉ - number one girl (official music video)",
           "tag": "MV",
           "channel": "ROSÉ",
-          "publishedAt": "2024-11-22",
-          "views": 168466890,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 2741827
+          "likes": 0
         }
       ]
     },
     "JENNIE": {
       "channelId": "UCNYi_zGmR519r5gYdOKLTjQ",
-      "subscribers": 18700000,
+      "subscribers": 0,
       "releases": [
         {
           "videoId": "bB3-CUMERIU",
@@ -435,10 +435,10 @@
           "title": "JENNIE - Mantra (Official Video)",
           "tag": "MV",
           "channel": "JennieRubyJaneVEVO",
-          "publishedAt": "2024-10-11",
-          "views": 263095485,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 4133836
+          "likes": 0
         },
         {
           "videoId": "V5bVtAej1hs",
@@ -446,10 +446,10 @@
           "title": "JENNIE - Mantra (Official Performance Video)",
           "tag": "PF",
           "channel": "JennieRubyJaneVEVO",
-          "publishedAt": "2024-10-25",
-          "views": 65434768,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 784245
+          "likes": 0
         },
         {
           "videoId": "6vOm3gWQinQ",
@@ -457,10 +457,10 @@
           "title": "JENNIE - Mantra MV Rehearsal",
           "tag": "DP",
           "channel": "JENNIE",
-          "publishedAt": "2024-10-15",
-          "views": 31907881,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 773161
+          "likes": 0
         },
         {
           "videoId": "JSFG-IE8n_c",
@@ -468,10 +468,10 @@
           "title": "JENNIE - like JENNIE (Official Video)",
           "tag": "MV",
           "channel": "JennieRubyJaneVEVO",
-          "publishedAt": "2025-03-07",
-          "views": 310707328,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 4599011
+          "likes": 0
         },
         {
           "videoId": "b73BI9eUkjM",
@@ -479,10 +479,10 @@
           "title": "JENNIE - 'SOLO' M/V",
           "tag": "MV",
           "channel": "BLACKPINK",
-          "publishedAt": "2018-11-12",
-          "views": 1094162545,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 15330577
+          "likes": 0
         },
         {
           "videoId": "vdDuCvCrcKg",
@@ -490,16 +490,16 @@
           "title": "JENNIE - 'SOLO' CHOREOGRAPHY UNEDITED VERSION",
           "tag": "DP",
           "channel": "BLACKPINK",
-          "publishedAt": "2018-11-16",
-          "views": 318002627,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 4574868
+          "likes": 0
         }
       ]
     },
     "LISA": {
       "channelId": "UC6-BgjsBa5R3PZQ_kZ8hKPg",
-      "subscribers": 10000000,
+      "subscribers": 0,
       "releases": [
         {
           "videoId": "hbcGx4MGUMg",
@@ -507,10 +507,10 @@
           "title": "LISA - ROCKSTAR (Official Music Video)",
           "tag": "MV",
           "channel": "LLOUD Official",
-          "publishedAt": "2024-06-28",
-          "views": 422873929,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 7142772
+          "likes": 0
         },
         {
           "videoId": "pxGM_TOgHuM",
@@ -518,10 +518,10 @@
           "title": "LISA - MOONLIT FLOOR (Official Performance Video)",
           "tag": "PF",
           "channel": "LLOUD Official",
-          "publishedAt": "2024-10-09",
-          "views": 112542589,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 1518093
+          "likes": 0
         },
         {
           "videoId": "UxXY_hR_wzo",
@@ -529,16 +529,16 @@
           "title": "LISA - NEW WOMAN feat. Rosalía (Official Music Video)",
           "tag": "MV",
           "channel": "LLOUD Official",
-          "publishedAt": "2024-08-16",
-          "views": 211239785,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 3614798
+          "likes": 0
         }
       ]
     },
     "G-DRAGON": {
       "channelId": "UCeU5qTuBiqTU5z-hyL6WITQ",
-      "subscribers": 4310000,
+      "subscribers": 0,
       "releases": [
         {
           "videoId": "NMjhjrBIrG8",
@@ -546,10 +546,10 @@
           "title": "G-DRAGON - POWER (Official Video)",
           "tag": "MV",
           "channel": "OfficialGDRAGON",
-          "publishedAt": "2024-10-31",
-          "views": 81320782,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 1425853
+          "likes": 0
         },
         {
           "videoId": "RKhsHGfrFmY",
@@ -557,16 +557,16 @@
           "title": "G-DRAGON - 삐딱하게(CROOKED) M/V",
           "tag": "MV",
           "channel": "BIGBANG",
-          "publishedAt": "2013-09-05",
-          "views": 297696629,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 1946719
+          "likes": 0
         }
       ]
     },
     "CL": {
       "channelId": "UCuX8lXIexG8dRXFx54CVm2Q",
-      "subscribers": 2080000,
+      "subscribers": 0,
       "releases": [
         {
           "videoId": "5L-4ZrOk1Tc",
@@ -574,10 +574,10 @@
           "title": "CL - 'HELLO BITCHES' DANCE PERFORMANCE VIDEO",
           "tag": "PF",
           "channel": "CL",
-          "publishedAt": "2015-11-23",
-          "views": 32716657,
+          "publishedAt": "",
+          "views": 0,
           "dayDelta": 0,
-          "likes": 758360
+          "likes": 0
         }
       ]
     }
