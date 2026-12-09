@@ -532,7 +532,12 @@ function artistMonthlyListeners(name){
   var t = artistTotals(name);
   return Math.round(Math.sqrt(t.sp) * 400 * (0.9 + (hash32("ml|" + name) % 21) / 100));
 }
+function ytLiveArtist(name){
+  return (window.PW_LIVE_YT && window.PW_LIVE_YT.artists && window.PW_LIVE_YT.artists[name]) || null;
+}
 function ytSubscribers(name){
+  var live = ytLiveArtist(name);
+  if(live && live.subscribers > 0) return Number(live.subscribers);
   var t = artistTotals(name);
   return Math.round(t.yt / 500 * (0.9 + (hash32("sub|" + name) % 21) / 100));
 }
@@ -543,7 +548,15 @@ function melonListeners(name){
   var t = artistTotals(name);
   return Math.round(Math.sqrt(t.me) * 450 * (0.9 + (hash32("mll|" + name) % 21) / 100));
 }
-function ytDailyViews(name){ var v = 0; songsOfArtist(name).forEach(function(s){ v += (s.ytg || 0) / 7; }); return Math.round(v); }
+function ytDailyViews(name){
+  var live = ytLiveArtist(name);
+  if(live && Array.isArray(live.releases) && live.releases.length){
+    var sum = 0;
+    live.releases.forEach(function(r){ sum += Number(r.dayDelta || 0); });
+    if(sum > 0) return Math.round(sum);
+  }
+  var v = 0; songsOfArtist(name).forEach(function(s){ v += (s.ytg || 0) / 7; }); return Math.round(v);
+}
 function spDailyStreams(name){ var v = 0; songsOfArtist(name).forEach(function(s){ v += s.spd || 0; }); return Math.round(v); }
 /* Sel yang dipakai bersama tabel katalog: harian (+) & selisih % (▲/▼) */
 function dailyHTML(d){
@@ -852,12 +865,20 @@ window.PW_LIVE_YT = null;
         artistAll().forEach(function(a){
           var t = { yt: 0, sp: 0, me: 0 };
           songsOfArtist(a.name).forEach(function(s){ t.yt += s.yt || 0; t.sp += s.sp || 0; t.me += s.me || 0; });
+          var liveA = ytLiveArtist(a.name);
+          if(liveA && Array.isArray(liveA.releases)){
+            var rawSum = 0;
+            liveA.releases.forEach(function(r){ rawSum += Number(r.views || 0); });
+            if(rawSum > t.yt) t.yt = rawSum;
+          }
           if(t.yt > 0){
             ARTIST_TOTALS[a.name] = t;
             a.yt = fmtBig(t.yt);
           }
         });
       }
+      if(typeof paintProfileTabs === "function" && document.getElementById("apCatalog")) paintProfileTabs();
+      if(typeof renderArtistGrid === "function" && document.getElementById("artistGrid")) renderArtistGrid();
     }).catch(function(){});
 })();
 
@@ -1737,35 +1758,103 @@ function apCatalogHTML(a){
     html += apSummaryCards(a);
     html += apFilterBar();
     if(apTab === "yt"){
+      var liveA = ytLiveArtist(a.name);
+      var liveRels = (liveA && Array.isArray(liveA.releases) && liveA.releases.length) ? liveA.releases : null;
+      var updText = (window.PW_LIVE_YT && window.PW_LIVE_YT.updatedAt) ? fmtDate(window.PW_LIVE_YT.updatedAt.slice(0, 10)) : "Menunggu YT_API_KEY";
+      html += '<div class="bm-status-bar">' +
+        '<span>📺 <b>YouTube Tracker</b> · ' + (liveRels ? liveRels.length + ' video resmi (MV / PF / DP)' : 'Katalog Video') + '</span>' +
+        '<span class="bm-upd">Update: <b>' + esc(updText) + '</b></span>' +
+      '</div>';
+
+      /* Milestone strip (ala bm-tracker.com) jika sudah ada views nyata */
+      if(liveRels){
+        var msList = liveRels.filter(function(r){ return Number(r.views || 0) > 0; })
+          .sort(function(x, y){ return Number(y.views || 0) - Number(x.views || 0); })
+          .slice(0, 2);
+        if(msList.length){
+          html += '<div class="bm-milestones">';
+          msList.forEach(function(r){
+            var vw = Number(r.views || 0);
+            var step = vw >= 500000000 ? 100000000 : 50000000;
+            var nextM = Math.ceil((vw + 1) / step) * step;
+            var prevM = Math.max(0, nextM - step);
+            var pctM = Math.min(100, Math.max(4, Math.round(((vw - prevM) / step) * 100)));
+            var toGo = fmtBig(Math.max(0, nextM - vw));
+            html += '<div class="bm-ms-card">' +
+              '<div class="bm-ms-top"><b>' + esc(r.title) + '</b><span class="bm-ms-target">' + fmtBig(nextM) + '</span></div>' +
+              '<div class="bm-ms-bar"><i style="width:' + pctM + '%"></i></div>' +
+              '<div class="bm-ms-sub"><span>' + pctM + '% tercapai</span><span>' + toGo + ' lagi</span></div>' +
+            '</div>';
+          });
+          html += '</div>';
+        }
+      }
+
       /* Filter tag video (khas YouTube) */
-      var tags = [["all", "Semua Tag"], ["MV", "Official MV"], ["PV", "Performance Video"], ["DP", "Dance Practice"]];
+      var tags = [["all", "Semua Tag"], ["MV", "Official MV"], ["PF", "Performance Video"], ["DP", "Dance Practice"]];
       html += '<div class="vt-bar" style="margin-bottom:12px"><span class="vt-label">Filter Tag</span><div class="vt-btns" role="group" aria-label="Filter tag video">';
       tags.forEach(function(tg){
         html += '<button type="button" class="vt-btn' + (apVt === tg[0] ? " active" : "") + '" data-apvt="' + tg[0] + '" aria-pressed="' + (apVt === tg[0]) + '">' + tg[1] + '</button>';
       });
       html += '</div></div>';
-      /* Baris: album (agregat) + video (MV/PV/DP) */
+
+      /* Baris: album (agregat) + video nyata dari data-yt-live.json (atau fallback catalogVideos) */
       var rows = [];
       albums.forEach(function(al){
         var m = albumMetric(al, "yt");
         rows.push({ kind: "album", rel: al.rel, total: m.total, daily: m.daily, chg: m.chg, al: al });
       });
-      songs.forEach(function(s){
-        catalogVideos(s).forEach(function(v){
-          if(apVt !== "all" && v.kind !== apVt) return;
-          rows.push({ kind: "song", rel: s.rel, total: v.views, daily: (s.ytg || 0) / 7 * (v.main ? 1 : 0.25), chg: trackPct(s, "yt"), rec: s, vid: v });
+      if(liveRels){
+        liveRels.forEach(function(rel){
+          var tagNorm = (rel.tag === "PV" ? "PF" : (rel.tag || "MV"));
+          if(apVt !== "all" && tagNorm !== apVt) return;
+          var matchSong = songs.find(function(s){ return s.song === rel.song; }) || { song: rel.song || rel.title, artist: a.name, stype: "title", unit: "single", rel: (rel.publishedAt || "").slice(0, 10) || "2026-01-01" };
+          var relDate = (rel.publishedAt && rel.publishedAt.length >= 10) ? rel.publishedAt.slice(0, 10) : matchSong.rel;
+          var vViews = Number(rel.views || 0);
+          var vDaily = Number(rel.dayDelta || 0);
+          var vChg = (vViews > vDaily && vViews > 0) ? ((vDaily / (vViews - vDaily)) * 100) : 0;
+          rows.push({
+            kind: "song",
+            rel: relDate,
+            total: vViews,
+            daily: vDaily,
+            chg: vChg,
+            rec: matchSong,
+            vid: {
+              videoId: rel.videoId,
+              kind: tagNorm,
+              title: rel.title,
+              channel: rel.channel || a.name,
+              views: vViews
+            }
+          });
         });
-      });
+      } else {
+        songs.forEach(function(s){
+          catalogVideos(s).forEach(function(v){
+            var tagNorm = (v.kind === "PV" ? "PF" : v.kind);
+            if(apVt !== "all" && tagNorm !== apVt) return;
+            rows.push({ kind: "song", rel: s.rel, total: v.views, daily: (s.ytg || 0) / 7 * (v.main ? 1 : 0.25), chg: trackPct(s, "yt"), rec: s, vid: v });
+          });
+        });
+      }
       rows = apApplyFilterSort(rows);
-      html += '<table class="ap-table"><thead><tr><th style="width:40px">#</th><th>Video</th><th>Rilis</th><th style="text-align:right">Harian</th><th style="text-align:right">Selisih (± / %)</th><th style="text-align:right">Total Views</th></tr></thead><tbody>';
+      html += '<table class="ap-table bm-yt-table"><thead><tr><th style="width:36px">#</th><th>Video</th><th>Rilis</th><th style="text-align:right">Harian</th><th style="text-align:right">Selisih (± / %)</th><th style="text-align:right">Total Views</th></tr></thead><tbody>';
       rows.forEach(function(r, i){
         if(r.kind === "album"){ html += apAlbumRowHTML(r.al, i + 1, r); return; }
         var v = r.vid;
         var t = THUMB[r.rec.artist] || { ini: r.rec.artist.slice(0, 2).toUpperCase(), c1: "#7C3AED", c2: "#EC4899" };
+        var thumbHTML = v.videoId
+          ? '<a class="bm-vthumb" href="https://www.youtube.com/watch?v=' + esc(v.videoId) + '" target="_blank" rel="noopener" title="Tonton di YouTube" onclick="event.stopPropagation()">' +
+              '<img src="https://i.ytimg.com/vi/' + esc(v.videoId) + '/mqdefault.jpg" alt="' + esc(v.title) + '" loading="lazy">' +
+            '</a>'
+          : '<span class="rk-thumb sm" style="background:linear-gradient(135deg,' + t.c1 + ',' + t.c2 + ')"><b>' + t.ini + '</b></span>';
+        var chSub = v.channel ? '<small class="bm-vmeta">' + esc(v.channel) + (r.rel ? ' · ' + fmtDate(r.rel) : '') + '</small>' : '';
+        var tagCls = v.kind === "PF" ? "PV" : v.kind;
         html += '<tr class="ap-row songlink" data-song="' + esc(r.rec.song) + '" data-artist="' + esc(r.rec.artist) + '" title="Buka Song Tracker">' +
           '<td class="ap-idx">' + (i + 1) + '</td>' +
-          '<td class="ap-song"><span class="rk-thumb sm" style="background:linear-gradient(135deg,' + t.c1 + ',' + t.c2 + ')"><b>' + t.ini + '</b></span>' +
-            '<span><b class="ap-tname">' + esc(v.title) + '</b>' + relBadgeOf(r.rec) + '<i class="vt-badge vt-' + v.kind + '" title="Jenis video">' + v.kind + '</i></span></td>' +
+          '<td class="ap-song bm-vsong">' + thumbHTML +
+            '<span class="bm-vinfo"><b class="ap-tname">' + esc(v.title) + '</b><span class="bm-vbadges">' + relBadgeOf(r.rec) + '<i class="vt-badge vt-' + tagCls + '" title="Jenis video">' + v.kind + '</i></span>' + chSub + '</span></td>' +
           '<td class="ap-date">' + fmtDate(r.rel) + '</td>' +
           '<td class="ap-num">' + dailyHTML(r.daily) + '</td>' +
           '<td class="ap-num">' + deltaPctHTML(deltaNumOf(r.daily, r.chg), r.chg) + '</td>' +
