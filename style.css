@@ -1,0 +1,3402 @@
+/* ============================================================
+   PULSEWAVE — style.css
+   Satu file CSS untuk seluruh halaman (index, artis, charts, ...).
+   Ubah warna/tema/desain di sini -> semua halaman otomatis ikut.
+
+   DAFTAR ISI
+   1.  RESET & BASE
+   2.  TEMA — variabel CSS (Terang / Gelap / Otomatis)
+   3.  BASE (font, container, transisi antar-tema)
+   4.  NAVBAR (semua halaman) + chip fokus artis
+   5.  KOMPONEN BERSAMA: badge & header halaman
+   6.  FOOTER
+   7.  HALAMAN: BERANDA (index.html)
+   8.  HALAMAN: DIREKTORI ARTIS (artis.html)
+   9.  HALAMAN: CHARTS (charts.html)
+   10. HALAMAN: EVENTS (events.html)
+   11. RESPONSIVE BERSAMA
+============================================================ */
+
+/* ============ RESET & BASE ============ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+img,svg{display:block}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{text-decoration:none;color:inherit}
+input{font:inherit}
+
+/* ============ TEMA — VARIABEL CSS ============ */
+/* Mode Terang (bawaan) */
+:root{
+  color-scheme:light;
+  --bg-color:#F5F6FA;
+  --bg-soft:#EEF0F7;
+  --card-bg:#FFFFFF;
+  --card-bg-soft:#F8F9FC;
+  --text-color:#0F1222;
+  --text-muted:#647084;
+  --border-color:#E5E8F0;
+  --nav-bg:rgba(255,255,255,.82);
+  --accent:#7C3AED;
+  --accent-2:#EC4899;
+  --accent-gradient:linear-gradient(135deg,#7C3AED 0%,#EC4899 100%);
+  --accent-soft:rgba(124,58,237,.10);
+  --accent-soft-2:rgba(236,72,153,.10);
+  --shadow:0 8px 28px rgba(23,25,60,.08);
+  --shadow-sm:0 2px 10px rgba(23,25,60,.06);
+  --green:#16A34A;
+  --red:#DC2626;
+  --yellow-bg:#FFD43B;
+  --yellow-text:#231A00;
+  --bar-fill:linear-gradient(90deg,rgba(124,58,237,.20),rgba(236,72,153,.24));
+  --chip-a1:#7C3AED;  --chip-a1bg:rgba(124,58,237,.10);
+  --chip-a2:#0369A1;  --chip-a2bg:rgba(2,132,199,.10);
+  --chip-a3:#DB2777;  --chip-a3bg:rgba(219,39,119,.10);
+  --chip-a4:#B45309;  --chip-a4bg:rgba(217,119,6,.12);
+  --bar-fill-active:linear-gradient(90deg,rgba(124,58,237,.34),rgba(236,72,153,.40));
+}
+/* Mode Gelap (eksplisit) */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg-color:#0A0D14;
+  --bg-soft:#0D1119;
+  --card-bg:#11141F;
+  --card-bg-soft:#171B28;
+  --text-color:#F1F4FA;
+  --text-muted:#949DB1;
+  --border-color:#232939;
+  --nav-bg:rgba(13,16,25,.82);
+  --accent:#A78BFA;
+  --accent-2:#F472B6;
+  --accent-soft:rgba(167,139,250,.13);
+  --accent-soft-2:rgba(244,114,182,.12);
+  --shadow:0 10px 32px rgba(0,0,0,.45);
+  --shadow-sm:0 2px 12px rgba(0,0,0,.35);
+  --green:#4ADE80;
+  --red:#F87171;
+  --chip-a1:#C4B5FD;  --chip-a1bg:rgba(167,139,250,.14);
+  --chip-a2:#7DD3FC;  --chip-a2bg:rgba(125,211,252,.13);
+  --chip-a3:#F9A8D4;  --chip-a3bg:rgba(244,114,182,.13);
+  --chip-a4:#FCD34D;  --chip-a4bg:rgba(252,211,77,.13);
+}
+/* Mode Otomatis — mengikuti preferensi perangkat pengunjung */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg-color:#0A0D14;
+    --bg-soft:#0D1119;
+    --card-bg:#11141F;
+    --card-bg-soft:#171B28;
+    --text-color:#F1F4FA;
+    --text-muted:#949DB1;
+    --border-color:#232939;
+    --nav-bg:rgba(13,16,25,.82);
+    --accent:#A78BFA;
+    --accent-2:#F472B6;
+    --accent-soft:rgba(167,139,250,.13);
+    --accent-soft-2:rgba(244,114,182,.12);
+    --shadow:0 10px 32px rgba(0,0,0,.45);
+    --shadow-sm:0 2px 12px rgba(0,0,0,.35);
+    --green:#4ADE80;
+    --red:#F87171;
+    --chip-a1:#C4B5FD;  --chip-a1bg:rgba(167,139,250,.14);
+    --chip-a2:#7DD3FC;  --chip-a2bg:rgba(125,211,252,.13);
+    --chip-a3:#F9A8D4;  --chip-a3bg:rgba(244,114,182,.13);
+    --chip-a4:#FCD34D;  --chip-a4bg:rgba(252,211,77,.13);
+  }
+}
+
+/* ============ BASE ============ */
+body{
+  font-family:'Plus Jakarta Sans','Segoe UI',system-ui,-apple-system,sans-serif;
+  background:var(--bg-color);
+  color:var(--text-color);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .35s ease,color .35s ease;
+  overflow-x:clip;
+}
+.container{max-width:1180px;margin:0 auto;padding:0 22px}
+.card,.navbar,.footer,.search-box,.search-box input,.theme-toggle,.theme-btn,.btn,.btn-support,.poll-option,.ad-banner,.metric,.badge,.chip-live,.nav-menu,.artist-chip,.trend-card,.trow,.tab-btn,.rank,.tdelta,.hstat,.combo-card,.gen-btn,.artist-card,.ac-btn,.ac-stat,.combo-icon,.combo-state{
+  transition:background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+::selection{background:var(--accent);color:#fff}
+
+/* ============ NAVBAR ============ */
+.navbar{
+  position:sticky;top:0;z-index:50;
+  background:var(--nav-bg);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border-color);
+}
+.nav-inner{display:flex;align-items:center;gap:22px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:.4px;white-space:nowrap}
+.logo .grad{background:var(--accent-gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.logo-mark{width:30px;height:30px;border-radius:9px;background:var(--accent-gradient);display:grid;place-items:center;flex:none;box-shadow:0 4px 12px rgba(124,58,237,.35)}
+.logo-mark svg{width:18px;height:18px}
+.nav-menu{display:flex;align-items:center;gap:18px;flex:1;min-width:0}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{
+  position:relative;padding:8px 13px;border-radius:10px;
+  font-size:14px;font-weight:600;color:var(--text-muted);white-space:nowrap;
+  transition:color .2s,background-color .2s;
+}
+.nav-link:hover{color:var(--text-color);background:var(--accent-soft)}
+.nav-link.active{color:var(--accent);background:var(--accent-soft)}
+.nav-item-wrap{position:relative;display:inline-flex}
+.artist-chip{
+  position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);
+  background:var(--card-bg);border:1px solid var(--border-color);
+  box-shadow:var(--shadow-sm);border-radius:999px;
+  padding:3px 10px;font-size:11px;font-weight:700;white-space:nowrap;
+  color:var(--text-color);z-index:60;pointer-events:none;
+}
+.artist-chip b{color:var(--accent)}
+/* Pencarian */
+.search-box{
+  display:flex;align-items:center;gap:8px;
+  background:var(--card-bg-soft);border:1px solid var(--border-color);
+  border-radius:10px;padding:7px 12px;min-width:0;width:190px;
+}
+.search-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search-box svg{width:15px;height:15px;flex:none;color:var(--text-muted)}
+.search-box input{
+  border:none;outline:none;background:transparent;width:100%;
+  font-size:13px;color:var(--text-color);
+}
+.search-box input::placeholder{color:var(--text-muted)}
+/* Aksi kanan */
+.nav-actions{display:flex;align-items:center;gap:12px}
+.theme-toggle{
+  display:flex;align-items:center;gap:2px;
+  background:var(--card-bg-soft);border:1px solid var(--border-color);
+  border-radius:999px;padding:3px;
+}
+.theme-btn{
+  width:30px;height:28px;border-radius:999px;display:grid;place-items:center;
+  font-size:13px;line-height:1;filter:grayscale(1);opacity:.55;
+  transition:filter .2s,opacity .2s,background-color .2s;
+}
+.theme-btn:hover{opacity:1;filter:grayscale(.4)}
+.theme-btn.active{background:var(--accent-soft);filter:grayscale(0);opacity:1;box-shadow:inset 0 0 0 1px var(--accent)}
+.btn-support{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--yellow-bg);color:var(--yellow-text);
+  font-weight:700;font-size:13.5px;
+  padding:9px 16px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 4px 14px rgba(250,204,21,.35);
+  transition:transform .15s,box-shadow .2s,filter .2s;
+}
+.btn-support:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.hamburger{display:none;width:38px;height:38px;border-radius:10px;place-items:center;border:1px solid var(--border-color);background:var(--card-bg-soft)}
+.hamburger svg{width:18px;height:18px;color:var(--text-color)}
+
+/* ============ KOMPONEN BERSAMA: BADGE & HEADER HALAMAN ============ */
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--accent-soft);border:1px solid transparent;
+  color:var(--accent);font-size:12.5px;font-weight:700;
+  padding:7px 14px;border-radius:999px;margin-bottom:18px;
+}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--green);position:relative;flex:none}
+.pulse-dot::after{
+  content:"";position:absolute;inset:-4px;border-radius:50%;
+  border:2px solid var(--green);opacity:0;animation:pulse 1.8s ease-out infinite;
+}
+@keyframes pulse{0%{transform:scale(.5);opacity:.9}70%{transform:scale(1.15);opacity:0}100%{opacity:0}}
+
+/* ============ HEADER HALAMAN ============ */
+.page-head{position:relative;padding:46px 0 0;overflow:hidden}
+.page-head::before{
+  content:"";position:absolute;top:-120px;right:-80px;width:520px;height:420px;
+  background:radial-gradient(closest-side,var(--accent-soft),transparent 72%);
+  pointer-events:none;
+}
+.page-head .inner{position:relative}
+.page-title{
+  font-size:clamp(26px,3.6vw,40px);font-weight:800;
+  letter-spacing:-.5px;line-height:1.15;margin-bottom:12px;
+}
+.page-title .grad{background:var(--accent-gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.page-lead{color:var(--text-muted);font-size:15px;max-width:700px;margin-bottom:24px}
+
+/* ============ FOOTER ============ */
+.footer{border-top:1px solid var(--border-color);background:var(--card-bg);padding:26px 0 24px}
+.footer-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.footer-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px}
+.footer-logo .logo-mark{width:26px;height:26px;border-radius:8px}
+.footer-logo .logo-mark svg{width:15px;height:15px}
+.footer-tag{font-size:12.5px;color:var(--text-muted);margin-top:3px}
+.footer-links{display:flex;gap:4px;flex-wrap:wrap}
+.footer-links a{
+  font-size:13px;font-weight:600;color:var(--text-muted);
+  padding:6px 11px;border-radius:8px;transition:color .2s,background-color .2s;
+}
+.footer-links a:hover{color:var(--accent);background:var(--accent-soft)}
+.footer-bottom{
+  margin-top:16px;padding-top:16px;border-top:1px solid var(--border-color);
+  font-size:12px;color:var(--text-muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+
+/* ============================================================
+   HALAMAN: BERANDA (index.html)
+============================================================ */
+/* ============ HERO ============ */
+.hero{position:relative;padding:58px 0 26px;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;top:-120px;right:-80px;width:520px;height:420px;
+  background:radial-gradient(closest-side,var(--accent-soft),transparent 72%);
+  pointer-events:none;
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero-left,.hero-right{min-width:0}
+.hero h1{
+  font-size:clamp(30px,4.3vw,46px);line-height:1.14;
+  font-weight:800;letter-spacing:-.6px;margin-bottom:16px;
+}
+.hero h1 .grad{background:var(--accent-gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.hero-desc{color:var(--text-muted);font-size:15.5px;max-width:520px;margin-bottom:28px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 24px;border-radius:12px;
+  font-size:14.5px;font-weight:700;
+  transition:transform .15s,box-shadow .25s,background-color .25s,border-color .25s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent-gradient);color:#fff;box-shadow:0 8px 22px rgba(124,58,237,.35)}
+.btn-primary:hover{box-shadow:0 12px 26px rgba(124,58,237,.45)}
+.btn-secondary{background:var(--card-bg);border:1.5px solid var(--border-color);color:var(--text-color)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.btn svg{width:16px;height:16px}
+
+.hero .badge{margin-bottom:20px}
+
+/* ============ KARTU TAYANGAN LIVE ============ */
+.live-card{
+  background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:18px;box-shadow:var(--shadow);
+  padding:22px 22px 18px;
+}
+.live-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.live-title{font-size:16.5px;font-weight:800}
+.live-title small{display:block;font-size:11.5px;font-weight:600;color:var(--text-muted);margin-top:1px}
+.chip-live{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:11px;font-weight:800;letter-spacing:1.5px;
+  color:#E11D48;background:rgba(225,29,72,.09);
+  border-radius:999px;padding:5px 11px;
+}
+.chip-live i{width:7px;height:7px;border-radius:50%;background:#E11D48;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.chart-wrap{position:relative;height:215px;margin:8px 0 4px}
+.chart-wrap canvas{max-width:100%}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.metric{padding:10px 6px 4px;border-top:1px solid var(--border-color);text-align:center}
+.metric + .metric{border-left:1px solid var(--border-color)}
+.metric b{display:block;font-size:clamp(15px,1.6vw,19px);font-weight:800;letter-spacing:-.3px;white-space:nowrap}
+.metric b.up{color:var(--green)}
+.metric span{font-size:11px;font-weight:600;color:var(--text-muted)}
+
+/* Tab rentang waktu grafik live */
+.range-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}
+.range-tab{
+  font-size:11.5px;font-weight:800;letter-spacing:.3px;
+  color:var(--text-muted);background:var(--card-bg-soft);
+  border:1.5px solid var(--border-color);border-radius:999px;
+  padding:5px 12px;line-height:1;
+  transition:color .25s,background-color .25s,border-color .25s,transform .15s,box-shadow .25s;
+}
+.range-tab:hover{color:var(--text-color);transform:translateY(-1px)}
+.range-tab.active{
+  background:var(--accent-gradient);border-color:transparent;color:#fff;
+  box-shadow:0 4px 12px rgba(124,58,237,.32);
+}
+
+/* ============ STATISTIK RINGKAS HERO ============ */
+.hero-stats{display:flex;align-items:center;flex-wrap:wrap;gap:10px 0;margin-top:30px;padding-top:18px;border-top:1px solid var(--border-color)}
+.hstat{display:flex;align-items:baseline;gap:7px;font-size:13px;font-weight:600;color:var(--text-muted);padding:0 18px;white-space:nowrap}
+.hstat:first-child{padding-left:0}
+.hstat + .hstat{border-left:1px solid var(--border-color)}
+.hstat b{color:var(--text-color);font-weight:800;font-size:14.5px}
+.hstat .pform{color:var(--text-color);font-weight:700}
+.hstat .sep{color:var(--accent);font-weight:800}
+
+/* ============ BAGIAN TENGAH: TOP 10 LONJAKAN + POLLING ============ */
+.mid-section{padding:38px 0 6px}
+.mid-grid{display:grid;grid-template-columns:1.45fr 1fr;align-items:stretch;gap:24px}
+.trend-card{
+  background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:18px;box-shadow:var(--shadow);
+  padding:26px 28px 22px;display:flex;flex-direction:column;
+}
+.trend-head{margin-bottom:12px}
+.trend-title{font-size:19px;font-weight:800;line-height:1.3}
+.trend-sub{display:block;font-size:12px;font-weight:600;color:var(--text-muted);margin-top:4px;max-width:620px}
+.trend-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.trend-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.trend-meta{font-size:11.5px;font-weight:600;color:var(--text-muted);white-space:nowrap}
+.tab-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12.5px;font-weight:700;color:var(--text-muted);
+  border:1.5px solid var(--border-color);border-radius:999px;
+  padding:7px 13px;background:var(--card-bg-soft);
+  transition:border-color .25s,color .25s,background-color .25s,transform .15s;
+}
+.tab-btn:hover{transform:translateY(-1px);color:var(--text-color)}
+.tab-btn .dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.dot-yt{background:#FF3B4E}
+.dot-sp{background:#1DB954}
+.dot-me{background:#00D34B}
+.tab-btn.active[data-plat="youtube"]{color:#FF3B4E;border-color:rgba(255,59,78,.4);background:rgba(255,59,78,.08)}
+.tab-btn.active[data-plat="spotify"]{color:#1DB954;border-color:rgba(29,185,84,.4);background:rgba(29,185,84,.08)}
+.tab-btn.active[data-plat="melon"]{color:#00A839;border-color:rgba(0,211,75,.4);background:rgba(0,211,75,.10)}
+.trend-list{display:flex;flex-direction:column;gap:7px;flex:1}
+.trow{
+  display:flex;align-items:center;gap:12px;
+  border:1px solid var(--border-color);border-radius:12px;
+  background:var(--card-bg-soft);padding:8px 14px;
+  animation:rowIn .45s cubic-bezier(.22,1,.36,1) backwards;
+  transition:border-color .25s,transform .15s,box-shadow .25s,background-color .35s;
+}
+.trow:hover{border-color:var(--accent);transform:translateX(3px);box-shadow:var(--shadow-sm)}
+@keyframes rowIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.rank{
+  width:29px;height:29px;border-radius:9px;flex:none;
+  display:grid;place-items:center;
+  font-size:12px;font-weight:800;color:var(--text-muted);
+  background:var(--card-bg);border:1px solid var(--border-color);
+  transition:background-color .35s,border-color .35s,color .35s;
+}
+.rank.top1{background:var(--accent-gradient);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(124,58,237,.35)}
+.rank.top2{color:#D97706;background:rgba(245,158,11,.10);border-color:rgba(245,158,11,.30)}
+.rank.top3{color:#B45309;background:rgba(217,119,6,.08);border-color:rgba(217,119,6,.25)}
+.tinfo{flex:1;min-width:0}
+.tsong{display:block;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tartist{display:block;font-size:11.5px;font-weight:600;color:var(--text-muted);margin-top:0}
+.tdelta{
+  flex:none;font-size:10.5px;font-weight:800;white-space:nowrap;
+  border-radius:999px;padding:4px 9px;
+  background:var(--card-bg);border:1px solid var(--border-color);color:var(--text-muted);
+  transition:background-color .35s,border-color .35s,color .35s;
+}
+.tdelta i{font-style:normal;font-weight:700;opacity:.72;margin-left:1px}
+.tdelta.up{color:var(--green);background:rgba(34,197,94,.10);border-color:transparent}
+.tdelta.down{color:var(--red);background:rgba(239,68,68,.09);border-color:transparent}
+.tdelta.new{color:var(--accent);background:var(--accent-soft);border-color:transparent}
+.tval{text-align:right;flex:none;min-width:66px}
+.tval b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+.tval span{display:block;font-size:10px;font-weight:600;color:var(--text-muted);white-space:nowrap}
+.tval span.gain{color:var(--green)}
+.trend-foot{text-align:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--border-color)}
+.trend-foot a{font-size:13.5px;font-weight:700;color:var(--accent)}
+.trend-foot a:hover{text-decoration:underline}
+
+/* ============ POLLING ============ */
+.poll-card{
+  background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:18px;box-shadow:var(--shadow);
+  padding:26px 28px 22px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.poll-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.poll-title{font-size:20px;font-weight:800}
+.poll-meta{font-size:12.5px;font-weight:600;color:var(--text-muted)}
+.poll-question{font-size:14.5px;font-weight:600;margin-bottom:12px}
+.poll-wrap{flex:1;display:flex;flex-direction:column}
+.poll-options{display:flex;flex-direction:column;gap:7px;flex:1;justify-content:space-between}
+.poll-option{
+  position:relative;overflow:hidden;text-align:left;
+  border:1.5px solid var(--border-color);border-radius:11px;
+  background:var(--card-bg-soft);padding:7px 12px;
+  transition:border-color .25s,transform .15s,box-shadow .25s;
+}
+.poll-option:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.poll-fill{
+  position:absolute;inset:0;width:0%;
+  background:var(--bar-fill);
+  transition:width .9s cubic-bezier(.22,1,.36,1);
+  pointer-events:none;
+}
+.poll-row{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.poll-song{font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;min-width:0}
+.poll-song .check{
+  display:none;width:18px;height:18px;border-radius:50%;flex:none;
+  background:var(--accent-gradient);color:#fff;
+  font-size:11px;font-weight:800;place-items:center;line-height:1;
+}
+.poll-artist{font-size:11px;font-weight:600;color:var(--text-muted);display:block;margin-top:0}
+.poll-pct{display:none;font-size:13px;font-weight:800;color:var(--accent);white-space:nowrap}
+.poll-wrap.voted .poll-pct{display:block}
+.poll-wrap.voted .poll-option.selected{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.poll-wrap.voted .poll-option.selected .poll-fill{background:var(--bar-fill-active)}
+.poll-wrap.voted .poll-option.selected .check{display:grid}
+.poll-note{
+  display:none;margin-top:10px;padding:8px 12px;border-radius:11px;
+  background:var(--accent-soft);color:var(--accent);
+  font-size:12px;font-weight:600;text-align:center;
+}
+.poll-wrap.voted .poll-note{display:block}
+.poll-foot{text-align:center;margin-top:auto;padding-top:14px}
+.poll-foot a{font-size:13.5px;font-weight:700;color:var(--accent)}
+.poll-foot a:hover{text-decoration:underline}
+
+/* ============ SLOT IKLAN ============ */
+.ad-section{padding:40px 0 46px}
+.ad-banner{
+  border:2px dashed var(--border-color);border-radius:16px;
+  background:var(--card-bg-soft);
+  min-height:110px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:5px;
+  text-align:center;padding:20px;
+}
+.ad-banner b{font-size:15.5px;font-weight:700;color:var(--text-muted)}
+.ad-banner span{font-size:12px;font-weight:500;color:var(--text-muted);opacity:.8}
+
+/* ---- Responsif khusus Beranda ---- */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero{padding-top:44px}
+  .hero-desc{max-width:none}
+  .mid-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .poll-card{padding:22px 16px 20px}
+  .trend-card{padding:22px 16px 18px}
+  .hero-stats{gap:8px 0}
+  .hstat{padding:0 12px;font-size:12.5px}
+  .hstat:first-child{padding-left:0}
+  .trow{gap:9px;padding:7px 11px;border-radius:11px}
+  .rank{width:26px;height:26px;font-size:11px}
+  .tdelta{font-size:9.5px;padding:3px 7px}
+  .tab-btn{padding:6px 10px;font-size:11.5px}
+  .poll-option{padding:6px 10px}
+  .poll-song{font-size:12.5px}
+  .tval{min-width:56px}
+  .metrics{gap:2px}
+}
+@media (max-width:420px){
+  .tval{display:none}
+  .tsong{font-size:12.5px}
+}
+
+/* ============================================================
+   HALAMAN: DIREKTORI ARTIS (artis.html)
+============================================================ */
+.head-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.head-controls .search-box{width:300px}
+.gen-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.gen-btn{
+  font-size:12px;font-weight:800;letter-spacing:.3px;
+  color:var(--text-muted);background:var(--card-bg-soft);
+  border:1.5px solid var(--border-color);border-radius:999px;
+  padding:8px 15px;line-height:1;
+  transition:color .25s,background-color .25s,border-color .25s,transform .15s,box-shadow .25s;
+}
+.gen-btn:hover{color:var(--text-color);transform:translateY(-1px)}
+.gen-btn.active{
+  background:var(--accent-gradient);border-color:transparent;color:#fff;
+  box-shadow:0 4px 12px rgba(124,58,237,.32);
+}
+.result-meta{margin-left:auto;font-size:12px;font-weight:600;color:var(--text-muted);white-space:nowrap}
+
+/* ============ KARTU SEMUA ARTIS (MODE GABUNGAN) ============ */
+.combo-section{padding:26px 0 0}
+.combo-card{
+  width:100%;display:flex;align-items:center;gap:18px;text-align:left;
+  background:var(--card-bg);border:1.5px solid var(--border-color);
+  border-radius:18px;box-shadow:var(--shadow);
+  padding:20px 24px;cursor:pointer;
+  transition:border-color .25s,transform .15s,box-shadow .25s,background-color .35s;
+}
+.combo-card:hover{
+  border-color:var(--accent);transform:translateY(-2px);
+  box-shadow:0 12px 28px rgba(124,58,237,.18);
+}
+.combo-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.combo-icon{
+  width:52px;height:52px;border-radius:15px;flex:none;
+  display:grid;place-items:center;font-size:24px;
+  background:var(--accent-soft);
+}
+.combo-info{flex:1;min-width:0}
+.combo-info h2{font-size:17px;font-weight:800;line-height:1.3}
+.combo-info p{font-size:13px;color:var(--text-muted);margin-top:2px}
+.combo-state{
+  display:inline-flex;align-items:center;gap:6px;margin-top:9px;
+  font-size:11.5px;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);border-radius:999px;padding:4px 11px;
+}
+.combo-cta{flex:none;font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+
+/* ============ GRID DIREKTORI ARTIS ============ */
+.dir-section{padding:26px 0 52px}
+.artist-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px}
+.artist-card{
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;gap:13px;
+  background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:18px;box-shadow:var(--shadow);
+  padding:22px 22px 20px;cursor:pointer;
+  animation:cardIn .45s cubic-bezier(.22,1,.36,1) backwards;
+  transition:border-color .25s,transform .15s,box-shadow .25s,background-color .35s;
+}
+.artist-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--ac) 0%,var(--ac) 42%,transparent 100%);
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.artist-card:hover{transform:translateY(-3px);border-color:var(--ac);box-shadow:0 14px 30px rgba(23,25,60,.14)}
+.artist-card:focus-within{border-color:var(--ac)}
+.ac-head{display:flex;align-items:center;gap:13px}
+.ac-avatar{
+  width:48px;height:48px;border-radius:14px;flex:none;
+  display:grid;place-items:center;
+  font-size:15px;font-weight:800;color:#fff;letter-spacing:.5px;
+  background:linear-gradient(135deg,var(--ac),var(--ac2));
+  box-shadow:0 6px 16px -8px var(--ac);
+}
+.ac-id{min-width:0}
+.ac-name{font-size:16.5px;font-weight:800;line-height:1.25}
+.ac-gen{
+  display:inline-flex;align-items:center;margin-top:5px;
+  font-size:10.5px;font-weight:800;letter-spacing:.4px;
+  color:var(--ac);
+  background:color-mix(in srgb,var(--ac) 13%,transparent);
+  padding:3px 10px;border-radius:999px;
+}
+.ac-meta{font-size:11.5px;font-weight:600;color:var(--text-muted);margin-top:-4px;line-height:1.5}
+.ac-meta b{color:var(--text-color);font-weight:800}
+.ac-meta2{margin-top:-9px}
+.ac-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--border-color);padding-top:13px;margin-top:auto;
+}
+.ac-stat{text-align:center;padding:0 4px;min-width:0}
+.ac-stat + .ac-stat{border-left:1px solid var(--border-color)}
+.ac-stat b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;margin-top:2px}
+.ac-stat span{display:block;font-size:9.5px;font-weight:600;color:var(--text-muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-plat{display:block;font-size:9px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--ac);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-btn{
+  width:100%;padding:11px 12px;border-radius:12px;text-align:center;
+  font-size:13px;font-weight:700;color:var(--text-color);
+  background:var(--card-bg-soft);border:1.5px solid var(--border-color);
+  transition:background-color .25s,border-color .25s,color .25s,transform .15s;
+}
+.ac-btn:hover{transform:translateY(-1px)}
+.ac-btn:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.artist-card:hover .ac-btn{background:var(--ac);border-color:transparent;color:#fff}
+.empty-state{
+  display:none;text-align:center;
+  padding:46px 20px;margin-top:22px;
+  border:1.5px dashed var(--border-color);border-radius:16px;
+  background:var(--card-bg-soft);
+  color:var(--text-muted);font-size:14px;font-weight:600;
+}
+.empty-state.show{display:block}
+.dir-note{margin-top:16px;font-size:12px;line-height:1.7;color:var(--text-muted);max-width:880px}
+.dir-note b{color:var(--text-color);font-weight:700}
+
+/* ---- Responsif khusus Direktori Artis ---- */
+@media (max-width:980px){
+  .artist-grid{grid-template-columns:repeat(2,1fr)}
+  .page-head{padding-top:38px}
+}
+@media (max-width:640px){
+  .artist-grid{grid-template-columns:1fr}
+  .combo-card{flex-wrap:wrap}
+  .combo-info{flex:1 1 220px}
+  .combo-cta{margin-left:70px}
+}
+@media (max-width:560px){
+  .page-head{padding-top:30px}
+  .head-controls .search-box{width:100%}
+  .result-meta{margin-left:0;width:100%}
+  .combo-card{padding:18px 16px}
+  .artist-card{padding:18px 16px 18px}
+}
+
+/* ============================================================
+   HALAMAN: CHARTS (lanjutan) — Tabel, Iklan, Kalender
+============================================================ */
+/* ============ TABEL PERINGKAT & PREDIKSI MILESTONE ============ */
+.chart-section{padding:0 0 12px}
+.chart-card{
+  background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:18px;box-shadow:var(--shadow);
+  padding:26px 28px 22px;
+}
+.chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.chart-title{font-size:19px;font-weight:800;line-height:1.3}
+.chart-sub{display:block;font-size:12px;font-weight:600;color:var(--text-muted);margin-top:4px;max-width:640px}
+.scope-pill{
+  display:inline-flex;align-items:center;gap:6px;flex:none;
+  font-size:11.5px;font-weight:800;white-space:nowrap;
+  color:var(--accent);background:var(--accent-soft);
+  border-radius:999px;padding:6px 13px;
+}
+/* Bar alat: pencarian lagu + urutkan + jumlah hasil */
+.tools-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tools-bar .search-box{width:300px;flex:1 1 250px}
+.sort-wrap{position:relative;display:inline-flex;align-items:center;gap:8px}
+.sort-wrap>span{font-size:12px;font-weight:700;color:var(--text-muted);white-space:nowrap}
+.sort-wrap::after{content:"▾";position:absolute;right:11px;top:50%;transform:translateY(-42%);pointer-events:none;color:var(--text-muted);font-size:11px;font-weight:800}
+.sort-select{
+  appearance:none;-webkit-appearance:none;-moz-appearance:none;cursor:pointer;
+  font-family:inherit;font-size:12.5px;font-weight:700;color:var(--text-color);
+  background:var(--card-bg-soft);border:1.5px solid var(--border-color);
+  border-radius:10px;padding:8px 28px 8px 12px;line-height:1.25;
+  transition:border-color .25s,box-shadow .25s,background-color .35s,color .35s;
+}
+.sort-select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+/* Tabel peringkat */
+.table-scroll{overflow-x:auto;border:1px solid var(--border-color);border-radius:14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.rank-table{width:100%;min-width:1020px;border-collapse:collapse;font-size:13px}
+.rank-table thead th{
+  background:var(--card-bg-soft);
+  font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+  color:var(--text-muted);text-align:left;white-space:nowrap;
+  padding:11px 14px;border-bottom:1px solid var(--border-color);
+}
+.rank-table thead th .dot{display:inline-block;vertical-align:middle;margin:-2px 6px 0 0}
+.rk-h-num{text-align:right}
+.rank-table tbody td{padding:11px 14px;border-bottom:1px solid var(--border-color);vertical-align:middle}
+.rank-table tbody tr:last-child td{border-bottom:none}
+.rk-row{animation:rowIn .45s cubic-bezier(.22,1,.36,1) backwards;transition:background-color .2s}
+.rank-table tbody tr:hover{background:var(--card-bg-soft)}
+.rk-num{width:58px}
+.rk-num .rank{width:30px;height:30px}
+.rk-song{min-width:210px}
+.rk-song b{display:block;font-size:13.5px;font-weight:700;max-width:250px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-song span{display:block;font-size:11px;font-weight:600;color:var(--text-muted);margin-top:1px}
+.rk-val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rk-val b{display:block;font-size:13px;font-weight:800;letter-spacing:-.2px}
+.rk-val .tdelta{display:inline-flex;margin-top:4px}
+/* Badge prediksi milestone */
+.ms-badge{
+  display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+  background:var(--accent-soft);border-radius:999px;padding:5px 13px 5px 10px;
+}
+.ms-badge i{font-style:normal;font-size:12px;line-height:1}
+.ms-txt{display:flex;flex-direction:column;line-height:1.3;text-align:left}
+.ms-txt b{font-size:11.5px;font-weight:800;color:var(--accent)}
+.ms-txt small{font-size:10px;font-weight:600;color:var(--text-muted)}
+.ms-badge.soon{background:rgba(34,197,94,.10)}
+.ms-badge.soon b{color:var(--green)}
+.chart-note{margin-top:14px;font-size:12px;line-height:1.7;color:var(--text-muted);max-width:880px}
+.chart-note b{color:var(--text-color);font-weight:700}
+.chart-card .empty-state{margin-top:14px}
+
+/* ============ DROPDOWN PLATFORM (KANAN ATAS TABEL) ============ */
+.head-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.plat-wrap{display:inline-flex;align-items:center;gap:8px}
+.plat-label{font-size:12px;font-weight:700;color:var(--text-muted);white-space:nowrap}
+.plat-field{position:relative;display:inline-flex;align-items:center;gap:8px}
+.plat-field::after{content:"▾";position:absolute;right:11px;top:50%;transform:translateY(-42%);pointer-events:none;color:var(--text-muted);font-size:11px;font-weight:800}
+.plat-select{
+  appearance:none;-webkit-appearance:none;-moz-appearance:none;cursor:pointer;
+  font-family:inherit;font-size:12.5px;font-weight:800;color:var(--text-color);
+  background:var(--card-bg-soft);border:1.5px solid var(--border-color);
+  border-radius:10px;padding:8px 28px 8px 12px;line-height:1.25;
+  transition:border-color .25s,box-shadow .25s,background-color .35s,color .35s;
+}
+.plat-select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.plat-wrap[data-plat="yt"] .plat-select{border-color:rgba(255,59,78,.38);color:#FF3B4E}
+.plat-wrap[data-plat="sp"] .plat-select{border-color:rgba(29,185,84,.38);color:#1DB954}
+.plat-wrap[data-plat="me"] .plat-select{border-color:rgba(0,211,75,.32);color:#00A839}
+/* Ukuran dasar dot indikator platform (thead & dropdown) */
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+
+/* ============ BILAH FILTER JENIS VIDEO (KHUSUS YOUTUBE) ============ */
+.vt-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.vt-bar[hidden]{display:none}
+.vt-label{font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--text-muted);white-space:nowrap}
+.vt-btns{display:flex;gap:6px;flex-wrap:wrap}
+.vt-btn{
+  font-size:12px;font-weight:800;letter-spacing:.3px;cursor:pointer;
+  color:var(--text-muted);background:var(--card-bg-soft);
+  border:1.5px solid var(--border-color);border-radius:999px;
+  padding:7px 14px;line-height:1;
+  transition:color .25s,background-color .25s,border-color .25s,transform .15s,box-shadow .25s;
+}
+.vt-btn:hover{color:var(--text-color);transform:translateY(-1px)}
+.vt-btn.active{
+  background:var(--accent-gradient);border-color:transparent;color:#fff;
+  box-shadow:0 4px 12px rgba(124,58,237,.32);
+}
+
+/* ============ SEL KATALOG: THUMBNAIL · BADGE JENIS · TANGGAL · SUB ============ */
+.rk-swrap{display:flex;align-items:center;gap:11px}
+.rk-thumb{
+  position:relative;width:42px;height:42px;border-radius:11px;flex:none;
+  display:grid;place-items:center;
+  font-size:11.5px;letter-spacing:.4px;
+  box-shadow:0 6px 14px -8px rgba(0,0,0,.5);
+}
+.rk-thumb b{font-size:inherit;font-weight:800;color:#fff;max-width:none;overflow:visible;text-shadow:0 1px 3px rgba(0,0,0,.22)}
+.rk-play{
+  position:absolute;right:-4px;bottom:-4px;
+  width:16px;height:16px;border-radius:50%;
+  display:grid;place-items:center;padding-left:1px;
+  font-size:7px;font-style:normal;color:#fff;line-height:1;
+  background:rgba(17,20,31,.78);border:1.5px solid rgba(255,255,255,.55);
+}
+.rk-stxt{min-width:0}
+.rk-trow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;row-gap:4px}
+.vt-badge{
+  display:inline-flex;align-items:center;flex:none;font-style:normal;white-space:nowrap;
+  font-size:9px;font-weight:800;letter-spacing:.6px;border-radius:999px;padding:2.5px 8px;
+}
+.vt-badge.vt-MV{color:#E11D48;background:rgba(225,29,72,.10)}
+.vt-badge.vt-PV{color:#0369A1;background:rgba(2,132,199,.10)}
+.vt-badge.vt-DP{color:#B45309;background:rgba(217,119,6,.12)}
+.rk-date{white-space:nowrap;font-size:12px;font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.rk-sub{display:block;font-size:9.5px;font-weight:600;color:var(--text-muted);margin-top:4px;white-space:nowrap}
+.rk-gr .tdelta{margin-top:0}
+
+/* ====== BADGE JENIS LAGU (SEMUA PLATFORM) + METRIK SPOTIFY & MELON ====== */
+/* Badge jenis lagu: teks pendek, warna diatur inline dari STYPES (script.js);
+   label lengkap muncul sebagai tooltip (atribut title). */
+.stype-badge{
+  display:inline-flex;align-items:center;flex:none;white-space:nowrap;
+  font-size:8.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+  border-radius:999px;padding:2.5px 7px;line-height:1.35;
+}
+/* Selisih/perubahan netral (nol) pada kolom Spotify */
+.tdelta.flat{color:var(--text-muted);background:var(--card-bg-soft);border-color:transparent}
+/* Panah pergerakan posisi Daily Chart MelOn (▲ naik · ▼ turun · – tetap) */
+.mv{font-style:normal;font-size:9.5px;font-weight:800;margin-left:6px;white-space:nowrap}
+.mv.up{color:var(--green)}
+.mv.down{color:var(--red)}
+.mv.flat{color:var(--text-muted);font-weight:700}
+/* Posisi puncak Top 100 & likes ♥ MelOn */
+.rk-pos{color:var(--accent)}
+.rk-heart{color:#E11D48}
+@media (max-width:640px){
+  .stype-badge{font-size:8px;padding:2px 6px}
+  .mv{font-size:9px;margin-left:4px}
+  .rk-trow{gap:5px}
+}
+
+/* ============ IKLAN LEADERBOARD 970×90 ============ */
+.ad-section.mid{padding:34px 0 6px}
+.ad-banner.lb{
+  max-width:970px;min-height:90px;margin:0 auto;
+  flex-direction:row;gap:14px;text-align:left;padding:16px 24px;
+}
+.ad-banner.lb b{font-size:14px}
+.ad-banner.lb span{font-size:11.5px}
+
+/* ============ KALENDER RILIS & COMEBACK ============ */
+.cal-section{padding:30px 0 56px}
+.cal-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.cal-title{font-size:19px;font-weight:800;line-height:1.3}
+.cal-sub{display:block;font-size:12px;font-weight:600;color:var(--text-muted);margin-top:4px;max-width:640px}
+.cal-list{display:flex;flex-direction:column;gap:10px}
+.cal-item{
+  display:flex;align-items:center;gap:16px;
+  background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:14px;box-shadow:var(--shadow-sm);padding:14px 18px;
+  animation:rowIn .45s cubic-bezier(.22,1,.36,1) backwards;
+  transition:border-color .25s,transform .15s,box-shadow .25s,background-color .35s;
+}
+.cal-item:hover{border-color:var(--accent);transform:translateX(3px);box-shadow:var(--shadow-sm)}
+.cal-date{
+  width:58px;height:62px;border-radius:13px;flex:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--accent-gradient);color:#fff;line-height:1;
+  box-shadow:0 6px 14px -6px rgba(124,58,237,.55);
+}
+.cal-date b{font-size:19px;font-weight:800}
+.cal-date span{font-size:9.5px;font-weight:800;letter-spacing:.8px;margin-top:4px;text-transform:uppercase;opacity:.95}
+.cal-info{flex:1;min-width:0}
+.cal-artist{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.cal-artist-name{font-size:14px;font-weight:800}
+.cal-type{font-size:9.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;border-radius:999px;padding:3px 10px;color:var(--chip-a1);background:var(--chip-a1bg)}
+.cal-type.t-mini{color:var(--chip-a2);background:var(--chip-a2bg)}
+.cal-type.t-single{color:var(--chip-a3);background:var(--chip-a3bg)}
+.cal-type.t-special{color:var(--chip-a4);background:var(--chip-a4bg)}
+.cal-title-s{display:block;font-size:12.5px;font-weight:600;color:var(--text-muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-when{display:block;font-size:11px;font-weight:600;color:var(--text-muted);margin-top:3px}
+.cal-count{
+  flex:none;font-size:11.5px;font-weight:800;white-space:nowrap;
+  border-radius:999px;padding:8px 14px;
+  color:var(--accent);background:var(--accent-soft);
+}
+.cal-count.soon{color:#fff;background:var(--accent-gradient);box-shadow:0 4px 12px rgba(124,58,237,.30)}
+.cal-count.past{color:var(--text-muted);background:var(--card-bg-soft);border:1px solid var(--border-color);font-weight:700;box-shadow:none}
+/* Responsif tambahan Charts (tabel, iklan, kalender) */
+@media (max-width:640px){
+  .chart-card{padding:20px 16px 18px}
+  .tools-bar .search-box{flex:1 1 100%}
+  .result-meta{margin-left:0;width:100%}
+  .head-right{width:100%;justify-content:space-between}
+  .rk-thumb{width:36px;height:36px;border-radius:9px}
+  .rk-swrap{gap:9px}
+  .vt-label{width:100%}
+  .rk-sub{font-size:9px}
+  .cal-item{flex-wrap:wrap;gap:12px;padding:12px 14px}
+  .cal-item .cal-count{margin-left:70px}
+}
+
+/* ============================================================
+   HALAMAN: EVENTS (events.html) — Panggung Awards, Konser & Countdown
+============================================================ */
+/* ============ HERO ACARA BESAR + HITUNG MUNDUR REAL-TIME ============ */
+.ev-section{padding:0 0 10px}
+.ev-hero{
+  position:relative;overflow:hidden;
+  background:var(--card-bg);border:1.5px solid var(--border-color);
+  border-radius:18px;box-shadow:var(--shadow);
+  padding:26px 28px;
+}
+.ev-hero::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:var(--accent-gradient);
+}
+.ev-hero-main{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.ev-hero-info{flex:1;min-width:270px}
+.ev-name{font-size:23px;font-weight:800;line-height:1.25;margin-top:13px}
+.ev-meta{font-size:13px;font-weight:600;color:var(--text-muted);margin-top:7px;max-width:600px}
+.ev-lineup{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.ev-lineup-label{
+  font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+  color:var(--text-muted);width:100%;
+}
+.ev-chip{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:11.5px;font-weight:800;padding:4px 12px 4px 4px;border-radius:999px;
+  background:var(--card-bg-soft);border:1.5px solid var(--border-color);
+  transition:border-color .25s,background-color .35s,color .35s,box-shadow .25s;
+}
+.ev-chip.hit{
+  border-color:var(--accent);color:var(--accent);
+  background:var(--accent-soft);box-shadow:0 4px 12px rgba(124,58,237,.18);
+}
+/* Avatar inisial artis (dipakai di chip lineup & daftar tur) */
+.ev-ava{
+  width:24px;height:24px;border-radius:50%;flex:none;
+  display:grid;place-items:center;
+  font-size:8px;font-weight:800;font-style:normal;color:#fff;
+  text-shadow:0 1px 2px rgba(0,0,0,.25);letter-spacing:.3px;
+}
+.ev-lineup-note{display:block;margin-top:13px;font-size:12px;font-weight:700;color:var(--accent);max-width:600px}
+.ev-lineup-note[hidden]{display:none}
+/* Kotak hitung mundur: Hari · Jam · Menit · Detik */
+.cd-wrap{flex:none;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cd-title{font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--text-muted)}
+.cd-grid{display:flex;align-items:center;gap:10px}
+.cd-grid[hidden]{display:none}
+.cd-box{
+  width:74px;padding:13px 8px 11px;border-radius:14px;text-align:center;
+  background:var(--card-bg-soft);border:1.5px solid var(--border-color);
+  transition:background-color .35s,border-color .35s;
+}
+.cd-box b{
+  display:block;font-size:26px;font-weight:800;letter-spacing:-.5px;
+  font-variant-numeric:tabular-nums;line-height:1.05;
+  background:var(--accent-gradient);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+.cd-box span{display:block;font-size:9.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--text-muted);margin-top:4px}
+.cd-sep{font-size:20px;font-weight:800;color:var(--text-muted);opacity:.55;padding-bottom:15px}
+.cd-sub{font-size:11.5px;font-weight:700;color:var(--text-muted);text-align:center}
+/* Strip: 3 acara besar berikutnya */
+.ev-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.ev-strip[hidden]{display:none}
+.ev-mini{
+  display:flex;align-items:center;gap:12px;min-width:0;
+  background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:14px;box-shadow:var(--shadow-sm);padding:13px 16px;
+  animation:rowIn .45s cubic-bezier(.22,1,.36,1) backwards;
+  transition:border-color .25s,transform .15s,box-shadow .25s,background-color .35s;
+}
+.ev-mini:hover{border-color:var(--accent);transform:translateX(3px)}
+.ev-mini-info{flex:1;min-width:0}
+.ev-mini-name{display:block;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-mini-sub{display:block;font-size:11px;font-weight:600;color:var(--text-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-mini .cal-count{flex:none}
+
+/* ============ STAGE CHART — GRID KARTU ACARA (tanpa dropdown/tabel) ============ */
+.stage-section{padding:26px 0 6px}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:14px}
+.ev-card{
+  position:relative;overflow:hidden;text-align:left;display:flex;flex-direction:column;gap:9px;
+  background:var(--card-bg);border:1.5px solid var(--border-color);
+  border-radius:16px;box-shadow:var(--shadow-sm);padding:16px 16px 14px;
+  animation:rowIn .45s cubic-bezier(.22,1,.36,1) backwards;
+  transition:border-color .25s,transform .18s,box-shadow .25s,background-color .35s;
+}
+.ev-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--ev-c,var(--accent))}
+.ev-card:hover{border-color:var(--ev-c,var(--accent));transform:translateY(-4px);box-shadow:var(--shadow)}
+.ev-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px}
+.ev-card-date{
+  width:44px;height:48px;border-radius:11px;flex:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--ev-c,var(--accent-gradient));color:#fff;line-height:1;
+  box-shadow:0 5px 12px -5px var(--ev-c,var(--accent));
+}
+.ev-card-date b{font-size:15px;font-weight:800}
+.ev-card-date span{font-size:8px;font-weight:800;letter-spacing:.7px;margin-top:3px;text-transform:uppercase}
+/* Badge status acara: Selesai (hijau) / Upcoming (aksen acara) */
+.ev-st{
+  display:inline-flex;align-items:center;white-space:nowrap;
+  font-size:9.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+  border-radius:999px;padding:4px 12px;
+}
+.ev-st.st-done{color:var(--green);background:rgba(34,197,94,.10)}
+.ev-st.st-up{color:#fff;background:var(--ev-c,var(--accent-gradient))}
+.ev-card-name{font-size:14.5px;font-weight:800;line-height:1.3;margin-top:2px}
+.ev-card-venue{font-size:11px;font-weight:600;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-card-meta{font-size:11.5px;font-weight:700;color:var(--text-muted)}
+.ev-card-meta b{color:var(--text-color);font-weight:800}
+.ev-card-focus{
+  font-size:10.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);
+  border-radius:999px;padding:4px 11px;width:max-content;max-width:100%;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.ev-card-btn{
+  margin-top:auto;display:inline-flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:12px;font-weight:800;color:var(--ev-c,var(--accent));
+  border:1.5px solid var(--border-color);border-radius:10px;padding:9px 13px;
+  background:var(--card-bg-soft);white-space:nowrap;
+  transition:background-color .25s,color .25s,border-color .25s;
+}
+.ev-card-btn b{font-weight:800;transition:transform .25s}
+.ev-card:hover .ev-card-btn{background:var(--ev-c,var(--accent));color:#fff;border-color:transparent}
+.ev-card:hover .ev-card-btn b{transform:translateX(3px)}
+
+/* ============ DETAIL ACARA (2 kolom ala kpop-shows.com) ============ */
+.ev-detail[hidden]{display:none!important}
+.ev-back{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12.5px;font-weight:800;color:var(--text-muted);
+  border:1.5px solid var(--border-color);background:var(--card-bg-soft);
+  border-radius:999px;padding:8px 17px;
+  transition:border-color .25s,color .25s,background-color .25s;
+}
+.ev-back:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.ed-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px}
+.ed-head-info{min-width:0}
+.ed-title{font-size:20px;font-weight:800;line-height:1.3}
+.ed-meta{font-size:12.5px;font-weight:600;color:var(--text-muted);margin-top:5px}
+.ed-focus{margin-top:8px;font-size:12px;font-weight:700;color:var(--accent)}
+.ed-head .ev-st{margin-top:4px}
+/* Filter hari: Semua Hari | Day 1 | Day 2 */
+.df-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.df-bar[hidden]{display:none!important}
+.df-btn{
+  font-size:11.5px;font-weight:800;letter-spacing:.3px;color:var(--text-muted);
+  border:1.5px solid var(--border-color);background:var(--card-bg-soft);
+  border-radius:999px;padding:7px 17px;
+  transition:border-color .25s,color .25s,background-color .25s,box-shadow .25s;
+}
+.df-btn:hover{border-color:var(--accent);color:var(--accent)}
+.df-btn.active{background:var(--accent-gradient);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(124,58,237,.30)}
+.df-count{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--text-muted)}
+@media (max-width:640px){
+  .df-count{margin-left:0;width:100%}
+}
+/* Blok peringkat 2 kolom: kiri info panggung · kanan grid video */
+.ed-blocks{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+.stg-block{
+  display:grid;grid-template-columns:minmax(230px,330px) 1fr;gap:18px;
+  background:var(--card-bg-soft);border:1.5px solid var(--border-color);
+  border-radius:16px;padding:18px;
+  animation:rowIn .45s cubic-bezier(.22,1,.36,1) backwards;
+  transition:border-color .25s,background-color .35s;
+}
+.stg-block:hover{border-color:var(--ev-c,var(--accent))}
+/* --- Kolom kiri: peringkat, artis, views besar, tema, setlist --- */
+.sb-left{min-width:0}
+.sb-top{display:flex;align-items:center;gap:12px}
+.sb-rank{
+  font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1;min-width:46px;
+  font-variant-numeric:tabular-nums;
+  background:var(--accent-gradient);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+.sb-awrap{display:flex;align-items:center;gap:9px;min-width:0}
+.sb-ava{width:34px;height:34px;font-size:10px}
+.sb-artist{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-label{
+  display:block;font-size:9.5px;font-weight:800;letter-spacing:.7px;
+  text-transform:uppercase;color:var(--text-muted);
+}
+.sb-views{margin-top:13px}
+.sb-views b{
+  display:block;font-size:24px;font-weight:800;letter-spacing:-.4px;line-height:1.25;
+  color:var(--text-color);font-variant-numeric:tabular-nums;
+}
+.sb-vsub{display:block;font-size:11.5px;font-weight:700;color:var(--text-muted);margin-top:2px}
+.sb-theme{margin-top:13px}
+.sb-theme-t{display:block;font-size:13.5px;font-weight:800;color:var(--text-color);margin-top:4px;line-height:1.4}
+.sb-daychip{
+  display:inline-flex;align-items:center;margin-top:12px;width:max-content;
+  font-size:9.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+  color:#fff;background:var(--ev-c,var(--accent));border-radius:999px;padding:4px 12px;
+}
+.sb-dayline{display:block;margin-top:8px;font-size:11px;font-weight:700;color:var(--text-muted)}
+.sb-setlist{margin-top:15px}
+.sbc-setlist{margin-top:15px}
+.sb-setlist ol,.sbc-setlist ol{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.sb-setlist li,.sbc-setlist li{
+  display:flex;align-items:baseline;gap:10px;
+  font-size:12.5px;font-weight:700;color:var(--text-color);
+  background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:9px;padding:7px 12px;
+  transition:background-color .35s,border-color .35s;
+}
+.sb-setlist li i,.sbc-setlist li i{
+  font-style:normal;font-size:10px;font-weight:800;color:var(--ev-c,var(--accent));
+  font-variant-numeric:tabular-nums;flex:none;
+}
+.sb-setlist li span,.sbc-setlist li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* --- Kolom kanan: grid thumbnail video (badge, durasi, judul, views) --- */
+.sb-right{min-width:0}
+.vid-label{margin-bottom:8px}
+.vid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.vid-card{min-width:0;display:flex;flex-direction:column;gap:7px;margin:0}
+.vid-thumb{
+  position:relative;aspect-ratio:16/9;border-radius:11px;overflow:hidden;
+  display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.16);
+  transition:transform .18s;
+}
+.vid-card:hover .vid-thumb{transform:scale(1.025)}
+.vid-play{
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  font-size:11px;font-style:normal;color:#fff;padding-left:2px;
+  background:rgba(0,0,0,.55);border:1.5px solid rgba(255,255,255,.4);
+}
+.vid-kind{
+  position:absolute;top:7px;left:7px;font-size:8.5px;font-weight:800;letter-spacing:.5px;
+  text-transform:uppercase;font-style:normal;color:#fff;
+  background:rgba(0,0,0,.62);border-radius:999px;padding:3px 9px;
+}
+.vid-dur{
+  position:absolute;right:7px;bottom:7px;font-size:9.5px;font-weight:800;font-style:normal;
+  color:#fff;background:rgba(0,0,0,.72);border-radius:6px;padding:2px 7px;
+  font-variant-numeric:tabular-nums;letter-spacing:.4px;
+}
+.vid-title{
+  font-size:11.5px;font-weight:700;line-height:1.45;color:var(--text-color);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.vid-views{font-size:10.5px;font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums}
+@media (max-width:900px){
+  .stg-block{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .ev-grid{grid-template-columns:repeat(auto-fit,minmax(152px,1fr))}
+  .ev-card{padding:13px 13px 12px}
+  .ev-card-name{font-size:13px}
+  .vid-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .sb-rank{font-size:24px;min-width:36px}
+  .sb-views b{font-size:20px}
+  .stg-block{padding:14px}
+}
+/* Panel penantian acara yang belum tayang (empty-state khusus) */
+.empty-state .up-wait{padding:28px 14px 22px}
+.up-ico{display:block;font-size:30px;margin-bottom:8px}
+.up-wait b.up-title{display:block;font-size:15px;font-weight:800;color:var(--text-color)}
+.up-wait p.up-p{font-size:12.5px;line-height:1.7;color:var(--text-muted);max-width:540px;margin:8px auto 0;font-weight:600}
+.up-wait p.up-p b{color:var(--text-color);font-weight:800}
+.up-label{
+  display:block;margin-top:16px;font-size:10.5px;font-weight:800;
+  letter-spacing:.6px;text-transform:uppercase;color:var(--text-muted);
+}
+.up-lineup{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.up-wait p.up-focus{color:var(--accent);font-weight:700;max-width:560px;margin-top:14px}
+
+/* ============ GRAFIK TITIK BESAR (BUBBLE STAGE CHART) + TOGGLE KOLABORASI ============ */
+.bubble-wrap{
+  margin-top:16px;padding:16px 18px 14px;border-radius:16px;
+  background:var(--card-bg-soft);border:1.5px solid var(--border-color);
+  transition:background-color .35s,border-color .35s;
+}
+.bubble-wrap[hidden]{display:none!important}
+.bubble-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.bubble-head-info{min-width:0;flex:1}
+.bubble-title{font-size:14.5px;font-weight:800;line-height:1.35}
+.bubble-sub{display:block;font-size:11px;font-weight:600;color:var(--text-muted);margin-top:4px;max-width:560px;line-height:1.6}
+.bubble-box{position:relative;height:370px;margin-top:14px}
+.bubble-axis-note{
+  display:flex;justify-content:space-between;margin-top:4px;
+  font-size:9.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+  color:var(--text-muted);
+}
+/* Toggle switch "Sertakan Artis Kolaborasi" (Also credit featured acts) */
+.collab-toggle{display:inline-flex;align-items:center;gap:11px;cursor:pointer;user-select:none;flex:none}
+.collab-toggle input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.ct-track{
+  width:42px;height:23px;border-radius:999px;flex:none;position:relative;
+  background:var(--border-color);transition:background-color .25s;
+}
+.ct-thumb{
+  position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.28);font-style:normal;
+  transition:transform .25s cubic-bezier(.22,1,.36,1);
+}
+.collab-toggle input:checked ~ .ct-track{background:var(--accent-gradient)}
+.collab-toggle input:checked ~ .ct-track .ct-thumb{transform:translateX(19px)}
+.collab-toggle input:focus-visible ~ .ct-track{outline:2px solid var(--accent);outline-offset:2px}
+.ct-text{display:flex;flex-direction:column;gap:1px;line-height:1.25}
+.ct-text b{font-size:12px;font-weight:800;transition:color .2s}
+.ct-text small{font-size:9.5px;font-weight:600;color:var(--text-muted);letter-spacing:.2px}
+.collab-toggle:hover .ct-text b{color:var(--accent)}
+/* Panel panggung kolaborasi di dalam blok peringkat (memanjang 2 kolom) */
+.sb-collab{grid-column:1/-1;border-top:1.5px dashed var(--border-color);padding-top:14px}
+.sbc-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sbc-badge{
+  display:inline-flex;align-items:center;font-size:9.5px;font-weight:800;letter-spacing:.5px;
+  text-transform:uppercase;color:#fff;background:var(--accent-gradient);
+  border-radius:999px;padding:4px 12px;flex:none;
+}
+.sbc-theme{font-size:13px;font-weight:800}
+.sbc-meta{font-size:11px;font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.sbc-body{display:grid;grid-template-columns:minmax(230px,330px) 1fr;gap:18px;margin-top:12px}
+.sbc-setlist{min-width:0}
+.sbc-vids{min-width:0}
+/* Klip kolaborasi: badge jenis memakai aksen ungu agar mudah dibedakan */
+.vid-card.vid-collab .vid-kind{background:rgba(124,58,237,.88)}
+/* Sorotan blok detail saat titik pada grafik diklik */
+.stg-flash{
+  border-color:var(--accent)!important;
+  box-shadow:0 0 0 3px rgba(124,58,237,.28),var(--shadow)!important;
+}
+@media (max-width:900px){
+  .sbc-body{grid-template-columns:1fr}
+  .bubble-box{height:330px}
+}
+@media (max-width:640px){
+  .bubble-wrap{padding:14px 13px 12px}
+  .bubble-box{height:290px}
+  .collab-toggle{width:100%;justify-content:space-between}
+  .bubble-axis-note{margin-top:8px}
+}
+
+/* ============ PENYEMPURNAAN DETAIL: LABEL KANAL RESMI, CATATAN SUMBER,
+   HEADER DAFTAR + DROPDOWN URUTKAN, CHIP ATRIBUSI KOLABORASI ============ */
+/* Label kanal resmi di bawah judul tiap klip video (Official Channel Only) */
+.vid-ch{
+  display:flex;align-items:center;gap:4px;width:max-content;max-width:100%;
+  margin-top:2px;
+  font-size:9px;font-weight:800;letter-spacing:.2px;color:var(--green);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.vid-ch::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green);flex:none}
+.vid-views{margin-top:1px}
+/* Catatan sumber video resmi di bawah grafik & daftar klip */
+.src-note{
+  display:flex;align-items:flex-start;gap:10px;margin-top:16px;
+  background:var(--card-bg-soft);border:1.5px dashed var(--border-color);
+  border-radius:13px;padding:12px 16px;
+  font-size:11.5px;font-weight:600;line-height:1.7;color:var(--text-muted);
+  transition:background-color .35s,border-color .35s;
+}
+.src-note[hidden]{display:none!important}
+.src-note .sn-ico{flex:none;font-size:14px;line-height:1.5}
+.src-note .sn-text{min-width:0}
+.src-note b{color:var(--text-color);font-weight:800}
+/* Header daftar penampilan: judul kiri + dropdown "Urutkan" kanan */
+.ed-list-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:18px;padding:10px 15px;border:1.5px solid var(--border-color);
+  border-radius:13px;background:var(--card-bg);
+  transition:background-color .35s,border-color .35s;
+}
+.ed-list-head[hidden]{display:none!important}
+.edlh-title{font-size:12.5px;font-weight:800;min-width:0}
+.sort-dd{position:relative;display:inline-flex;align-items:center;gap:9px;margin-left:auto;
+  font-size:11px;font-weight:800;color:var(--text-muted);flex:none}
+.sort-dd select{
+  appearance:none;-webkit-appearance:none;font-family:inherit;
+  font-size:11.5px;font-weight:800;color:var(--text-color);
+  background:var(--card-bg-soft);border:1.5px solid var(--border-color);
+  border-radius:999px;padding:7px 32px 7px 15px;cursor:pointer;
+  transition:border-color .25s,color .25s,background-color .35s;
+}
+.sort-dd select:hover{border-color:var(--accent);color:var(--accent)}
+.sort-dd select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sort-dd::after{
+  content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;
+  border-right:2px solid var(--text-muted);border-bottom:2px solid var(--text-muted);
+  transform:translateY(-72%) rotate(45deg);pointer-events:none;transition:border-color .25s;
+}
+.sort-dd:hover::after{border-color:var(--accent)}
+/* Chip atribusi pada panel panggung kolaborasi: ke mana views dihitung */
+.sbc-attr{
+  display:inline-flex;align-items:center;width:max-content;max-width:100%;
+  font-size:9px;font-weight:800;letter-spacing:.3px;color:var(--accent);
+  background:var(--accent-soft);border-radius:999px;padding:3px 11px;
+}
+@media (max-width:640px){
+  .ed-list-head{padding:10px 12px}
+  .edlh-title{font-size:11.5px}
+  .sort-dd{margin-left:0;width:100%;justify-content:space-between}
+  .sort-dd select{flex:1;min-width:0}
+  .src-note{padding:11px 13px}
+}
+
+/* ============ JADWAL TUR DUNIA & KONSER MENDATANG ============ */
+.tour-section{padding:30px 0 12px}
+.tour-list{display:flex;flex-direction:column;gap:10px}
+.tour-item{
+  display:flex;align-items:center;gap:16px;
+  background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:14px;box-shadow:var(--shadow-sm);padding:14px 18px;
+  animation:rowIn .45s cubic-bezier(.22,1,.36,1) backwards;
+  transition:border-color .25s,transform .15s,box-shadow .25s,background-color .35s;
+}
+.tour-item:hover{border-color:var(--accent);transform:translateX(3px)}
+.tour-info{flex:1;min-width:0}
+.tour-artist{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10.5px;font-weight:800;padding:2.5px 10px 2.5px 3px;border-radius:999px;
+  background:var(--card-bg-soft);border:1px solid var(--border-color);
+}
+.tour-artist .ev-ava{width:18px;height:18px;font-size:6.5px}
+.ta-name{white-space:nowrap}
+.tour-name{display:block;font-size:14px;font-weight:800;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tour-meta{display:block;font-size:11.5px;font-weight:600;color:var(--text-muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tour-meta b{color:var(--text-color);font-weight:700}
+.tour-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+/* Chip status tiket: dijual · segera · coming soon · sold out */
+.tstat{
+  font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+  border-radius:999px;padding:4px 12px;white-space:nowrap;
+}
+.tstat.on{color:var(--green);background:rgba(34,197,94,.10)}
+.tstat.soon{color:#B45309;background:rgba(217,119,6,.12)}
+.tstat.ann{color:var(--text-muted);background:var(--card-bg-soft);border:1px solid var(--border-color)}
+.tstat.out{color:var(--red);background:rgba(220,38,38,.10)}
+/* Responsif tambahan Events */
+@media (max-width:900px){
+  .ev-hero-main{flex-direction:column;align-items:stretch}
+  .cd-wrap{align-items:center;width:100%}
+  .ev-strip{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .ev-hero{padding:20px 16px}
+  .ev-name{font-size:19px}
+  .cd-grid{gap:6px}
+  .cd-box{width:60px;padding:10px 6px 8px;border-radius:11px}
+  .cd-box b{font-size:20px}
+  .cd-sep{font-size:13px;padding-bottom:12px}
+  .tour-item{flex-wrap:wrap;gap:12px;padding:12px 14px}
+  .tour-right{flex-direction:row;align-items:center;justify-content:space-between;flex:1 1 auto;min-width:0;margin-left:70px}
+}
+
+/* ============================================================
+   RESPONSIVE BERSAMA (navbar, pencarian, footer)
+============================================================ */
+@media (max-width:900px){
+  .hamburger{display:grid}
+  .nav-inner{gap:12px}
+  .nav-menu{
+    position:absolute;top:100%;left:0;right:0;
+    display:none;flex-direction:column;align-items:stretch;gap:6px;
+    background:var(--card-bg);border-bottom:1px solid var(--border-color);
+    box-shadow:var(--shadow);padding:14px 22px 18px;
+  }
+  .navbar.open .nav-menu{display:flex}
+  .nav-links{flex-direction:column;align-items:stretch;gap:2px}
+  .nav-link{padding:11px 13px}
+  .nav-item-wrap{flex-direction:column;align-items:stretch}
+  .artist-chip{position:static;transform:none;align-self:flex-start;margin:2px 0 4px 13px}
+  .search-box{width:100%}
+  .nav-actions{margin-left:auto}
+}
+@media (max-width:560px){
+  .container{padding:0 16px}
+  .nav-actions{gap:8px}
+  .theme-btn{width:26px;height:26px;font-size:12px}
+  .btn-support{padding:8px 11px;font-size:12.5px}
+  .hamburger{width:34px;height:34px}
+  .logo{font-size:15px}
+  .footer-top{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:480px){
+  .logo-text{display:none}
+}
+
+/* ============================================================
+   12. HALAMAN: FANDOM (fandom.html)
+   Bar status pemain · grid 7 kartu komunitas · tampilan detail
+   per fitur (polling mingguan/tahunan, prediksi awards, klasemen,
+   ulasan album + kartu PNG, silsilah agensi, PWMA).
+   Tema tetap membaca variabel --* dari seksi 2 (tanpa duplikasi).
+============================================================ */
+
+/* ---------- Bar Status Pemain ---------- */
+.fd-status-section{padding:30px 0 4px}
+.player-bar{
+  display:flex;align-items:center;gap:22px;flex-wrap:wrap;
+  background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:16px;box-shadow:var(--shadow-sm);padding:16px 20px;
+  transition:background-color .35s,border-color .35s;
+}
+.pb-id{display:flex;align-items:center;gap:14px;flex:1.2;min-width:250px}
+.pb-avatar{
+  width:48px;height:48px;border-radius:14px;flex:none;
+  background:var(--accent-gradient);display:grid;place-items:center;
+  font-size:22px;color:#fff;box-shadow:var(--shadow-sm);
+}
+.pb-fields{display:flex;gap:10px;flex:1;min-width:230px;flex-wrap:wrap}
+.pb-field{display:flex;flex-direction:column;gap:4px;flex:1;min-width:150px}
+.pb-field span{font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--text-muted)}
+.pb-field input,.pb-field select{
+  font:inherit;font-size:13.5px;font-weight:600;color:var(--text-color);
+  background:var(--card-bg-soft);border:1px solid var(--border-color);
+  border-radius:10px;padding:9px 12px;outline:none;min-width:0;
+  transition:border-color .2s,box-shadow .2s,background-color .35s;
+}
+.pb-field input:focus,.pb-field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.pb-stats{display:flex;gap:10px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+.pb-stat{
+  background:var(--card-bg-soft);border:1px solid var(--border-color);
+  border-radius:12px;padding:10px 16px;min-width:138px;text-align:center;
+  transition:background-color .35s,border-color .35s;
+}
+.pb-stat b{display:block;font-size:21px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.25}
+.pb-stat span{font-size:10.5px;font-weight:700;color:var(--text-muted)}
+.player-note{font-size:11.5px;color:var(--text-muted);margin-top:9px;max-width:940px}
+.player-note b{color:var(--text-color)}
+
+/* ---------- Grid 7 kartu ---------- */
+.fd-grid-section{padding:24px 0 4px}
+.fd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fd-card{
+  position:relative;display:flex;flex-direction:column;gap:10px;
+  background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:16px;box-shadow:var(--shadow-sm);padding:20px 18px 16px;
+  cursor:pointer;animation:rowIn .5s cubic-bezier(.22,1,.36,1) backwards;
+  transition:border-color .25s,transform .2s,box-shadow .25s,background-color .35s;
+}
+.fd-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow)}
+.fd-card:hover .fdc-cta{color:var(--accent)}
+.fdc-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fdc-icon{
+  width:46px;height:46px;border-radius:13px;flex:none;
+  background:var(--accent-soft);display:grid;place-items:center;font-size:22px;
+}
+.fdc-no{font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--text-muted);text-align:right}
+.fdc-title{font-size:16.5px;font-weight:800;line-height:1.3}
+.fdc-pts{align-self:flex-start;font-size:10.5px;font-weight:800;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.fdc-pts.nopoint{color:var(--text-muted);background:var(--card-bg-soft);border:1px solid var(--border-color)}
+.fdc-pts.hotpoint{color:#B45309;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.4)}
+.fdc-pts.gold{color:#8a6a00;background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.45)}
+.fdc-desc{font-size:12.5px;color:var(--text-muted);flex:1}
+.fdc-chips{display:flex;gap:6px;flex-wrap:wrap}
+.fdc-chips span{
+  font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:8px;
+  background:var(--card-bg-soft);border:1px solid var(--border-color);color:var(--text-muted);
+  transition:background-color .35s,border-color .35s;
+}
+.fdc-cta{font-size:12.5px;font-weight:800;color:var(--text-muted);transition:color .2s}
+/* Kartu 7 — PWMA: lebar penuh, nuansa emas */
+.fd-card.wide{
+  grid-column:1/-1;flex-direction:column;gap:12px;
+  border:1.5px solid rgba(212,160,23,.45);
+  background:linear-gradient(120deg,rgba(245,158,11,.10),rgba(236,72,153,.05) 55%,rgba(124,58,237,.07)),var(--card-bg);
+}
+.fd-card.wide:hover{border-color:#D4A017;box-shadow:0 10px 30px rgba(212,160,23,.18)}
+.fd-card.wide .fdc-icon{background:rgba(245,158,11,.16)}
+.fd-card.wide .fdc-no{color:#8a6a00;white-space:nowrap}
+.fd-card.wide .fdc-title{font-size:20px}
+.pwma-tag{
+  display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.4px;
+  color:#8a6a00;background:rgba(245,158,11,.18);border:1px solid rgba(245,158,11,.45);
+  border-radius:999px;padding:3px 11px;vertical-align:middle;margin-left:8px;
+}
+
+/* ---------- Tampilan detail fitur ---------- */
+.fd-detail-section{padding:24px 0 4px}
+.fd-detail{
+  background:var(--card-bg);border:1px solid var(--border-color);
+  border-radius:16px;box-shadow:var(--shadow-sm);padding:22px 20px;
+  animation:rowIn .45s cubic-bezier(.22,1,.36,1) backwards;
+  transition:background-color .35s,border-color .35s;
+}
+.fd-h{font-size:21px;font-weight:800;line-height:1.3;margin-top:14px}
+.fd-sub{display:block;font-size:12.5px;color:var(--text-muted);margin-top:4px;max-width:900px}
+.fd-chiprow{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.fd-chip{
+  font-size:11px;font-weight:700;padding:5px 11px;border-radius:999px;
+  background:var(--card-bg-soft);border:1px solid var(--border-color);color:var(--text-muted);
+}
+.fd-chip.gold{color:#8a6a00;background:rgba(245,158,11,.14);border-color:rgba(212,160,23,.45)}
+.fd-chip.hot{color:#B45309;background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.4)}
+.fd-chip.ok{color:var(--green);background:rgba(34,197,94,.10);border-color:rgba(34,197,94,.3)}
+.fd-block{margin-top:20px}
+.fd-block-h{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;margin-bottom:10px}
+.fd-empty{font-size:12.5px;color:var(--text-muted)}
+
+/* ---------- Fitur 1: Polling mingguan ---------- */
+.fpq{border:1px solid var(--border-color);border-radius:14px;background:var(--card-bg-soft);padding:14px 16px;margin-bottom:12px;transition:background-color .35s,border-color .35s}
+.fpq-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+.fpq-q{font-size:14px;font-weight:800}
+.fpq-tag{font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:3px 10px;border-radius:999px;color:var(--accent);background:var(--accent-soft)}
+.fp-opts{display:flex;flex-direction:column;gap:7px}
+.fp-opt{
+  position:relative;display:flex;align-items:center;gap:10px;width:100%;
+  border:1px solid var(--border-color);border-radius:10px;background:var(--card-bg);
+  padding:9px 12px;text-align:left;overflow:hidden;transition:border-color .2s,transform .15s;
+}
+.fp-opt:hover{border-color:var(--accent);transform:translateX(2px)}
+.fp-opt.mine{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.fp-fill{position:absolute;inset:0;background:var(--bar-fill);opacity:.55;z-index:0;transition:width .5s ease}
+.fp-row{position:relative;z-index:1;display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.fp-mark{font-size:13px;flex:none;width:20px;text-align:center}
+.fp-name{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fp-sub{font-size:10.5px;font-weight:600;color:var(--text-muted)}
+.fp-pct{margin-left:auto;font-size:12px;font-weight:800;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ---------- Fitur 2: Polling tahunan ---------- */
+.fy-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.fy-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.fy-tab{
+  font-size:12.5px;font-weight:800;padding:8px 15px;border-radius:999px;
+  border:1.5px solid var(--border-color);background:var(--card-bg-soft);color:var(--text-muted);
+  transition:all .2s;
+}
+.fy-tab:hover{color:var(--text-color);transform:translateY(-1px)}
+.fy-tab.active{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.fy-search{
+  display:flex;align-items:center;gap:8px;flex:1;min-width:200px;
+  border:1px solid var(--border-color);border-radius:999px;background:var(--card-bg);
+  padding:8px 14px;
+}
+.fy-search svg{width:15px;height:15px;flex:none;color:var(--text-muted)}
+.fy-search input{border:none;background:none;outline:none;font:inherit;font-size:13px;color:var(--text-color);width:100%}
+.fy-catgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.fy-cat{border:1px solid var(--border-color);border-radius:14px;background:var(--card-bg-soft);padding:13px 15px;transition:background-color .35s,border-color .35s}
+.fy-cat.done{border-color:rgba(34,197,94,.4)}
+.fy-cat-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.fy-cat-name{font-size:13px;font-weight:800;flex:1;min-width:0}
+.fy-cat-idx{font-size:10px;font-weight:800;color:var(--text-muted);background:var(--card-bg);border:1px solid var(--border-color);border-radius:7px;padding:2px 7px;white-space:nowrap}
+.fy-multichip{font-size:9.5px;font-weight:800;color:#B45309;background:rgba(245,158,11,.14);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.fy-noms{display:flex;flex-direction:column;gap:6px}
+.fy-nom{position:relative;display:flex;align-items:center;gap:8px;width:100%;border:1px solid var(--border-color);border-radius:9px;background:var(--card-bg);padding:7px 11px;text-align:left;overflow:hidden;transition:border-color .2s,transform .15s}
+.fy-nom:hover{border-color:var(--accent);transform:translateX(2px)}
+.fy-nom.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.fy-nom.dis{opacity:.5;pointer-events:none}
+.fy-cat-status{font-size:10.5px;font-weight:700;color:var(--green);margin-top:7px;display:block}
+
+/* ---------- Fitur 3: Prediksi awards ---------- */
+.pe-events{display:flex;gap:8px;flex-wrap:wrap}
+.pe-ev{
+  display:flex;flex-direction:column;gap:2px;align-items:flex-start;
+  border:1.5px solid var(--border-color);border-radius:12px;background:var(--card-bg-soft);
+  padding:10px 14px;cursor:pointer;transition:all .2s;min-width:150px;flex:1;
+}
+.pe-ev:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pe-ev.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.pe-ev-name{font-size:12.5px;font-weight:800}
+.pe-ev-meta{font-size:10.5px;font-weight:600;color:var(--text-muted)}
+.pe-status{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pe-status.demo{color:var(--green);background:rgba(34,197,94,.10)}
+.pe-status.open{color:#0369A1;background:rgba(2,132,199,.10)}
+.pe-status.lock{color:var(--red);background:rgba(220,38,38,.10)}
+.pe-cat{border:1px solid var(--border-color);border-radius:14px;background:var(--card-bg-soft);padding:14px 16px;margin-bottom:12px;transition:background-color .35s,border-color .35s}
+.pe-cat-dae{border-left:3px solid #D4A017}
+.pe-cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pe-sec-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14.5px;font-weight:800;margin:22px 0 10px}
+.pe-sec-h:first-child{margin-top:0}
+.pe-sec-note{font-size:11px;font-weight:600;color:var(--text-muted)}
+.pe-noms{display:flex;flex-direction:column;gap:6px}
+.pe-nom{position:relative;display:flex;align-items:center;gap:8px;width:100%;border:1px solid var(--border-color);border-radius:9px;background:var(--card-bg);padding:7px 11px;text-align:left;transition:border-color .2s,transform .15s;font-size:12.5px;font-weight:700}
+.pe-nom:hover{border-color:var(--accent);transform:translateX(2px)}
+.pe-nom.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.pe-nom.good{border-color:rgba(34,197,94,.6);background:rgba(34,197,94,.06)}
+.pe-nom.bad{border-color:rgba(220,38,38,.35)}
+.pe-top10{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pe-top10 .pe-nom{justify-content:flex-start;padding:6px 9px;font-size:11.5px}
+.pe-top10 .pe-nom .fp-mark{width:16px}
+.pe-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.btn-fd{
+  font:inherit;font-size:13px;font-weight:800;padding:11px 20px;border-radius:12px;
+  background:var(--accent-gradient);color:#fff;border:none;cursor:pointer;
+  transition:transform .2s,box-shadow .2s,filter .2s;
+}
+.btn-fd:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-fd:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-fd.ghost{background:var(--card-bg-soft);color:var(--text-color);border:1.5px solid var(--border-color)}
+.pe-msg{font-size:12px;font-weight:700;color:var(--text-muted)}
+.pe-msg.ok{color:var(--green)}
+.pe-msg.err{color:var(--red)}
+.pe-breakdown{border:1px dashed var(--border-color);border-radius:14px;background:var(--card-bg-soft);padding:14px 16px;margin-top:16px}
+.pe-bd-row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:5px 0;border-bottom:1px dashed var(--border-color)}
+.pe-bd-row:last-child{border-bottom:none}
+.pe-bd-row b{font-variant-numeric:tabular-nums}
+.pe-total{font-size:16px;font-weight:800;color:var(--accent)}
+
+/* ---------- Fitur 4: Klasemen ---------- */
+.lb-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.lb-filter{display:flex;align-items:center;gap:9px;margin:14px 0;flex-wrap:wrap}
+.lb-filter select{
+  font:inherit;font-size:13px;font-weight:700;color:var(--text-color);
+  background:var(--card-bg-soft);border:1px solid var(--border-color);border-radius:10px;padding:8px 12px;outline:none;
+}
+.lb-row{
+  display:flex;align-items:center;gap:12px;border:1px solid var(--border-color);
+  border-radius:12px;background:var(--card-bg-soft);padding:10px 14px;margin-bottom:8px;
+  transition:border-color .2s,background-color .35s;
+}
+.lb-row.me{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);background:var(--accent-soft)}
+.lb-rank{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;
+  font-size:13px;font-weight:800;background:var(--card-bg);border:1px solid var(--border-color);
+}
+.lb-rank.g1{background:var(--accent-gradient);color:#fff;border-color:transparent}
+.lb-rank.g2{color:#D97706;background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.35)}
+.lb-rank.g3{color:#B45309;background:rgba(217,119,6,.10);border-color:rgba(217,119,6,.3)}
+.lb-name{font-size:13.5px;font-weight:800;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-fanchip{font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--card-bg);border:1px solid var(--border-color);color:var(--text-muted);white-space:nowrap}
+.lb-dae{font-size:10.5px;font-weight:700;color:var(--text-muted);white-space:nowrap}
+.lb-pts{margin-left:auto;font-size:15px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lb-fangrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.lb-fan{border:1px solid var(--border-color);border-radius:14px;background:var(--card-bg-soft);padding:14px 16px;transition:background-color .35s,border-color .35s}
+.lb-fan.me{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.lb-fan-name{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800}
+.lb-fan-stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.lb-fan-stat{font-size:11px;font-weight:600;color:var(--text-muted)}
+.lb-fan-stat b{display:block;font-size:14.5px;font-weight:800;color:var(--text-color)}
+.lb-fan-stat .mvp{color:var(--accent)}
+
+/* ---------- Fitur 5: Album ---------- */
+.alb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.alb-card{
+  border:1px solid var(--border-color);border-radius:14px;background:var(--card-bg-soft);
+  padding:13px 15px;cursor:pointer;transition:all .2s;
+}
+.alb-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.alb-card.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.alb-type{font-size:9.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--text-muted)}
+.alb-title{font-size:14px;font-weight:800;margin-top:3px}
+.alb-artist{font-size:11.5px;font-weight:600;color:var(--text-muted)}
+.alb-score{display:flex;align-items:center;gap:6px;margin-top:8px}
+.alb-score b{font-size:15px;font-weight:800;color:#D4A017}
+.alb-stars{color:#D4A017;font-size:12px;letter-spacing:1px}
+.alb-tracks{display:flex;flex-direction:column;gap:7px}
+.atr{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  border:1px solid var(--border-color);border-radius:11px;background:var(--card-bg-soft);
+  padding:9px 13px;transition:background-color .35s,border-color .35s;
+}
+.atr-no{font-size:11px;font-weight:800;color:var(--text-muted);width:22px;flex:none}
+.atr-name{font-size:13px;font-weight:700;flex:1;min-width:130px}
+.atr-best{
+  font-size:9.5px;font-weight:800;letter-spacing:.4px;color:#8a6a00;
+  background:rgba(245,158,11,.16);border:1px solid rgba(212,160,23,.45);border-radius:999px;padding:2px 9px;white-space:nowrap;
+}
+.stars{display:inline-flex;gap:2px;align-items:center}
+.stars button{font-size:15px;line-height:1;color:var(--border-color);padding:1px;transition:color .15s,transform .15s}
+.stars button:hover{transform:scale(1.15)}
+.stars button.on{color:#D4A017}
+.stars.static button{pointer-events:none}
+.stars.avg{font-size:13px;color:#D4A017;letter-spacing:1px}
+.atr-avg{font-size:10.5px;font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums;min-width:58px;text-align:right}
+.alb-notebox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.alb-notebox input{
+  font:inherit;font-size:13px;color:var(--text-color);background:var(--card-bg-soft);
+  border:1px solid var(--border-color);border-radius:10px;padding:9px 12px;flex:1;min-width:200px;outline:none;
+}
+.alb-notebox input:focus{border-color:var(--accent)}
+.alb-count{font-size:10.5px;font-weight:700;color:var(--text-muted);white-space:nowrap}
+/* Kartu ulasan PNG (target html2canvas) */
+.png-card{
+  width:640px;max-width:100%;border-radius:18px;padding:26px 28px;margin-top:20px;
+  background:linear-gradient(135deg,#1b1330 0%,#2b1a4d 60%,#3b1d5e 100%);color:#F5F1FF;
+  border:1.5px solid rgba(212,160,23,.6);box-shadow:0 14px 40px rgba(20,10,50,.35);
+  position:relative;overflow:hidden;
+}
+.png-card::after{
+  content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle,rgba(245,158,11,.35),transparent 65%);
+}
+.png-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:12px}
+.png-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.png-logo{width:30px;height:30px;border-radius:9px;background:var(--accent-gradient);display:grid;place-items:center;font-size:14px}
+.png-date{font-size:11px;font-weight:600;color:#cfc4ee}
+.png-alb{margin-top:14px}
+.png-alb-title{font-size:21px;font-weight:800}
+.png-alb-sub{font-size:12.5px;color:#cfc4ee;margin-top:2px}
+.png-score{margin-top:10px;font-size:13px;font-weight:700;color:#FFD98A}
+.png-tr{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.12);font-size:12.5px}
+.png-tr:last-child{border-bottom:none}
+.png-tr .no{color:#a99cc9;width:22px;flex:none;font-weight:700}
+.png-tr .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.png-tr .st{color:#FFD98A;letter-spacing:1px;flex:none}
+.png-best{color:#FFD98A;font-weight:800;font-size:10.5px;flex:none}
+.png-note{
+  margin-top:14px;font-size:12.5px;font-style:italic;color:#E7DFFC;
+  border-left:3px solid rgba(212,160,23,.7);padding:6px 12px;background:rgba(255,255,255,.05);border-radius:0 10px 10px 0;
+}
+.png-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-size:11px;font-weight:700;color:#cfc4ee}
+.png-wm{display:flex;align-items:center;gap:7px;font-weight:800;color:#FFD98A;letter-spacing:.4px}
+
+/* ---------- Fitur 6: Silsilah ---------- */
+.tree-wrap{display:flex;flex-direction:column;gap:14px}
+.tree-agency{border:1px solid var(--border-color);border-radius:16px;background:var(--card-bg-soft);padding:16px 18px;transition:background-color .35s,border-color .35s}
+.tagency-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tagency-dot{width:12px;height:12px;border-radius:4px;flex:none}
+.tagency-name{font-size:16px;font-weight:800}
+.tagency-count{font-size:10.5px;font-weight:700;color:var(--text-muted)}
+.tree-labels{display:flex;flex-direction:column;gap:10px}
+.tlabel{border:1px dashed var(--border-color);border-radius:13px;padding:11px 13px}
+.tlabel-name{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px}
+.tree-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.tgroup{border:1px solid var(--border-color);border-radius:12px;background:var(--card-bg);padding:11px 13px;transition:background-color .35s,border-color .35s}
+.tg-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tg-name{font-size:13.5px;font-weight:800}
+.tg-gen{font-size:9px;font-weight:800;padding:2px 7px;border-radius:999px;color:var(--accent);background:var(--accent-soft);white-space:nowrap}
+.tg-year{font-size:10.5px;font-weight:700;color:var(--text-muted);margin-top:2px}
+.tg-subs{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.tchip{font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--card-bg-soft);border:1px solid var(--border-color);color:var(--text-muted)}
+.tchip.solo{border-style:dashed}
+.tdata{
+  font-size:9.5px;font-weight:800;padding:3px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent);
+  transition:transform .15s,filter .15s;
+}
+.tdata:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.tdata.nodata{color:var(--text-muted);background:var(--card-bg-soft);border:1px dashed var(--border-color);cursor:default}
+.tagency-note{font-size:11.5px;color:var(--text-muted);margin-top:10px}
+
+/* ---------- Fitur 7: PWMA ---------- */
+.pwm-hero{
+  border:1.5px solid rgba(212,160,23,.5);border-radius:16px;padding:18px 20px;
+  background:linear-gradient(120deg,rgba(245,158,11,.12),rgba(124,58,237,.06)),var(--card-bg);
+  transition:background-color .35s;
+}
+.pwm-hero-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pwm-title{font-size:19px;font-weight:800}
+.pwm-formula{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+.pwm-wcell{border:1px solid rgba(212,160,23,.35);border-radius:11px;background:rgba(245,158,11,.07);padding:10px 12px;text-align:center}
+.pwm-wcell b{display:block;font-size:16px;font-weight:800;color:#8a6a00}
+.pwm-wcell span{font-size:10px;font-weight:700;color:var(--text-muted)}
+.pwm-note{font-size:12px;color:var(--text-muted);margin-top:12px}
+.pwm-note b{color:var(--text-color)}
+.pwm-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 12px}
+.pwm-bar select{
+  font:inherit;font-size:13px;font-weight:700;color:var(--text-color);
+  background:var(--card-bg-soft);border:1px solid var(--border-color);border-radius:10px;padding:8px 12px;outline:none;max-width:100%;
+}
+.pwm-weights{font-size:11px;font-weight:700;color:var(--text-muted)}
+.table-scroll2{overflow-x:auto;border:1px solid var(--border-color);border-radius:13px;background:var(--card-bg-soft)}
+.pwm-table{width:100%;border-collapse:collapse;font-size:12px;min-width:640px}
+.pwm-table th{
+  text-align:left;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--text-muted);padding:9px 12px;border-bottom:1px solid var(--border-color);white-space:nowrap;
+}
+.pwm-table td{padding:8px 12px;border-bottom:1px dashed var(--border-color);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pwm-table tr:last-child td{border-bottom:none}
+.pwm-table tr:hover td{background:var(--accent-soft)}
+.pwm-table .pwm-name{font-weight:700}
+.pwm-table td.num{text-align:right}
+.pwm-total{font-weight:800;color:var(--accent)}
+.pwm-rank{font-weight:800;width:34px}
+
+/* ---------- Responsif Fandom ---------- */
+@media (max-width:980px){
+  .fd-grid{grid-template-columns:repeat(2,1fr)}
+  .fy-catgrid{grid-template-columns:1fr}
+  .pe-cat-grid{grid-template-columns:1fr}
+  .alb-grid{grid-template-columns:repeat(2,1fr)}
+  .tree-groups{grid-template-columns:repeat(2,1fr)}
+  .pwm-formula{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:640px){
+  .fd-grid{grid-template-columns:1fr}
+  .player-bar{flex-direction:column;align-items:stretch}
+  .pb-stats{justify-content:stretch}
+  .pb-stat{flex:1;min-width:100px}
+  .alb-grid,.lb-fangrid{grid-template-columns:1fr}
+  .pe-top10{grid-template-columns:repeat(2,1fr)}
+  .tree-groups{grid-template-columns:1fr}
+  .pwm-formula{grid-template-columns:repeat(2,1fr)}
+  .fd-detail{padding:18px 14px}
+  .png-card{width:100%;padding:20px 18px}
+  .fd-card.wide .fdc-title{font-size:17px}
+}
+
+/* ============================================================
+   FANDOM v2 — penyesuaian fandom.html (append, tanpa duplikasi tema)
+   1 tombol Simpan & Konfirmasi Profil + Ubah Profil + lencana mini
+   2 alur Konfirmasi Pilihan ✔️ (Fitur 1, 2, 7)
+   3 kartu voting modern Fitur 2 (tab terpisah Daesang/Bonsang)
+   4 PWMA: tab utama + pil kategori + tabel Awards Prediction Chart
+============================================================ */
+
+/* ---------- Profil: simpan & konfirmasi ---------- */
+.pb-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn-pb{
+  font:inherit;font-size:12px;font-weight:800;padding:10px 16px;border-radius:11px;border:none;cursor:pointer;
+  background:var(--accent-gradient);color:#fff;transition:transform .2s,box-shadow .2s,filter .2s;white-space:nowrap;
+}
+.btn-pb:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-pb:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-pb.ghost{background:var(--card-bg-soft);color:var(--text-color);border:1.5px solid var(--border-color)}
+.btn-pb.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.pb-locknote{font-size:10.5px;font-weight:800;color:var(--green);white-space:nowrap}
+.player-bar.locked .pb-field input,.player-bar.locked .pb-field select{opacity:.72;cursor:not-allowed;background:var(--card-bg)}
+
+/* ---------- Lencana mini pojok atas (saat detail fitur terbuka) ---------- */
+.pb-mini{
+  position:fixed;top:72px;right:16px;z-index:900;display:flex;align-items:center;gap:9px;
+  background:var(--card-bg);border:1px solid var(--border-color);border-radius:999px;
+  box-shadow:var(--shadow);padding:7px 14px 7px 8px;
+  animation:rowIn .4s cubic-bezier(.22,1,.36,1) backwards;
+  transition:background-color .35s,border-color .35s;
+}
+.pbm-avatar{width:30px;height:30px;border-radius:10px;background:var(--accent-gradient);display:grid;place-items:center;font-size:14px;color:#fff;flex:none}
+.pbm-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.pbm-txt b{font-size:11.5px;font-weight:800;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbm-txt i{font-style:normal;font-size:9.5px;font-weight:700;color:var(--text-muted);white-space:nowrap}
+.pbm-pts{font-size:10.5px;font-weight:800;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ---------- Toast notifikasi ---------- */
+.fd-toastwrap{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:1200;
+  display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(92vw,560px);
+}
+.fd-toast{
+  background:var(--card-bg);color:var(--text-color);border:1px solid var(--border-color);
+  border-left:4px solid var(--accent);border-radius:12px;box-shadow:var(--shadow);
+  font-size:12.5px;font-weight:700;padding:11px 16px;max-width:100%;
+  animation:toastIn .32s cubic-bezier(.22,1,.36,1);
+  transition:background-color .35s,border-color .35s;
+}
+.fd-toast.ok{border-left-color:var(--green)}
+.fd-toast.err{border-left-color:var(--red)}
+.fd-toast.info{border-left-color:var(--accent)}
+.fd-toast.out{opacity:0;transform:translateY(8px);transition:opacity .38s,transform .38s}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ---------- Opsi terkunci (polling mingguan) ---------- */
+.fpq.done{border-color:rgba(34,197,94,.4)}
+.fp-opt.locked{cursor:not-allowed}
+.fp-opt.locked:hover{transform:none;border-color:var(--border-color)}
+
+/* ---------- Fitur 2 & 7: seg-tab besar terpisah ---------- */
+.y-seg,.pwm-maintabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.y-seg-tab,.pwm-maintab{
+  display:flex;flex-direction:column;gap:3px;align-items:flex-start;cursor:pointer;
+  border:1.5px solid var(--border-color);border-radius:14px;background:var(--card-bg-soft);
+  padding:12px 16px;transition:all .2s;color:var(--text-muted);text-align:left;
+}
+.y-seg-tab b,.pwm-maintab b{font-size:15px;font-weight:800;letter-spacing:.4px}
+.y-seg-tab span,.pwm-maintab span{font-size:10.5px;font-weight:700}
+.y-seg-tab:hover,.pwm-maintab:hover{transform:translateY(-2px);border-color:var(--accent)}
+.y-seg-tab.active,.pwm-maintab.active{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+.y-seg-tab.dae.active,.pwm-maintab.dae.active{
+  color:#8a6a00;border-color:#D4A017;background:rgba(245,158,11,.12);box-shadow:0 0 0 2px rgba(212,160,23,.22);
+}
+
+/* ---------- Fitur 2: navigasi kategori + kartu voting modern ---------- */
+.y-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.y-navbtn{
+  font:inherit;font-size:13px;font-weight:800;padding:9px 14px;border-radius:10px;
+  border:1px solid var(--border-color);background:var(--card-bg-soft);color:var(--text-color);
+  cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.y-navbtn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.y-nav select{
+  font:inherit;font-size:13px;font-weight:700;color:var(--text-color);
+  background:var(--card-bg-soft);border:1px solid var(--border-color);border-radius:10px;
+  padding:9px 12px;outline:none;flex:1;min-width:220px;max-width:430px;cursor:pointer;
+}
+.y-nav .fy-search{flex:1;min-width:170px;max-width:330px}
+.ycc{
+  border:1.5px solid var(--border-color);border-radius:18px;background:var(--card-bg-soft);
+  padding:20px 22px;animation:rowIn .4s cubic-bezier(.22,1,.36,1) backwards;
+  transition:background-color .35s,border-color .35s;
+}
+.ycc.done{border-color:rgba(34,197,94,.4)}
+.ycc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.ycc-idx{font-size:10px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:7px;padding:3px 10px;white-space:nowrap;display:inline-block}
+.ycc-title{font-size:20px;font-weight:800;line-height:1.25;margin-top:6px}
+.ycc-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ycc-noms{display:grid;grid-template-columns:1fr;gap:9px;margin-top:12px}   /* v3: daftar kandidat vertikal — zona pemenang #1–#10 terpisah jelas dari #11–#20 */
+.ynom{
+  position:relative;display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+  border:1px solid var(--border-color);border-radius:13px;background:var(--card-bg);
+  padding:11px 13px;cursor:pointer;overflow:hidden;
+  transition:border-color .2s,transform .15s,box-shadow .2s,background-color .35s;
+}
+.ynom:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.ynom.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.ynom.dis{opacity:.55}
+.ynom.locked{cursor:not-allowed}
+.ynom.locked:hover{transform:none;border-color:var(--border-color);box-shadow:none}
+.ynom .fp-mark{font-size:15px;flex:none;width:20px;text-align:center}
+.pw-avatar{
+  width:36px;height:36px;border-radius:11px;flex:none;display:grid;place-items:center;
+  font-size:12px;font-weight:800;color:#fff;letter-spacing:.5px;text-shadow:0 1px 2px rgba(0,0,0,.28);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);
+}
+.pw-avatar.sm{width:27px;height:27px;border-radius:9px;font-size:9.5px}
+.ynom-main{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.ynom-name{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
+.ynom-rank{font-size:9px;font-weight:800;color:var(--text-muted);background:var(--card-bg-soft);border:1px solid var(--border-color);border-radius:999px;padding:1px 7px;flex:none}
+.ynom-bar{height:5px;border-radius:99px;background:var(--card-bg-soft);overflow:hidden;border:1px solid var(--border-color)}
+.ynom-bar i{display:block;height:100%;background:var(--accent-gradient);border-radius:99px;transition:width .5s ease}
+.ynom-votes{font-size:11px;font-weight:700;color:var(--text-muted);white-space:nowrap;font-variant-numeric:tabular-nums;flex:none}
+.ynom-votes b{color:var(--accent);font-weight:800}
+.y-confirmbar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-top:16px;padding-top:14px;border-top:1px dashed var(--border-color);
+}
+.y-confirmbar .pe-msg{flex:1;min-width:180px}
+.y-confirmbar .pe-msg b{color:var(--text-color)}
+.y-progress{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--text-muted)}
+.y-progress .bar{flex:1;min-width:160px;height:7px;border-radius:99px;background:var(--card-bg-soft);border:1px solid var(--border-color);overflow:hidden}
+.y-progress .bar i{display:block;height:100%;background:var(--accent-gradient)}
+
+/* ---------- Fitur 7: pil kategori + vote cepat + tabel prediksi ---------- */
+.pwm-pills{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+.pwm-pill{
+  font:inherit;font-size:11.5px;font-weight:800;padding:7px 14px;border-radius:999px;white-space:nowrap;cursor:pointer;flex:none;
+  border:1px solid var(--border-color);background:var(--card-bg-soft);color:var(--text-muted);transition:all .2s;
+}
+.pwm-pill:hover{border-color:var(--accent);color:var(--text-color);transform:translateY(-1px)}
+.pwm-pill.active{color:#fff;background:var(--accent-gradient);border-color:transparent;box-shadow:var(--shadow-sm)}
+.pwm-pill .cnt{font-size:9px;opacity:.8;margin-left:3px}
+.pwm-votebox{
+  border:1.5px solid var(--border-color);border-radius:16px;background:var(--card-bg-soft);
+  padding:16px 18px;margin:4px 0 14px;transition:background-color .35s,border-color .35s;
+}
+.pwm-votebox.done{border-color:rgba(34,197,94,.4)}
+.pwm-vb-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pwm-vb-title{font-size:17px;font-weight:800}
+.pwm-vb-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pwm-quick{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.pwm-qv{
+  display:flex;align-items:center;gap:7px;border:1px solid var(--border-color);border-radius:11px;
+  background:var(--card-bg);padding:7px 9px;cursor:pointer;text-align:left;transition:all .15s;min-width:0;
+}
+.pwm-qv:hover{border-color:var(--accent);transform:translateY(-1px)}
+.pwm-qv.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.pwm-qv.dis{opacity:.5}
+.pwm-qv.locked{cursor:not-allowed}
+.pwm-qv.locked:hover{transform:none;border-color:var(--border-color)}
+.pwm-qv .nm{font-size:10.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.pwm-qv .fp-mark{font-size:13px;flex:none}
+.pwm-legend{font-size:10.5px;font-weight:700;color:var(--text-muted);margin:0 0 8px}
+.pwm-legend b{color:var(--text-color)}
+.pwm-table th{vertical-align:bottom}
+.pwm-cell{display:inline-flex;flex-direction:column;align-items:flex-end;line-height:1.3}
+.pwm-raw{font-size:9.5px;font-weight:700;color:var(--text-muted)}
+.pwm-cell b{font-size:12px;font-weight:800;color:var(--text-color)}
+td.pwm-total .pwm-cell b{color:var(--accent);font-size:13px}
+.pwm-cand{display:inline-flex;align-items:center;gap:9px;min-width:180px}
+.pwm-cand .nm{font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pwm-chipvote{font-size:9px;font-weight:800;color:var(--green);background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);border-radius:999px;padding:1px 7px;white-space:nowrap;flex:none}
+.pwm-table tr.lead td{background:rgba(245,158,11,.06)}
+
+/* ---------- Responsif v2 ---------- */
+@media (max-width:980px){
+  .ycc-noms{grid-template-columns:1fr}
+  .pwm-quick{grid-template-columns:repeat(3,1fr)}
+  .ycc-chips,.pwm-vb-chips{justify-content:flex-start}
+}
+@media (max-width:640px){
+  .y-seg,.pwm-maintabs{grid-template-columns:1fr}
+  .pwm-quick{grid-template-columns:repeat(2,1fr)}
+  .ycc{padding:15px 14px}
+  .pwm-votebox{padding:13px 12px}
+  .pb-mini{top:auto;bottom:14px;right:12px;padding:6px 11px 6px 7px}
+  .ycc-title{font-size:17px}
+}
+
+/* Guard: atribut hidden selalu menang atas display CSS */
+[hidden]{display:none !important}
+
+/* =====================================================
+   v3 — PERINGKAT OTOMATIS FITUR 1 & 2 (fandom.html)
+   Nomor peringkat #1→terakhir · lencana 👑/🏅 · zona pemenang
+===================================================== */
+.fp-pos,.ynom-pos{
+  flex:none;min-width:37px;height:25px;padding:0 7px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:11.5px;font-weight:800;border-radius:8px;
+  border:1px solid var(--border-color);background:var(--card-bg-soft);
+  color:var(--text-muted);font-variant-numeric:tabular-nums;
+}
+.fp-pos.lead,.ynom-pos.lead{
+  background:var(--accent-gradient);border-color:transparent;color:#fff;
+  box-shadow:0 3px 10px rgba(124,58,237,.32);
+}
+.ynom-pos.winzone{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.rk-badge{
+  flex:none;display:inline-flex;align-items:center;
+  font-size:9px;font-weight:800;letter-spacing:.3px;white-space:nowrap;
+  border-radius:999px;padding:2.5px 9px;line-height:1.25;
+}
+.rk-badge.lead{color:#6b4d00;background:linear-gradient(135deg,#ffe9a8,#fcd34d);border:1px solid rgba(212,160,23,.55)}
+.rk-badge.top10{color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent)}
+.rk-badge.boost{color:#047857;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.4)}
+.fp-col{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.fp-namerow{display:flex;align-items:center;gap:6px;min-width:0}
+.fp-namerow .fp-name{flex:none;max-width:180px}
+.ynom-nmt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ynom-zone{
+  grid-column:1/-1;display:flex;align-items:center;gap:10px;
+  margin-top:4px;padding:8px 13px;border-radius:11px;
+  font-size:10.5px;font-weight:800;letter-spacing:.4px;white-space:nowrap;
+}
+.ynom-zone .zl{flex:1;height:1px;background:var(--border-color);min-width:14px}
+.ynom-zone .zn{font-size:9.5px;font-weight:700;color:var(--text-muted);letter-spacing:0;white-space:nowrap}
+.ynom-zone.win{color:#6b4d00;background:linear-gradient(135deg,#ffe9a8,#fcd34d);border:1px solid rgba(212,160,23,.5);box-shadow:0 2px 10px rgba(245,158,11,.18)}
+.ynom-zone.out{color:var(--text-muted);background:var(--card-bg-soft);border:1px dashed var(--border-color)}
+
+/* =====================================================
+   TAMBAHAN FINAL v3 — 6 penyempurnaan terakhir
+   (Agensi Grid · Konfirmasi Ulasan · Profil Artis · Song Tracker)
+   Semua memakai variabel tema 3-mode yang sudah ada — tanpa redefinisi.
+===================================================== */
+
+/* ---------- Tugas 4: Grid Kartu Agensi (Fitur 6 fandom) ---------- */
+.ag-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:6px}
+.ag-card{
+  --agc:#7C3AED;
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:9px;
+  text-align:left;background:var(--card-bg);border:1.5px solid var(--border-color);
+  border-radius:16px;padding:18px 18px 16px;cursor:pointer;
+  font-family:inherit;color:var(--text-color);
+  transition:transform .18s,box-shadow .18s,border-color .18s;
+  overflow:hidden;
+}
+.ag-card::before{
+  content:"";position:absolute;inset:0 auto 0 0;width:5px;
+  background:linear-gradient(180deg,var(--agc),transparent 130%);
+}
+.ag-card::after{
+  content:"";position:absolute;top:-38px;right:-38px;width:110px;height:110px;border-radius:50%;
+  background:var(--agc);opacity:.09;transition:opacity .18s;
+}
+.ag-card:hover{transform:translateY(-3px);border-color:var(--agc);box-shadow:var(--shadow)}
+.ag-card:hover::after{opacity:.16}
+.ag-dot{width:26px;height:26px;border-radius:9px;background:var(--agc);box-shadow:0 3px 10px var(--agc);opacity:.9}
+.ag-name{font-size:15.5px;font-weight:800;letter-spacing:-.2px;line-height:1.3}
+.ag-meta{font-size:11.5px;font-weight:600;color:var(--text-muted)}
+.ag-meta b{color:var(--text-color);font-weight:800}
+.ag-iconic{display:flex;flex-wrap:wrap;gap:5px}
+.ag-iconic i{
+  font-style:normal;font-size:10px;font-weight:800;color:var(--agc);
+  background:var(--card-bg-soft);border:1px solid var(--border-color);
+  border-radius:999px;padding:3px 9px;white-space:nowrap;
+}
+.ag-cta{font-size:11.5px;font-weight:800;color:var(--agc);margin-top:2px}
+.ag-back{margin-bottom:14px}
+.ag-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ag-story .fd-block-h{margin-top:16px}
+.ag-story .fd-block-h:first-child{margin-top:0}
+.ag-p{font-size:13px;line-height:1.75;color:var(--text-color);margin:6px 0 2px}
+.ag-sub{font-size:12px;font-weight:600;color:var(--text-muted);margin:4px 0 10px}
+
+/* ---------- Tugas 3: Konfirmasi Ulasan (Fitur 5 fandom) ---------- */
+.alb-confirmbar{margin-top:14px}
+.stars.locked .stars-btn, .stars.locked button{cursor:not-allowed;opacity:.55}
+.png-status{
+  display:inline-flex;align-items:center;font-size:10px;font-weight:800;
+  border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:middle;
+  color:var(--text-muted);background:var(--card-bg-soft);border:1px dashed var(--border-color);
+}
+.png-status.ok{color:var(--green);background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.3)}
+@keyframes scoreFlash{
+  0%{box-shadow:0 0 0 0 rgba(124,58,237,.55);background:rgba(124,58,237,.14)}
+  70%{box-shadow:0 0 0 12px rgba(124,58,237,0);background:rgba(124,58,237,.05)}
+  100%{box-shadow:0 0 0 0 rgba(124,58,237,0);background:transparent}
+}
+.score-flash{animation:scoreFlash 1.5s ease-out 2;border-radius:12px}
+@keyframes pngFlash{
+  0%{transform:scale(.985);box-shadow:0 0 0 0 rgba(124,58,237,.5)}
+  60%{box-shadow:0 0 0 14px rgba(124,58,237,0)}
+  100%{transform:scale(1);box-shadow:0 0 0 0 rgba(124,58,237,0)}
+}
+.png-flash{animation:pngFlash 1.2s ease-out 1}
+
+/* ---------- Tugas 5: Profil Artis (artis.html) ---------- */
+.ac-hint{
+  display:block;margin-top:8px;font-size:9.5px;font-weight:700;color:var(--text-muted);
+  opacity:.85;
+}
+.ac-btn.focused{background:var(--ac);border-color:transparent;color:#fff}
+.artist-card.is-focus{border-color:var(--ac)}
+.artist-card{cursor:pointer}
+.aprofile-section{padding:24px 0 8px}
+.ap-hero{
+  display:flex;gap:20px;align-items:center;flex-wrap:wrap;
+  background:var(--card-bg);border:1.5px solid var(--border-color);
+  border-left:5px solid var(--ac,#7C3AED);border-radius:18px;padding:22px 24px;
+}
+.ap-cover{
+  width:104px;height:104px;border-radius:18px;flex:none;position:relative;
+  display:grid;place-items:center;box-shadow:0 10px 26px rgba(23,25,60,.18);
+}
+.ap-cover b{font-size:26px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.25);letter-spacing:.5px}
+.ap-cover .rk-play{
+  position:absolute;right:8px;bottom:8px;width:26px;height:26px;border-radius:50%;
+  background:rgba(255,255,255,.28);display:grid;place-items:center;font-style:normal;font-size:11px;color:#fff;
+}
+.ap-id{flex:1;min-width:240px;display:flex;flex-direction:column;gap:7px}
+.ap-name{font-size:26px;font-weight:800;letter-spacing:-.4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ap-bio{font-size:12.5px;font-weight:600;color:var(--text-muted)}
+.ap-bio b{color:var(--text-color)}
+.ap-top{font-size:12.5px;font-weight:600;color:var(--text-muted)}
+.ap-songbtn{
+  font-family:inherit;font-size:12px;font-weight:800;color:var(--accent);
+  background:var(--accent-soft);border:1.5px solid transparent;border-radius:10px;
+  padding:6px 11px;cursor:pointer;transition:transform .15s,box-shadow .15s;
+}
+.ap-songbtn:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.ap-totals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.ap-total-card{
+  background:var(--card-bg);border:1.5px solid var(--border-color);border-radius:16px;
+  padding:16px 18px;display:flex;flex-direction:column;gap:5px;
+}
+.ap-total-card .dot{width:9px;height:9px}
+.ap-total-card .apl{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:.4px}
+.ap-total-card b{font-size:24px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.ap-total-card small{font-size:10.5px;font-weight:600;color:var(--text-muted)}
+.ap-block{margin-top:18px}
+.ap-chartwrap{height:300px;background:var(--card-bg-soft);border:1px solid var(--border-color);border-radius:14px;padding:14px}
+.ap-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.ap-tab{
+  display:inline-flex;align-items:center;gap:7px;font-family:inherit;font-size:11.5px;font-weight:800;
+  color:var(--text-muted);background:var(--card-bg-soft);border:1.5px solid var(--border-color);
+  border-radius:999px;padding:8px 14px;cursor:pointer;transition:border-color .15s,color .15s,background .15s;
+}
+.ap-tab:hover{border-color:var(--accent);color:var(--accent)}
+.ap-tab.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.ap-tab .dot{width:8px;height:8px}
+.ap-tabpanel{background:var(--card-bg-soft);border:1px solid var(--border-color);border-radius:14px;padding:14px}
+.ap-table{width:100%;border-collapse:collapse;font-size:12px;background:transparent}
+.ap-table th{
+  text-align:left;font-size:10px;font-weight:800;color:var(--text-muted);
+  text-transform:uppercase;letter-spacing:.5px;padding:8px 10px;border-bottom:1.5px solid var(--border-color);
+}
+.ap-table td{padding:9px 10px;border-bottom:1px dashed var(--border-color);vertical-align:middle}
+.ap-table tbody tr:last-child td{border-bottom:none}
+.ap-table tr:hover td{background:var(--accent-soft)}
+.ap-row{cursor:pointer}
+.ap-row .ap-tname{font-weight:800;font-size:12.5px}
+.ap-song{display:flex;align-items:center;gap:10px;min-width:180px}
+.ap-song > span{min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ap-date{font-size:11px;font-weight:600;color:var(--text-muted);white-space:nowrap}
+.ap-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ap-empty{text-align:center;color:var(--text-muted);font-weight:600;padding:16px 0}
+.ap-me tr:last-child td{border-bottom:none}
+.ap-total td{
+  background:rgba(245,158,11,.08);border-top:1.5px solid rgba(245,158,11,.4);border-bottom:none !important;
+  font-weight:800;font-size:12px;
+}
+.ap-cmp tr.cur td{background:var(--accent-soft)}
+.rk-thumb.sm{width:34px;height:34px;border-radius:9px;font-size:10.5px;flex:none}
+
+/* ---------- Tugas 6: Song Tracker (semua halaman) ---------- */
+.tracker-sec{padding:24px 0 8px}
+.tracker-card{
+  background:var(--card-bg);border:1.5px solid var(--border-color);border-radius:20px;
+  padding:22px 24px 26px;box-shadow:var(--shadow-sm);
+}
+.trk-head{
+  display:flex;gap:20px;align-items:center;flex-wrap:wrap;
+  background:var(--card-bg);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--thc,#7C3AED) 14%,var(--card-bg)),var(--card-bg) 70%);
+  border:1.5px solid var(--border-color);border-radius:18px;padding:20px 22px;
+}
+.trk-cover{
+  width:110px;height:110px;border-radius:16px;flex:none;position:relative;
+  display:grid;place-items:center;box-shadow:0 12px 28px rgba(23,25,60,.2);
+}
+.trk-cover b{font-size:26px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.25)}
+.trk-cover .rk-play{
+  position:absolute;right:9px;bottom:9px;width:28px;height:28px;border-radius:50%;
+  background:rgba(255,255,255,.3);display:grid;place-items:center;font-style:normal;font-size:11px;color:#fff;
+}
+.trk-id{flex:1;min-width:250px;display:flex;flex-direction:column;gap:8px}
+.trk-title{font-size:27px;font-weight:800;letter-spacing:-.4px;line-height:1.15}
+.trk-artist{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700}
+.trk-artistlink{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--text-color);
+  border:1.5px dashed var(--border-color);border-radius:999px;padding:5px 13px 5px 6px;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.trk-artistlink:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.trk-alink-hint{font-size:10px;font-weight:800;color:var(--accent)}
+.trk-meta{font-size:12.5px;font-weight:600;color:var(--text-muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.trk-meta b{color:var(--text-color)}
+.trk-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:2px}
+.trk-ext{
+  display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;
+  text-decoration:none;border-radius:999px;padding:8px 15px;transition:transform .15s,box-shadow .15s;
+}
+.trk-ext:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.trk-ext.yt{color:#fff;background:#E11D48}
+.trk-ext.sp{color:#fff;background:#1DB954}
+.trk-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.trk-stat{
+  background:var(--card-bg-soft);border:1.5px solid var(--border-color);border-radius:16px;
+  padding:15px 17px;display:flex;flex-direction:column;gap:6px;min-width:0;
+}
+.trk-stat.yt{border-left:4px solid #FF4E45}
+.trk-stat.sp{border-left:4px solid #1DB954}
+.trk-stat.me{border-left:4px solid #22D3EE}
+.trk-stat.ms{border-left:4px solid #D4A017}
+.trk-stat-l{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:.4px}
+.trk-stat b{font-size:19px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums;line-height:1.2}
+.trk-stat small{font-size:10.5px;font-weight:600;color:var(--text-muted);line-height:1.5}
+.trk-msbar{height:7px;border-radius:99px;background:var(--card-bg);border:1px solid var(--border-color);overflow:hidden}
+.trk-msbar i{display:block;height:100%;background:linear-gradient(90deg,#D4A017,#F59E0B);border-radius:99px}
+.trk-block{margin-top:20px}
+.trk-block-h{display:block;font-size:14px;font-weight:800;margin-bottom:8px}
+.trk-chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.trk-platbtns{display:flex;gap:7px;flex-wrap:wrap}
+.trk-platbtn{
+  font-family:inherit;font-size:11px;font-weight:800;color:var(--text-muted);
+  background:var(--card-bg-soft);border:1.5px solid var(--border-color);border-radius:999px;
+  padding:7px 13px;cursor:pointer;transition:border-color .15s,color .15s;
+}
+.trk-platbtn:hover{border-color:var(--accent);color:var(--accent)}
+.trk-platbtn.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.trk-chartwrap{height:280px;background:var(--card-bg-soft);border:1px solid var(--border-color);border-radius:14px;padding:14px}
+.trk-log tr.today td{background:var(--accent-soft)}
+.trk-vidgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:4px}
+.trk-vid{display:flex;flex-direction:column;gap:7px;min-width:0}
+.trk-vthumb{
+  position:relative;aspect-ratio:16/10;border-radius:12px;display:grid;place-items:center;
+}
+.trk-vthumb b{font-size:22px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.trk-vtitle{font-size:11.5px;font-weight:800;line-height:1.4}
+.trk-vviews{font-size:10.5px;font-weight:600;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.trk-stages{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.trk-stage{
+  display:grid;grid-template-columns:150px 1fr auto;gap:14px;align-items:center;
+  background:var(--card-bg-soft);border:1px solid var(--border-color);border-radius:13px;padding:12px 15px;
+}
+.trk-st-date{display:flex;flex-direction:column;gap:2px}
+.trk-st-date b{font-size:12px;font-weight:800}
+.trk-st-date small{font-size:10px;font-weight:700;color:var(--text-muted)}
+.trk-st-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.trk-st-theme{font-size:12.5px;font-weight:800}
+.trk-st-info small{font-size:10.5px;font-weight:600;color:var(--text-muted)}
+.trk-st-views{text-align:right;display:flex;flex-direction:column}
+.trk-st-views b{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.trk-st-views small{font-size:10px;font-weight:700;color:var(--text-muted)}
+
+/* Kursor & hint interaksi lagu di semua halaman */
+.songlink{cursor:pointer}
+.sb-setlist li.songlink{cursor:pointer;border-radius:8px;transition:color .15s,background .15s}
+.sb-setlist li.songlink:hover{color:var(--accent);background:var(--accent-soft)}
+.trow.songlink:hover .tsong{color:var(--accent)}
+
+/* Responsive tambahan */
+@media (max-width:1080px){
+  .trk-stats{grid-template-columns:repeat(2,1fr)}
+  .trk-vidgrid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .ag-grid{grid-template-columns:1fr}
+  .ap-totals{grid-template-columns:1fr}
+  .trk-stage{grid-template-columns:1fr;gap:8px}
+  .trk-st-views{text-align:left}
+}
+@media (max-width:640px){
+  .trk-stats{grid-template-columns:1fr}
+  .trk-vidgrid{grid-template-columns:1fr 1fr}
+  .ap-table{font-size:11px}
+  .ap-table th{padding:7px 7px}
+  .ap-table td{padding:8px 7px}
+}
+
+/* ---------- 10) Katalog Profil: filter rilisan, urutkan, kartu ringkasan
+   platform, badge jenis rilisan & Album Tracker (Langkah 1-3 penyempurnaan) ---------- */
+
+/* Nomor urut tabel katalog */
+.ap-idx{color:var(--text-muted);font-weight:800;font-size:11px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* Badge jenis rilisan: TITLE TRACK / ALBUM / SINGLE */
+.ap-relbadge{
+  display:inline-flex;align-items:center;font-style:normal;
+  font-size:8.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+  padding:2.5px 7px;border-radius:999px;vertical-align:middle;white-space:nowrap;
+}
+.rb-title{color:#7C3AED;background:rgba(124,58,237,.12)}
+.rb-album{color:#0EA5E9;background:rgba(14,165,233,.12)}
+.rb-single{color:#059669;background:rgba(5,150,105,.12)}
+
+/* Bar filter jenis rilisan + dropdown urutkan */
+.ap-fbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 14px}
+.ap-fbar .vt-btns{flex:1 1 auto}
+.ap-sortwrap{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+.ap-sort{
+  appearance:none;-webkit-appearance:none;
+  background:var(--card-bg);border:1.5px solid var(--border-color);border-radius:10px;
+  color:var(--text-color);font-family:inherit;font-size:12px;font-weight:700;
+  padding:8px 32px 8px 12px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888cae' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;background-size:13px;
+  transition:border-color .15s,box-shadow .15s;
+}
+.ap-sort:hover{border-color:var(--accent)}
+.ap-sort:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.ap-scards{margin-bottom:14px}
+
+/* Baris album di katalog (klik → Album Tracker) */
+.ap-albrow .ap-tname{color:var(--accent)}
+.alb-thumb b{font-size:12px;line-height:1}
+.alb-count{display:block;width:100%;font-size:10px;font-weight:600;color:var(--text-muted);margin-top:2px}
+
+/* Album Tracker — tampilan detail album */
+.alb-hero{margin-top:14px}
+.alb-cover{width:150px;height:150px;border-radius:20px}
+.alb-cover b{font-size:52px}
+.alb-upd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:600;color:var(--text-muted)}
+.alb-upd b{color:var(--text-color)}
+.ap-totals.two{grid-template-columns:repeat(2,1fr)}
+.alb-table th{text-transform:uppercase}
+
+/* Responsive katalog & album tracker */
+@media (max-width:720px){
+  .ap-fbar .vt-btns{flex-basis:100%}
+  .ap-sortwrap{margin-left:0;width:100%;justify-content:space-between}
+  .ap-sort{flex:1}
+  .ap-totals.two{grid-template-columns:1fr}
+  .alb-cover{width:112px;height:112px;border-radius:16px}
+  .alb-cover b{font-size:40px}
+}
+/* Tabel data lebar (katalog 3 platform & tracklist album) menggulir di dalam
+   bungkusnya pada layar sempit — tanpa overflow horizontal ke badan halaman */
+@media (max-width:720px){
+  .ap-tabpanel, .fd-block.ap-block, .fd-block.trk-block{overflow-x:auto}
+  .ap-song{min-width:0}
+  .ap-idx{width:28px}
+  .ap-relbadge{padding:2px 5px;font-size:8px}
+}
+
+/* ============================================================
+   v3 PENYEMPURNAAN — dropdown rentang seragam · tombol Kembali
+   Navbar · selisih angka+% · grafik sebaran · kontrol chart
+============================================================ */
+
+/* ---------- Tombol ← Kembali di Navbar (pojok kiri atas, sebelah logo) ---------- */
+.nav-back{
+  display:inline-flex;align-items:center;gap:7px;flex:none;
+  font-size:12.5px;font-weight:800;color:var(--text-color);
+  background:var(--accent-soft);border:1.5px solid var(--accent);
+  border-radius:999px;padding:7px 15px;cursor:pointer;white-space:nowrap;
+  transition:background-color .25s,color .25s,transform .15s,box-shadow .25s;
+}
+.nav-back:hover{background:var(--accent);color:#fff;transform:translateY(-1px);box-shadow:0 4px 12px rgba(124,58,237,.30)}
+.nav-back:active{transform:translateY(0)}
+.nav-back[hidden]{display:none!important}
+@media (max-width:900px){
+  .nav-back{font-size:11.5px;padding:6px 11px;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+}
+/* Ponsel sempit: tombol Kembali cukup ikon ← agar logo K-POP PULSE tetap utuh */
+@media (max-width:640px){
+  .nav-back{font-size:0;gap:0;padding:8px 12px;max-width:none;overflow:visible}
+  .nav-back::before{content:"←";font-size:15px;font-weight:800;line-height:1}
+}
+
+/* ---------- Dropdown Rentang Waktu seragam (semua grafik) ---------- */
+.range-bar{margin:2px 0 10px}
+.range-dd{
+  display:inline-flex;align-items:center;gap:8px;flex:none;
+  background:var(--card-bg-soft);border:1px solid var(--border-color);
+  border-radius:10px;padding:6px 10px;
+  transition:border-color .25s,box-shadow .25s,background-color .25s;
+}
+.range-dd > span{font-size:11px;font-weight:800;letter-spacing:.4px;color:var(--text-muted);white-space:nowrap}
+.range-select{
+  border:none;outline:none;background:transparent;cursor:pointer;
+  font-family:inherit;font-size:12.5px;font-weight:700;color:var(--text-color);
+  padding:2px 2px;border-radius:8px;max-width:150px;
+}
+.range-select:focus{outline:none}
+.range-select option{background:var(--card-bg);color:var(--text-color);font-weight:600}
+.range-dd:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+@media (max-width:560px){
+  .range-dd > span{display:none}
+  .range-dd{padding:6px 8px}
+  .range-select{max-width:130px}
+}
+
+/* ---------- Sub-teks rentang waktu & kontrol grafik ---------- */
+.ap-chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.ap-chart-head .fd-block-h{margin-bottom:0;flex:1 1 auto;min-width:200px}
+.ap-range-sub,.trk-range-sub{display:inline-block;font-size:11px;font-weight:700;color:var(--text-muted);margin-left:6px}
+.trk-chart-ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.trk-chart-head .trk-block-h{flex:1 1 auto;min-width:200px}
+
+/* ---------- Grafik Sebaran Events: kolom kanan (dropdown + toggle kolab) ---------- */
+.bubble-head-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:none}
+@media (max-width:720px){
+  .bubble-head-right{flex-direction:row;align-items:center;flex-wrap:wrap}
+}
+
+/* ---------- Selisih gabungan angka + persen (contoh: ▲ +12.400 (+1,1%)) ---------- */
+.tdelta small{font-weight:800;font-size:.92em;opacity:.85;margin-left:1px}
+
+/* ---------- Kartu detail tanpa tombol kembali di dalam konten ---------- */
+.tracker-card > #trkBody{margin-top:0}
+.fd-detail > #fdDetail{margin-top:0}
+
+/* ============================================================
+   v4 FANDOM — grid 9 kartu 3×3 · badge poin & BARU · kartu
+   pintasan poin · klasemen rincian (Polling + Prediksi = Total)
+   · Hall of Fame · TikTok Fandom & Dance Challenge.
+   Tema tetap membaca variabel --* dari seksi 2 (tanpa duplikasi).
+============================================================ */
+
+/* ---------- Lencana status profil mini: satu baris rapi ---------- */
+/* "🎵 Tamu · Tanpa Fandom · 0 pts" — pemisah titik agar tidak menempel */
+.pbm-txt{flex-direction:row;align-items:center;gap:7px;line-height:1.2}
+.pbm-dot{color:var(--text-muted);font-weight:800;opacity:.65;flex:none;font-size:11px}
+.pbm-txt i{font-size:10.5px}
+@media (max-width:640px){
+  .pb-mini{gap:7px}
+  .pbm-txt{gap:5px}
+}
+
+/* ---------- Kartu fitur: kelompok badge poin & BARU ---------- */
+.fdc-badges{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start}
+.fdc-pts.poin{color:var(--green);background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.38)}
+.fdc-pts.new{color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent)}
+.fd-chip.poin{color:var(--green);background:rgba(34,197,94,.10);border-color:rgba(34,197,94,.32)}
+.fd-chip.new{color:var(--accent);background:var(--accent-soft);border-color:var(--accent)}
+
+/* ---------- Kartu 8 PWMA: ukuran normal dengan nuansa emas (grid 3×3 simetris) ---------- */
+.fd-card.gold{
+  border:1.5px solid rgba(212,160,23,.45);
+  background:linear-gradient(120deg,rgba(245,158,11,.10),rgba(236,72,153,.05) 55%,rgba(124,58,237,.07)),var(--card-bg);
+}
+.fd-card.gold:hover{border-color:#D4A017;box-shadow:0 10px 30px rgba(212,160,23,.18)}
+.fd-card.gold .fdc-icon{background:rgba(245,158,11,.16)}
+.fd-card.gold .fdc-no{color:#8a6a00;white-space:nowrap}
+.fd-card.gold .fdc-cta{color:#8a6a00}
+
+/* ---------- Kartu Pintasan Poin & Klasemen (di atas tiap halaman polling) ---------- */
+.fd-shortcut{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  margin-top:16px;padding:14px 18px;font:inherit;color:var(--text-color);cursor:pointer;
+  border:1.5px solid var(--accent);border-radius:14px;background:var(--accent-soft);
+  transition:transform .2s,box-shadow .25s,background-color .35s,border-color .25s;
+}
+.fd-shortcut:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(124,58,237,.20)}
+.fd-shortcut:active{transform:translateY(0)}
+.fsc-icon{
+  width:46px;height:46px;border-radius:13px;flex:none;
+  background:var(--accent-gradient);display:grid;place-items:center;font-size:21px;color:#fff;
+  box-shadow:var(--shadow-sm);
+}
+.fsc-body{display:flex;flex-direction:column;gap:3px;min-width:0}
+.fsc-title{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--accent)}
+.fsc-stats{font-size:14.5px;font-weight:700}
+.fsc-stats b{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:800}
+.fsc-dot{margin:0 8px;opacity:.55}
+.fsc-hint{font-size:11px;font-weight:700;color:var(--text-muted)}
+@media (max-width:640px){
+  .fd-shortcut{padding:12px 14px;gap:11px}
+  .fsc-stats{font-size:13px}
+}
+
+/* ---------- Klasemen: header kolom + rincian Poin Polling + Poin Prediksi = Total ---------- */
+.lb-filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0}
+.lb-filters .lb-filter{margin:0}
+.lb-head,.lb-row.lb-merge{
+  display:grid;
+  grid-template-columns:36px minmax(118px,1.35fr) minmax(76px,.75fr) 88px 14px 88px 14px 96px;
+  gap:8px;align-items:center;
+}
+.lb-head{
+  padding:2px 14px 8px;font-size:9.5px;font-weight:800;letter-spacing:.5px;
+  text-transform:uppercase;color:var(--text-muted);
+}
+.lb-head .lb-plus{text-align:center;opacity:.7}
+.lb-row.lb-merge{gap:8px}
+.lb-merge .lb-pts{margin-left:0;justify-self:end;font-size:15px;text-align:right}
+.lb-part{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;min-width:0}
+.lb-part b{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--text-color)}
+.lb-part i{font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--text-muted);white-space:nowrap}
+.lb-part.pred b{color:var(--accent)}
+.lb-plus{text-align:center;font-weight:800;color:var(--text-muted);opacity:.7}
+.lb-fan-split{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}
+.lb-tot{font-size:15px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* Ponsel: sembunyikan rincian, tampil peringkat · pemain · fandom · total */
+@media (max-width:760px){
+  .lb-head,.lb-row.lb-merge{grid-template-columns:34px minmax(0,1fr) minmax(64px,.6fr) 84px}
+  .lb-head .lbh-part,.lb-head .lb-plus,.lb-row.lb-merge .lb-part,.lb-row.lb-merge .lb-plus{display:none}
+}
+
+/* ---------- Sub-tab & arsip Hall of Fame ---------- */
+.lb-subtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.lb-subtabs .fy-tab{margin:0}
+.hof-sec{margin-bottom:20px}
+.hof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.hof-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border:1px solid var(--border-color);border-radius:11px;background:var(--card-bg-soft);
+  padding:9px 13px;transition:background-color .35s,border-color .35s;
+}
+.hof-k{font-size:11.5px;font-weight:700;color:var(--text-muted);min-width:0}
+.hof-w{
+  font-size:12px;font-weight:800;color:var(--text-color);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%;
+}
+@media (max-width:760px){
+  .hof-grid{grid-template-columns:1fr}
+  .hof-w{max-width:58%}
+}
+.hof-mvp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hof-mvp-card{
+  display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;
+  border:1px solid var(--border-color);border-radius:13px;background:var(--card-bg-soft);
+  padding:14px 10px;transition:background-color .35s,border-color .35s;
+}
+.hof-mvp-card.first{border-color:#D4A017;background:rgba(245,158,11,.08)}
+.hof-mvp-card.me{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.hof-mvp-rank{
+  font-size:9.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+  color:var(--text-muted);
+}
+.hof-mvp-card.first .hof-mvp-rank{color:#8a6a00}
+.hof-mvp-name{font-size:13px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hof-mvp-pts{font-size:12px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.hof-fanwin{
+  margin-top:10px;font-size:12.5px;font-weight:700;color:var(--text-muted);
+  border:1px dashed var(--border-color);border-radius:11px;padding:10px 14px;
+}
+.hof-fanwin b{color:var(--accent)}
+@media (max-width:640px){
+  .hof-mvp-grid{grid-template-columns:1fr}
+}
+
+/* ---------- Fitur 9: TikTok Fandom & Dance Challenge ---------- */
+.tt-chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.tt-chartbox{
+  height:300px;border:1px solid var(--border-color);border-radius:14px;
+  background:var(--card-bg-soft);padding:12px;
+  transition:background-color .35s,border-color .35s;
+}
+.tt-list{display:flex;flex-direction:column;gap:8px}
+.tt-row{
+  display:flex;align-items:center;gap:12px;
+  border:1px solid var(--border-color);border-radius:12px;background:var(--card-bg-soft);
+  padding:10px 14px;transition:background-color .35s,border-color .35s,transform .15s;
+}
+.tt-row:hover{transform:translateX(2px)}
+.tt-row.top{border-color:rgba(212,160,23,.4)}
+.tt-rank{
+  width:26px;height:26px;border-radius:8px;flex:none;
+  background:var(--card-bg);border:1px solid var(--border-color);
+  display:grid;place-items:center;font-size:11.5px;font-weight:800;
+}
+.tt-main{display:flex;flex-direction:column;min-width:0;flex:1}
+.tt-name{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt-artist{font-size:11px;font-weight:700;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt-videos{font-size:11px;font-weight:700;color:var(--text-muted);white-space:nowrap;text-align:right}
+.tt-videos b{font-size:13.5px;color:var(--text-color);display:block}
+.tt-row .tdelta{flex:none}
+@media (max-width:640px){
+  .tt-row{flex-wrap:wrap;row-gap:6px}
+  .tt-videos{text-align:left}
+  .tt-chartbox{height:260px}
+}
+
+/* ============================================================
+   v4 PENYEMPURNAAN FANDOM — filter cepat kategori · selisih
+   #1 vs #2 · 4 formula Chart Longevity · tantangan TikTok
+============================================================ */
+
+/* ---------- Filter cepat: chips grup kategori (PWMA & Polling Tahunan) ---------- */
+.qf-chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.y-grpchips{margin:10px 0 2px}
+.qf-chip{
+  border:1.5px solid var(--border-color);background:var(--card-bg-soft);color:var(--text-muted);
+  border-radius:999px;padding:6px 14px;font-size:11.5px;font-weight:800;cursor:pointer;
+  font-family:inherit;line-height:1.3;white-space:nowrap;
+  transition:background-color .2s,color .2s,border-color .2s,transform .15s,box-shadow .2s;
+}
+.qf-chip:hover{border-color:var(--accent);color:var(--text-color);transform:translateY(-1px)}
+.qf-chip:active{transform:translateY(0)}
+.qf-chip.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 10px rgba(124,58,237,.25)}
+
+/* ---------- Baris filter cepat PWMA (pencarian + chips) ---------- */
+.pwm-qfilter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 10px}
+.pwm-qsearch{
+  display:inline-flex;align-items:center;gap:8px;flex:1 1 220px;min-width:200px;
+  border:1.5px solid var(--border-color);border-radius:11px;background:var(--card-bg-soft);
+  padding:8px 13px;transition:border-color .2s,background-color .35s;
+}
+.pwm-qsearch:focus-within{border-color:var(--accent)}
+
+/* ---------- 4 Formula Bobot Adil (preset chips) ---------- */
+.pwm-fmlbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pwm-fml{
+  flex:1 1 200px;border:1px dashed rgba(212,160,23,.45);border-radius:11px;
+  background:rgba(245,158,11,.06);padding:8px 12px;
+  font-size:10.5px;font-weight:700;color:var(--text-muted);line-height:1.5;
+  font-variant-numeric:tabular-nums;
+}
+.pwm-fml b{color:var(--chip-a4);font-size:11.5px;display:block;margin-bottom:1px}
+.pwm-wcell.cl{border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.08)}
+.pwm-wcell.cl b{color:var(--chip-a2)}
+.pwm-wcell b{color:var(--chip-a4)}
+
+/* ---------- Strip selisih poin #1 vs #2 (PWMA — Total Score) ---------- */
+.pwm-gapstrip{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  border:1.5px solid var(--border-color);border-left:4px solid var(--accent);
+  border-radius:12px;background:var(--card-bg-soft);
+  padding:10px 15px;margin:12px 0;font-size:12.5px;font-weight:700;color:var(--text-muted);
+  transition:background-color .35s,border-color .35s;
+}
+.pwm-gapstrip .pg-ic{font-size:16px;flex:none}
+.pwm-gapstrip .pg-body{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pwm-gapstrip .pg-n{color:var(--text-color);font-weight:800}
+.pwm-gapstrip .pg-p{color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums}
+.pwm-gapstrip .pg-vs{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.pwm-gapstrip .pg-gap{
+  color:#fff;background:var(--accent);border-radius:999px;padding:2px 11px;
+  font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;
+}
+.pwm-gapstrip .pg-tag{font-size:11.5px;font-weight:800;margin-left:auto}
+.pwm-gapstrip.tight{border-left-color:#EF4444}
+.pwm-gapstrip.tight .pg-gap{background:#EF4444}
+.pwm-gapstrip.tight .pg-tag{color:#EF4444}
+.pwm-gapstrip.close{border-left-color:#F59E0B}
+.pwm-gapstrip.close .pg-gap{background:#F59E0B}
+.pwm-gapstrip.close .pg-tag{color:var(--chip-a4)}
+.pwm-gapstrip.safe{border-left-color:var(--green)}
+.pwm-gapstrip.safe .pg-gap{background:var(--green);color:#052e12}
+.pwm-gapstrip.safe .pg-tag{color:var(--green)}
+@media (max-width:640px){
+  .pwm-gapstrip .pg-tag{margin-left:0;flex-basis:100%}
+}
+
+/* ---------- Badge selisih #1 vs #2 (Polling Tahunan — suara) ---------- */
+.y-gap{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  font-size:12px;font-weight:700;color:var(--text-muted);
+  border:1px dashed var(--border-color);border-radius:10px;
+  background:var(--card-bg-soft);padding:8px 13px;margin:0 0 12px;
+  transition:background-color .35s,border-color .35s;
+}
+.y-gap b{color:var(--text-color)}
+.y-gap b.y-gap-n{
+  color:var(--accent);font-variant-numeric:tabular-nums;
+  background:var(--accent-soft);border-radius:999px;padding:2px 10px;
+}
+
+/* ---------- Sel Chart Longevity di tabel PWMA (minggu di chart) ---------- */
+.pwm-cellcl{cursor:help}
+.pwm-cellcl .pwm-wk{
+  font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.3px;
+  color:var(--chip-a2);white-space:nowrap;
+}
+
+/* ---------- 🔥 Kartu Sorotan Tantangan Mingguan TikTok (+2 pts) ---------- */
+.tt-challenge{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  border:1.5px solid rgba(255,78,155,.4);border-radius:15px;
+  background:linear-gradient(100deg,rgba(255,78,155,.10),rgba(124,58,237,.10) 55%,rgba(34,211,238,.08));
+  padding:14px 18px;margin:0 0 14px;
+  transition:border-color .35s,background-color .35s;
+}
+.tt-challenge .ttc-icon{
+  width:46px;height:46px;border-radius:13px;flex:none;
+  display:grid;place-items:center;font-size:22px;
+  background:rgba(255,78,155,.16);border:1px solid rgba(255,78,155,.4);
+}
+.tt-challenge .ttc-main{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ttc-kicker{
+  font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--text-muted);
+}
+.ttc-kicker .ttc-pts{
+  color:#fff;background:linear-gradient(90deg,#FF4E9B,#7C3AED);
+  border-radius:999px;padding:2px 10px;font-size:10.5px;margin-left:4px;
+}
+.ttc-title{font-size:16.5px;font-weight:800;color:var(--text-color)}
+.ttc-sub{font-size:11.5px;font-weight:600;color:var(--text-muted);line-height:1.5}
+.ttc-done{
+  flex:none;text-align:center;font-size:11px;font-weight:800;color:var(--green);
+  border:1.5px dashed var(--green);border-radius:12px;padding:9px 15px;line-height:1.45;
+}
+.ttc-btn{flex:none}
+@media (max-width:640px){
+  .tt-challenge{align-items:flex-start}
+  .ttc-title{font-size:15px}
+}
+
+/* =====================================================
+   FANDOM MUSIM 2027 — gaya tambahan (append-only)
+   Tabel pemenang & arsip · badge acara terkunci · panel
+   Fan Voting PWMA · statistik TikTok · grid klasemen
+   prediksi 5 kolom. Memakai variabel tema yang sama
+   (terang/gelap/otomatis) — tanpa definisi tema baru.
+===================================================== */
+
+/* ---------- Deskripsi piala di kartu voting tahunan ---------- */
+.ycc-desc{
+  display:block;font-size:11.5px;line-height:1.55;color:var(--text-muted);
+  margin-top:5px;max-width:860px;
+}
+
+/* ---------- Tabel pemenang live (grid 2 kolom ringkas) ---------- */
+.win-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.win-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border:1px solid var(--border-color);border-radius:11px;background:var(--card-bg-soft);
+  padding:9px 13px;transition:background-color .35s,border-color .35s;
+}
+.win-k{font-size:11.5px;font-weight:700;color:var(--text-muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win-v{font-size:12px;font-weight:800;color:var(--text-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:64%}
+
+/* ---------- Tabel arsip pemenang (scroll horizontal) ---------- */
+.win-tbl-wrap{
+  margin-top:10px;border:1px solid var(--border-color);border-radius:14px;
+  background:var(--card-bg);overflow:hidden;
+}
+.win-tbl-wrap table{width:100%;border-collapse:collapse;font-size:11.5px}
+.win-tbl{min-width:640px}
+.win-tbl th{
+  position:sticky;top:0;background:var(--card-bg-soft);
+  padding:9px 10px;text-align:left;font-size:9.5px;font-weight:800;letter-spacing:.5px;
+  text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--border-color);
+  white-space:nowrap;
+}
+.win-tbl td{padding:8px 10px;border-bottom:1px solid var(--border-color);color:var(--text-color);font-weight:600}
+.win-tbl tbody tr:last-child td{border-bottom:none}
+.win-tbl tbody tr:nth-child(even){background:var(--card-bg-soft)}
+.win-tbl .win-wk{font-weight:800;color:var(--text-muted);white-space:nowrap}
+.win-tbl .win-num{text-align:right;font-variant-numeric:tabular-nums;color:var(--accent);font-weight:800}
+.win-tbl-wrap{max-height:420px;overflow-y:auto}
+.win-note{
+  display:block;padding:9px 13px;font-size:10.5px;font-weight:600;
+  color:var(--text-muted);border-top:1px solid var(--border-color);background:var(--card-bg-soft);
+}
+@media (max-width:760px){
+  .win-grid{grid-template-columns:1fr}
+}
+
+/* ---------- Chip acara prediksi: status terkunci / segera hadir ---------- */
+.pe-ev.locked{opacity:.82;cursor:default}
+.pe-status.soon{
+  color:#B45309;background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.4);
+}
+.pe-status.demo{
+  color:var(--green);background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.4);
+}
+.pe-status.open{color:#0369A1;background:rgba(3,105,161,.10);border-color:rgba(3,105,161,.35)}
+.pe-status.lock{color:var(--text-muted);background:var(--card-bg-soft);border-color:var(--border-color)}
+
+/* ---------- Panel acara belum dibuka (Menunggu Nominasi Resmi) ---------- */
+.pe-soonbox{
+  border:1.5px dashed rgba(245,158,11,.5);border-radius:16px;background:rgba(245,158,11,.06);
+  padding:26px 22px;text-align:center;max-width:720px;margin:4px auto 8px;
+}
+.pe-soon-icon{font-size:30px;line-height:1}
+.pe-soon-title{display:block;font-size:16px;font-weight:800;margin-top:9px}
+.pe-soon-sub{display:block;font-size:11.5px;font-weight:700;color:var(--text-muted);margin-top:4px}
+.pe-soon-note{font-size:11.5px;line-height:1.6;color:var(--text-muted);margin:12px auto 14px;max-width:560px}
+.pe-note{
+  border:1px solid var(--border-color);border-left:3px solid var(--accent);
+  border-radius:11px;background:var(--card-bg-soft);
+  padding:10px 14px;font-size:11.5px;line-height:1.6;color:var(--text-muted);margin-bottom:14px;
+}
+
+/* ---------- PWMA: kotak sumber Fan Voting (Kartu 3) ---------- */
+.pwm-fanlink{margin:12px 0 0}
+.pwm-fanbox{
+  border:1px solid var(--border-color);border-radius:14px;background:var(--card-bg-soft);
+  padding:14px 16px;transition:border-color .35s,background-color .35s;
+}
+.pwm-fanbox.done{border-color:rgba(34,197,94,.4)}
+.pwm-fan-head{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.pwm-fan-head .pwm-vb-title{font-size:15.5px;font-weight:800}
+.pwm-vb-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:420px}
+.pwm-vb-title{font-size:15px;font-weight:800}
+.pwm-fan-cta{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:12px;padding-top:12px;border-top:1px dashed var(--border-color);
+}
+.pwm-fan-cta > span{font-size:11.5px;font-weight:600;color:var(--text-muted);line-height:1.55}
+
+/* ---------- TikTok: statistik ringkas + badge jenis ---------- */
+.tt-statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 4px}
+.tt-stat{
+  border:1px solid var(--border-color);border-radius:14px;background:var(--card-bg);
+  padding:13px 16px;transition:background-color .35s,border-color .35s;
+}
+.tt-stat b{
+  display:block;font-size:19px;font-weight:800;color:var(--accent);
+  font-variant-numeric:tabular-nums;line-height:1.25;
+}
+.tt-stat span{font-size:10px;font-weight:700;color:var(--text-muted);letter-spacing:.3px}
+.tt-type{
+  display:inline-flex;align-items:center;gap:4px;margin-top:5px;
+  font-size:9.5px;font-weight:800;letter-spacing:.4px;
+  padding:3px 9px;border-radius:999px;white-space:nowrap;
+}
+.tt-type.dance{color:#DB2777;background:rgba(219,39,119,.10);border:1px solid rgba(219,39,119,.35)}
+.tt-type.sound{color:#0369A1;background:rgba(3,105,161,.10);border:1px solid rgba(3,105,161,.35)}
+
+/* ---------- Klasemen Prediksi: grid 5 kolom (# · Pemain · Fandom · Daesang · Poin) ---------- */
+.lb-head.pred5,.lb-row.lb-merge.pred5{
+  display:grid;
+  grid-template-columns:36px minmax(118px,1.35fr) minmax(76px,.75fr) 110px 110px;
+  gap:8px;align-items:center;
+}
+.lb-row.lb-merge.pred5 .lb-pts{justify-self:end;text-align:right}
+@media (max-width:760px){
+  .lb-head.pred5,.lb-row.lb-merge.pred5{grid-template-columns:34px minmax(0,1fr) minmax(64px,.6fr) 84px}
+  .lb-head.pred5 .lbh-part,.lb-row.lb-merge.pred5 .lb-part{display:none}
+}
+
+/* =====================================================
+   [APPEND] Penyempurnaan Fandom — Kartu 3/4/8/9
+   1) Kartu 4: chip acara awards rapi (nama + badge sejajar, tanggal di bawah)
+   2) Kartu 8: tautan kecil "Ikut Voting di Polling Tahunan 2027 →"
+      + badge bobot ringkas (rincian persen penuh pindah ke tooltip)
+   3) Kartu 9: daftar TikTok terpadu (baris lebih lega tanpa badge ganda)
+   Semua definisi tema/variabel lama tidak diubah — hanya penyesuaian layout.
+===================================================== */
+.pe-ev{gap:6px;padding:10px 13px;min-width:190px;flex:1 1 210px}
+.pe-ev-top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+.pe-ev-top .pe-ev-name{font-size:12.5px;font-weight:800;white-space:nowrap}
+.pe-ev-top .pe-status{flex-shrink:0}
+.pe-ev-meta{display:inline-flex;align-items:center;gap:5px;width:100%;font-size:10.5px;font-weight:700;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.pwm-vote-link{
+  display:inline-flex;align-items:center;gap:5px;flex-shrink:0;
+  font-size:11.5px;font-weight:800;color:var(--accent);text-decoration:none;
+  padding:5px 12px;border-radius:999px;border:1.5px solid var(--border-color);
+  background:var(--card-bg);transition:border-color .2s,background-color .2s,transform .2s;
+}
+.pwm-vote-link:hover{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-1px)}
+.pwm-fanbox .fd-sub{display:block;margin-top:3px}
+@media (max-width:640px){
+  .pe-ev-top{flex-wrap:wrap;gap:6px}
+  .pwm-fan-cta{flex-direction:column;align-items:flex-start}
+  .pwm-vote-link{width:100%;justify-content:center}
+}
+
+/* =====================================================
+   [APPEND] Kartu 4 · GDA 2027 — badge jumlah pemenang resmi
+   1) .pe-win-badge      : badge kecil (1 · 2 · 10 Pemenang) di header tiap
+                           kategori prediksi agar pengguna tahu berapa pilihan
+                           yang harus dikunci sebelum menyimpan prediksi
+   2) varian emas Daesang: .pe-cat-dae (border kiri emas sudah ada sebelumnya)
+   Semua definisi tema/variabel lama tidak diubah — hanya penambahan badge.
+===================================================== */
+.pe-win-badge{
+  display:inline-flex;align-items:center;gap:4px;flex-shrink:0;
+  font-size:10px;font-weight:800;letter-spacing:.2px;
+  padding:3px 9px;border-radius:999px;white-space:nowrap;
+  background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);
+}
+.pe-cat-dae .pe-win-badge{
+  background:rgba(212,160,23,.13);color:#D4A017;border-color:rgba(212,160,23,.45);
+}
+@media (max-width:640px){
+  .fy-cat-head .pe-win-badge{font-size:9.5px;padding:2px 8px}
+}
+
+/* =====================================================
+   [APPEND] GRAND LAUNCH 1 JANUARI 2027 — 5 SENTUHAN AKHIR
+   1) Lazy render   : accordion kategori prediksi + toggle arsip + lencana klik
+   2) Kartu status Musim 2027 (clean empty state arsip & klasemen)
+   3) Modal Profil & Data (📦 Salin Kode Backup / ♻️ Pulihkan Data)
+   4) Kartu Prediksi PNG (Fitur 4) — varian kartu PNG
+   5) Panel Helper Admin tersembunyi (#admin)
+   Tema 3 mode tetap aman — semua warna memakai variabel tema yang sudah ada;
+   tidak ada definisi tema/variabel lama yang diubah. Hanya penambahan.
+===================================================== */
+
+/* ---------- 1) Lazy render ---------- */
+.pb-mini.clickable{cursor:pointer;transition:transform .18s,box-shadow .18s,background-color .35s,border-color .35s}
+.pb-mini.clickable:hover{transform:translateY(-1px);border-color:var(--accent)}
+.pb-mini.clickable:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pe-lazynote{
+  font-size:11px;font-weight:700;color:var(--text-muted);
+  background:var(--accent-soft);border:1px dashed var(--accent);
+  border-radius:10px;padding:7px 11px;margin-top:10px;
+}
+.pe-cats{margin-top:4px}
+.pe-cat-btn{
+  display:flex;align-items:center;gap:9px;width:100%;
+  background:transparent;border:none;cursor:pointer;text-align:left;
+  font:inherit;color:var(--text-color);padding:0;margin-bottom:8px;
+}
+.pe-chev{font-size:12px;font-weight:800;color:var(--accent);width:13px;flex:none;transition:transform .22s;display:inline-block}
+.pe-cat.folded{padding:10px 14px}
+.pe-cat.folded .pe-cat-btn{margin-bottom:0}
+.pe-cat.folded .pe-chev{transform:rotate(0deg)}
+.pe-cat.open .pe-chev{transform:rotate(90deg)}
+.pe-cat.folded{opacity:.94}
+.pe-cat-prog{
+  font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;
+  background:var(--card-bg);border:1px solid var(--border-color);
+  color:var(--text-muted);white-space:nowrap;flex:none;
+}
+.pe-cat-prog.ok{color:var(--green);border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.08)}
+.fd-block-h.arc-head{flex-wrap:wrap}
+.arc-toggle{
+  font-size:10.5px;font-weight:800;letter-spacing:.2px;
+  padding:4px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent);
+  transition:transform .15s,filter .15s;margin-left:auto;
+}
+.arc-toggle:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.arc-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- 2) Kartu status Musim 2027 ---------- */
+.season-card{
+  display:flex;align-items:flex-start;gap:12px;
+  border:1.5px solid rgba(124,58,237,.35);border-radius:14px;
+  background:linear-gradient(120deg,rgba(124,58,237,.10),rgba(245,158,11,.07)),var(--card-bg);
+  padding:13px 16px;margin-bottom:14px;
+  transition:background-color .35s,border-color .35s;
+}
+.season-card .sc-ic{font-size:20px;line-height:1.2;flex:none}
+.season-card .sc-body b{display:block;font-size:13.5px;font-weight:800}
+.season-card .sc-body span{display:block;font-size:11.5px;color:var(--text-muted);margin-top:3px;line-height:1.55}
+.season-card.live{border-color:rgba(34,197,94,.4)}
+.season-card.pre{border-color:rgba(245,158,11,.45)}
+.board-empty{margin-top:14px}
+
+/* ---------- 3) Modal Profil & Data (backup / restore) ---------- */
+.ppm-overlay{
+  position:fixed;inset:0;z-index:1400;display:none;place-items:center;
+  background:rgba(12,9,26,.55);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  padding:18px;
+}
+.ppm-overlay.show{display:grid}
+.ppm-modal{
+  width:min(560px,94vw);max-height:86vh;overflow:auto;
+  background:var(--card-bg);border:1px solid var(--border-color);border-radius:18px;
+  box-shadow:var(--shadow);padding:20px 22px;
+  animation:toastIn .28s cubic-bezier(.22,1,.36,1);
+}
+.ppm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ppm-title{font-size:16px;font-weight:800}
+.ppm-close{
+  width:32px;height:32px;border-radius:10px;border:1px solid var(--border-color);
+  background:var(--card-bg-soft);color:var(--text-muted);cursor:pointer;font-size:13px;font-weight:800;
+  transition:border-color .2s,color .2s,transform .2s;flex:none;
+}
+.ppm-close:hover{border-color:var(--red);color:var(--red);transform:rotate(90deg)}
+.ppm-idrow{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:12px 14px;border:1px solid var(--border-color);border-radius:14px;
+  background:var(--card-bg-soft);margin-bottom:14px;
+}
+.ppm-avatar{width:44px;height:44px;border-radius:14px;background:var(--accent-gradient);display:grid;place-items:center;font-size:18px;color:#fff;flex:none}
+.ppm-idtxt{display:flex;flex-direction:column;line-height:1.25;min-width:120px}
+.ppm-idtxt b{font-size:15px;font-weight:800}
+.ppm-idtxt i{font-style:normal;font-size:11px;font-weight:700;color:var(--text-muted)}
+.ppm-chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.ppm-sec{border:1px dashed var(--border-color);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.ppm-sec-h{font-size:13.5px;font-weight:800;margin-bottom:6px}
+.ppm-note{font-size:11.5px;color:var(--text-muted);line-height:1.6;margin:0 0 10px}
+.ppm-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ppm-paste{
+  width:100%;font:inherit;font-size:11px;color:var(--text-color);
+  background:var(--card-bg-soft);border:1px solid var(--border-color);border-radius:10px;
+  padding:9px 11px;outline:none;resize:vertical;margin-bottom:10px;
+}
+.ppm-paste:focus{border-color:var(--accent)}
+.ppm-code{
+  margin-top:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;
+  color:var(--text-muted);background:var(--card-bg-soft);border:1px dashed var(--border-color);
+  border-radius:10px;padding:10px;word-break:break-all;max-height:90px;overflow:auto;
+}
+.ppm-foot{font-size:10.5px;color:var(--text-muted);margin:4px 0 0;line-height:1.6}
+
+/* ---------- 4) Kartu Prediksi PNG (varian .png-card.pred) ---------- */
+.png-card.pred .png-pr{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+  padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.12);font-size:12.5px;
+}
+.png-card.pred .png-pr:last-of-type{border-bottom:none}
+.png-card.pred .pp-k{color:#F5F1FF;font-weight:700;flex:1;min-width:0;line-height:1.45}
+.png-card.pred .pp-k i{font-style:normal;color:#a99cc9;font-size:10.5px;font-weight:700;white-space:nowrap}
+.png-card.pred .pp-v{color:#FFD98A;font-weight:800;text-align:right;max-width:58%;line-height:1.45}
+.png-card.pred .png-pr.dae .pp-k{color:#FFD98A}
+.png-card.pred .png-foot span:first-child{max-width:60%;line-height:1.5}
+
+/* ---------- 5) Panel Helper Admin tersembunyi (#admin) ---------- */
+.adm-overlay{
+  position:fixed;inset:0;z-index:1500;display:none;place-items:center;
+  background:rgba(8,6,18,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  padding:18px;
+}
+.adm-overlay.show{display:grid}
+.adm-modal{
+  width:min(860px,95vw);max-height:88vh;overflow:auto;
+  background:var(--card-bg);border:1px solid var(--border-color);border-radius:18px;
+  box-shadow:var(--shadow);padding:20px 22px;
+  animation:toastIn .28s cubic-bezier(.22,1,.36,1);
+}
+.adm-tag{
+  font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);
+  border:1px solid var(--accent);border-radius:999px;padding:2px 9px;vertical-align:middle;
+}
+.adm-note{font-size:11.5px;color:var(--text-muted);line-height:1.65;margin:0 0 14px}
+.adm-sec{border:1px solid var(--border-color);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.adm-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.adm-form{display:flex;flex-direction:column;gap:10px}
+.adm-q{border:1px dashed var(--border-color);border-radius:11px;padding:10px 12px}
+.adm-q-l{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;flex-wrap:wrap;margin-bottom:6px}
+.adm-q-l i{font-style:normal;font-size:10px;font-weight:700;color:var(--text-muted)}
+.adm-cnt{font-size:10px;font-weight:800;color:var(--accent)}
+.adm-q select,.ppm-modal select{
+  font:inherit;font-size:12px;font-weight:700;color:var(--text-color);
+  background:var(--card-bg-soft);border:1px solid var(--border-color);
+  border-radius:9px;padding:7px 10px;outline:none;max-width:100%;cursor:pointer;
+}
+.adm-q select:focus,.ppm-modal select:focus{border-color:var(--accent)}
+.adm-chkgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.adm-chk{
+  display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;
+  border:1px solid var(--border-color);border-radius:8px;padding:5px 8px;
+  background:var(--card-bg);cursor:pointer;transition:border-color .2s,color .2s,background-color .2s;
+}
+.adm-chk.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.adm-code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;line-height:1.55;
+  color:var(--text-color);background:var(--card-bg-soft);border:1px solid var(--border-color);
+  border-radius:12px;padding:12px 14px;overflow:auto;max-height:220px;white-space:pre;margin:10px 0 0;
+}
+.adm-coderow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.adm-empty{font-size:12px;font-weight:700;color:var(--text-muted);padding:8px 0}
+
+@media (max-width:640px){
+  .adm-chkgrid{grid-template-columns:repeat(2,1fr)}
+  .ppm-chips{margin-left:0}
+  .ppm-modal{padding:16px}
+  .adm-modal{padding:16px}
+  .season-card{padding:11px 13px}
+  .png-card.pred .pp-v{max-width:52%}
+}
+
+/* =====================================================================
+   [APPEND · Grand Launch 2027] Banner Sorotan GDA 2027 (Beranda)
+   + jarak subjudul "Tayangan Live". Tambahan terpisah di akhir berkas —
+   tidak mengubah definisi tema :root / gaya lama (append-only).
+   ===================================================================== */
+
+/* Jarak lebih jelas antara judul "Tayangan Live" dan subjudul
+   "Tayangan MV per jam · 24 jam terakhir" (menimpa margin-top:1px lama
+   lewat urutan kaskade, tanpa menyunting baris lama) */
+.live-title small{margin-top:5px}
+
+/* --- Banner Sorotan Pembuka Musim 2027 --- */
+.gda-section{margin-top:36px}
+.gda-banner{
+  display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  background:
+    radial-gradient(120% 220% at 0% 0%, var(--accent-soft) 0%, transparent 55%),
+    radial-gradient(120% 220% at 100% 105%, var(--accent-soft-2) 0%, transparent 55%),
+    var(--card-bg);
+  border:1.5px solid var(--border-color);
+  border-radius:20px;
+  padding:24px 28px;
+  text-decoration:none;
+  position:relative;overflow:hidden;
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.gda-banner:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 14px 34px var(--accent-soft)}
+.gda-icon{
+  width:58px;height:58px;flex:none;border-radius:16px;
+  background:var(--accent-gradient);display:grid;place-items:center;
+  font-size:28px;box-shadow:0 8px 22px rgba(124,58,237,.35);
+}
+.gda-copy{flex:1 1 300px;min-width:0}
+.gda-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--accent-soft);color:var(--accent);
+  font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:8px;
+}
+.gda-title{font-size:21px;font-weight:800;color:var(--text-color);margin:0 0 6px;line-height:1.3}
+.gda-desc{color:var(--text-muted);font-size:13.5px;line-height:1.6;margin:0}
+.gda-cta{flex:none;white-space:nowrap}
+@media (max-width:760px){
+  .gda-banner{flex-direction:column;align-items:flex-start;gap:14px;padding:22px}
+  .gda-cta{width:100%;justify-content:center}
+}
+
+/* =====================================================================
+   [APPEND GRAND LAUNCH 2027 · BATCH KONSISTENSI]
+   1) Badge 📅 Periode grafik · 2) Kartu nominasi seragam gaya Prediksi
+   Awards + chip ⭐ Artis Fokus · 3) Kartu fitur fandom ringkas
+   4) Spasi, hierarki & responsivitas mobile. Semua di akhir berkas —
+   tidak menyentuh definisi tema :root (append-only).
+   ===================================================================== */
+
+/* --- 1) Badge 📅 Periode di header grafik --- */
+.period-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10.5px;font-weight:800;letter-spacing:.2px;white-space:nowrap;
+  color:var(--accent);background:var(--accent-soft);
+  border-radius:999px;padding:4px 12px;
+}
+.lh-right{display:inline-flex;align-items:center;gap:8px}
+.chart-head .period-badge{display:flex;width:max-content;margin-top:10px}
+.ap-chart-head .period-badge,.tt-chart-head .period-badge{margin-left:8px}
+
+/* --- 2) Kartu nominasi seragam (Mingguan/Bulanan/Tahunan ≈ Prediksi) --- */
+.fp-opt{border-radius:10px;padding:10px 13px}
+.ycc-noms{gap:7px}
+.ycc-noms .ynom{border-radius:10px;padding:10px 13px;gap:10px}
+.ycc-noms .ynom:hover{transform:translateX(2px);box-shadow:var(--shadow-sm)}
+.pe-nom{border-radius:10px;padding:10px 13px}
+.qf-chip.focus-chip{font-weight:800}
+.qf-chip.focus-chip.active{background:var(--accent-gradient);border-color:transparent;color:#fff;box-shadow:0 3px 10px rgba(124,58,237,.25)}
+
+/* --- 3) Kartu fitur fandom ringkas (deskripsi maks 2 baris) --- */
+.fd-card{padding:18px 16px 14px;gap:8px}
+.fdc-icon{width:42px;height:42px;font-size:20px;border-radius:12px}
+.fdc-title{font-size:15.5px}
+.fdc-desc{
+  font-size:12px;line-height:1.55;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.fdc-chips span{font-size:10px;padding:3px 8px}
+
+/* --- 4) Spasi & kebersihan visual --- */
+.live-title small{margin-top:7px;letter-spacing:.1px}
+.mid-section{padding:42px 0 6px}
+.gda-section{margin-top:42px}
+.hero-stats{row-gap:9px}
+.hstat{align-items:center}
+@media (max-width:640px){
+  .live-card{padding:16px 14px 14px}
+  .fd-detail{padding:16px 14px}
+  .hero-stats .hstat{padding:0 12px;font-size:12px}
+  .period-badge{font-size:9.5px;padding:3px 10px}
+  .fdc-chips{max-height:46px;overflow:hidden}
+  .chart-head .period-badge{margin-top:8px}
+}
+
+/* =====================================================================
+   [APPEND · GRAND LAUNCH 2027 · BATCH STRUKTUR FANDOM]
+   1) Halaman depan fandom: 9 kartu dikelompokkan menjadi 3 bagian
+      ber-sub-judul — 🗳️ Polling Fandom · 🏆 Awards Resmi & Penghargaan
+      PulseWave · 💬 Komunitas, Tren & Eksplorasi (tinggi kartu seragam,
+      gap lega).
+   2) Kartu Prediksi Awards: sorotan aksen utama + badge 🔥 Bonus Jackpot
+      Sapu Bersih (+100 pts jika 10/10 Benar · 1 kategori tersulit per acara).
+   3) Rapikan jarak antar badge/chips + responsivitas desktop & HP.
+   Append-only — tidak menyentuh definisi tema :root maupun aturan lama.
+   ===================================================================== */
+
+/* --- 1) Sub-judul & jarak antar bagian --- */
+.fd-group + .fd-group{margin-top:30px}
+.fd-group-head{margin-bottom:14px}
+.fd-group-title{
+  font-size:19px;font-weight:800;line-height:1.35;margin:0;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.fdg-emoji{
+  display:grid;place-items:center;width:36px;height:36px;border-radius:11px;
+  background:var(--accent-soft);font-size:18px;flex:none;
+}
+.fd-group-sub{font-size:12.5px;color:var(--text-muted);margin:8px 0 0;line-height:1.6;max-width:880px}
+.fd-group .fd-grid{gap:20px}
+
+/* --- 2) Kartu Prediksi — sorotan aksen utama + badge jackpot --- */
+.fd-card.accent{
+  border:2px solid var(--accent);
+  background:linear-gradient(125deg,var(--accent-soft),transparent 62%),var(--card-bg);
+  box-shadow:0 10px 26px rgba(124,58,237,.14);
+}
+.fd-card.accent:hover{box-shadow:0 14px 32px rgba(124,58,237,.24)}
+.fd-card.accent .fdc-icon{background:var(--accent-gradient)}
+.fdc-pts.jackpot,.fd-chip.jackpot,.fdc-chips span.jackpot,.pe-jack-badge{
+  color:#fff;background:linear-gradient(120deg,#EF4444,#F97316);
+  border:1px solid transparent;box-shadow:0 3px 10px rgba(239,68,68,.28);
+}
+.pe-jack-badge{
+  flex:none;font-size:10px;font-weight:800;letter-spacing:.2px;
+  border-radius:999px;padding:3px 10px;white-space:nowrap;
+}
+.pe-cat-btn{flex-wrap:wrap}
+
+/* --- 3) Rapikan jarak badge & chips di dalam kartu --- */
+.fdc-badges{gap:7px}
+.fdc-chips{gap:7px}
+.fdc-chips span{line-height:1.5}
+
+/* --- 4) Responsif --- */
+@media (max-width:980px){
+  .fd-group-title{font-size:17.5px}
+  .fd-group .fd-grid{gap:16px}
+}
+@media (max-width:640px){
+  .fd-group + .fd-group{margin-top:24px}
+  .fd-group-head{margin-bottom:12px}
+  .fd-group-title{font-size:16px;gap:8px}
+  .fdg-emoji{width:30px;height:30px;font-size:15px;border-radius:9px}
+  .fd-group .fd-grid{gap:14px}
+  .fd-group-sub{font-size:12px}
+}
+
+
+/* =====================================================
+   [APPEND · BATCH 5] MULTI-FANDOM · FAN PASS 2027 · SIMULASI PWMA ·
+   HALL OF RECORDS · KARTU NOMINASI SERAGAM
+   Semua gaya di bawah bersifat TAMBAHAN (tidak mengubah blok lama) dan
+   memakai variabel tema — otomatis adaptif di 3 mode (☀️/🌙/💻).
+===================================================== */
+
+/* --- 1) Multi-select fandom chips (Konfirmasi Profil Username & Fandom) --- */
+.pb-field-fan{flex:2.1;min-width:250px}
+.pb-opt{font-style:normal;font-weight:700;letter-spacing:.2px;text-transform:none;color:var(--text-muted);font-size:9px}
+.pb-fanmulti{
+  display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+  border:1px solid var(--border-color);border-radius:11px;background:var(--card-bg);
+  padding:7px 8px;min-height:42px;transition:border-color .2s;
+}
+.pb-fanmulti:hover{border-color:var(--accent)}
+.pb-fanmulti.dis{opacity:.66;cursor:not-allowed}
+.pb-fanmulti.dis:hover{border-color:var(--border-color)}
+.pb-fanchip{
+  display:inline-flex;align-items:center;gap:4px;
+  border:1px solid var(--border-color);border-radius:999px;
+  background:var(--card-bg-soft);color:var(--text-color);
+  font:700 11px/1.5 'Plus Jakarta Sans',sans-serif;
+  padding:4px 11px;cursor:pointer;transition:border-color .18s,color .18s,transform .18s,background .18s;
+  white-space:nowrap;
+}
+.pb-fanchip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.pb-fanchip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.pb-fanchip.solo{border-style:dashed}
+.pb-fanchip:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+/* --- 2) Kartu nominasi seragam ([UNIFY]) — pelengkap .ynom di 3 polling --- */
+.uv-sub{
+  font-size:10.5px;font-weight:600;color:var(--text-muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.uv-pct{
+  display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;
+  font-size:9.5px;font-weight:800;color:var(--accent);
+  background:var(--accent-soft);border:1px solid var(--border-color);
+  font-variant-numeric:tabular-nums;
+}
+.fp-opts .ynom{width:100%}
+.fp-opts{gap:9px}
+.ycc-noms .ynom .uv-pct{flex:none}
+.nom-lead-row{display:flex;align-items:center;gap:6px}
+
+/* --- 3) 🧮 Simulasi Suara Fans — PWMA --- */
+.pwm-simrow{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-top:12px;padding:10px 12px;
+  border:1px dashed var(--border-color);border-radius:12px;background:var(--card-bg-soft);
+}
+.pwm-simhint{font-size:11px;color:var(--text-muted);line-height:1.5;flex:1;min-width:200px}
+.pwm-sim-panel{
+  margin-top:14px;padding:16px;border:1px solid var(--border-color);border-radius:16px;
+  background:var(--card-bg-soft);
+  display:grid;gap:12px;
+}
+.pwm-sim-h{display:flex;flex-direction:column;gap:4px}
+.pwm-sim-title{font-size:14px;font-weight:800;color:var(--text-color)}
+.pwm-sim-picks{display:flex;flex-wrap:wrap;gap:6px}
+.pwm-sim-ctrl{display:grid;gap:8px;padding:12px;border:1px solid var(--border-color);border-radius:14px;background:var(--card-bg)}
+.pwm-sim-lbl{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pwm-sim-lbl > b{font-size:13px;font-weight:800;color:var(--accent)}
+.pwm-sim-lbl span{font-size:11px;color:var(--text-muted)}
+.pwm-sim-lbl span b{color:var(--text-color)}
+#pwmSimSlider{
+  -webkit-appearance:none;appearance:none;width:100%;height:7px;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent-soft),var(--accent));
+  outline:none;border:1px solid var(--border-color);cursor:pointer;
+}
+#pwmSimSlider::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;
+  background:var(--accent-gradient,#7C3AED);border:2px solid #fff;
+  box-shadow:0 2px 8px rgba(124,58,237,.4);cursor:grab;
+}
+#pwmSimSlider::-moz-range-thumb{
+  width:20px;height:20px;border-radius:50%;background:#7C3AED;border:2px solid #fff;
+  box-shadow:0 2px 8px rgba(124,58,237,.4);cursor:grab;
+}
+.pwm-sim-scale{display:flex;justify-content:space-between;font-size:9px;font-weight:700;color:var(--text-muted)}
+.pwm-sim-actions{display:flex;gap:8px;flex-wrap:wrap}
+.pwm-sim-out{display:grid;gap:10px}
+.pwm-sim-board{display:grid;gap:6px}
+.pwm-sim-row{
+  display:flex;align-items:center;gap:8px;padding:7px 11px;
+  border:1px solid var(--border-color);border-radius:11px;background:var(--card-bg);
+  transition:border-color .2s;
+}
+.pwm-sim-row.lead{border-color:rgba(212,160,23,.55);background:linear-gradient(135deg,rgba(255,233,168,.16),rgba(252,211,77,.1))}
+.pwm-sim-row.pick{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.pwm-sim-rank{font-size:12px;font-weight:800;color:var(--text-muted);min-width:22px;text-align:center;flex:none}
+.pwm-sim-name{font-size:12.5px;font-weight:700;color:var(--text-color);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
+.pwm-mv{font-size:10px;font-weight:800;color:var(--text-muted);flex:none;font-variant-numeric:tabular-nums}
+.pwm-mv.up{color:#059669}
+.pwm-mv.down{color:#DC2626}
+.pwm-sim-total{display:flex;flex-direction:column;align-items:flex-end;flex:none;min-width:88px}
+.pwm-sim-total b{font-size:12.5px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.pwm-sim-total i{font-size:9px;font-style:normal;color:var(--text-muted)}
+.pwm-sim-gap{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:10px 12px;border-radius:12px;font-size:11.5px;line-height:1.55;
+  border:1px solid var(--border-color);background:var(--card-bg);color:var(--text-color);
+}
+.pwm-sim-gap.ok{border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.08)}
+.pwm-sim-gap.err{border-color:rgba(220,38,38,.4);background:rgba(220,38,38,.06)}
+
+/* --- 4) 🪪 PULSEWAVE FAN PASS 2027 (backstage pass) --- */
+.fpass-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.fpass-preview{display:flex;justify-content:center}
+.fpass-ctrl{display:grid;gap:8px;min-width:0}
+.fpass-themes{display:flex;gap:8px;flex-wrap:wrap}
+.fpass-theme-chip{
+  display:inline-flex;align-items:center;gap:7px;
+  border:1px solid var(--border-color);border-radius:999px;background:var(--card-bg);
+  color:var(--text-color);font:700 11.5px/1.6 'Plus Jakarta Sans',sans-serif;
+  padding:6px 12px;cursor:pointer;transition:border-color .18s,box-shadow .18s,transform .18s;
+}
+.fpass-theme-chip:hover{border-color:var(--accent);transform:translateY(-1px)}
+.fpass-theme-chip.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);color:var(--accent)}
+.ft-dot{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:22px;border-radius:50%;font-size:11px;color:#fff;flex:none;
+}
+.ft-dot.fpass-neon{background:linear-gradient(135deg,#7C3AED,#EC4899)}
+.ft-dot.fpass-gold{background:linear-gradient(135deg,#D4A017,#F59E0B)}
+.ft-dot.fpass-holo{background:linear-gradient(135deg,#0F172A,#3B82F6)}
+/* Kartu pass — default (tema di-set lewat kelas) */
+.fpass{
+  display:grid;grid-template-columns:118px minmax(0,1fr);width:100%;max-width:520px;
+  border-radius:18px;overflow:hidden;color:#fff;
+  box-shadow:0 18px 44px rgba(0,0,0,.28);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  border:1px solid rgba(255,255,255,.14);
+}
+.fpass-neon{background:linear-gradient(135deg,#1B1035 0%,#3B1D78 46%,#7C3AED 100%)}
+.fpass-gold{background:linear-gradient(135deg,#201503 0%,#5C3A05 46%,#D4A017 100%)}
+.fpass-holo{background:linear-gradient(135deg,#05070F 0%,#101B3C 46%,#2563EB 100%)}
+.fpass-stub{
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+  padding:16px 10px;border-right:1.6px dashed rgba(255,255,255,.34);
+  background:rgba(0,0,0,.22);
+}
+.fpass-logo{
+  width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:19px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+}
+.fpass-stub-txt{
+  font-size:9.5px;font-weight:800;letter-spacing:1.6px;line-height:1.75;
+  text-align:center;text-transform:uppercase;opacity:.92;
+}
+.fpass-year{
+  font-size:19px;font-weight:800;letter-spacing:2px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);
+  border-radius:999px;padding:3px 13px;
+}
+.fpass-barcode{
+  width:74px;height:30px;border-radius:3px;flex:none;
+  background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 5px,#fff 5px 6px,transparent 6px 10px);
+  opacity:.8;
+}
+.fpass-body{display:grid;gap:11px;padding:15px 17px;min-width:0}
+.fpass-head{display:grid;gap:3px}
+.fpass-title{font-size:11.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.fpass-season{font-size:9px;font-weight:600;opacity:.78;letter-spacing:.4px}
+.fpass-user{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fpass-avatar{
+  width:42px;height:42px;border-radius:13px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:800;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.32);
+}
+.fpass-uname{display:grid;gap:1px;min-width:0;flex:1}
+.fpass-un{font-size:8.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;opacity:.72}
+.fpass-name{font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fpass-tier{
+  flex:none;font-size:8.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;
+  border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.3);
+}
+.fpass-tier.dia{background:linear-gradient(135deg,#22D3EE,#818CF8);border-color:transparent}
+.fpass-tier.gold{background:linear-gradient(135deg,#F59E0B,#FBBF24);border-color:transparent;color:#3B2A02}
+.fpass-tier.sil{background:linear-gradient(135deg,#CBD5E1,#94A3B8);border-color:transparent;color:#1E293B}
+.fpass-rows{display:grid;gap:6px}
+.fpass-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border:1px solid rgba(255,255,255,.16);border-radius:10px;
+  background:rgba(255,255,255,.08);padding:7px 11px;
+}
+.fpass-row span{font-size:8.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;opacity:.75;flex:none}
+.fpass-row b{
+  font-size:11.5px;font-weight:800;text-align:right;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.fpass-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;opacity:.8;
+  border-top:1px dashed rgba(255,255,255,.28);padding-top:9px;
+}
+@media (max-width:760px){
+  .fpass{max-width:100%}
+  .fpass-stub{width:92px;padding:12px 7px}
+  .fpass-body{padding:12px 13px}
+  .fpass-row{flex-direction:column;align-items:flex-start;gap:2px}
+  .fpass-row b{text-align:left;white-space:normal}
+}
+
+/* --- 5) 🏆 Hall of Records · Musim 2027 (charts.html) --- */
+.hofr-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));
+  gap:14px;margin-top:14px;
+}
+.hofr-card{
+  display:grid;gap:6px;padding:15px 16px;
+  border:1px solid var(--border-color);border-radius:16px;background:var(--card-bg);
+  transition:transform .18s,box-shadow .18s,border-color .18s;
+  animation:hofrIn .45s ease both;
+}
+.hofr-card:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow-sm)}
+.hofr-card:nth-child(2){animation-delay:.05s}
+.hofr-card:nth-child(3){animation-delay:.1s}
+.hofr-card:nth-child(4){animation-delay:.15s}
+.hofr-card:nth-child(5){animation-delay:.2s}
+.hofr-card:nth-child(6){animation-delay:.25s}
+@keyframes hofrIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hofr-ic{
+  width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;background:var(--accent-soft);border:1px solid var(--border-color);
+}
+.hofr-k{font-size:10px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--text-muted)}
+.hofr-v{font-size:16.5px;font-weight:800;color:var(--text-color);line-height:1.35}
+.hofr-card.empty .hofr-v{color:var(--accent)}
+.hofr-s{font-size:11.5px;font-weight:600;color:var(--text-muted);line-height:1.6}
+.hofr-foot{font-size:9.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--text-muted);border-top:1px dashed var(--border-color);padding-top:8px;margin-top:2px}
+.hofr-foot a{color:var(--accent);text-decoration:none;font-weight:800}
+.hofr-foot a:hover{text-decoration:underline}
+@media (max-width:640px){
+  .hofr-grid{grid-template-columns:1fr;gap:12px}
+  .hofr-card{padding:13px 14px}
+  .hofr-v{font-size:15px}
+}
+
+/* --- 6) Responsif tambahan --- */
+@media (max-width:860px){
+  .pb-field-fan{flex:1 1 100%}
+}
+@media (max-width:640px){
+  .pwm-simrow{flex-direction:column;align-items:stretch}
+  .pwm-simhint{min-width:0}
+  .pwm-sim-panel{padding:13px}
+  .pwm-sim-total{min-width:74px}
+}

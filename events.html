@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="auto">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events · PulseWave</title>
+<meta name="description" content="PulseWave Events — hitung mundur real-time SBS Gayo Daejeon 2026 (24–25 Des) dan grid kartu Awards &amp; Festival 2026–2027 (MAMA · MMA · SBS Gayo Daejeon · GDA · Coachella) dengan detail stage chart ala kpop-shows.com: peringkat, tema panggung, setlist bernomor, dan grid klip video — plus jadwal tur dunia &amp; konser mendatang termasuk Jakarta. Mengikuti Sistem Fokus Artis.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237C3AED'/%3E%3Cpath d='M5 16h5l3-7 4 14 3-7h7' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body data-page="events"><!-- ============ NAVBAR ============ -->
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo" aria-label="Beranda PULSEWAVE">
+      <span class="logo-mark">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M4 16h6l3.5-8L18 24l3.5-8H28" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="logo-text">PULSE<span class="grad">WAVE</span></span>
+    </a>
+
+    <nav class="nav-menu" id="navMenu" aria-label="Navigasi utama">
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <span class="nav-item-wrap">
+          <a href="artis.html" class="nav-link">Artis</a>
+          <span class="artist-chip" id="artistChip" hidden></span>
+        </span>
+        <a href="charts.html" class="nav-link">Charts</a>
+        <a href="events.html" class="nav-link active">Events</a>
+        <a href="fandom.html" class="nav-link">Fandom</a>
+      </div>
+      <form class="search-box" id="searchForm" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input id="searchInput" type="text" placeholder="Cari artis, MV..." autocomplete="off" aria-label="Cari artis, MV">
+      </form>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="theme-toggle" role="group" aria-label="Pengaturan tema">
+        <button class="theme-btn" data-mode="light" title="Terang" aria-label="Mode terang">☀️</button>
+        <button class="theme-btn" data-mode="dark" title="Gelap" aria-label="Mode gelap">🌙</button>
+        <button class="theme-btn" data-mode="auto" title="Otomatis (ikuti sistem)" aria-label="Mode otomatis">💻</button>
+      </div>
+      <a href="#" class="btn-support">☕ Dukung</a>
+      <button class="hamburger" id="hamburger" aria-label="Buka menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HEADER HALAMAN ============ -->
+  <section class="page-head">
+    <div class="container inner">
+      <span class="badge"><i class="pulse-dot"></i> Langkah 3 — Panggung, Awards &amp; Tur</span>
+      <h1 class="page-title">EVENTS <span class="grad">&amp; AWARDS PULSEWAVE</span></h1>
+      <p class="page-lead">Hitung mundur real-time acara besar terdekat, grid kartu Awards &amp; Festival 2026–2027 dengan tampilan detail stage chart dua kolom lengkap — Grafik Sebaran (urutan tampil × total views, ukuran titik seragam + dropdown rentang waktu), toggle panggung kolaborasi dengan garis penghubung otomatis, peringkat, tema panggung, setlist bernomor, dan grid klip video — semuanya hanya dihitung dari kanal YouTube resmi penyelenggara (Official Channel Only), serta jadwal tur dunia &amp; konser mendatang. Semuanya otomatis mengikuti fokus artis yang kamu pilih di Direktori Artis.</p>
+    </div>
+  </section>
+
+  <!-- ============ HERO & LIVE COUNTDOWN ACARA BESAR ============ -->
+  <!-- Nama acara & meta ditulis statis agar langsung tampil tanpa "Memuat...":
+       acara terdekat saat ini adalah SBS Gayo Daejeon 2026 (24–25 Des 2026). -->
+  <section class="ev-section">
+    <div class="container">
+      <div class="ev-hero">
+        <div class="ev-hero-main">
+          <div class="ev-hero-info">
+            <span class="badge"><i class="pulse-dot"></i> Acara Besar Terdekat</span>
+            <h2 class="ev-name" id="evName">SBS Gayo Daejeon 2026</h2>
+            <p class="ev-meta" id="evMeta">📍 INSPIRE Arena — Incheon, Korea Selatan   ·   Kamis–Jumat, 24–25 Des 2026 · 17.00 KST</p>
+            <div class="ev-lineup" id="evLineup"></div>
+            <p class="ev-lineup-note" id="lineupNote" hidden></p>
+          </div>
+          <div class="cd-wrap">
+            <span class="cd-title">Hitung Mundur Menuju Acara</span>
+            <div class="cd-grid" id="cdGrid" role="timer" aria-label="Hitung mundur menuju SBS Gayo Daejeon 2026">
+              <div class="cd-box"><b id="cdD">--</b><span>Hari</span></div>
+              <span class="cd-sep" aria-hidden="true">:</span>
+              <div class="cd-box"><b id="cdH">--</b><span>Jam</span></div>
+              <span class="cd-sep" aria-hidden="true">:</span>
+              <div class="cd-box"><b id="cdM">--</b><span>Menit</span></div>
+              <span class="cd-sep" aria-hidden="true">:</span>
+              <div class="cd-box"><b id="cdS">--</b><span>Detik</span></div>
+            </div>
+            <span class="cd-sub" id="cdSub">Tayang Kamis–Jumat, 24–25 Des 2026 · mulai 17.00 KST (15.00 WIB)</span>
+          </div>
+        </div>
+      </div>
+      <div class="ev-strip" id="evStrip" aria-label="Tiga acara besar berikutnya"></div>
+    </div>
+  </section>
+
+  <!-- ============ STAGE CHART — GRID KARTU ACARA & DETAIL (gaya kpop-shows.com) ============ -->
+  <section class="stage-section">
+    <div class="container">
+      <div class="chart-card">
+
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">🏆 Stage Chart — Grid Acara Awards &amp; Festival</h2>
+            <span class="chart-sub">Pilih salah satu kartu awards &amp; festival 2026–2027 di bawah untuk membuka stage chart-nya: Grafik Sebaran, peringkat penampilan, tema panggung, setlist lagu, dan grid klip video — tanpa acara musik mingguan agar daftar tetap eksklusif. Otomatis tersaring jika kamu mengunci satu artis di Direktori Artis.</span>
+          </div>
+          <div class="head-right">
+            <span class="scope-pill" id="stageScope">🌐 Semua Artis</span>
+          </div>
+        </div>
+
+        <!-- Daftar kartu acara (nama, tanggal, status, jumlah artis, tombol) -->
+        <div id="evGridWrap">
+          <div class="ev-grid" id="evGrid" aria-label="Grid kartu acara awards &amp; festival 2026–2027"></div>
+          <p class="chart-note">📌 Kartu berlabel <b>Selesai</b> sudah memuat stage chart lengkap — klik <b>Lihat Stage Chart →</b> untuk membukanya. Kartu <b>Upcoming</b> menampilkan panel penantian berisi venue, tanggal tayang, dan lineup terkonfirmasi. Status <b>Upcoming</b> otomatis berubah menjadi <b>Selesai</b> dengan stage chart penuh begitu acaranya tayang. Angka merupakan simulasi demo.</p>
+        </div>
+
+        <!-- Tampilan detail acara (terbuka saat kartu diklik) —
+             tombol ← Kembali tampil di Navbar (pojok kiri atas, sebelah logo) -->
+        <div class="ev-detail" id="evDetail" hidden>
+          <div class="ed-head">
+            <div class="ed-head-info">
+              <h3 class="ed-title" id="edTitle"></h3>
+              <p class="ed-meta" id="edMeta"></p>
+              <p class="ed-focus" id="edFocus" hidden></p>
+            </div>
+            <span class="ev-st" id="edStatus"></span>
+          </div>
+          <div class="df-bar" id="edFilter" hidden>
+            <span class="df-count" id="edCount" hidden></span>
+          </div>
+          <!-- Grafik Sebaran (bubble/scatter Chart.js — TANPA tombol Log/Linear):
+               x = urutan tampil (kiri Tampil Pertama → kanan Penutup Acara),
+               tinggi titik mengikuti total views, ukuran semua titik SERAGAM;
+               dropdown Rentang Waktu menghitung views pada periode terpilih.
+               Toggle di kanan atas menambahkan panggung kolaborasi ke total
+               views & daftar penampilan. -->
+          <div class="bubble-wrap" id="bubbleWrap" hidden>
+            <div class="bubble-head">
+              <div class="bubble-head-info">
+                <h4 class="bubble-title">📊 Grafik Sebaran — Urutan Tampil × Total Views</h4>
+                <span class="bubble-sub">Tinggi titik (sumbu Y) mengikuti total views pada rentang waktu yang dipilih, dengan <b>ukuran semua titik dibuat seragam</b> agar grafik bersih &amp; mudah dibaca — dari kiri (Tampil Pertama) ke kanan (Penutup Acara). Dropdown <b>Rentang Waktu</b> menghitung views pada periode terpilih; aktifkan toggle <b>Sertakan Artis Kolaborasi</b>: garis tipis putus-putus otomatis menghubungkan titik artis yang tampil bersama di panggung kolaborasi dan tinggi titik ikut naik karena views kolaborasi ditambahkan. Klik titik untuk langsung menggulir ke detail artis tersebut.</span>
+              </div>
+              <div class="bubble-head-right">
+                <label class="range-dd" for="evRangeSelect">
+                  <span>Rentang Waktu</span>
+                  <select class="range-select" id="evRangeSelect" aria-label="Rentang waktu views grafik sebaran">
+                    <option value="1H">1 Hari</option>
+                    <option value="1M">1 Minggu</option>
+                    <option value="1B">1 Bulan</option>
+                    <option value="6B">6 Bulan</option>
+                    <option value="1T">1 Tahun</option>
+                    <option value="all" selected>Semua</option>
+                  </select>
+                </label>
+                <label class="collab-toggle">
+                  <input type="checkbox" id="collabToggle">
+                  <span class="ct-track" aria-hidden="true"><i class="ct-thumb"></i></span>
+                  <span class="ct-text"><b>Sertakan Artis Kolaborasi</b><small>Also credit featured acts</small></span>
+                </label>
+              </div>
+            </div>
+            <div class="bubble-box"><canvas id="bubbleChart" role="img" aria-label="Grafik sebaran: urutan tampil dan total views tiap artis"></canvas></div>
+            <div class="bubble-axis-note" aria-hidden="true"><span>◀ Tampil Pertama</span><span>Penutup Acara ▶</span></div>
+          </div>
+          <!-- Header daftar penampilan: judul kiri + dropdown pengurutan kanan -->
+          <div class="ed-list-head" id="edListHead" hidden>
+            <span class="edlh-title" id="edlhTitle">📋 Peringkat Penampilan — Views Terbanyak</span>
+            <label class="sort-dd">
+              <span>Urutkan:</span>
+              <select id="sortSelect" aria-label="Pengurutan daftar penampilan">
+                <option value="views" selected>Views Terbanyak</option>
+                <option value="order">Urutan Tampil</option>
+              </select>
+            </label>
+          </div>
+          <div class="ed-blocks" id="edBlocks" aria-live="polite"></div>
+          <div class="empty-state" id="edEmpty"></div>
+          <!-- Catatan sumber video resmi (Official Channel Only) — kanal diisi dinamis per acara -->
+          <div class="src-note" id="srcNote" hidden></div>
+          <p class="chart-note">📌 Grafik Sebaran di atas menggambarkan urutan tampil (kiri → kanan) dengan tinggi titik mengikuti total views dan <b>ukuran titik seragam</b> (tidak ada titik yang dibuat membesar berbeda-beda) — klik titiknya untuk melompat ke detail artis. Dropdown <b>Rentang Waktu</b> di kanan atas grafik menghitung views pada periode terpilih (1 Hari · 1 Minggu · 1 Bulan · 6 Bulan · 1 Tahun · Semua) dan langsung memperbarui grafik, tooltip, serta peringkat di bawahnya. Saat toggle <b>Sertakan Artis Kolaborasi</b> dimatikan, titik tiap artis tampil terpisah tanpa garis dan views panggung kolaborasi hanya dihitung ke artis pertama; saat diaktifkan, views kolaborasi ditambahkan ke semua artis yang berkolaborasi dan garis tipis putus-putus otomatis menghubungkan titik mereka. Gunakan dropdown <b>Urutkan</b> untuk mengganti urutan daftar: Views Terbanyak atau Urutan Tampil (penampil pertama → penutup acara). Satuan views ditampilkan penuh (contoh: <b>22.637.425 views · 5 videos</b>) — total akumulasi seluruh klip video resmi penampilan tersebut dari kanal YouTube resmi penyelenggara (lihat catatan 🔒 di bawah daftar). Setiap baris peringkat memuat judul tema panggung dan setlist lagu berurutan; grid di kanan memuat klip siaran langsung, cut panggung, dan fancam beserta durasi, label kanal resmi, dan views per video. Mengunci satu artis di Direktori Artis menyaring detail ini secara otomatis. Angka merupakan simulasi demo.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JADWAL TUR DUNIA & KONSER MENDATANG ============ -->
+  <section class="tour-section">
+    <div class="container">
+      <div class="cal-head">
+        <div>
+          <h2 class="cal-title">🌍 Jadwal Tur Dunia &amp; Konser Mendatang</h2>
+          <span class="cal-sub" id="tourMeta">Termasuk pertunjukan di Jakarta &amp; seluruh Asia — tanggal, kota/venue, dan status tiket.</span>
+        </div>
+        <span class="scope-pill" id="tourScope">🌐 Semua Artis</span>
+      </div>
+      <div class="tour-list" id="tourList"></div>
+      <div class="empty-state" id="tourEmpty">Belum ada jadwal tur yang terdaftar untuk artis ini. Cek kembali nanti. 🎫</div>
+    </div>
+  </section>
+
+  <!-- ============ SLOT BANNER IKLAN HORIZONTAL 970×90 (SEBELUM FOOTER) ============ -->
+  <section class="ad-section mid">
+    <div class="container">
+      <div class="ad-banner lb">
+        <b>Ruang Iklan / Sponsor</b>
+        <span>Slot banner horizontal 970×90 · Kompatibel AdSense &amp; Adsterra</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <span class="logo-mark"><svg viewBox="0 0 32 32" fill="none"><path d="M4 16h6l3.5-8L18 24l3.5-8H28" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span>PULSE<span class="grad">WAVE</span></span>
+        </div>
+        <p class="footer-tag">Statistik K-Pop real-time untuk semua fandom.</p>
+      </div>
+      <nav class="footer-links" aria-label="Navigasi footer">
+        <a href="index.html">Beranda</a>
+        <a href="artis.html">Artis</a>
+        <a href="charts.html">Charts</a>
+        <a href="events.html">Events</a>
+        <a href="fandom.html">Fandom</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© PulseWave · Musim 2027 · Platform Statistik &amp; Penghargaan Komunitas K-Pop Indonesia</span>
+      <span id="year" hidden></span>
+    </div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
