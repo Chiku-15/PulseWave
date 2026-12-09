@@ -1,0 +1,80 @@
+{
+  "artist": "TREASURE",
+  "slug": "treasure",
+  "channelId": "UCx9hXYOCvUYwrprEqe4ZQHA",
+  "autoDiscover": true,
+  "updatedAt": null,
+  "subscribers": 0,
+  "totalViews": 0,
+  "totalLikes": 0,
+  "dayDelta": 0,
+  "history": [],
+  "releases": [
+    {
+      "videoId": "JSAfPh1A25E",
+      "song": "BOY",
+      "title": "TREASURE - 'BOY' M/V",
+      "tag": "MV",
+      "channel": "TREASURE (트레저)",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "EKHd0OgwabY",
+      "song": "BOY",
+      "title": "TREASURE - 'BOY' SPECIAL PERFORMANCE VIDEO",
+      "tag": "PF",
+      "channel": "TREASURE (트레저)",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "jMuos6u0cFg",
+      "song": "BOY",
+      "title": "TREASURE - 'BOY' DANCE PRACTICE VIDEO",
+      "tag": "DP",
+      "channel": "TREASURE (트레저)",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "aPd9exmH17o",
+      "song": "HELLO",
+      "title": "TREASURE - 'HELLO' M/V",
+      "tag": "MV",
+      "channel": "TREASURE (트레저)",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "nDhIZIGz0xo",
+      "song": "HELLO",
+      "title": "TREASURE - 'HELLO' SPECIAL PERFORMANCE VIDEO",
+      "tag": "PF",
+      "channel": "TREASURE (트레저)",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "kDkdtNoW9Rw",
+      "song": "HELLO",
+      "title": "TREASURE - 'HELLO' DANCE PRACTICE VIDEO",
+      "tag": "DP",
+      "channel": "TREASURE (트레저)",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    }
+  ]
+}

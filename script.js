@@ -532,14 +532,20 @@ function artistMonthlyListeners(name){
   var t = artistTotals(name);
   return Math.round(Math.sqrt(t.sp) * 400 * (0.9 + (hash32("ml|" + name) % 21) / 100));
 }
+window.PW_LIVE_YT_ARTISTS = window.PW_LIVE_YT_ARTISTS || {};
 function ytLiveArtist(name){
-  return (window.PW_LIVE_YT && window.PW_LIVE_YT.artists && window.PW_LIVE_YT.artists[name]) || null;
+  return window.PW_LIVE_YT_ARTISTS[name] || (window.PW_LIVE_YT && window.PW_LIVE_YT.artists && window.PW_LIVE_YT.artists[name]) || null;
 }
 function ytSubscribers(name){
   var live = ytLiveArtist(name);
   if(live && live.subscribers > 0) return Number(live.subscribers);
   var t = artistTotals(name);
   return Math.round(t.yt / 500 * (0.9 + (hash32("sub|" + name) % 21) / 100));
+}
+function ytTotalLikes(name){
+  var live = ytLiveArtist(name);
+  if(live && live.totalLikes > 0) return Number(live.totalLikes);
+  var l = 0; songsOfArtist(name).forEach(function(s){ l += s.ytl || 0; }); return Math.round(l);
 }
 function spFollowers(name){
   return Math.round(artistMonthlyListeners(name) * (0.28 + (hash32("fow|" + name) % 38) / 100));
@@ -550,10 +556,13 @@ function melonListeners(name){
 }
 function ytDailyViews(name){
   var live = ytLiveArtist(name);
-  if(live && Array.isArray(live.releases) && live.releases.length){
-    var sum = 0;
-    live.releases.forEach(function(r){ sum += Number(r.dayDelta || 0); });
-    if(sum > 0) return Math.round(sum);
+  if(live){
+    if(live.dayDelta > 0) return Math.round(Number(live.dayDelta));
+    if(Array.isArray(live.releases) && live.releases.length){
+      var sum = 0;
+      live.releases.forEach(function(r){ sum += Number(r.dayDelta || 0); });
+      if(sum > 0) return Math.round(sum);
+    }
   }
   var v = 0; songsOfArtist(name).forEach(function(s){ v += (s.ytg || 0) / 7; }); return Math.round(v);
 }
@@ -831,54 +840,68 @@ function pwEngineApply(){
 }
 pwEngineApply();
 
-/* Opsional: baca data-yt-live.json jika sudah terisi angka nyata dari GitHub Action */
+/* Baca indeks data/yt/index.json & file detail per artis data/yt/<slug>.json */
 window.PW_LIVE_YT = null;
+window.pwApplyArtistLiveDoc = function(name, doc){
+  if(!doc) return;
+  window.PW_LIVE_YT_ARTISTS[name] = doc;
+  var bySong = {};
+  (doc.releases || []).forEach(function(rel){
+    if(!rel.song || !(rel.views > 0)) return;
+    if(!bySong[rel.song]) bySong[rel.song] = { v: 0, l: 0, d: 0 };
+    bySong[rel.song].v += Number(rel.views || 0);
+    bySong[rel.song].l += Number(rel.likes || 0);
+    bySong[rel.song].d += Number(rel.dayDelta || 0);
+  });
+  ALL_SONGS.forEach(function(rec){
+    if(rec.artist !== name) return;
+    var hit = bySong[rec.song];
+    if(hit && hit.v > 0){
+      rec.yt = hit.v;
+      if(hit.l > 0) rec.ytl = hit.l;
+      if(hit.d > 0) rec.ytg = hit.d * 7;
+    }
+  });
+  var tot = ARTIST_TOTALS[name] || { yt: 0, sp: 0, me: 0 };
+  if(doc.totalViews > 0){
+    tot.yt = Number(doc.totalViews);
+    ARTIST_TOTALS[name] = tot;
+    var aObj = artistAll().find(function(x){ return x.name === name; });
+    if(aObj) aObj.yt = fmtBig(tot.yt);
+  }
+};
+window.pwLoadArtistYT = function(name, cb){
+  if(window.PW_LIVE_YT_ARTISTS[name]){ if(cb) cb(window.PW_LIVE_YT_ARTISTS[name]); return; }
+  if(typeof fetch !== "function" || !/^https?:$/.test(location.protocol)) return;
+  var meta = window.PW_LIVE_YT && window.PW_LIVE_YT.artists && window.PW_LIVE_YT.artists[name];
+  var url = (meta && meta.file) ? meta.file : ("data/yt/" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".json");
+  fetch(url, { cache: "no-store" })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(doc){
+      if(!doc) return;
+      window.pwApplyArtistLiveDoc(name, doc);
+      if(cb) cb(doc);
+    }).catch(function(){});
+};
 (function pwLoadLiveStats(){
   if(typeof fetch !== "function" || !/^https?:$/.test(location.protocol)) return;
-  fetch("data-yt-live.json", { cache: "no-store" })
+  fetch("data/yt/index.json", { cache: "no-store" })
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(live){
       if(!live || !live.artists) return;
       window.PW_LIVE_YT = live;
-      var byKey = {}, changed = false;
-      Object.keys(live.artists).forEach(function(artist){
-        var info = live.artists[artist] || {};
-        (info.releases || []).forEach(function(rel){
-          if(!rel.song || !(rel.views > 0)) return;
-          var k = artist + "|" + rel.song;
-          if(!byKey[k]) byKey[k] = { v: 0, l: 0, d: 0 };
-          byKey[k].v += Number(rel.views || 0);
-          byKey[k].l += Number(rel.likes || 0);
-          byKey[k].d += Number(rel.dayDelta || 0);
-        });
-      });
-      ALL_SONGS.forEach(function(rec){
-        var hit = byKey[rec.artist + "|" + rec.song];
-        if(hit && hit.v > 0){
-          rec.yt = hit.v;
-          if(hit.l > 0) rec.ytl = hit.l;
-          if(hit.d > 0) rec.ytg = hit.d * 7;
-          changed = true;
+      Object.keys(live.artists).forEach(function(name){
+        var meta = live.artists[name] || {};
+        if(meta.totalViews > 0){
+          var t = ARTIST_TOTALS[name] || { yt: 0, sp: 0, me: 0 };
+          t.yt = Number(meta.totalViews);
+          ARTIST_TOTALS[name] = t;
+          var aObj = artistAll().find(function(x){ return x.name === name; });
+          if(aObj) aObj.yt = fmtBig(t.yt);
         }
       });
-      if(changed){
-        artistAll().forEach(function(a){
-          var t = { yt: 0, sp: 0, me: 0 };
-          songsOfArtist(a.name).forEach(function(s){ t.yt += s.yt || 0; t.sp += s.sp || 0; t.me += s.me || 0; });
-          var liveA = ytLiveArtist(a.name);
-          if(liveA && Array.isArray(liveA.releases)){
-            var rawSum = 0;
-            liveA.releases.forEach(function(r){ rawSum += Number(r.views || 0); });
-            if(rawSum > t.yt) t.yt = rawSum;
-          }
-          if(t.yt > 0){
-            ARTIST_TOTALS[a.name] = t;
-            a.yt = fmtBig(t.yt);
-          }
-        });
-      }
-      if(typeof paintProfileTabs === "function" && document.getElementById("apCatalog")) paintProfileTabs();
-      if(typeof renderArtistGrid === "function" && document.getElementById("artistGrid")) renderArtistGrid();
+      if(window.pwRefreshDirectoryCards) window.pwRefreshDirectoryCards();
+      if(window.pwRefreshOpenProfile) window.pwRefreshOpenProfile();
     }).catch(function(){});
 })();
 
@@ -1348,8 +1371,22 @@ var stateEl   = document.getElementById("comboState");
 var comboCard = document.getElementById("comboCard");
 var filterForm   = document.getElementById("filterForm");
 var filterInput  = document.getElementById("filterInput");
-var genBtns   = document.querySelectorAll(".gen-btn");
-var curGen    = "all";
+var genSelect    = document.getElementById("genSelect");
+var agencySelect = document.getElementById("agencySelect");
+var curGen       = "all";
+var curAgency    = "all";
+if(agencySelect){
+  var seenAg = {};
+  ARTISTS.forEach(function(a){
+    if(a.agency && !seenAg[a.agency]){
+      seenAg[a.agency] = true;
+      var opt = document.createElement("option");
+      opt.value = a.agency;
+      opt.textContent = a.agency;
+      agencySelect.appendChild(opt);
+    }
+  });
+}
 var apSection  = document.getElementById("aprofileSection");
 var apBody     = document.getElementById("apBody");
 var apBackBtn  = null;   /* tombol kembali dipindah ke Navbar (nav-back) */
@@ -1380,6 +1417,7 @@ function buildCards(){
     card.dataset.name = a.name;
     card.dataset.fandom = a.fandom.toLowerCase();
     card.dataset.gen = String(a.gen);
+    card.dataset.agency = a.agency || "";
     card.style.animationDelay = (i * 55) + "ms";
     card.innerHTML =
       '<div class="ac-head">' +
@@ -1454,30 +1492,43 @@ function paintFocusChip(){
   }
 }
 
-/* Filter gabungan: kata kunci (nama/fandom) AND generasi */
+/* Filter gabungan: kata kunci (nama/fandom) AND generasi AND agensi */
 function applyFilter(){
   var q = filterInput.value.trim().toLowerCase();
   var shown = 0;
   grid.querySelectorAll(".artist-card").forEach(function(card){
     var okQ = !q || card.dataset.name.toLowerCase().indexOf(q) !== -1 || card.dataset.fandom.indexOf(q) !== -1;
     var okG = curGen === "all" || card.dataset.gen === curGen;
-    var show = okQ && okG;
+    var okA = curAgency === "all" || card.dataset.agency === curAgency;
+    var show = okQ && okG && okA;
     card.style.display = show ? "" : "none";
     if(show){ shown++; }
   });
   metaEl.textContent = "Menampilkan " + shown + " dari " + ARTISTS.length + " artis";
   emptyEl.classList.toggle("show", shown === 0);
 }
+window.pwRefreshDirectoryCards = function(){
+  grid.querySelectorAll(".artist-card").forEach(function(card){
+    var aObj = ARTISTS.find(function(x){ return x.name === card.dataset.name; });
+    if(aObj && aObj.yt && aObj.yt !== "—"){
+      var ytCell = card.querySelector(".ac-plat.yt b");
+      if(ytCell) ytCell.textContent = aObj.yt;
+    }
+  });
+};
 
-genBtns.forEach(function(btn){
-  btn.addEventListener("click", function(){
-    if(btn.classList.contains("active")) return;
-    genBtns.forEach(function(b){ b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
-    btn.classList.add("active"); btn.setAttribute("aria-pressed", "true");
-    curGen = btn.dataset.gen;
+if(genSelect){
+  genSelect.addEventListener("change", function(){
+    curGen = genSelect.value;
     applyFilter();
   });
-});
+}
+if(agencySelect){
+  agencySelect.addEventListener("change", function(){
+    curAgency = agencySelect.value;
+    applyFilter();
+  });
+}
 filterInput.addEventListener("input", applyFilter);
 filterForm.addEventListener("submit", function(e){
   e.preventDefault();
@@ -1547,11 +1598,20 @@ function buildProfileChart(a){
      bulan. Rentang pendek = estimasi TOTAL 3 platform pada jendela tsb
      (berakhir di angka total hari ini); "Semua" = kurva karier dari debut. */
   var labels, seriesYt, seriesSp, seriesMe;
+  var liveDoc = ytLiveArtist(a.name);
+  var liveHist = (liveDoc && Array.isArray(liveDoc.history) && liveDoc.history.length >= 2) ? liveDoc.history : null;
   if(apRange === "all"){
-    labels = monthLabelsBetween(debut, months);
-    seriesYt = careerSeries(tot.yt, months, "yt|" + a.name);
-    seriesSp = careerSeries(tot.sp, months, "sp|" + a.name);
-    seriesMe = careerSeries(tot.me, months, "me|" + a.name);
+    if(liveHist){
+      labels = liveHist.map(function(h){ return fmtDate(h.date); });
+      seriesYt = liveHist.map(function(h){ return Number(h.views || 0); });
+      seriesSp = liveHist.map(function(){ return tot.sp; });
+      seriesMe = liveHist.map(function(){ return tot.me; });
+    } else {
+      labels = monthLabelsBetween(debut, months);
+      seriesYt = careerSeries(tot.yt, months, "yt|" + a.name);
+      seriesSp = careerSeries(tot.sp, months, "sp|" + a.name);
+      seriesMe = careerSeries(tot.me, months, "me|" + a.name);
+    }
   } else {
     var cfg = AP_RANGE_CFG[apRange];
     labels = axisLabelsForRange(apRange, cfg.n);
@@ -1560,6 +1620,8 @@ function buildProfileChart(a){
     seriesMe = apRangeSeries(a, "me", apRange);
   }
   pwSetPeriod("apPeriodBadge", apRange, debut.getFullYear());
+  var totBadge = document.getElementById("apChartTotalYt");
+  if(totBadge) totBadge.textContent = "Total Views: " + fmtBig(tot.yt) + (ytTotalLikes(a.name) > 0 ? " · Likes: " + fmtBig(ytTotalLikes(a.name)) : "");
   Chart.defaults.font.family = "'Plus Jakarta Sans','Segoe UI',sans-serif";
   apChart = new Chart(canvas.getContext("2d"), {
     type: "line",
@@ -1653,8 +1715,9 @@ function apSummaryCards(a){
   var html = '<div class="ap-totals ap-scards">';
   if(apTab === "yt"){
     html +=
-      '<div class="ap-total-card yt"><i class="dot dot-yt"></i><span class="apl">Subscriber</span><b>' + fmtBig(ytSubscribers(a.name)) + '</b><small>estimasi subscriber kanal resmi</small></div>' +
-      '<div class="ap-total-card yt"><i class="dot dot-yt"></i><span class="apl">Total Views</span><b>' + fmtBig(tot.yt) + '</b><small>seluruh MV &amp; video resmi</small></div>' +
+      '<div class="ap-total-card yt"><i class="dot dot-yt"></i><span class="apl">Subscriber</span><b>' + fmtBig(ytSubscribers(a.name)) + '</b><small>subscriber kanal resmi</small></div>' +
+      '<div class="ap-total-card yt"><i class="dot dot-yt"></i><span class="apl">Total Views</span><b>' + fmtBig(tot.yt) + '</b><small>seluruh MV, PF &amp; DP resmi</small></div>' +
+      '<div class="ap-total-card yt"><i class="dot dot-yt"></i><span class="apl">Total Likes</span><b>' + fmtBig(ytTotalLikes(a.name)) + '</b><small>akumulasi like video resmi</small></div>' +
       '<div class="ap-total-card yt"><i class="dot dot-yt"></i><span class="apl">Views 24 Jam</span><b>+' + fmtBig(ytDailyViews(a.name)) + '</b><small>kenaikan 24 jam terakhir</small></div>';
   } else if(apTab === "sp"){
     html +=
@@ -1955,6 +2018,22 @@ function paintProfileTabs(){
   bindSongLinks(wrap);
 }
 
+window.pwRefreshOpenProfile = function(){
+  if(!apCurName) return;
+  var a = artistByName(apCurName);
+  if(!a) return;
+  var tot = artistTotals(a.name);
+  var ytTopCard = apBody.querySelector(".ap-totals .ap-total-card.yt b");
+  if(ytTopCard) ytTopCard.textContent = fmtBig(tot.yt);
+  var ytTopSub = apBody.querySelector(".ap-totals .ap-total-card.yt small");
+  if(ytTopSub){
+    var live = ytLiveArtist(a.name);
+    var vCnt = (live && Array.isArray(live.releases)) ? live.releases.length : songsOfArtist(a.name).length;
+    ytTopSub.textContent = vCnt + " video resmi · " + fmtBig(ytTotalLikes(a.name)) + " likes";
+  }
+  paintProfileTabs();
+  buildProfileChart(a);
+};
 function openArtistProfile(name){
   var a = artistByName(name);
   if(!a) return;
@@ -1978,7 +2057,7 @@ function openArtistProfile(name){
       '<div class="ap-total-card sp"><i class="dot dot-sp"></i><span class="apl">Total Streaming Spotify</span><b>' + fmtBig(tot.sp) + '</b><small>estimasi akumulasi seluruh lagu</small></div>' +
       '<div class="ap-total-card me"><i class="dot dot-me"></i><span class="apl">Total Streaming MelOn</span><b>' + fmtBig(tot.me) + '</b><small>estimasi kumulatif</small></div>' +
     '</div>' +
-    '<div class="fd-block ap-block"><div class="ap-chart-head"><div class="fd-block-h">📈 Grafik Pertumbuhan Total 3 Platform <span class="ap-range-sub" id="apRangeSub"></span><span class="period-badge" id="apPeriodBadge"></span></div>' +
+    '<div class="fd-block ap-block"><div class="ap-chart-head"><div class="fd-block-h">📈 Grafik Pertumbuhan Total 3 Platform <span class="ap-range-sub" id="apRangeSub"></span><span class="period-badge" id="apPeriodBadge"></span><span class="ap-chart-tot" id="apChartTotalYt"></span></div>' +
       rangeSelectHTML("apRangeSelect", apRange, "Rentang waktu grafik pertumbuhan") + '</div>' +
       '<div class="ap-chartwrap"><canvas id="apChartCanvas" role="img" aria-label="Grafik pertumbuhan total YouTube, Spotify, dan MelOn ' + esc(a.name) + '"></canvas></div>' +
     '</div>' +
@@ -1991,6 +2070,11 @@ function openArtistProfile(name){
   /* wiring katalog (tab, filter rilisan, urutkan, filter tag) */
   bindCatalogControls(apBody);
   bindSongLinks(apBody);
+  if(window.pwLoadArtistYT){
+    window.pwLoadArtistYT(name, function(){
+      if(apCurName === name) window.pwRefreshOpenProfile();
+    });
+  }
   /* dropdown rentang waktu seragam grafik profil (6 pilihan) */
   paintApRange();
   var apRangeSel = document.getElementById("apRangeSelect");

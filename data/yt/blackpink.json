@@ -1,0 +1,69 @@
+{
+  "artist": "BLACKPINK",
+  "slug": "blackpink",
+  "channelId": "UCOmHUn--16B90oW2L6FRR3A",
+  "autoDiscover": true,
+  "updatedAt": null,
+  "subscribers": 0,
+  "totalViews": 0,
+  "totalLikes": 0,
+  "dayDelta": 0,
+  "history": [],
+  "releases": [
+    {
+      "videoId": "ioNng23DkIM",
+      "song": "How You Like That",
+      "title": "BLACKPINK - 'How You Like That' M/V",
+      "tag": "MV",
+      "channel": "BLACKPINK",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "32si5cfrCNc",
+      "song": "How You Like That",
+      "title": "BLACKPINK - 'How You Like That' DANCE PERFORMANCE VIDEO",
+      "tag": "PF",
+      "channel": "BLACKPINK",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "gQlMMD8auMs",
+      "song": "Pink Venom",
+      "title": "BLACKPINK - 'Pink Venom' M/V",
+      "tag": "MV",
+      "channel": "BLACKPINK",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "RFMi3v0TXP8",
+      "song": "Pink Venom",
+      "title": "BLACKPINK - 'Pink Venom' DANCE PRACTICE VIDEO",
+      "tag": "DP",
+      "channel": "BLACKPINK",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "CgCVZdcKcqY",
+      "song": "JUMP",
+      "title": "BLACKPINK - '뛰어(JUMP)' M/V",
+      "tag": "MV",
+      "channel": "BLACKPINK",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    }
+  ]
+}

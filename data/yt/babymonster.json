@@ -1,0 +1,80 @@
+{
+  "artist": "BABYMONSTER",
+  "slug": "babymonster",
+  "channelId": "UCqwUnggBBct-AY2lAdI88jQ",
+  "autoDiscover": true,
+  "updatedAt": null,
+  "subscribers": 0,
+  "totalViews": 0,
+  "totalLikes": 0,
+  "dayDelta": 0,
+  "history": [],
+  "releases": [
+    {
+      "videoId": "Zp-Jhuhq0bQ",
+      "song": "DRIP",
+      "title": "BABYMONSTER - 'DRIP' M/V",
+      "tag": "MV",
+      "channel": "BABYMONSTER",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "cxhqqpVk65Q",
+      "song": "DRIP",
+      "title": "BABYMONSTER - 'DRIP' PERFORMANCE VIDEO",
+      "tag": "PF",
+      "channel": "BABYMONSTER",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "IApenpQjcuI",
+      "song": "DRIP",
+      "title": "BABYMONSTER - 'DRIP' SPECIAL PERFORMANCE VIDEO",
+      "tag": "PF",
+      "channel": "BABYMONSTER",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "olDWm2veCrM",
+      "song": "BATTER UP",
+      "title": "BABYMONSTER - 'BATTER UP' M/V",
+      "tag": "MV",
+      "channel": "BABYMONSTER",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "B17yoLxkbPA",
+      "song": "BATTER UP",
+      "title": "BABYMONSTER - 'BATTER UP' DANCE PERFORMANCE (DEBUT SPECIAL)",
+      "tag": "PF",
+      "channel": "BABYMONSTER",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "buFQulSu-C4",
+      "song": "BATTER UP",
+      "title": "BABYMONSTER - 'BATTER UP' DANCE PRACTICE VIDEO",
+      "tag": "DP",
+      "channel": "BABYMONSTER",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    }
+  ]
+}

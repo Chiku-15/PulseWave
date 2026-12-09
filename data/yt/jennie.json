@@ -1,0 +1,80 @@
+{
+  "artist": "JENNIE",
+  "slug": "jennie",
+  "channelId": "UCNYi_zGmR519r5gYdOKLTjQ",
+  "autoDiscover": true,
+  "updatedAt": null,
+  "subscribers": 0,
+  "totalViews": 0,
+  "totalLikes": 0,
+  "dayDelta": 0,
+  "history": [],
+  "releases": [
+    {
+      "videoId": "bB3-CUMERIU",
+      "song": "MANTRA",
+      "title": "JENNIE - Mantra (Official Video)",
+      "tag": "MV",
+      "channel": "JennieRubyJaneVEVO",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "V5bVtAej1hs",
+      "song": "MANTRA",
+      "title": "JENNIE - Mantra (Official Performance Video)",
+      "tag": "PF",
+      "channel": "JennieRubyJaneVEVO",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "6vOm3gWQinQ",
+      "song": "MANTRA",
+      "title": "JENNIE - Mantra MV Rehearsal",
+      "tag": "DP",
+      "channel": "JENNIE",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "JSFG-IE8n_c",
+      "song": "like JENNIE",
+      "title": "JENNIE - like JENNIE (Official Video)",
+      "tag": "MV",
+      "channel": "JennieRubyJaneVEVO",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "b73BI9eUkjM",
+      "song": "SOLO",
+      "title": "JENNIE - 'SOLO' M/V",
+      "tag": "MV",
+      "channel": "BLACKPINK",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "vdDuCvCrcKg",
+      "song": "SOLO",
+      "title": "JENNIE - 'SOLO' CHOREOGRAPHY UNEDITED VERSION",
+      "tag": "DP",
+      "channel": "BLACKPINK",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    }
+  ]
+}

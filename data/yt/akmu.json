@@ -1,0 +1,36 @@
+{
+  "artist": "AKMU",
+  "slug": "akmu",
+  "channelId": "UCIcXK1CI8URMIqNO_1cehiQ",
+  "autoDiscover": true,
+  "updatedAt": null,
+  "subscribers": 0,
+  "totalViews": 0,
+  "totalLikes": 0,
+  "dayDelta": 0,
+  "history": [],
+  "releases": [
+    {
+      "videoId": "0Oi8jDMvd_w",
+      "song": "200%",
+      "title": "Akdong Musician(AKMU) - 200% M/V",
+      "tag": "MV",
+      "channel": "AKMU",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "EIz09kLzN9k",
+      "song": "Love Lee",
+      "title": "AKMU - 'Love Lee' M/V",
+      "tag": "MV",
+      "channel": "AKMU",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    }
+  ]
+}

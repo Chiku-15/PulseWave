@@ -1,0 +1,47 @@
+{
+  "artist": "LISA",
+  "slug": "lisa",
+  "channelId": "UC6-BgjsBa5R3PZQ_kZ8hKPg",
+  "autoDiscover": true,
+  "updatedAt": null,
+  "subscribers": 0,
+  "totalViews": 0,
+  "totalLikes": 0,
+  "dayDelta": 0,
+  "history": [],
+  "releases": [
+    {
+      "videoId": "hbcGx4MGUMg",
+      "song": "ROCKSTAR",
+      "title": "LISA - ROCKSTAR (Official Music Video)",
+      "tag": "MV",
+      "channel": "LLOUD Official",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "pxGM_TOgHuM",
+      "song": "Moonlit Floor",
+      "title": "LISA - MOONLIT FLOOR (Official Performance Video)",
+      "tag": "PF",
+      "channel": "LLOUD Official",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "UxXY_hR_wzo",
+      "song": "NEW WOMAN",
+      "title": "LISA - NEW WOMAN feat. Rosalía (Official Music Video)",
+      "tag": "MV",
+      "channel": "LLOUD Official",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    }
+  ]
+}

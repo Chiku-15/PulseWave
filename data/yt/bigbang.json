@@ -1,0 +1,58 @@
+{
+  "artist": "BIGBANG",
+  "slug": "bigbang",
+  "channelId": "UCzw-C7fNfs018R1FzIKnlaA",
+  "autoDiscover": true,
+  "updatedAt": null,
+  "subscribers": 0,
+  "totalViews": 0,
+  "totalLikes": 0,
+  "dayDelta": 0,
+  "history": [],
+  "releases": [
+    {
+      "videoId": "2ips2mM7Zqw",
+      "song": "BANG BANG BANG",
+      "title": "BIGBANG - 뱅뱅뱅 (BANG BANG BANG) M/V",
+      "tag": "MV",
+      "channel": "BIGBANG",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "1CTced9CMMk",
+      "song": "LOSER",
+      "title": "BIGBANG - LOSER M/V",
+      "tag": "MV",
+      "channel": "BIGBANG",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "eN5mG_yMDiM",
+      "song": "Still Life",
+      "title": "BIGBANG - '봄여름가을겨울 (Still Life)' M/V",
+      "tag": "MV",
+      "channel": "BIGBANG",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "B5u8JiGVI_k",
+      "song": null,
+      "title": "BIGBANG - 'BiiiG' DANCE PRACTICE",
+      "tag": "DP",
+      "channel": "BIGBANG",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    }
+  ]
+}

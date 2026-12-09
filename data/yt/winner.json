@@ -1,0 +1,58 @@
+{
+  "artist": "WINNER",
+  "slug": "winner",
+  "channelId": "UCayQxFAoFCvGariuQCtHRGQ",
+  "autoDiscover": true,
+  "updatedAt": null,
+  "subscribers": 0,
+  "totalViews": 0,
+  "totalLikes": 0,
+  "dayDelta": 0,
+  "history": [],
+  "releases": [
+    {
+      "videoId": "4tBnF46ybZk",
+      "song": "REALLY REALLY",
+      "title": "WINNER - 'REALLY REALLY' M/V",
+      "tag": "MV",
+      "channel": "WINNER",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "R006vItSMKk",
+      "song": "REALLY REALLY",
+      "title": "WINNER - 'REALLY REALLY' DANCE PRACTICE VIDEO",
+      "tag": "DP",
+      "channel": "WINNER",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "d1D1SJ-KqaQ",
+      "song": "EVERYDAY",
+      "title": "WINNER - 'EVERYDAY' M/V",
+      "tag": "MV",
+      "channel": "WINNER",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "PHmBGkEFW78",
+      "song": "EVERYDAY",
+      "title": "WINNER - 'EVERYDAY' DANCE PRACTICE VIDEO (MOVING VER.)",
+      "tag": "DP",
+      "channel": "WINNER",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    }
+  ]
+}

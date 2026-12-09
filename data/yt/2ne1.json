@@ -1,0 +1,58 @@
+{
+  "artist": "2NE1",
+  "slug": "2ne1",
+  "channelId": "UCnsQjCVzmEd-YvlQZbo6zCg",
+  "autoDiscover": true,
+  "updatedAt": null,
+  "subscribers": 0,
+  "totalViews": 0,
+  "totalLikes": 0,
+  "dayDelta": 0,
+  "history": [],
+  "releases": [
+    {
+      "videoId": "j7_lSP8Vc3o",
+      "song": "I AM THE BEST",
+      "title": "2NE1 - 내가 제일 잘 나가(I AM THE BEST) M/V",
+      "tag": "MV",
+      "channel": "2NE1",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "fl19JYqW6MI",
+      "song": "I AM THE BEST",
+      "title": "2NE1 \"I AM THE BEST\" Choreography Practice (Uncut Ver.)",
+      "tag": "DP",
+      "channel": "2NE1",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "vLbfv-AAyvQ",
+      "song": "COME BACK HOME",
+      "title": "2NE1 - COME BACK HOME M/V",
+      "tag": "MV",
+      "channel": "2NE1",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "0RUvealeXZ0",
+      "song": "COME BACK HOME",
+      "title": "2NE1 - 'COME BACK HOME' Dance Practice",
+      "tag": "DP",
+      "channel": "2NE1",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    }
+  ]
+}

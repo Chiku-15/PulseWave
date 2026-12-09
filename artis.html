@@ -77,11 +77,17 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
           <input id="filterInput" type="text" placeholder="Cari nama artis atau fandom..." autocomplete="off" aria-label="Cari nama artis atau fandom">
         </form>
-        <div class="gen-tabs" role="group" aria-label="Filter generasi artis">
-          <button class="gen-btn active" data-gen="all" aria-pressed="true">Semua</button>
-          <button class="gen-btn" data-gen="5" aria-pressed="false">Gen 5</button>
-          <button class="gen-btn" data-gen="4" aria-pressed="false">Gen 4</button>
-          <button class="gen-btn" data-gen="3" aria-pressed="false">Gen 3</button>
+        <div class="dir-filters" role="group" aria-label="Filter generasi dan agensi artis">
+          <select id="genSelect" class="dir-select" aria-label="Filter berdasarkan generasi">
+            <option value="all" selected>Semua Generasi</option>
+            <option value="5">Gen 5</option>
+            <option value="4">Gen 4</option>
+            <option value="3">Gen 3</option>
+            <option value="2">Gen 2</option>
+          </select>
+          <select id="agencySelect" class="dir-select" aria-label="Filter berdasarkan agensi">
+            <option value="all" selected>Semua Agensi</option>
+          </select>
         </div>
         <span class="result-meta" id="resultMeta" aria-live="polite"></span>
       </div>

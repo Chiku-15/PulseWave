@@ -1,0 +1,25 @@
+{
+  "artist": "CL",
+  "slug": "cl",
+  "channelId": "UCuX8lXIexG8dRXFx54CVm2Q",
+  "autoDiscover": true,
+  "updatedAt": null,
+  "subscribers": 0,
+  "totalViews": 0,
+  "totalLikes": 0,
+  "dayDelta": 0,
+  "history": [],
+  "releases": [
+    {
+      "videoId": "5L-4ZrOk1Tc",
+      "song": "Hello Bitches",
+      "title": "CL - 'HELLO BITCHES' DANCE PERFORMANCE VIDEO",
+      "tag": "PF",
+      "channel": "CL",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    }
+  ]
+}

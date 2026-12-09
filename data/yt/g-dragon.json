@@ -1,0 +1,36 @@
+{
+  "artist": "G-DRAGON",
+  "slug": "g-dragon",
+  "channelId": "UCeU5qTuBiqTU5z-hyL6WITQ",
+  "autoDiscover": true,
+  "updatedAt": null,
+  "subscribers": 0,
+  "totalViews": 0,
+  "totalLikes": 0,
+  "dayDelta": 0,
+  "history": [],
+  "releases": [
+    {
+      "videoId": "NMjhjrBIrG8",
+      "song": "POWER",
+      "title": "G-DRAGON - POWER (Official Video)",
+      "tag": "MV",
+      "channel": "OfficialGDRAGON",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "RKhsHGfrFmY",
+      "song": "CROOKED",
+      "title": "G-DRAGON - 삐딱하게(CROOKED) M/V",
+      "tag": "MV",
+      "channel": "BIGBANG",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "artist": "ROSÉ",
+  "slug": "rose",
+  "channelId": "UCBo1hnzxV9rz3WVsv__Rn1g",
+  "autoDiscover": true,
+  "updatedAt": null,
+  "subscribers": 0,
+  "totalViews": 0,
+  "totalLikes": 0,
+  "dayDelta": 0,
+  "history": [],
+  "releases": [
+    {
+      "videoId": "ekr2nIex040",
+      "song": "APT.",
+      "title": "ROSÉ & Bruno Mars - APT. (Official Music Video)",
+      "tag": "MV",
+      "channel": "ROSÉ",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "eA0lHNZ1KCA",
+      "song": "toxic till the end",
+      "title": "ROSÉ - toxic till the end (OFFICIAL MUSIC VIDEO)",
+      "tag": "MV",
+      "channel": "ROSÉ",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    },
+    {
+      "videoId": "pZ1NdE69VTs",
+      "song": "number one girl",
+      "title": "ROSÉ - number one girl (official music video)",
+      "tag": "MV",
+      "channel": "ROSÉ",
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
+    }
+  ]
+}
