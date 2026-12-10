@@ -3,19 +3,12 @@
   "slug": "lisa",
   "channelId": "UC6-BgjsBa5R3PZQ_kZ8hKPg",
   "autoDiscover": true,
-  "updatedAt": "2026-12-10T13:32:12.308Z",
-  "subscribers": 10000000,
-  "totalViews": 1579443263,
-  "totalLikes": 28209215,
-  "dayDelta": 319153,
-  "history": [
-    {
-      "date": "2026-12-10",
-      "views": 1579443263,
-      "likes": 28209215,
-      "subscribers": 10000000
-    }
-  ],
+  "updatedAt": null,
+  "subscribers": 0,
+  "totalViews": 0,
+  "totalLikes": 0,
+  "dayDelta": 0,
+  "history": [],
   "releases": [
     {
       "videoId": "hbcGx4MGUMg",
@@ -23,10 +16,10 @@
       "title": "LISA - ROCKSTAR (Official Music Video)",
       "tag": "MV",
       "channel": "LLOUD Official",
-      "publishedAt": "2024-06-28",
-      "views": 422992888,
-      "dayDelta": 18895,
-      "likes": 7143081
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
     },
     {
       "videoId": "pxGM_TOgHuM",
@@ -34,10 +27,10 @@
       "title": "LISA - MOONLIT FLOOR (Official Performance Video)",
       "tag": "PF",
       "channel": "LLOUD Official",
-      "publishedAt": "2024-10-09",
-      "views": 112584784,
-      "dayDelta": 8889,
-      "likes": 1518198
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
     },
     {
       "videoId": "UxXY_hR_wzo",
@@ -45,145 +38,10 @@
       "title": "LISA - NEW WOMAN feat. Rosalía (Official Music Video)",
       "tag": "MV",
       "channel": "LLOUD Official",
-      "publishedAt": "2024-08-16",
-      "views": 211283062,
-      "dayDelta": 6685,
-      "likes": 3614921
-    },
-    {
-      "videoId": "M8fO5lQpfrc",
-      "song": null,
-      "title": "LISA - Leave With Me (Featured in Always Lalisa) (Official Music Video)",
-      "tag": "MV",
-      "channel": "LLOUD Official",
-      "publishedAt": "2026-11-18",
-      "views": 10106868,
-      "dayDelta": 17558,
-      "likes": 255804
-    },
-    {
-      "videoId": "-5ZXrO_lYSA",
-      "song": null,
-      "title": "LISA - Tarantino (Official Music Video)",
-      "tag": "MV",
-      "channel": "LLOUD Official",
-      "publishedAt": "2026-10-23",
-      "views": 92812888,
-      "dayDelta": 50282,
-      "likes": 1295486
-    },
-    {
-      "videoId": "J77i-E_0JWg",
-      "song": null,
-      "title": "LISA - SaWaDiKa (Dance Performance Video)",
-      "tag": "PF",
-      "channel": "LLOUD Official",
-      "publishedAt": "2026-09-11",
-      "views": 32608437,
-      "dayDelta": 40040,
-      "likes": 604985
-    },
-    {
-      "videoId": "OwqHDlYabXU",
-      "song": null,
-      "title": "SaWaDiKa Dance Performance Video coming soon 🙏 #LISA #SaWaDiKa #LISA_SaWaDiKa",
-      "tag": "PF",
-      "channel": "LLOUD Official",
-      "publishedAt": "2026-09-09",
-      "views": 1785217,
-      "dayDelta": 108,
-      "likes": 136687
-    },
-    {
-      "videoId": "FyS5dAywkEo",
-      "song": null,
-      "title": "LISA - SaWaDiKa (Official Music Video)",
-      "tag": "MV",
-      "channel": "LLOUD Official",
-      "publishedAt": "2026-09-04",
-      "views": 264985042,
-      "dayDelta": 139056,
-      "likes": 3381154
-    },
-    {
-      "videoId": "FMX98ROVRCE",
-      "song": null,
-      "title": "LISA - DREAM feat. Kentaro Sakaguchi (Official Short Film MV)",
-      "tag": "MV",
-      "channel": "LLOUD Official",
-      "publishedAt": "2025-08-14",
-      "views": 74891243,
-      "dayDelta": 15543,
-      "likes": 1932563
-    },
-    {
-      "videoId": "wM--5vGraQQ",
-      "song": null,
-      "title": "LISA - WHEN I'M WITH YOU feat. Tyla (Official Music Video)",
-      "tag": "MV",
-      "channel": "LLOUD Official",
-      "publishedAt": "2025-05-16",
-      "views": 36931993,
-      "dayDelta": 2392,
-      "likes": 911085
-    },
-    {
-      "videoId": "myPFzhQEghE",
-      "song": null,
-      "title": "LISA - Rapunzel (Kiki Solo Version) (Live Performance Video)",
-      "tag": "PF",
-      "channel": "LLOUD Official",
-      "publishedAt": "2025-04-22",
-      "views": 8472607,
-      "dayDelta": 266,
-      "likes": 476142
-    },
-    {
-      "videoId": "r5VRqWkFpEQ",
-      "song": null,
-      "title": "LISA - FUTW (Vixi Solo Version) (Official Music Video)",
-      "tag": "MV",
-      "channel": "LLOUD Official",
-      "publishedAt": "2025-02-28",
-      "views": 68062703,
-      "dayDelta": 2995,
-      "likes": 1919750
-    },
-    {
-      "videoId": "kbEC-AGr9n0",
-      "song": null,
-      "title": "LISA - BORN AGAIN feat. Doja Cat & RAYE (Official Music Video)",
-      "tag": "MV",
-      "channel": "LLOUD Official",
-      "publishedAt": "2025-02-07",
-      "views": 159246249,
-      "dayDelta": 9992,
-      "likes": 2863394
-    },
-    {
-      "videoId": "_mn97zQcQY0",
-      "song": null,
-      "title": "ROCKSTAR Dance Practice Video out now #RockstarChallenge",
-      "tag": "DP",
-      "channel": "LLOUD Official",
-      "publishedAt": "2024-07-10",
-      "views": 20322432,
-      "dayDelta": 1185,
-      "likes": 1006212
-    },
-    {
-      "videoId": "tEA7buzhE0s",
-      "song": null,
-      "title": "LISA - ROCKSTAR (Dance Practice Video)",
-      "tag": "DP",
-      "channel": "LLOUD Official",
-      "publishedAt": "2024-07-09",
-      "views": 62356850,
-      "dayDelta": 5267,
-      "likes": 1149753
+      "publishedAt": "",
+      "views": 0,
+      "dayDelta": 0,
+      "likes": 0
     }
-  ],
-  "totalViews2026": 402298452,
-  "totalLikes2026": 5674116,
-  "videoCount2026": 5
+  ]
 }

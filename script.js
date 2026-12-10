@@ -2335,7 +2335,7 @@ if(apHash){
    4) Tabel Riwayat Statistik Harian (Daily Tracking Log) 14 hari.
    5) Daftar Video & Panggung Terkait (Official MV/PV/DP + Live Stage Events). */
 var trkSec = null, trkBody = null, trkChart = null, trkPlat = "all";
-var trkRange = "1B";               /* rentang waktu grafik: 1H|1M|1B|6B|1T|all */
+var trkRange = "all";               /* rentang waktu grafik: 1H|1M|1B|6B|1T|all */
 var trkHiddenState = [], trkCur = null;
 
 function ensureTracker(){
@@ -2370,9 +2370,16 @@ function trkRangeCount(rec){
 /* Deret kenaikan per titik waktu sesuai rentang aktif (deterministik) */
 function trkSeriesForRange(rec, plat){
   var cfg = TRK_RANGE_CFG[trkRange];
-  var daily = plat === "yt" ? rec.ytg / 7 : plat === "sp" ? rec.spd : rec.mew / 7;
-  var base = Math.max(0, daily * cfg.mult);   /* Musim 2027 bersih */
   var n = trkRangeCount(rec);
+  var totalPlat = plat === "yt" ? Number(rec.yt || 0) : plat === "sp" ? Number(rec.sp || 0) : Number(rec.me || 0);
+  if(trkRange === "all" && totalPlat > 0){
+    return careerSeries(totalPlat, n, "trk|" + plat + "|" + rec.song);
+  }
+  var daily = plat === "yt" ? (rec.ytg / 7) : plat === "sp" ? rec.spd : (rec.mew / 7);
+  if(plat === "yt" && daily <= 0 && totalPlat > 0){
+    daily = Math.max(100, Math.round(totalPlat * 0.00035));
+  }
+  var base = Math.max(0, daily * cfg.mult);
   var arr = [];
   for(var i = 0; i < n; i++){
     var j = 0.72 + (hash32("d|" + trkRange + "|" + plat + "|" + rec.song + "|" + i) % 51) / 100;
@@ -2383,12 +2390,65 @@ function trkSeriesForRange(rec, plat){
 function fmtFull(n){ return Math.round(n).toLocaleString("id-ID"); }
 /* Cari lagu di katalog global; kalau tidak ada, buat record demo deterministik */
 function songRecord(song, artist){
-  var i;
-  for(i = 0; i < ALL_SONGS.length; i++){
-    if(ALL_SONGS[i].song === song && (!artist || ALL_SONGS[i].artist === artist)) return ALL_SONGS[i];
+  var i, liveHit = null;
+  if(window.PW_LIVE_YT_ARTISTS){
+    var artKeys = artist && window.PW_LIVE_YT_ARTISTS[artist] ? [artist] : Object.keys(window.PW_LIVE_YT_ARTISTS);
+    for(var ai = 0; ai < artKeys.length && !liveHit; ai++){
+      var aName = artKeys[ai];
+      var rels = (window.PW_LIVE_YT_ARTISTS[aName] && window.PW_LIVE_YT_ARTISTS[aName].releases) || [];
+      for(var ri = 0; ri < rels.length; ri++){
+        var rl = rels[ri];
+        if(rl.title === song || rl.song === song){
+          liveHit = { artist: aName, rel: rl };
+          break;
+        }
+      }
+    }
   }
+  var baseRec = null;
   for(i = 0; i < ALL_SONGS.length; i++){
-    if(ALL_SONGS[i].song === song) return ALL_SONGS[i];
+    if(ALL_SONGS[i].song === song && (!artist || ALL_SONGS[i].artist === artist)){ baseRec = ALL_SONGS[i]; break; }
+  }
+  if(!baseRec && liveHit && liveHit.rel.song){
+    for(i = 0; i < ALL_SONGS.length; i++){
+      if(ALL_SONGS[i].song === liveHit.rel.song && ALL_SONGS[i].artist === liveHit.artist){ baseRec = ALL_SONGS[i]; break; }
+    }
+  }
+  if(!baseRec){
+    for(i = 0; i < ALL_SONGS.length; i++){
+      if(ALL_SONGS[i].song === song){ baseRec = ALL_SONGS[i]; break; }
+    }
+  }
+  if(baseRec){
+    if(!liveHit) return baseRec;
+    var merged = Object.assign({}, baseRec);
+    merged.song = liveHit.rel.title || baseRec.song;
+    merged.videoId = liveHit.rel.videoId || "";
+    merged.duration = liveHit.rel.duration || "";
+    merged.yt = Number(liveHit.rel.views || baseRec.yt || 0);
+    merged.ytl = Number(liveHit.rel.likes || baseRec.ytl || 0);
+    merged.ytg = Number(liveHit.rel.dayDelta || 0) * 7 || baseRec.ytg || 0;
+    if(liveHit.rel.publishedAt) merged.rel = liveHit.rel.publishedAt.slice(0, 10);
+    merged.target = merged.yt > 0 ? pwNextMile(merged.yt, "yt") : baseRec.target;
+    return merged;
+  }
+  if(liveHit){
+    var r = liveHit.rel;
+    var vw = Number(r.views || 0);
+    return {
+      song: r.title || song,
+      artist: liveHit.artist || artist || "—",
+      videoId: r.videoId || "",
+      duration: r.duration || "",
+      stype: "title",
+      unit: "single",
+      vid: r.tag === "PF" ? "PV" : (r.tag || "MV"),
+      rel: (r.publishedAt && r.publishedAt.length >= 10) ? r.publishedAt.slice(0, 10) : "2026-01-01",
+      yt: vw, ytl: Number(r.likes || 0), ytg: Number(r.dayDelta || 0) * 7,
+      sp: 0, spd: 0, spChg: 0, spTarget: 0,
+      me: 0, mew: 0, meTop: 0, meHot: 0, meDly: 0, meDlt: 0, meLikes: 0, meTarget: 0,
+      target: vw > 0 ? pwNextMile(vw, "yt") : 0
+    };
   }
   var h = hash32("gen|" + (artist || "") + "|" + song);
   /* Musim 2027 bersih — lagu di luar katalog mulai dari 0 (tanpa angka demo) */
@@ -2581,33 +2641,57 @@ function renderTracker(){
     '<div class="trk-chartwrap"><canvas id="trkChartCanvas" role="img" aria-label="Grafik pertumbuhan ' + esc(rec.song) + ' — kenaikan per rentang waktu"></canvas></div>' +
   '</div>';
 
-  /* --- 4) TABEL RIWAYAT STATISTIK HARIAN --- */
-  html += '<div class="fd-block trk-block"><span class="trk-block-h">🗒️ Riwayat Statistik Harian (Daily Tracking Log · 14 hari terakhir)</span>' +
-    '<table class="ap-table trk-log"><thead><tr><th>Tanggal</th><th style="text-align:right">Total Views + Streams</th><th style="text-align:right">Kenaikan Harian (+)</th><th style="text-align:right">Peringkat MelOn</th></tr></thead><tbody>';
-  log.forEach(function(r, i){
-    html += '<tr' + (i === 0 ? ' class="today"' : '') + '>' +
-      '<td class="ap-date">' + fmtDate(r.date) + (i === 0 ? ' <span class="fd-chip ok">hari ini</span>' : '') + '</td>' +
-      '<td class="ap-num"><b>' + fmtFull(r.cum) + '</b></td>' +
-      '<td class="ap-num"><span class="tdelta up">+' + fmtFull(r.gain) + '</span></td>' +
-      '<td class="ap-num">#' + r.rank + '</td>' +
+  /* --- 4) ANALISIS PERFORMA & TANGGA MILESTONE --- */
+  var ageD = Math.max(1, songAgeDays(rec));
+  var avgPerDay = Math.round(rec.yt / ageD);
+  var likeRatio = rec.yt > 0 ? ((rec.ytl / rec.yt) * 100) : 0;
+  var ratioLabel = likeRatio >= 2 ? "Sangat Tinggi" : (likeRatio >= 1 ? "Tinggi" : "Stabil");
+  var msSteps = [5e7, 1e8, 2e8, 3e8, 5e8, 7.5e8, 1e9, 1.5e9, 2e9, 2.5e9, 3e9, 4e9].filter(function(m){ return m > rec.yt; }).slice(0, 4);
+  if(!msSteps.length) msSteps = [5e9];
+  html += '<div class="fd-block trk-block"><span class="trk-block-h">🎯 Analisis Performa &amp; Tangga Milestone</span>' +
+    '<div class="trk-stats" style="margin-bottom:14px">' +
+      '<div class="trk-stat"><span class="trk-stat-l">Rata-rata / Hari Sejak Rilis</span><b>' + fmtFull(avgPerDay) + ' views</b><small>usia rilis ' + fmtFull(ageD) + ' hari' + (rec.duration ? ' · durasi ' + esc(rec.duration) : '') + '</small></div>' +
+      '<div class="trk-stat"><span class="trk-stat-l">Rasio Engagement (Likes)</span><b>' + likeRatio.toFixed(2).replace(".", ",") + '%</b><small>' + fmtFull(rec.ytl) + ' likes · kategori ' + ratioLabel + '</small></div>' +
+      '<div class="trk-stat"><span class="trk-stat-l">Kecepatan Terkini</span><b>+' + fmtFull(Math.round(rec.ytg / 7)) + ' / hari</b><small>≈ +' + fmtFull(rec.ytg) + ' views / minggu</small></div>' +
+    '</div>' +
+    '<table class="ap-table trk-log"><thead><tr><th>Target Milestone</th><th style="text-align:right">Progres</th><th style="text-align:right">Sisa Views</th><th style="text-align:right">Estimasi Tembus</th></tr></thead><tbody>';
+  msSteps.forEach(function(m){
+    var p = Math.min(100, (rec.yt / m) * 100);
+    var rem = Math.max(0, m - rec.yt);
+    var est = rec.ytg > 0 ? etaDate(rem / rec.ytg) : "menunggu data harian";
+    html += '<tr>' +
+      '<td><b>' + fmtFull(m) + ' Views</b></td>' +
+      '<td class="ap-num"><b>' + p.toFixed(1).replace(".", ",") + '%</b></td>' +
+      '<td class="ap-num">' + fmtFull(rem) + '</td>' +
+      '<td class="ap-num">' + esc(est) + '</td>' +
     '</tr>';
   });
   html += '</tbody></table></div>';
 
   /* --- 5) VIDEO & PANGGUNG TERKAIT --- */
-  var vids = catalogVideos(rec);
+  var vids = rec.videoId ? [{
+    videoId: rec.videoId,
+    kind: rec.vid || "MV",
+    title: rec.song,
+    dur: rec.duration || "—",
+    views: rec.yt,
+    likes: rec.ytl
+  }] : catalogVideos(rec);
   html += '<div class="fd-block trk-block"><span class="trk-block-h">🎬 Video &amp; Panggung Terkait Lagu Ini</span>' +
-    '<p class="ag-sub">Video resmi di kanal artis dan penampilan Live Stage di Events (views Musim 2027 — dimulai dari 0):</p>' +
+    '<p class="ag-sub">Video resmi di kanal artis dan penampilan Live Stage di Events:</p>' +
     '<div class="trk-vidgrid">';
   vids.forEach(function(v){
     var kCls = v.kind === "MV" ? "vt-MV" : (v.kind === "PV" ? "vt-PV" : "vt-DP");
-    html += '<div class="trk-vid">' +
-      '<span class="trk-vthumb" style="background:linear-gradient(135deg,' + th.c1 + ',' + th.c2 + ')">' +
+    var thumbStyle = v.videoId ? ('background-image:url(https://i.ytimg.com/vi/' + encodeURIComponent(v.videoId) + '/mqdefault.jpg);background-size:cover;background-position:center') : ('background:linear-gradient(135deg,' + th.c1 + ',' + th.c2 + ')');
+    var wrapStart = v.videoId ? ('<a class="trk-vid" href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.videoId) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">') : '<div class="trk-vid">';
+    var wrapEnd = v.videoId ? '</a>' : '</div>';
+    html += wrapStart +
+      '<span class="trk-vthumb" style="' + thumbStyle + '">' +
         '<i class="vid-kind ' + kCls + '">' + (v.kind === "MV" ? "Official MV" : (v.kind === "PV" ? "Performance" : "Dance Practice")) + '</i><i class="vid-play">▶</i><i class="vid-dur">' + v.dur + '</i>' +
       '</span>' +
       '<b class="trk-vtitle">' + esc(v.title) + '</b>' +
       '<span class="trk-vviews">' + fmtFull(v.views) + ' views · ♥ ' + fmtFull(v.likes) + '</span>' +
-    '</div>';
+    wrapEnd;
   });
   html += '</div>';
   if(stages.length){

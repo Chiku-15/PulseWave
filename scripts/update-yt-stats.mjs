@@ -27,7 +27,7 @@ async function fetchJson(url) {
 
 function classifyVideoTag(title) {
   const t = String(title || "");
-  if (/(teaser|making|behind|reaction|shorts|#shorts|relay|interview|vlog|audio|lyric|fancam|inkigayo|m\s*countdown|music\s*core|music\s*bank|show!\s*음악중심|인기가요|엠카운트다운)/i.test(t)) {
+  if (/(teaser|making|behind|reaction|shorts|#shorts|relay|interview|vlog|audio|lyric|fancam|focus|solo\s+dance|highlight|concert|tour|live\s+in|hello\s+monsters|inkigayo|m\s*countdown|music\s*core|music\s*bank|show!\s*음악중심|인기가요|엠카운트다운|\bcam\b|sketch|commentary|challenge|medley|mashup|vertical|preview|spoiler|countdown|jacket|photoshoot)/i.test(t)) {
     return null;
   }
   if (/(\bm\/v\b|\bmv\b|music\s*video|official\s*video)/i.test(t)) return "MV";
@@ -35,6 +35,22 @@ function classifyVideoTag(title) {
   if (/(performance\s*video|dance\s*performance|special\s*performance|exclusive\s*performance)/i.test(t)) return "PF";
   return null;
 }
+
+function parseDurationSec(iso) {
+  const m = String(iso || "").match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);
+  if (!m) return 0;
+  return (Number(m[1] || 0) * 3600) + (Number(m[2] || 0) * 60) + Number(m[3] || 0);
+}
+
+function formatDuration(sec) {
+  const s = Math.max(0, Math.round(sec));
+  const mm = Math.floor(s / 60);
+  const ss = s % 60;
+  return `${mm}:${ss < 10 ? "0" : ""}${ss}`;
+}
+
+const MIN_SONG_SEC = 155; /* ~2:35 (mencakup lagu 2:45-3:45 tanpa Shorts/teaser) */
+const MAX_SONG_SEC = 245; /* ~4:05 (tanpa vlog/konser panjang) */
 
 async function discoverChannelVideos(uploadsPlaylistId, maxPages = 30) {
   const found = [];
@@ -124,15 +140,18 @@ async function main() {
   // 3) Fetch fresh statistics & snippet for all video IDs in batches of 50
   const vidMap = new Map();
   for (const batch of chunk([...new Set(allVideoIds)], 50)) {
-    const url = `https://www.googleapis.com/youtube/v3/videos?part=statistics,snippet&id=${batch.join(",")}&key=${API_KEY}`;
+    const url = `https://www.googleapis.com/youtube/v3/videos?part=statistics,snippet,contentDetails&id=${batch.join(",")}&key=${API_KEY}`;
     const json = await fetchJson(url);
     for (const item of json.items || []) {
+      const durationSec = parseDurationSec(item.contentDetails?.duration);
       vidMap.set(item.id, {
         views: Number(item.statistics?.viewCount || 0),
         likes: Number(item.statistics?.likeCount || 0),
         title: item.snippet?.title || "",
         channel: item.snippet?.channelTitle || "",
-        publishedAt: (item.snippet?.publishedAt || "").slice(0, 10)
+        publishedAt: (item.snippet?.publishedAt || "").slice(0, 10),
+        durationSec,
+        duration: durationSec > 0 ? formatDuration(durationSec) : ""
       });
     }
   }
@@ -152,17 +171,28 @@ async function main() {
     let totalLikes2026 = 0;
     let videoCount2026 = 0;
 
+    const cleanedReleases = [];
     for (const rel of doc.releases || []) {
       if (rel.videoId && vidMap.has(rel.videoId)) {
         const fresh = vidMap.get(rel.videoId);
+        const titleToCheck = fresh.title || rel.title || "";
+        const validTag = classifyVideoTag(titleToCheck);
+        if (!validTag) continue;
+        if (fresh.durationSec > 0 && (fresh.durationSec < MIN_SONG_SEC || fresh.durationSec > MAX_SONG_SEC)) continue;
         const prevViews = Number(rel.views || 0);
         rel.dayDelta = prevViews > 0 ? Math.max(0, fresh.views - prevViews) : 0;
         rel.views = fresh.views;
         rel.likes = fresh.likes;
+        rel.tag = validTag;
+        if (fresh.duration) rel.duration = fresh.duration;
+        if (fresh.durationSec) rel.durationSec = fresh.durationSec;
         if (!rel.title && fresh.title) rel.title = fresh.title;
         if (!rel.channel && fresh.channel) rel.channel = fresh.channel;
         if (!rel.publishedAt && fresh.publishedAt) rel.publishedAt = fresh.publishedAt;
+      } else if (rel.title && !classifyVideoTag(rel.title)) {
+        continue;
       }
+      cleanedReleases.push(rel);
       const rv = Number(rel.views || 0);
       const rl = Number(rel.likes || 0);
       totalViews += rv;
@@ -175,6 +205,7 @@ async function main() {
       }
     }
 
+    doc.releases = cleanedReleases;
     doc.totalViews = totalViews;
     doc.totalLikes = totalLikes;
     doc.totalViews2026 = totalViews2026;
