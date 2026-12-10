@@ -3,12 +3,19 @@
   "slug": "cl",
   "channelId": "UCuX8lXIexG8dRXFx54CVm2Q",
   "autoDiscover": true,
-  "updatedAt": null,
-  "subscribers": 0,
-  "totalViews": 0,
-  "totalLikes": 0,
+  "updatedAt": "2026-12-10T09:52:16.258Z",
+  "subscribers": 2080000,
+  "totalViews": 237888882,
+  "totalLikes": 6791541,
   "dayDelta": 0,
-  "history": [],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "views": 237888882,
+      "likes": 6791541,
+      "subscribers": 2080000
+    }
+  ],
   "releases": [
     {
       "videoId": "5L-4ZrOk1Tc",
@@ -16,10 +23,255 @@
       "title": "CL - 'HELLO BITCHES' DANCE PERFORMANCE VIDEO",
       "tag": "PF",
       "channel": "CL",
-      "publishedAt": "",
-      "views": 0,
+      "publishedAt": "2015-11-23",
+      "views": 32723923,
       "dayDelta": 0,
-      "likes": 0
+      "likes": 758415
+    },
+    {
+      "videoId": "PiRG2ioNkfQ",
+      "song": null,
+      "title": "CL - ‘ICONIC’ DANCE PRACTICE VIDEO",
+      "tag": "DP",
+      "channel": "CL",
+      "publishedAt": "2026-11-22",
+      "views": 632250,
+      "dayDelta": 0,
+      "likes": 7384
+    },
+    {
+      "videoId": "7LlqTYJ3sV8",
+      "song": null,
+      "title": "CL 2026 MAMA AWARDS PERFORMANCE REHEARSAL",
+      "tag": "DP",
+      "channel": "CL",
+      "publishedAt": "2026-11-20",
+      "views": 460830,
+      "dayDelta": 0,
+      "likes": 12002
+    },
+    {
+      "videoId": "I3mCLtTZID0",
+      "song": null,
+      "title": "CL 2026 MAMA AWARDS PERFORMANCE REHEARSAL",
+      "tag": "DP",
+      "channel": "CL",
+      "publishedAt": "2026-11-20",
+      "views": 1315562,
+      "dayDelta": 0,
+      "likes": 16706
+    },
+    {
+      "videoId": "o0AkME8JD14",
+      "song": null,
+      "title": "CL - Chuck (Official Video)",
+      "tag": "MV",
+      "channel": "CL",
+      "publishedAt": "2022-05-13",
+      "views": 12242850,
+      "dayDelta": 0,
+      "likes": 180190
+    },
+    {
+      "videoId": "VE3pHAs5kRA",
+      "song": null,
+      "title": "CL - Tie a Cherry (Dance Practice Video)",
+      "tag": "DP",
+      "channel": "CL",
+      "publishedAt": "2021-10-29",
+      "views": 1008002,
+      "dayDelta": 0,
+      "likes": 62398
+    },
+    {
+      "videoId": "dp_5u1GNXOE",
+      "song": null,
+      "title": "CL - Let It (Official Video)",
+      "tag": "MV",
+      "channel": "CL",
+      "publishedAt": "2021-10-27",
+      "views": 14862307,
+      "dayDelta": 0,
+      "likes": 198065
+    },
+    {
+      "videoId": "vOHaKPf0ce4",
+      "song": null,
+      "title": "CL - ALPHA - Live Performance Video",
+      "tag": "PF",
+      "channel": "CL",
+      "publishedAt": "2021-10-21",
+      "views": 3544005,
+      "dayDelta": 0,
+      "likes": 146123
+    },
+    {
+      "videoId": "LrYwqmlSAK0",
+      "song": null,
+      "title": "CL - Tie a Cherry (Official Video)",
+      "tag": "MV",
+      "channel": "CL",
+      "publishedAt": "2021-10-20",
+      "views": 21157812,
+      "dayDelta": 0,
+      "likes": 303491
+    },
+    {
+      "videoId": "qoqA-th1ZPE",
+      "song": null,
+      "title": "CL - Lover Like Me (Official Video)",
+      "tag": "MV",
+      "channel": "CL",
+      "publishedAt": "2021-09-29",
+      "views": 28423613,
+      "dayDelta": 0,
+      "likes": 552574
+    },
+    {
+      "videoId": "3nibtBXmPSM",
+      "song": null,
+      "title": "CL - SPICY (Dance Performance Video)",
+      "tag": "PF",
+      "channel": "CL",
+      "publishedAt": "2021-09-03",
+      "views": 1478044,
+      "dayDelta": 0,
+      "likes": 70980
+    },
+    {
+      "videoId": "QMwJtMJLXE0",
+      "song": null,
+      "title": "CL - SPICY (Official Video)",
+      "tag": "MV",
+      "channel": "CL",
+      "publishedAt": "2021-08-24",
+      "views": 22089659,
+      "dayDelta": 0,
+      "likes": 792781
+    },
+    {
+      "videoId": "aMWEv_YBd8M",
+      "song": null,
+      "title": "CL - Wish You Were Here - Official Video",
+      "tag": "MV",
+      "channel": "CL",
+      "publishedAt": "2021-02-26",
+      "views": 1925104,
+      "dayDelta": 0,
+      "likes": 174446
+    },
+    {
+      "videoId": "JeGhUESd_1o",
+      "song": null,
+      "title": "CL +5 STAR+ Official Video",
+      "tag": "MV",
+      "channel": "CL",
+      "publishedAt": "2020-11-06",
+      "views": 17219046,
+      "dayDelta": 0,
+      "likes": 580405
+    },
+    {
+      "videoId": "_6_DE4SIq44",
+      "song": null,
+      "title": "CL +H₩A+ Official Video",
+      "tag": "MV",
+      "channel": "CL",
+      "publishedAt": "2020-10-31",
+      "views": 9909654,
+      "dayDelta": 0,
+      "likes": 524996
+    },
+    {
+      "videoId": "wP9TzdeLHvc",
+      "song": null,
+      "title": "CL +H₩A Dance Performance Video+",
+      "tag": "PF",
+      "channel": "CL",
+      "publishedAt": "2020-10-29",
+      "views": 2938494,
+      "dayDelta": 0,
+      "likes": 265626
+    },
+    {
+      "videoId": "dv8nbp96eWk",
+      "song": null,
+      "title": "CL - +소중한 추억(THNX)190519+ (Official Video)",
+      "tag": "MV",
+      "channel": "CL",
+      "publishedAt": "2019-12-17",
+      "views": 1194384,
+      "dayDelta": 0,
+      "likes": 91395
+    },
+    {
+      "videoId": "outk3lqsFHc",
+      "song": null,
+      "title": "CL - +ONE AND ONLY180228+ (Official Video)",
+      "tag": "MV",
+      "channel": "CL",
+      "publishedAt": "2019-12-17",
+      "views": 2947854,
+      "dayDelta": 0,
+      "likes": 158370
+    },
+    {
+      "videoId": "k4Q-DulyShA",
+      "song": null,
+      "title": "CL - +안해(I QUIT)180327+ (Official Video)",
+      "tag": "MV",
+      "channel": "CL",
+      "publishedAt": "2019-12-10",
+      "views": 2906326,
+      "dayDelta": 0,
+      "likes": 201942
+    },
+    {
+      "videoId": "r6LNI89Nvo0",
+      "song": null,
+      "title": "CL - +투덜거려본다(PARADOX)171115+ (Official Video)",
+      "tag": "MV",
+      "channel": "CL",
+      "publishedAt": "2019-12-10",
+      "views": 1932518,
+      "dayDelta": 0,
+      "likes": 157546
+    },
+    {
+      "videoId": "_DQXWaIcwGc",
+      "song": null,
+      "title": "CL - +DONE161201+ (Official Video)",
+      "tag": "MV",
+      "channel": "CL",
+      "publishedAt": "2019-12-04",
+      "views": 11456281,
+      "dayDelta": 0,
+      "likes": 420782
+    },
+    {
+      "videoId": "r4SfrrFy1xM",
+      "song": null,
+      "title": "CL - +처음으로(REWIND)170205+ (Official Video)",
+      "tag": "MV",
+      "channel": "CL",
+      "publishedAt": "2019-12-04",
+      "views": 5514806,
+      "dayDelta": 0,
+      "likes": 329575
+    },
+    {
+      "videoId": "Mr29X77OA5g",
+      "song": null,
+      "title": "CL - 'LIFTED' M/V",
+      "tag": "MV",
+      "channel": "CL",
+      "publishedAt": "2016-08-18",
+      "views": 40005558,
+      "dayDelta": 0,
+      "likes": 785349
     }
-  ]
+  ],
+  "totalViews2026": 2408642,
+  "totalLikes2026": 36092,
+  "videoCount2026": 3
 }
