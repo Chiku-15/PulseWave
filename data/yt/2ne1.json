@@ -3,19 +3,12 @@
   "slug": "2ne1",
   "channelId": "UCnsQjCVzmEd-YvlQZbo6zCg",
   "autoDiscover": true,
-  "updatedAt": "2026-12-10T09:52:16.258Z",
-  "subscribers": 6080000,
-  "totalViews": 1906896320,
-  "totalLikes": 18984570,
+  "updatedAt": null,
+  "subscribers": 0,
+  "totalViews": 0,
+  "totalLikes": 0,
   "dayDelta": 0,
-  "history": [
-    {
-      "date": "2026-12-10",
-      "views": 1906896320,
-      "likes": 18984570,
-      "subscribers": 6080000
-    }
-  ],
+  "history": [],
   "releases": [
     {
       "videoId": "j7_lSP8Vc3o",
@@ -23,10 +16,10 @@
       "title": "2NE1 - 내가 제일 잘 나가(I AM THE BEST) M/V",
       "tag": "MV",
       "channel": "2NE1",
-      "publishedAt": "2011-06-28",
-      "views": 442731721,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 4225098
+      "likes": 0
     },
     {
       "videoId": "fl19JYqW6MI",
@@ -34,10 +27,10 @@
       "title": "2NE1 \"I AM THE BEST\" Choreography Practice (Uncut Ver.)",
       "tag": "DP",
       "channel": "2NE1",
-      "publishedAt": "2011-06-30",
-      "views": 29153346,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 368544
+      "likes": 0
     },
     {
       "videoId": "vLbfv-AAyvQ",
@@ -45,10 +38,10 @@
       "title": "2NE1 - COME BACK HOME M/V",
       "tag": "MV",
       "channel": "2NE1",
-      "publishedAt": "2014-03-03",
-      "views": 124150230,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 1331811
+      "likes": 0
     },
     {
       "videoId": "0RUvealeXZ0",
@@ -56,376 +49,10 @@
       "title": "2NE1 - 'COME BACK HOME' Dance Practice",
       "tag": "DP",
       "channel": "2NE1",
-      "publishedAt": "2014-03-14",
-      "views": 30541247,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 307459
-    },
-    {
-      "videoId": "wEkLHC7l25w",
-      "song": null,
-      "title": "2NE1 - '안녕 (GOODBYE)' M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2017-01-20",
-      "views": 33735046,
-      "dayDelta": 0,
-      "likes": 1128253
-    },
-    {
-      "videoId": "8o4Zj98FeX4",
-      "song": null,
-      "title": "CL - ‘HELLO BITCHES’ DANCE PERFORMANCE VIDEO",
-      "tag": "PF",
-      "channel": "2NE1",
-      "publishedAt": "2015-11-22",
-      "views": 65262798,
-      "dayDelta": 0,
-      "likes": 1709067
-    },
-    {
-      "videoId": "TpC3TBIvRSk",
-      "song": null,
-      "title": "2NE1 - CRUSH (Japanese Ver.) M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2014-06-25",
-      "views": 11155818,
-      "dayDelta": 0,
-      "likes": 136799
-    },
-    {
-      "videoId": "zdKTgwffmdo",
-      "song": null,
-      "title": "2NE1 - 너 아님 안돼 (GOTTA BE YOU) M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2014-05-21",
-      "views": 65708745,
-      "dayDelta": 0,
-      "likes": 643463
-    },
-    {
-      "videoId": "9Lk6lnTS5sU",
-      "song": null,
-      "title": "2NE1 - '너 아님 안돼 (GOTTA BE YOU)' Dance Practice",
-      "tag": "DP",
-      "channel": "2NE1",
-      "publishedAt": "2014-03-17",
-      "views": 6413821,
-      "dayDelta": 0,
-      "likes": 73395
-    },
-    {
-      "videoId": "didptMJxjpE",
-      "song": null,
-      "title": "2NE1 - HAPPY M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2014-03-03",
-      "views": 26563782,
-      "dayDelta": 0,
-      "likes": 308516
-    },
-    {
-      "videoId": "AG0jlKdB1s0",
-      "song": null,
-      "title": "2NE1 - 그리워해요(MISSING YOU) M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2013-11-20",
-      "views": 50093571,
-      "dayDelta": 0,
-      "likes": 499908
-    },
-    {
-      "videoId": "HRTb81FpWq0",
-      "song": null,
-      "title": "2NE1 - DO YOU LOVE ME M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2013-08-08",
-      "views": 26678238,
-      "dayDelta": 0,
-      "likes": 285033
-    },
-    {
-      "videoId": "gwVWMmcM7HQ",
-      "song": null,
-      "title": "2NE1 - 'DO YOU LOVE ME' Dance Practice (안무연습)",
-      "tag": "DP",
-      "channel": "2NE1",
-      "publishedAt": "2013-08-07",
-      "views": 7596469,
-      "dayDelta": 0,
-      "likes": 89164
-    },
-    {
-      "videoId": "SVga6bSJ-aU",
-      "song": null,
-      "title": "2NE1 - 'DO YOU LOVE ME' M/V Episode#2",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2013-08-06",
-      "views": 656670,
-      "dayDelta": 0,
-      "likes": 17069
-    },
-    {
-      "videoId": "9WH0ufDcENQ",
-      "song": null,
-      "title": "2NE1 - 'DO YOU LOVE ME' M/V Episode#1",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2013-08-05",
-      "views": 967364,
-      "dayDelta": 0,
-      "likes": 24305
-    },
-    {
-      "videoId": "gceDuSLvCPU",
-      "song": null,
-      "title": "2NE1 - 'FALLING IN LOVE' Dance Practice (안무연습)",
-      "tag": "DP",
-      "channel": "2NE1",
-      "publishedAt": "2013-07-12",
-      "views": 12680916,
-      "dayDelta": 0,
-      "likes": 144115
-    },
-    {
-      "videoId": "zEVd9pSG85Q",
-      "song": null,
-      "title": "2NE1 - FALLING IN LOVE M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2013-07-07",
-      "views": 89831185,
-      "dayDelta": 0,
-      "likes": 792242
-    },
-    {
-      "videoId": "5OzAqfboJ9k",
-      "song": null,
-      "title": "CL - '나쁜 기집애(THE BADDEST FEMALE)' Dance Practice (안무연습)",
-      "tag": "DP",
-      "channel": "2NE1",
-      "publishedAt": "2013-06-06",
-      "views": 3799294,
-      "dayDelta": 0,
-      "likes": 63601
-    },
-    {
-      "videoId": "7LP4foN3Xs4",
-      "song": null,
-      "title": "CL - 나쁜 기집애(THE BADDEST FEMALE) M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2013-05-28",
-      "views": 58150373,
-      "dayDelta": 0,
-      "likes": 737911
-    },
-    {
-      "videoId": "hoKSRz7fUs0",
-      "song": null,
-      "title": "2NE1 - GLOBAL TOUR 2012 (Rehearsal Spot)",
-      "tag": "DP",
-      "channel": "2NE1",
-      "publishedAt": "2012-07-20",
-      "views": 332807,
-      "dayDelta": 0,
-      "likes": 6762
-    },
-    {
-      "videoId": "ZZEiDiDhlpI",
-      "song": null,
-      "title": "2NE1 - 'I LOVE YOU' Dance Practice Video",
-      "tag": "DP",
-      "channel": "2NE1",
-      "publishedAt": "2012-07-10",
-      "views": 13595830,
-      "dayDelta": 0,
-      "likes": 105784
-    },
-    {
-      "videoId": "LUrUPzLm5SI",
-      "song": null,
-      "title": "2NE1 - I LOVE YOU M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2012-07-07",
-      "views": 95823461,
-      "dayDelta": 0,
-      "likes": 739940
-    },
-    {
-      "videoId": "NGe0hHvAGkc",
-      "song": null,
-      "title": "2NE1 - UGLY M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2011-07-27",
-      "views": 53098372,
-      "dayDelta": 0,
-      "likes": 376308
-    },
-    {
-      "videoId": "NB5jyYD2WEw",
-      "song": null,
-      "title": "2NE1 - HATE YOU M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2011-07-20",
-      "views": 43966151,
-      "dayDelta": 0,
-      "likes": 402979
-    },
-    {
-      "videoId": "5n4V3lGEyG4",
-      "song": null,
-      "title": "2NE1 - LONELY M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2011-05-11",
-      "views": 117872589,
-      "dayDelta": 0,
-      "likes": 776393
-    },
-    {
-      "videoId": "ypit0NcNV-8",
-      "song": null,
-      "title": "PARK BOM - DON'T CRY M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2011-04-20",
-      "views": 21852406,
-      "dayDelta": 0,
-      "likes": 198792
-    },
-    {
-      "videoId": "J5ekB4l-6wg",
-      "song": null,
-      "title": "2NE1 - DON'T STOP THE MUSIC (Yamaha 'Fiore' CF Theme Song) M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2010-12-02",
-      "views": 41534380,
-      "dayDelta": 0,
-      "likes": 176970
-    },
-    {
-      "videoId": "aUiMaz4BNKw",
-      "song": null,
-      "title": "2NE1 - 아파(IT HURTS) M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2010-11-01",
-      "views": 42616913,
-      "dayDelta": 0,
-      "likes": 363573
-    },
-    {
-      "videoId": "Ihi_kJJj_8A",
-      "song": null,
-      "title": "2NE1 - CAN'T NOBODY M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2010-09-12",
-      "views": 48898132,
-      "dayDelta": 0,
-      "likes": 314412
-    },
-    {
-      "videoId": "3yW13T2sfKg",
-      "song": null,
-      "title": "2NE1 - GO AWAY M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2010-09-10",
-      "views": 64287314,
-      "dayDelta": 0,
-      "likes": 449556
-    },
-    {
-      "videoId": "ZTw-UM5Jy4E",
-      "song": null,
-      "title": "2NE1 - 박수쳐(CLAP YOUR HANDS) M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2010-09-09",
-      "views": 34632374,
-      "dayDelta": 0,
-      "likes": 204534
-    },
-    {
-      "videoId": "0q62LBAbphk",
-      "song": null,
-      "title": "2NE1 - 날 따라 해봐요(FOLLOW ME) M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2010-09-06",
-      "views": 19104412,
-      "dayDelta": 0,
-      "likes": 158363
-    },
-    {
-      "videoId": "64VZUNTmGQM",
-      "song": null,
-      "title": "PARK BOM - YOU AND I M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2010-09-06",
-      "views": 36758666,
-      "dayDelta": 0,
-      "likes": 359140
-    },
-    {
-      "videoId": "ZAqiMCp9zrI",
-      "song": null,
-      "title": "DARA - KISS M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2010-09-06",
-      "views": 64496574,
-      "dayDelta": 0,
-      "likes": 516722
-    },
-    {
-      "videoId": "zdZya6yATn0",
-      "song": null,
-      "title": "2NE1 - I DON'T CARE M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2010-09-06",
-      "views": 20652964,
-      "dayDelta": 0,
-      "likes": 165961
-    },
-    {
-      "videoId": "49AfuuRbgGo",
-      "song": null,
-      "title": "2NE1 - FIRE (Street Ver.) M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2010-09-06",
-      "views": 98502609,
-      "dayDelta": 0,
-      "likes": 717358
-    },
-    {
-      "videoId": "I3tuZF1qizQ",
-      "song": null,
-      "title": "2NE1 - FIRE (Space Ver.) M/V",
-      "tag": "MV",
-      "channel": "2NE1",
-      "publishedAt": "2010-09-06",
-      "views": 2999732,
-      "dayDelta": 0,
-      "likes": 65270
+      "likes": 0
     }
-  ],
-  "totalViews2026": 0,
-  "totalLikes2026": 0,
-  "videoCount2026": 0
+  ]
 }

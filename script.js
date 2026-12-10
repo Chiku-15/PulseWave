@@ -603,7 +603,7 @@ function pctHTML(chg){
      MENULIS ulang nilai metrik di memori saat halaman dibuka. Edit konten
      tetap lewat file data; angka tidak perlu diedit lagi. */
 
-var PW_LAUNCH_MS = Date.parse("2027-01-01T00:00:00+07:00");   /* Grand Launch WIB */
+var PW_LAUNCH_MS = Date.parse("2026-01-01T00:00:00+07:00");   /* Grand Launch WIB */
 var PW_MILE = {
   yt: [5e7, 1e8, 2e8, 3e8, 5e8, 7.5e8, 1e9, 1.5e9, 2e9, 3e9],
   sp: [1e8, 2.5e8, 5e8, 1e9, 1.5e9, 2e9, 3e9],
@@ -1207,7 +1207,7 @@ function renderRange(key){
   var liveAgg = ytLiveAggregate();
   data = cfg.make();
   labels = cfg.xAxis(data.length);
-  if(!pwSeasonOn() && liveAgg){
+  if(liveAgg){
     var baseDay = liveAgg.dayDelta > 0 ? liveAgg.dayDelta : Math.round(liveAgg.totalViews * 0.0005);
     if(key === "1H"){
       data = labels.map(function(_, i){ return Math.max(1, Math.round((baseDay / 24) * (0.75 + 0.5 * Math.sin(i / 3)))); });
@@ -1221,12 +1221,13 @@ function renderRange(key){
   var sum = data.reduce(function(s, v){ return s + v; }, 0);
   elAvg.textContent = fmtBig(sum / (data.length || 1));
   elAvgLbl.textContent = cfg.m1;
-  elTotal.textContent = (!pwSeasonOn() && liveAgg && key === "all") ? fmtBig(liveAgg.totalViews) : fmtBig(sum);
-  elTotLbl.textContent = (!pwSeasonOn() && liveAgg && key === "all") ? "Total Views YouTube (YG)" : cfg.m2;
+  elTotal.textContent = (liveAgg && key === "all") ? fmtBig(liveAgg.totalViews) : fmtBig(sum);
+  elTotLbl.textContent = (liveAgg && key === "all") ? "Total Views YouTube (YG)" : cfg.m2;
   elGrowth.textContent = cfg.growthFn ? cfg.growthFn() : cfg.growth;
   elGrtLbl.textContent = cfg.m3;
-  elSub.textContent = pwSeasonOn()
-    ? cfg.sub
+  elSub.textContent = liveAgg
+    ? ("📊 Data YouTube Live aktif (" + fmtBig(liveAgg.totalViews) + " views) · " + cfg.sub)
+    : pwSeasonOn() ? cfg.sub
     : (liveAgg ? "📊 Data YouTube Live aktif (" + fmtBig(liveAgg.totalViews) + " views) · Grand Launch Musim 2027: 1 Januari 2027" : "Menunggu Grand Launch Musim 2027 · data otomatis aktif 1 Januari 2027");
   pwSetPeriod("livePeriodBadge", currentRange, 2016);
   if(chart){
