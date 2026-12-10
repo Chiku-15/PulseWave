@@ -922,7 +922,9 @@ window.pwLoadArtistYT = function(name, cb){
       });
       if(window.pwRefreshDirectoryCards) window.pwRefreshDirectoryCards();
       if(window.pwRefreshBeranda) window.pwRefreshBeranda();
-      /* Muat seluruh detail lagu per artis agar Charts, Top 10 Beranda, & Profil langsung terisi */
+      /* Muat detail per artis hanya di Charts/Beranda agar direktori Artis tetap ringan */
+      var curPage = (document.body && document.body.dataset && document.body.dataset.page) || "";
+      if(curPage !== "charts" && curPage !== "beranda") return;
       Promise.all(names.map(function(name){
         var meta = live.artists[name] || {};
         var url = meta.file || ("data/yt/" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".json");
@@ -1576,7 +1578,7 @@ window.pwRefreshDirectoryCards = function(){
   grid.querySelectorAll(".artist-card").forEach(function(card){
     var aObj = ARTISTS.find(function(x){ return x.name === card.dataset.name; });
     if(aObj && aObj.yt && aObj.yt !== "—"){
-      var ytCell = card.querySelector(".ac-plat.yt b");
+      var ytCell = card.querySelector(".ac-stat b");
       if(ytCell) ytCell.textContent = aObj.yt;
     }
   });
@@ -2728,8 +2730,10 @@ function milestoneHTML(s, plat){
   var target = plat === "yt" ? s.target : plat === "sp" ? s.spTarget : s.meTarget;
   if(!(target > 0)) return '<span class="ms-badge"><i>🎯</i><span class="ms-txt"><b>Menunggu data Musim 2027</b><small>milestone aktif setelah pertumbuhan musim tercatat</small></span></span>';
   var wk     = plat === "yt" ? s.ytg : plat === "sp" ? s.spd * 7 : s.mew;
+  if(!(wk > 0)) return '<span class="ms-badge"><i>🎯</i><span class="ms-txt"><b>Target ' + fmtBig(target) + '</b><small>menunggu pertumbuhan harian</small></span></span>';
   var weeks = (target - total) / wk;
-  if(!(weeks > 0)) weeks = 1;
+  if(!(weeks > 0) || !isFinite(weeks)) weeks = 1;
+  if(weeks > 520) return '<span class="ms-badge"><i>🎯</i><span class="ms-txt"><b>Target ' + fmtBig(target) + '</b><small>estimasi &gt;10 tahun</small></span></span>';
   var d = new Date(Date.now() + weeks * 7 * 86400000);
   var mon = d.toLocaleDateString("id-ID", { month: "short", year: "numeric" });
   return '<span class="ms-badge' + (weeks <= 4 ? ' soon' : '') + '">' +
@@ -2819,9 +2823,38 @@ function sortValue(s, key){
   return new Date(s.rel + "T00:00:00").getTime();
 }
 
+var chartRowLimit = 50;
+function ytLiveChartRows(){
+  if(!window.PW_LIVE_YT_ARTISTS) return null;
+  var keys = Object.keys(window.PW_LIVE_YT_ARTISTS);
+  if(!keys.length) return null;
+  var out = [];
+  keys.forEach(function(artist){
+    var doc = window.PW_LIVE_YT_ARTISTS[artist];
+    (doc && doc.releases || []).forEach(function(rel){
+      var vidTag = rel.tag === "PF" ? "PV" : (rel.tag || "MV");
+      out.push({
+        videoId: rel.videoId || "",
+        song: rel.title || rel.song || "Video",
+        trackName: rel.song || "",
+        artist: artist,
+        vid: vidTag,
+        stype: "title",
+        unit: "single",
+        rel: (rel.publishedAt && rel.publishedAt.length >= 10) ? rel.publishedAt.slice(0, 10) : "2026-01-01",
+        yt: Number(rel.views || 0),
+        ytl: Number(rel.likes || 0),
+        ytg: Number(rel.dayDelta || 0) * 7,
+        target: Number(rel.views || 0) > 0 ? pwNextMile(Number(rel.views || 0), "yt") : 0
+      });
+    });
+  });
+  return out.length ? out : null;
+}
 function currentRows(){
   var q = state.q.toLowerCase();
-  var rows = CHART_SONGS.filter(function(s){
+  var src = (state.plat === "yt" && ytLiveChartRows()) || CHART_SONGS;
+  var rows = src.filter(function(s){
     if(focusName && s.artist !== focusName) return false;
     if(!filterMatch(s)) return false;
     if(q && (s.song + " " + s.artist).toLowerCase().indexOf(q) === -1) return false;
@@ -2866,10 +2899,11 @@ function songCellHTML(s, plat){
   var t = THUMB[s.artist] || { ini: s.artist.slice(0, 2).toUpperCase(), c1: "#7C3AED", c2: "#EC4899" };
   var vtBadge = plat === "yt" ? '<i class="vt-badge vt-' + s.vid + '">' + s.vid + '</i>' : "";
   var att = ' data-song="' + s.song.replace(/"/g, "&quot;") + '" data-artist="' + s.artist.replace(/"/g, "&quot;") + '"';
+  var thumbEl = (plat === "yt" && s.videoId)
+    ? '<a class="bm-vthumb" href="https://www.youtube.com/watch?v=' + esc(s.videoId) + '" target="_blank" rel="noopener" title="Tonton di YouTube" onclick="event.stopPropagation()"><img src="https://i.ytimg.com/vi/' + esc(s.videoId) + '/mqdefault.jpg" alt="' + esc(s.song) + '" loading="lazy"></a>'
+    : '<div class="rk-thumb" style="background:linear-gradient(135deg,' + t.c1 + ',' + t.c2 + ')"><b>' + t.ini + '</b><i class="rk-play">▶</i></div>';
   return '<div class="rk-swrap songlink" title="Buka Song Tracker — ' + s.song.replace(/"/g, "&quot;") + ' (' + s.artist.replace(/"/g, "&quot;") + ')"' + att + '>' +
-    '<div class="rk-thumb" style="background:linear-gradient(135deg,' + t.c1 + ',' + t.c2 + ')">' +
-      '<b>' + t.ini + '</b><i class="rk-play">▶</i>' +
-    '</div>' +
+    thumbEl +
     '<div class="rk-stxt">' +
       '<div class="rk-trow"><b class="rk-tname"></b>' + vtBadge + stypeBadge(s.stype) + '</div>' +
       '<span class="rk-tartist"></span>' +
@@ -2903,7 +2937,8 @@ function renderTable(){
   rankMeta.textContent = "Menampilkan " + rows.length + " lagu" +
     (focusName ? " · Fokus " + focusName : " · Semua Artis") + fTxt;
   tableScope.textContent = focusName ? "🎯 " + focusName : "🌐 Semua Artis";
-  rows.forEach(function(s, i){
+  var visibleRows = rows.slice(0, chartRowLimit);
+  visibleRows.forEach(function(s, i){
     var tr = document.createElement("tr");
     tr.className = "rk-row";
     tr.style.animationDelay = Math.min(i, 14) * 40 + "ms";
@@ -2941,6 +2976,13 @@ function renderTable(){
     tr.querySelector(".rk-tartist").textContent = s.artist;
     tbody.appendChild(tr);
   });
+  if(rows.length > visibleRows.length){
+    var moreTr = document.createElement("tr");
+    moreTr.innerHTML = '<td colspan="7" style="text-align:center;padding:14px"><button type="button" class="vt-btn active" id="chartMoreBtn">Tampilkan 50 lagi (' + visibleRows.length + ' / ' + rows.length + ' video)</button></td>';
+    tbody.appendChild(moreTr);
+    var moreBtn = document.getElementById("chartMoreBtn");
+    if(moreBtn) moreBtn.addEventListener("click", function(){ chartRowLimit += 50; renderTable(); });
+  }
 }
 
 /* Label dropdown Urutkan mengikuti platform aktif */
@@ -3007,7 +3049,8 @@ var TRD_CFG = {
 };
 function trendBase(plat){
   var s = 0, ytSum = 0;
-  CHART_SONGS.forEach(function(r){
+  var src = (plat === "yt" && ytLiveChartRows()) || CHART_SONGS;
+  src.forEach(function(r){
     ytSum += (r.yt || 0);
     s += plat === "yt" ? (r.ytg || 0) / 7 : (plat === "sp" ? (r.spd || 0) : (r.mew || 0) / 7);
   });

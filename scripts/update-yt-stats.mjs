@@ -36,7 +36,7 @@ function classifyVideoTag(title) {
   return null;
 }
 
-async function discoverChannelVideos(uploadsPlaylistId, maxPages = 8) {
+async function discoverChannelVideos(uploadsPlaylistId, maxPages = 30) {
   const found = [];
   let pageToken = "";
   for (let p = 0; p < maxPages; p++) {
