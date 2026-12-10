@@ -3,16 +3,16 @@
   "slug": "bigbang",
   "channelId": "UCzw-C7fNfs018R1FzIKnlaA",
   "autoDiscover": true,
-  "updatedAt": "2026-12-10T10:11:39.644Z",
+  "updatedAt": "2026-12-10T13:32:12.308Z",
   "subscribers": 17000000,
-  "totalViews": 6988432250,
-  "totalLikes": 64149463,
-  "dayDelta": 0,
+  "totalViews": 6988700169,
+  "totalLikes": 64150043,
+  "dayDelta": 267919,
   "history": [
     {
       "date": "2026-12-10",
-      "views": 6988432250,
-      "likes": 64149463,
+      "views": 6988700169,
+      "likes": 64150043,
       "subscribers": 17000000
     }
   ],
@@ -24,9 +24,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2015-06-01",
-      "views": 864950419,
-      "dayDelta": 0,
-      "likes": 8175094
+      "views": 864977295,
+      "dayDelta": 26876,
+      "likes": 8175106
     },
     {
       "videoId": "1CTced9CMMk",
@@ -35,9 +35,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2015-04-30",
-      "views": 310324219,
-      "dayDelta": 0,
-      "likes": 2260433
+      "views": 310336585,
+      "dayDelta": 12366,
+      "likes": 2260423
     },
     {
       "videoId": "eN5mG_yMDiM",
@@ -46,9 +46,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2022-04-04",
-      "views": 126162267,
-      "dayDelta": 0,
-      "likes": 3326541
+      "views": 126169617,
+      "dayDelta": 7350,
+      "likes": 3326546
     },
     {
       "videoId": "B5u8JiGVI_k",
@@ -57,9 +57,9 @@
       "tag": "DP",
       "channel": "BIGBANG",
       "publishedAt": "2026-08-24",
-      "views": 7232234,
-      "dayDelta": 0,
-      "likes": 139673
+      "views": 7236672,
+      "dayDelta": 4438,
+      "likes": 139697
     },
     {
       "videoId": "EWLIVoDJ26s",
@@ -68,9 +68,9 @@
       "tag": "PF",
       "channel": "BIGBANG",
       "publishedAt": "2026-12-04",
-      "views": 2575287,
-      "dayDelta": 0,
-      "likes": 71643
+      "views": 2626858,
+      "dayDelta": 51571,
+      "likes": 72072
     },
     {
       "videoId": "kAntuOrfDS8",
@@ -79,9 +79,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2026-08-20",
-      "views": 681404,
-      "dayDelta": 0,
-      "likes": 31471
+      "views": 681437,
+      "dayDelta": 33,
+      "likes": 31472
     },
     {
       "videoId": "L8ZnXgbyUuc",
@@ -90,9 +90,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2026-08-19",
-      "views": 23018178,
-      "dayDelta": 0,
-      "likes": 737100
+      "views": 23031343,
+      "dayDelta": 13165,
+      "likes": 737151
     },
     {
       "videoId": "pcnwkQvIBpc",
@@ -101,8 +101,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2018-08-23",
-      "views": 619530,
-      "dayDelta": 0,
+      "views": 619535,
+      "dayDelta": 5,
       "likes": 34220
     },
     {
@@ -112,8 +112,8 @@
       "tag": "DP",
       "channel": "BIGBANG",
       "publishedAt": "2018-08-09",
-      "views": 281775,
-      "dayDelta": 0,
+      "views": 281776,
+      "dayDelta": 1,
       "likes": 22109
     },
     {
@@ -123,8 +123,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2018-08-08",
-      "views": 691642,
-      "dayDelta": 0,
+      "views": 691667,
+      "dayDelta": 25,
       "likes": 42892
     },
     {
@@ -134,9 +134,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2018-07-27",
-      "views": 20421918,
-      "dayDelta": 0,
-      "likes": 591697
+      "views": 20422010,
+      "dayDelta": 92,
+      "likes": 591694
     },
     {
       "videoId": "0P0zJ3UW1-k",
@@ -145,8 +145,8 @@
       "tag": "DP",
       "channel": "BIGBANG",
       "publishedAt": "2018-07-23",
-      "views": 2879021,
-      "dayDelta": 0,
+      "views": 2879030,
+      "dayDelta": 9,
       "likes": 118984
     },
     {
@@ -156,9 +156,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2018-07-20",
-      "views": 30657160,
-      "dayDelta": 0,
-      "likes": 789297
+      "views": 30657283,
+      "dayDelta": 123,
+      "likes": 789295
     },
     {
       "videoId": "rsurABMcy2M",
@@ -167,8 +167,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2018-07-03",
-      "views": 128012,
-      "dayDelta": 0,
+      "views": 128013,
+      "dayDelta": 1,
       "likes": 13511
     },
     {
@@ -178,8 +178,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2017-12-05",
-      "views": 549575,
-      "dayDelta": 0,
+      "views": 549588,
+      "dayDelta": 13,
       "likes": 22925
     },
     {
@@ -189,8 +189,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2017-11-27",
-      "views": 3304441,
-      "dayDelta": 0,
+      "views": 3304474,
+      "dayDelta": 33,
       "likes": 87144
     },
     {
@@ -200,9 +200,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2017-11-24",
-      "views": 401008,
-      "dayDelta": 0,
-      "likes": 18175
+      "views": 401015,
+      "dayDelta": 7,
+      "likes": 18177
     },
     {
       "videoId": "k24UEMaLwEk",
@@ -211,9 +211,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2017-08-16",
-      "views": 14317753,
-      "dayDelta": 0,
-      "likes": 411926
+      "views": 14317857,
+      "dayDelta": 104,
+      "likes": 411924
     },
     {
       "videoId": "gerhTWvUfJQ",
@@ -222,8 +222,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2017-08-16",
-      "views": 13085649,
-      "dayDelta": 0,
+      "views": 13085774,
+      "dayDelta": 125,
       "likes": 406430
     },
     {
@@ -233,9 +233,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2017-08-09",
-      "views": 5598084,
-      "dayDelta": 0,
-      "likes": 235754
+      "views": 5598195,
+      "dayDelta": 111,
+      "likes": 235755
     },
     {
       "videoId": "9kaCAbIXuyg",
@@ -244,9 +244,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2017-06-08",
-      "views": 180093382,
-      "dayDelta": 0,
-      "likes": 1938094
+      "views": 180099699,
+      "dayDelta": 6317,
+      "likes": 1938099
     },
     {
       "videoId": "_o0Rflp16L0",
@@ -255,8 +255,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2017-03-13",
-      "views": 3453546,
-      "dayDelta": 0,
+      "views": 3453562,
+      "dayDelta": 16,
       "likes": 168521
     },
     {
@@ -266,9 +266,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2016-12-12",
-      "views": 243365345,
-      "dayDelta": 0,
-      "likes": 2609263
+      "views": 243369010,
+      "dayDelta": 3665,
+      "likes": 2609261
     },
     {
       "videoId": "--zku6TB5NY",
@@ -277,9 +277,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2016-12-12",
-      "views": 173413346,
-      "dayDelta": 0,
-      "likes": 1567954
+      "views": 173421040,
+      "dayDelta": 7694,
+      "likes": 1567964
     },
     {
       "videoId": "Heoy9qyRRxY",
@@ -288,9 +288,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2016-01-06",
-      "views": 21338006,
-      "dayDelta": 0,
-      "likes": 121827
+      "views": 21338660,
+      "dayDelta": 654,
+      "likes": 121829
     },
     {
       "videoId": "54dhms9DNLM",
@@ -299,8 +299,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2016-01-06",
-      "views": 2954051,
-      "dayDelta": 0,
+      "views": 2954087,
+      "dayDelta": 36,
       "likes": 31251
     },
     {
@@ -310,9 +310,9 @@
       "tag": "DP",
       "channel": "BIGBANG",
       "publishedAt": "2015-08-06",
-      "views": 15656162,
-      "dayDelta": 0,
-      "likes": 226509
+      "views": 15656246,
+      "dayDelta": 84,
+      "likes": 226511
     },
     {
       "videoId": "D8t8A8E_Tqc",
@@ -321,9 +321,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2015-08-04",
-      "views": 95372404,
-      "dayDelta": 0,
-      "likes": 1081016
+      "views": 95373604,
+      "dayDelta": 1200,
+      "likes": 1081010
     },
     {
       "videoId": "9jTo6hTZmiQ",
@@ -332,9 +332,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2015-08-04",
-      "views": 293214672,
-      "dayDelta": 0,
-      "likes": 2119172
+      "views": 293225395,
+      "dayDelta": 10723,
+      "likes": 2119174
     },
     {
       "videoId": "MBNQgq56egk",
@@ -343,9 +343,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2015-06-30",
-      "views": 192798604,
-      "dayDelta": 0,
-      "likes": 1534118
+      "views": 192804993,
+      "dayDelta": 6389,
+      "likes": 1534113
     },
     {
       "videoId": "uxqjsXjSKPk",
@@ -354,9 +354,9 @@
       "tag": "DP",
       "channel": "BIGBANG",
       "publishedAt": "2015-06-05",
-      "views": 159084906,
-      "dayDelta": 0,
-      "likes": 1470820
+      "views": 159087547,
+      "dayDelta": 2641,
+      "likes": 1470823
     },
     {
       "videoId": "oFmfi1vM7co",
@@ -365,9 +365,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2015-06-04",
-      "views": 100030600,
-      "dayDelta": 0,
-      "likes": 981725
+      "views": 100032420,
+      "dayDelta": 1820,
+      "likes": 981724
     },
     {
       "videoId": "fjj2FDPYaAM",
@@ -376,8 +376,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2015-05-23",
-      "views": 1733309,
-      "dayDelta": 0,
+      "views": 1733316,
+      "dayDelta": 7,
       "likes": 50333
     },
     {
@@ -387,8 +387,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2015-05-22",
-      "views": 1346930,
-      "dayDelta": 0,
+      "views": 1346936,
+      "dayDelta": 6,
       "likes": 43022
     },
     {
@@ -398,8 +398,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2015-05-20",
-      "views": 1318274,
-      "dayDelta": 0,
+      "views": 1318278,
+      "dayDelta": 4,
       "likes": 41894
     },
     {
@@ -409,8 +409,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2015-05-19",
-      "views": 1230189,
-      "dayDelta": 0,
+      "views": 1230194,
+      "dayDelta": 5,
       "likes": 52987
     },
     {
@@ -420,9 +420,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2015-04-30",
-      "views": 166415068,
-      "dayDelta": 0,
-      "likes": 1335401
+      "views": 166419365,
+      "dayDelta": 4297,
+      "likes": 1335410
     },
     {
       "videoId": "cZPYWcAg86Q",
@@ -431,9 +431,9 @@
       "tag": "DP",
       "channel": "BIGBANG",
       "publishedAt": "2014-12-08",
-      "views": 102088334,
-      "dayDelta": 0,
-      "likes": 992097
+      "views": 102089560,
+      "dayDelta": 1226,
+      "likes": 992094
     },
     {
       "videoId": "1ZRb1we80kM",
@@ -442,9 +442,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2014-11-20",
-      "views": 424989989,
-      "dayDelta": 0,
-      "likes": 3365989
+      "views": 425000073,
+      "dayDelta": 10084,
+      "likes": 3365979
     },
     {
       "videoId": "n29nvR7j8Yg",
@@ -453,9 +453,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2014-10-24",
-      "views": 851389,
-      "dayDelta": 0,
-      "likes": 12112
+      "views": 851420,
+      "dayDelta": 31,
+      "likes": 12113
     },
     {
       "videoId": "nJwYRxKSIxE",
@@ -464,8 +464,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2014-10-21",
-      "views": 2682954,
-      "dayDelta": 0,
+      "views": 2682956,
+      "dayDelta": 2,
       "likes": 64552
     },
     {
@@ -475,8 +475,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2014-06-27",
-      "views": 982898,
-      "dayDelta": 0,
+      "views": 982906,
+      "dayDelta": 8,
       "likes": 23835
     },
     {
@@ -486,9 +486,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2014-06-09",
-      "views": 26070961,
-      "dayDelta": 0,
-      "likes": 280396
+      "views": 26071283,
+      "dayDelta": 322,
+      "likes": 280397
     },
     {
       "videoId": "UwuAPyOImoI",
@@ -497,9 +497,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2014-06-02",
-      "views": 332416184,
-      "dayDelta": 0,
-      "likes": 2921980
+      "views": 332430532,
+      "dayDelta": 14348,
+      "likes": 2922004
     },
     {
       "videoId": "tAoME_aMm1w",
@@ -508,9 +508,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2013-11-15",
-      "views": 59942145,
-      "dayDelta": 0,
-      "likes": 806203
+      "views": 59942834,
+      "dayDelta": 689,
+      "likes": 806200
     },
     {
       "videoId": "doFK7Eanm3I",
@@ -519,9 +519,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2013-11-13",
-      "views": 143300275,
-      "dayDelta": 0,
-      "likes": 974201
+      "views": 143301330,
+      "dayDelta": 1055,
+      "likes": 974204
     },
     {
       "videoId": "UJfZ69MSlvY",
@@ -530,9 +530,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2013-11-09",
-      "views": 159437914,
-      "dayDelta": 0,
-      "likes": 1395534
+      "views": 159441506,
+      "dayDelta": 3592,
+      "likes": 1395547
     },
     {
       "videoId": "Ho1y-4mXIL0",
@@ -541,8 +541,8 @@
       "tag": "PF",
       "channel": "BIGBANG",
       "publishedAt": "2013-11-07",
-      "views": 98691580,
-      "dayDelta": 0,
+      "views": 98692477,
+      "dayDelta": 897,
       "likes": 813994
     },
     {
@@ -552,9 +552,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2013-09-05",
-      "views": 297730345,
-      "dayDelta": 0,
-      "likes": 1946747
+      "views": 297740766,
+      "dayDelta": 10421,
+      "likes": 1946753
     },
     {
       "videoId": "C8T6771Sdj8",
@@ -563,9 +563,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2013-09-02",
-      "views": 39404858,
-      "dayDelta": 0,
-      "likes": 481760
+      "views": 39405215,
+      "dayDelta": 357,
+      "likes": 481759
     },
     {
       "videoId": "KqnFZQUiXaw",
@@ -574,8 +574,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2013-08-28",
-      "views": 1546781,
-      "dayDelta": 0,
+      "views": 1546784,
+      "dayDelta": 3,
       "likes": 19554
     },
     {
@@ -585,9 +585,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2013-08-19",
-      "views": 20511498,
-      "dayDelta": 0,
-      "likes": 295297
+      "views": 20511646,
+      "dayDelta": 148,
+      "likes": 295298
     },
     {
       "videoId": "Wy8Creg239s",
@@ -596,8 +596,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2013-07-17",
-      "views": 164955,
-      "dayDelta": 0,
+      "views": 164956,
+      "dayDelta": 1,
       "likes": 6529
     },
     {
@@ -607,9 +607,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2013-07-10",
-      "views": 4255089,
-      "dayDelta": 0,
-      "likes": 71967
+      "views": 4255149,
+      "dayDelta": 60,
+      "likes": 71968
     },
     {
       "videoId": "mrwnL62HObI",
@@ -618,8 +618,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2013-04-19",
-      "views": 29445167,
-      "dayDelta": 0,
+      "views": 29445467,
+      "dayDelta": 300,
       "likes": 333804
     },
     {
@@ -640,8 +640,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2013-02-05",
-      "views": 5220677,
-      "dayDelta": 0,
+      "views": 5220708,
+      "dayDelta": 31,
       "likes": 64106
     },
     {
@@ -651,9 +651,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2012-09-16",
-      "views": 93601175,
-      "dayDelta": 0,
-      "likes": 946392
+      "views": 93602919,
+      "dayDelta": 1744,
+      "likes": 946393
     },
     {
       "videoId": "j57IzkTFnT8",
@@ -662,9 +662,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2012-08-31",
-      "views": 113669117,
-      "dayDelta": 0,
-      "likes": 1423143
+      "views": 113670569,
+      "dayDelta": 1452,
+      "likes": 1423133
     },
     {
       "videoId": "rJnICByeL8Q",
@@ -673,9 +673,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2012-08-24",
-      "views": 69165673,
-      "dayDelta": 0,
-      "likes": 641059
+      "views": 69166290,
+      "dayDelta": 617,
+      "likes": 641052
     },
     {
       "videoId": "M46YN4DKkUY",
@@ -684,8 +684,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2012-06-07",
-      "views": 1654643,
-      "dayDelta": 0,
+      "views": 1654650,
+      "dayDelta": 7,
       "likes": 14200
     },
     {
@@ -695,9 +695,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2012-06-02",
-      "views": 109695758,
-      "dayDelta": 0,
-      "likes": 788350
+      "views": 109698083,
+      "dayDelta": 2325,
+      "likes": 788352
     },
     {
       "videoId": "epj3e8nNpVM",
@@ -706,9 +706,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2012-05-30",
-      "views": 27080948,
-      "dayDelta": 0,
-      "likes": 173766
+      "views": 27082630,
+      "dayDelta": 1682,
+      "likes": 173775
     },
     {
       "videoId": "jA89jUOsAuo",
@@ -717,8 +717,8 @@
       "tag": "DP",
       "channel": "BIGBANG",
       "publishedAt": "2012-03-21",
-      "views": 409226,
-      "dayDelta": 0,
+      "views": 409228,
+      "dayDelta": 2,
       "likes": 7082
     },
     {
@@ -728,8 +728,8 @@
       "tag": "DP",
       "channel": "BIGBANG",
       "publishedAt": "2012-03-21",
-      "views": 1550801,
-      "dayDelta": 0,
+      "views": 1550811,
+      "dayDelta": 10,
       "likes": 21222
     },
     {
@@ -739,8 +739,8 @@
       "tag": "DP",
       "channel": "BIGBANG",
       "publishedAt": "2012-03-20",
-      "views": 575001,
-      "dayDelta": 0,
+      "views": 575002,
+      "dayDelta": 1,
       "likes": 10686
     },
     {
@@ -750,9 +750,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2012-03-14",
-      "views": 15178453,
-      "dayDelta": 0,
-      "likes": 97954
+      "views": 15178652,
+      "dayDelta": 199,
+      "likes": 97949
     },
     {
       "videoId": "dU3WO5EsOLY",
@@ -761,9 +761,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2012-03-08",
-      "views": 2021754,
-      "dayDelta": 0,
-      "likes": 10963
+      "views": 2021767,
+      "dayDelta": 13,
+      "likes": 10962
     },
     {
       "videoId": "tF59kU19S4w",
@@ -772,8 +772,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2012-03-08",
-      "views": 2975970,
-      "dayDelta": 0,
+      "views": 2976145,
+      "dayDelta": 175,
       "likes": 18099
     },
     {
@@ -783,9 +783,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2012-03-06",
-      "views": 682558866,
-      "dayDelta": 0,
-      "likes": 5447053
+      "views": 682574737,
+      "dayDelta": 15871,
+      "likes": 5447075
     },
     {
       "videoId": "1qnV55LUFVM",
@@ -794,9 +794,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2012-02-28",
-      "views": 204377790,
-      "dayDelta": 0,
-      "likes": 1268504
+      "views": 204386125,
+      "dayDelta": 8335,
+      "likes": 1268495
     },
     {
       "videoId": "2GRP1rkE4O0",
@@ -805,9 +805,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2012-02-21",
-      "views": 244888325,
-      "dayDelta": 0,
-      "likes": 1322661
+      "views": 244903747,
+      "dayDelta": 15422,
+      "likes": 1322669
     },
     {
       "videoId": "4uqyi90fA_M",
@@ -816,9 +816,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2011-10-21",
-      "views": 924937,
-      "dayDelta": 0,
-      "likes": 21254
+      "views": 924939,
+      "dayDelta": 2,
+      "likes": 21256
     },
     {
       "videoId": "IKZEmLvYVF0",
@@ -827,9 +827,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2011-04-13",
-      "views": 72127757,
-      "dayDelta": 0,
-      "likes": 493393
+      "views": 72129328,
+      "dayDelta": 1571,
+      "likes": 493391
     },
     {
       "videoId": "QcRUuREZKPQ",
@@ -838,9 +838,9 @@
       "tag": "DP",
       "channel": "BIGBANG",
       "publishedAt": "2011-03-08",
-      "views": 10107702,
-      "dayDelta": 0,
-      "likes": 67664
+      "views": 10107879,
+      "dayDelta": 177,
+      "likes": 67663
     },
     {
       "videoId": "Ky0aN5VpZ94",
@@ -849,8 +849,8 @@
       "tag": "DP",
       "channel": "BIGBANG",
       "publishedAt": "2011-03-03",
-      "views": 14924661,
-      "dayDelta": 0,
+      "views": 14924861,
+      "dayDelta": 200,
       "likes": 107467
     },
     {
@@ -860,9 +860,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2011-03-01",
-      "views": 138809670,
-      "dayDelta": 0,
-      "likes": 713058
+      "views": 138815975,
+      "dayDelta": 6305,
+      "likes": 713068
     },
     {
       "videoId": "zRJ4IzpfVUs",
@@ -871,9 +871,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2011-02-01",
-      "views": 50803416,
-      "dayDelta": 0,
-      "likes": 342149
+      "views": 50803719,
+      "dayDelta": 303,
+      "likes": 342148
     },
     {
       "videoId": "ygkhxUItiUM",
@@ -882,9 +882,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2011-01-20",
-      "views": 9753365,
-      "dayDelta": 0,
-      "likes": 108940
+      "views": 9753406,
+      "dayDelta": 41,
+      "likes": 108939
     },
     {
       "videoId": "8QZo5Ji43u8",
@@ -893,9 +893,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2011-01-20",
-      "views": 21089920,
-      "dayDelta": 0,
-      "likes": 190364
+      "views": 21089989,
+      "dayDelta": 69,
+      "likes": 190363
     },
     {
       "videoId": "vClRrR7S-qQ",
@@ -904,8 +904,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2011-01-04",
-      "views": 3081007,
-      "dayDelta": 0,
+      "views": 3081027,
+      "dayDelta": 20,
       "likes": 38192
     },
     {
@@ -915,8 +915,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2010-08-25",
-      "views": 5329611,
-      "dayDelta": 0,
+      "views": 5329657,
+      "dayDelta": 46,
       "likes": 44939
     },
     {
@@ -926,9 +926,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-11-16",
-      "views": 12829768,
-      "dayDelta": 0,
-      "likes": 72696
+      "views": 12829808,
+      "dayDelta": 40,
+      "likes": 72695
     },
     {
       "videoId": "-M56Ijgm4fo",
@@ -937,8 +937,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-11-11",
-      "views": 2744241,
-      "dayDelta": 0,
+      "views": 2744253,
+      "dayDelta": 12,
       "likes": 31382
     },
     {
@@ -948,9 +948,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-11-04",
-      "views": 4952861,
-      "dayDelta": 0,
-      "likes": 43213
+      "views": 4953275,
+      "dayDelta": 414,
+      "likes": 43214
     },
     {
       "videoId": "98qqghzKAMM",
@@ -959,9 +959,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-10-23",
-      "views": 4027062,
-      "dayDelta": 0,
-      "likes": 68505
+      "views": 4027150,
+      "dayDelta": 88,
+      "likes": 68506
     },
     {
       "videoId": "BnUEC_z-ops",
@@ -970,9 +970,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-10-15",
-      "views": 20890692,
-      "dayDelta": 0,
-      "likes": 119826
+      "views": 20891062,
+      "dayDelta": 370,
+      "likes": 119829
     },
     {
       "videoId": "Jw4FyZ7jvMc",
@@ -981,8 +981,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-08-27",
-      "views": 6045555,
-      "dayDelta": 0,
+      "views": 6045580,
+      "dayDelta": 25,
       "likes": 63060
     },
     {
@@ -992,8 +992,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-08-27",
-      "views": 24877478,
-      "dayDelta": 0,
+      "views": 24877951,
+      "dayDelta": 473,
       "likes": 187687
     },
     {
@@ -1003,8 +1003,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-08-27",
-      "views": 3869389,
-      "dayDelta": 0,
+      "views": 3869444,
+      "dayDelta": 55,
       "likes": 30681
     },
     {
@@ -1014,9 +1014,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-08-27",
-      "views": 4699430,
-      "dayDelta": 0,
-      "likes": 76446
+      "views": 4699530,
+      "dayDelta": 100,
+      "likes": 76445
     },
     {
       "videoId": "ZF31EVarByU",
@@ -1025,8 +1025,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-08-27",
-      "views": 4214692,
-      "dayDelta": 0,
+      "views": 4214851,
+      "dayDelta": 159,
       "likes": 33523
     },
     {
@@ -1036,8 +1036,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-08-27",
-      "views": 5204659,
-      "dayDelta": 0,
+      "views": 5204680,
+      "dayDelta": 21,
       "likes": 42339
     },
     {
@@ -1047,9 +1047,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-08-27",
-      "views": 37112913,
-      "dayDelta": 0,
-      "likes": 226460
+      "views": 37114116,
+      "dayDelta": 1203,
+      "likes": 226458
     },
     {
       "videoId": "uMYTn91_iBY",
@@ -1058,8 +1058,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-08-27",
-      "views": 5342454,
-      "dayDelta": 0,
+      "views": 5342593,
+      "dayDelta": 139,
       "likes": 52889
     },
     {
@@ -1069,9 +1069,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-08-27",
-      "views": 24518648,
-      "dayDelta": 0,
-      "likes": 165529
+      "views": 24519053,
+      "dayDelta": 405,
+      "likes": 165528
     },
     {
       "videoId": "qIduVEqX4Yk",
@@ -1080,8 +1080,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-08-27",
-      "views": 3204135,
-      "dayDelta": 0,
+      "views": 3204139,
+      "dayDelta": 4,
       "likes": 28819
     },
     {
@@ -1091,8 +1091,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-08-27",
-      "views": 4471427,
-      "dayDelta": 0,
+      "views": 4471436,
+      "dayDelta": 9,
       "likes": 48258
     },
     {
@@ -1102,9 +1102,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-08-27",
-      "views": 3097734,
-      "dayDelta": 0,
-      "likes": 31862
+      "views": 3097763,
+      "dayDelta": 29,
+      "likes": 31863
     },
     {
       "videoId": "MVetyA1KfG0",
@@ -1113,9 +1113,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-08-27",
-      "views": 5078350,
-      "dayDelta": 0,
-      "likes": 65280
+      "views": 5078848,
+      "dayDelta": 498,
+      "likes": 65282
     },
     {
       "videoId": "yKlmSwu6IyY",
@@ -1124,9 +1124,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-08-27",
-      "views": 1869645,
-      "dayDelta": 0,
-      "likes": 17542
+      "views": 1869651,
+      "dayDelta": 6,
+      "likes": 17541
     },
     {
       "videoId": "JYmKVTutkVk",
@@ -1135,8 +1135,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-08-27",
-      "views": 10012512,
-      "dayDelta": 0,
+      "views": 10012536,
+      "dayDelta": 24,
       "likes": 102419
     },
     {
@@ -1146,9 +1146,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-08-27",
-      "views": 15600610,
-      "dayDelta": 0,
-      "likes": 119361
+      "views": 15600894,
+      "dayDelta": 284,
+      "likes": 119360
     },
     {
       "videoId": "IBK0nvJlfgw",
@@ -1157,8 +1157,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-08-27",
-      "views": 2401071,
-      "dayDelta": 0,
+      "views": 2401104,
+      "dayDelta": 33,
       "likes": 31639
     },
     {
@@ -1168,8 +1168,8 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-08-27",
-      "views": 2838470,
-      "dayDelta": 0,
+      "views": 2838479,
+      "dayDelta": 9,
       "likes": 36174
     },
     {
@@ -1179,9 +1179,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-08-27",
-      "views": 41871454,
-      "dayDelta": 0,
-      "likes": 222522
+      "views": 41872565,
+      "dayDelta": 1111,
+      "likes": 222523
     },
     {
       "videoId": "CAQIvr-rjBk",
@@ -1190,9 +1190,9 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-08-27",
-      "views": 2503378,
-      "dayDelta": 0,
-      "likes": 43775
+      "views": 2503412,
+      "dayDelta": 34,
+      "likes": 43776
     },
     {
       "videoId": "O7hx2BG-9TY",
@@ -1201,12 +1201,12 @@
       "tag": "MV",
       "channel": "BIGBANG",
       "publishedAt": "2009-08-27",
-      "views": 6901647,
-      "dayDelta": 0,
-      "likes": 80097
+      "views": 6901851,
+      "dayDelta": 204,
+      "likes": 80098
     }
   ],
-  "totalViews2026": 33507103,
-  "totalLikes2026": 979887,
+  "totalViews2026": 33576310,
+  "totalLikes2026": 980392,
   "videoCount2026": 4
 }

@@ -3,16 +3,16 @@
   "slug": "rose",
   "channelId": "UCBo1hnzxV9rz3WVsv__Rn1g",
   "autoDiscover": true,
-  "updatedAt": "2026-12-10T10:11:39.644Z",
+  "updatedAt": "2026-12-10T13:32:12.308Z",
   "subscribers": 20400000,
-  "totalViews": 3289430193,
-  "totalLikes": 27701646,
-  "dayDelta": 0,
+  "totalViews": 3289677365,
+  "totalLikes": 27701794,
+  "dayDelta": 247172,
   "history": [
     {
       "date": "2026-12-10",
-      "views": 3289430193,
-      "likes": 27701646,
+      "views": 3289677365,
+      "likes": 27701794,
       "subscribers": 20400000
     }
   ],
@@ -24,9 +24,9 @@
       "tag": "MV",
       "channel": "ROSÉ",
       "publishedAt": "2024-10-18",
-      "views": 2796497487,
-      "dayDelta": 0,
-      "likes": 18739562
+      "views": 2796697413,
+      "dayDelta": 199926,
+      "likes": 18739591
     },
     {
       "videoId": "eA0lHNZ1KCA",
@@ -35,9 +35,9 @@
       "tag": "MV",
       "channel": "ROSÉ",
       "publishedAt": "2024-12-06",
-      "views": 147122017,
-      "dayDelta": 0,
-      "likes": 2728091
+      "views": 147131398,
+      "dayDelta": 9381,
+      "likes": 2728132
     },
     {
       "videoId": "pZ1NdE69VTs",
@@ -46,9 +46,9 @@
       "tag": "MV",
       "channel": "ROSÉ",
       "publishedAt": "2024-11-22",
-      "views": 168551193,
-      "dayDelta": 0,
-      "likes": 2742046
+      "views": 168573176,
+      "dayDelta": 21983,
+      "likes": 2742087
     },
     {
       "videoId": "Lufa9QAFFeY",
@@ -57,9 +57,9 @@
       "tag": "MV",
       "channel": "ROSÉ",
       "publishedAt": "2026-09-17",
-      "views": 58115519,
-      "dayDelta": 0,
-      "likes": 1183864
+      "views": 58122783,
+      "dayDelta": 7264,
+      "likes": 1183876
     },
     {
       "videoId": "ia2Ph61bYzc",
@@ -68,9 +68,9 @@
       "tag": "MV",
       "channel": "ROSÉ",
       "publishedAt": "2025-05-08",
-      "views": 86619743,
-      "dayDelta": 0,
-      "likes": 1389480
+      "views": 86626480,
+      "dayDelta": 6737,
+      "likes": 1389494
     },
     {
       "videoId": "qCepOLkcF_A",
@@ -79,12 +79,12 @@
       "tag": "PF",
       "channel": "ROSÉ",
       "publishedAt": "2025-02-13",
-      "views": 32524234,
-      "dayDelta": 0,
-      "likes": 918603
+      "views": 32526115,
+      "dayDelta": 1881,
+      "likes": 918614
     }
   ],
-  "totalViews2026": 58115519,
-  "totalLikes2026": 1183864,
+  "totalViews2026": 58122783,
+  "totalLikes2026": 1183876,
   "videoCount2026": 1
 }

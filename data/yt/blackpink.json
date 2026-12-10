@@ -3,16 +3,16 @@
   "slug": "blackpink",
   "channelId": "UCOmHUn--16B90oW2L6FRR3A",
   "autoDiscover": true,
-  "updatedAt": "2026-12-10T10:11:39.644Z",
+  "updatedAt": "2026-12-10T13:32:12.308Z",
   "subscribers": 102000000,
-  "totalViews": 28727199568,
-  "totalLikes": 421418673,
-  "dayDelta": 0,
+  "totalViews": 28727727481,
+  "totalLikes": 421418182,
+  "dayDelta": 527913,
   "history": [
     {
       "date": "2026-12-10",
-      "views": 28727199568,
-      "likes": 421418673,
+      "views": 28727727481,
+      "likes": 421418182,
       "subscribers": 102000000
     }
   ],
@@ -24,9 +24,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2020-06-26",
-      "views": 1385605549,
-      "dayDelta": 0,
-      "likes": 25302191
+      "views": 1385614448,
+      "dayDelta": 8899,
+      "likes": 25302122
     },
     {
       "videoId": "32si5cfrCNc",
@@ -35,9 +35,9 @@
       "tag": "PF",
       "channel": "BLACKPINK",
       "publishedAt": "2020-07-06",
-      "views": 2076712449,
-      "dayDelta": 0,
-      "likes": 20481011
+      "views": 2076766312,
+      "dayDelta": 53863,
+      "likes": 20481051
     },
     {
       "videoId": "gQlMMD8auMs",
@@ -46,9 +46,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2022-08-19",
-      "views": 1119750422,
-      "dayDelta": 0,
-      "likes": 17682016
+      "views": 1119784316,
+      "dayDelta": 33894,
+      "likes": 17681993
     },
     {
       "videoId": "RFMi3v0TXP8",
@@ -57,9 +57,9 @@
       "tag": "DP",
       "channel": "BLACKPINK",
       "publishedAt": "2022-08-24",
-      "views": 325327990,
-      "dayDelta": 0,
-      "likes": 5240867
+      "views": 325337741,
+      "dayDelta": 9751,
+      "likes": 5240861
     },
     {
       "videoId": "CgCVZdcKcqY",
@@ -68,9 +68,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2025-07-11",
-      "views": 457081395,
-      "dayDelta": 0,
-      "likes": 6917539
+      "views": 457124012,
+      "dayDelta": 42617,
+      "likes": 6917592
     },
     {
       "videoId": "PWBgiqpOQqo",
@@ -79,9 +79,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2026-02-28",
-      "views": 4008051,
-      "dayDelta": 0,
-      "likes": 313486
+      "views": 4008303,
+      "dayDelta": 252,
+      "likes": 313484
     },
     {
       "videoId": "2GJfWMYCWY0",
@@ -90,9 +90,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2026-02-27",
-      "views": 104281998,
-      "dayDelta": 0,
-      "likes": 3883802
+      "views": 104298592,
+      "dayDelta": 16594,
+      "likes": 3883832
     },
     {
       "videoId": "1noaDd1kRIM",
@@ -101,9 +101,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2025-07-11",
-      "views": 5510833,
-      "dayDelta": 0,
-      "likes": 402389
+      "views": 5510861,
+      "dayDelta": 28,
+      "likes": 402378
     },
     {
       "videoId": "bofHLLv7bmk",
@@ -112,9 +112,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2024-08-30",
-      "views": 5475332,
-      "dayDelta": 0,
-      "likes": 412892
+      "views": 5475382,
+      "dayDelta": 50,
+      "likes": 412888
     },
     {
       "videoId": "goSpfTTWM1Q",
@@ -123,9 +123,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2024-04-07",
-      "views": 6437384,
-      "dayDelta": 0,
-      "likes": 527148
+      "views": 6437420,
+      "dayDelta": 36,
+      "likes": 527139
     },
     {
       "videoId": "F4d52OxVYFY",
@@ -134,9 +134,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2024-03-20",
-      "views": 3994615,
-      "dayDelta": 0,
-      "likes": 360092
+      "views": 3994648,
+      "dayDelta": 33,
+      "likes": 360088
     },
     {
       "videoId": "fbn5QoWk1js",
@@ -145,9 +145,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2024-01-27",
-      "views": 5197627,
-      "dayDelta": 0,
-      "likes": 449719
+      "views": 5197725,
+      "dayDelta": 98,
+      "likes": 449718
     },
     {
       "videoId": "oD8QEoA0bdY",
@@ -156,9 +156,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2023-12-04",
-      "views": 6290992,
-      "dayDelta": 0,
-      "likes": 502745
+      "views": 6291083,
+      "dayDelta": 91,
+      "likes": 502737
     },
     {
       "videoId": "jFJzCODStOQ",
@@ -167,9 +167,9 @@
       "tag": "PF",
       "channel": "BLACKPINK",
       "publishedAt": "2023-10-07",
-      "views": 20749934,
-      "dayDelta": 0,
-      "likes": 1583161
+      "views": 20750866,
+      "dayDelta": 932,
+      "likes": 1583168
     },
     {
       "videoId": "eQNHDV7lKgE",
@@ -178,9 +178,9 @@
       "tag": "PF",
       "channel": "BLACKPINK",
       "publishedAt": "2023-10-06",
-      "views": 267859148,
-      "dayDelta": 0,
-      "likes": 3897496
+      "views": 267868354,
+      "dayDelta": 9206,
+      "likes": 3897484
     },
     {
       "videoId": "va6ituuGqQc",
@@ -189,9 +189,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2023-10-03",
-      "views": 5274329,
-      "dayDelta": 0,
-      "likes": 540438
+      "views": 5274374,
+      "dayDelta": 45,
+      "likes": 540431
     },
     {
       "videoId": "G6yvzF1Wdt0",
@@ -200,9 +200,9 @@
       "tag": "PF",
       "channel": "BLACKPINK",
       "publishedAt": "2023-09-26",
-      "views": 7636747,
-      "dayDelta": 0,
-      "likes": 673042
+      "views": 7636815,
+      "dayDelta": 68,
+      "likes": 673036
     },
     {
       "videoId": "Tn3l0OIU3m4",
@@ -211,9 +211,9 @@
       "tag": "PF",
       "channel": "BLACKPINK",
       "publishedAt": "2023-09-18",
-      "views": 6897227,
-      "dayDelta": 0,
-      "likes": 650271
+      "views": 6897268,
+      "dayDelta": 41,
+      "likes": 650261
     },
     {
       "videoId": "cSqOY5nktfg",
@@ -222,9 +222,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2023-08-25",
-      "views": 143764564,
-      "dayDelta": 0,
-      "likes": 2330616
+      "views": 143775499,
+      "dayDelta": 10935,
+      "likes": 2330596
     },
     {
       "videoId": "baLouMhCMIc",
@@ -233,9 +233,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2023-08-15",
-      "views": 2866427,
-      "dayDelta": 0,
-      "likes": 354664
+      "views": 2866464,
+      "dayDelta": 37,
+      "likes": 354659
     },
     {
       "videoId": "7dv_GMB3oxo",
@@ -244,9 +244,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2023-08-13",
-      "views": 2741371,
-      "dayDelta": 0,
-      "likes": 281599
+      "views": 2741399,
+      "dayDelta": 28,
+      "likes": 281593
     },
     {
       "videoId": "gWMC22gQqn8",
@@ -255,9 +255,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2023-08-04",
-      "views": 2531474,
-      "dayDelta": 0,
-      "likes": 308660
+      "views": 2531496,
+      "dayDelta": 22,
+      "likes": 308653
     },
     {
       "videoId": "xhDXOgkqCNM",
@@ -266,9 +266,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2023-07-30",
-      "views": 3585266,
-      "dayDelta": 0,
-      "likes": 377821
+      "views": 3585293,
+      "dayDelta": 27,
+      "likes": 377816
     },
     {
       "videoId": "lDJrRqhhoIE",
@@ -277,9 +277,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2023-07-15",
-      "views": 5594560,
-      "dayDelta": 0,
-      "likes": 525302
+      "views": 5594626,
+      "dayDelta": 66,
+      "likes": 525295
     },
     {
       "videoId": "zObNLXkdkvc",
@@ -288,9 +288,9 @@
       "tag": "PF",
       "channel": "BLACKPINK",
       "publishedAt": "2023-07-07",
-      "views": 6570635,
-      "dayDelta": 0,
-      "likes": 539578
+      "views": 6570682,
+      "dayDelta": 47,
+      "likes": 539574
     },
     {
       "videoId": "X66KkzMJCKE",
@@ -299,9 +299,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2023-07-03",
-      "views": 3381560,
-      "dayDelta": 0,
-      "likes": 408519
+      "views": 3381594,
+      "dayDelta": 34,
+      "likes": 408523
     },
     {
       "videoId": "Hmo-BJ9VKDk",
@@ -310,9 +310,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2023-06-27",
-      "views": 4135863,
-      "dayDelta": 0,
-      "likes": 442835
+      "views": 4135902,
+      "dayDelta": 39,
+      "likes": 442829
     },
     {
       "videoId": "_dzZa83LL2g",
@@ -321,9 +321,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2023-05-25",
-      "views": 4226148,
-      "dayDelta": 0,
-      "likes": 399095
+      "views": 4226165,
+      "dayDelta": 17,
+      "likes": 399087
     },
     {
       "videoId": "-rzQhaOvol0",
@@ -332,9 +332,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2023-04-06",
-      "views": 4739366,
-      "dayDelta": 0,
-      "likes": 531315
+      "views": 4739502,
+      "dayDelta": 136,
+      "likes": 531309
     },
     {
       "videoId": "4XZz3WXRw0A",
@@ -343,9 +343,9 @@
       "tag": "PF",
       "channel": "BLACKPINK",
       "publishedAt": "2023-04-05",
-      "views": 223623875,
-      "dayDelta": 0,
-      "likes": 3384329
+      "views": 223629627,
+      "dayDelta": 5752,
+      "likes": 3384323
     },
     {
       "videoId": "Do0G--EYVAU",
@@ -354,9 +354,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2023-04-04",
-      "views": 7565865,
-      "dayDelta": 0,
-      "likes": 602497
+      "views": 7565916,
+      "dayDelta": 51,
+      "likes": 602489
     },
     {
       "videoId": "YudHcBIxlYw",
@@ -365,9 +365,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2023-03-31",
-      "views": 667390111,
-      "dayDelta": 0,
-      "likes": 11457061
+      "views": 667402802,
+      "dayDelta": 12691,
+      "likes": 11456984
     },
     {
       "videoId": "PjrAwC4TIPA",
@@ -376,9 +376,9 @@
       "tag": "PF",
       "channel": "BLACKPINK",
       "publishedAt": "2022-09-18",
-      "views": 252401465,
-      "dayDelta": 0,
-      "likes": 4107570
+      "views": 252407877,
+      "dayDelta": 6412,
+      "likes": 4107553
     },
     {
       "videoId": "POe9SOEKotk",
@@ -387,9 +387,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2022-09-16",
-      "views": 837388441,
-      "dayDelta": 0,
-      "likes": 12305511
+      "views": 837413353,
+      "dayDelta": 24912,
+      "likes": 12305496
     },
     {
       "videoId": "7WyHtSlvHD4",
@@ -398,9 +398,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2022-07-29",
-      "views": 192617556,
-      "dayDelta": 0,
-      "likes": 5533480
+      "views": 192620138,
+      "dayDelta": 2582,
+      "likes": 5533455
     },
     {
       "videoId": "fr-eHz87XoM",
@@ -409,9 +409,9 @@
       "tag": "DP",
       "channel": "BLACKPINK",
       "publishedAt": "2021-10-10",
-      "views": 149624874,
-      "dayDelta": 0,
-      "likes": 3825234
+      "views": 149626800,
+      "dayDelta": 1926,
+      "likes": 3825210
     },
     {
       "videoId": "dNCWe_6HAM8",
@@ -420,9 +420,9 @@
       "tag": "PF",
       "channel": "BLACKPINK",
       "publishedAt": "2021-09-23",
-      "views": 1259495758,
-      "dayDelta": 0,
-      "likes": 15711448
+      "views": 1259533814,
+      "dayDelta": 38056,
+      "likes": 15711511
     },
     {
       "videoId": "ZJ6QQLDIzrI",
@@ -431,9 +431,9 @@
       "tag": "DP",
       "channel": "BLACKPINK",
       "publishedAt": "2021-09-16",
-      "views": 101124124,
-      "dayDelta": 0,
-      "likes": 3059166
+      "views": 101124802,
+      "dayDelta": 678,
+      "likes": 3059151
     },
     {
       "videoId": "a7n_Wtl8ed4",
@@ -442,9 +442,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2021-09-13",
-      "views": 11921047,
-      "dayDelta": 0,
-      "likes": 1257306
+      "views": 11921081,
+      "dayDelta": 34,
+      "likes": 1257299
     },
     {
       "videoId": "eokZngzGScM",
@@ -453,9 +453,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2021-09-12",
-      "views": 10491771,
-      "dayDelta": 0,
-      "likes": 1219579
+      "views": 10491806,
+      "dayDelta": 35,
+      "likes": 1219572
     },
     {
       "videoId": "oOZSe1qPj9E",
@@ -464,9 +464,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2021-09-11",
-      "views": 11035630,
-      "dayDelta": 0,
-      "likes": 1414004
+      "views": 11035664,
+      "dayDelta": 34,
+      "likes": 1413996
     },
     {
       "videoId": "awkkyBH2zEo",
@@ -475,9 +475,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2021-09-10",
-      "views": 787770620,
-      "dayDelta": 0,
-      "likes": 17756566
+      "views": 787778311,
+      "dayDelta": 7691,
+      "likes": 17756537
     },
     {
       "videoId": "DjL9di-UIYc",
@@ -486,9 +486,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2021-08-02",
-      "views": 28904079,
-      "dayDelta": 0,
-      "likes": 1536748
+      "views": 28904240,
+      "dayDelta": 161,
+      "likes": 1536740
     },
     {
       "videoId": "ds0fyCwym6o",
@@ -497,9 +497,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2021-07-12",
-      "views": 23715037,
-      "dayDelta": 0,
-      "likes": 1768758
+      "views": 23715204,
+      "dayDelta": 167,
+      "likes": 1768753
     },
     {
       "videoId": "K9_VFxzCuQ0",
@@ -508,9 +508,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2021-04-04",
-      "views": 351074706,
-      "dayDelta": 0,
-      "likes": 7873392
+      "views": 351081615,
+      "dayDelta": 6909,
+      "likes": 7873380
     },
     {
       "videoId": "z6CSW2yu8Mg",
@@ -519,9 +519,9 @@
       "tag": "PF",
       "channel": "BLACKPINK",
       "publishedAt": "2021-03-22",
-      "views": 124616027,
-      "dayDelta": 0,
-      "likes": 3414005
+      "views": 124616906,
+      "dayDelta": 879,
+      "likes": 3414000
     },
     {
       "videoId": "CKZvWhCqx1s",
@@ -530,9 +530,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2021-03-12",
-      "views": 395576908,
-      "dayDelta": 0,
-      "likes": 11606724
+      "views": 395579814,
+      "dayDelta": 2906,
+      "likes": 11606693
     },
     {
       "videoId": "YxksUfnuEbI",
@@ -541,9 +541,9 @@
       "tag": "DP",
       "channel": "BLACKPINK",
       "publishedAt": "2020-10-08",
-      "views": 343460941,
-      "dayDelta": 0,
-      "likes": 5752967
+      "views": 343465719,
+      "dayDelta": 4778,
+      "likes": 5752961
     },
     {
       "videoId": "dyRsYk0LyA8",
@@ -552,9 +552,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2020-10-02",
-      "views": 875316673,
-      "dayDelta": 0,
-      "likes": 16254684
+      "views": 875335583,
+      "dayDelta": 18910,
+      "likes": 16254677
     },
     {
       "videoId": "27h9SJcIdM0",
@@ -563,9 +563,9 @@
       "tag": "PF",
       "channel": "BLACKPINK",
       "publishedAt": "2020-09-02",
-      "views": 149049545,
-      "dayDelta": 0,
-      "likes": 4689182
+      "views": 149050127,
+      "dayDelta": 582,
+      "likes": 4689163
     },
     {
       "videoId": "vRXZj0DzXIA",
@@ -574,9 +574,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2020-08-28",
-      "views": 1019890737,
-      "dayDelta": 0,
-      "likes": 20612310
+      "views": 1019900287,
+      "dayDelta": 9550,
+      "likes": 20612249
     },
     {
       "videoId": "kqXGnxJ-S3k",
@@ -585,9 +585,9 @@
       "tag": "DP",
       "channel": "BLACKPINK",
       "publishedAt": "2020-01-16",
-      "views": 11718049,
-      "dayDelta": 0,
-      "likes": 954726
+      "views": 11718346,
+      "dayDelta": 297,
+      "likes": 954740
     },
     {
       "videoId": "bqzDuRz_P7g",
@@ -596,9 +596,9 @@
       "tag": "DP",
       "channel": "BLACKPINK",
       "publishedAt": "2019-04-16",
-      "views": 374854951,
-      "dayDelta": 0,
-      "likes": 4608846
+      "views": 374861511,
+      "dayDelta": 6560,
+      "likes": 4608850
     },
     {
       "videoId": "MOwaUlXZxkI",
@@ -607,9 +607,9 @@
       "tag": "DP",
       "channel": "BLACKPINK",
       "publishedAt": "2019-04-09",
-      "views": 552318575,
-      "dayDelta": 0,
-      "likes": 6392631
+      "views": 552322600,
+      "dayDelta": 4025,
+      "likes": 6392621
     },
     {
       "videoId": "2S24-y0Ij3Y",
@@ -618,9 +618,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2019-04-04",
-      "views": 2258455467,
-      "dayDelta": 0,
-      "likes": 26778031
+      "views": 2258487173,
+      "dayDelta": 31706,
+      "likes": 26777978
     },
     {
       "videoId": "Ws5SOMeA3_E",
@@ -629,8 +629,8 @@
       "tag": "PF",
       "channel": "BLACKPINK",
       "publishedAt": "2018-11-24",
-      "views": 17124738,
-      "dayDelta": 0,
+      "views": 17124803,
+      "dayDelta": 65,
       "likes": 761962
     },
     {
@@ -640,9 +640,9 @@
       "tag": "DP",
       "channel": "BLACKPINK",
       "publishedAt": "2018-11-17",
-      "views": 4254392,
-      "dayDelta": 0,
-      "likes": 261979
+      "views": 4254396,
+      "dayDelta": 4,
+      "likes": 261977
     },
     {
       "videoId": "vdDuCvCrcKg",
@@ -651,9 +651,9 @@
       "tag": "DP",
       "channel": "BLACKPINK",
       "publishedAt": "2018-11-16",
-      "views": 318013619,
-      "dayDelta": 0,
-      "likes": 4574909
+      "views": 318016347,
+      "dayDelta": 2728,
+      "likes": 4574908
     },
     {
       "videoId": "b73BI9eUkjM",
@@ -662,9 +662,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2018-11-12",
-      "views": 1094195675,
-      "dayDelta": 0,
-      "likes": 15330669
+      "views": 1094204457,
+      "dayDelta": 8782,
+      "likes": 15330633
     },
     {
       "videoId": "a1aV8IUgP8Q",
@@ -673,9 +673,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2018-08-17",
-      "views": 15699657,
-      "dayDelta": 0,
-      "likes": 966796
+      "views": 15699776,
+      "dayDelta": 119,
+      "likes": 966793
     },
     {
       "videoId": "89kTb73csYg",
@@ -684,9 +684,9 @@
       "tag": "DP",
       "channel": "BLACKPINK",
       "publishedAt": "2018-06-21",
-      "views": 262923784,
-      "dayDelta": 0,
-      "likes": 4207566
+      "views": 262927729,
+      "dayDelta": 3945,
+      "likes": 4207579
     },
     {
       "videoId": "jOJbXvjZ-cQ",
@@ -695,9 +695,9 @@
       "tag": "DP",
       "channel": "BLACKPINK",
       "publishedAt": "2018-06-18",
-      "views": 522757881,
-      "dayDelta": 0,
-      "likes": 5769063
+      "views": 522760914,
+      "dayDelta": 3033,
+      "likes": 5769048
     },
     {
       "videoId": "IHNzOHi8sJs",
@@ -706,9 +706,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2018-06-15",
-      "views": 2423659621,
-      "dayDelta": 0,
-      "likes": 24916373
+      "views": 2423682466,
+      "dayDelta": 22845,
+      "likes": 24916320
     },
     {
       "videoId": "5_O9MbCeOrk",
@@ -717,8 +717,8 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2017-07-17",
-      "views": 9273063,
-      "dayDelta": 0,
+      "views": 9273436,
+      "dayDelta": 373,
       "likes": 380796
     },
     {
@@ -728,9 +728,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2017-07-16",
-      "views": 4245301,
-      "dayDelta": 0,
-      "likes": 185948
+      "views": 4245361,
+      "dayDelta": 60,
+      "likes": 185951
     },
     {
       "videoId": "5gt8P6dwuCY",
@@ -739,9 +739,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2017-07-15",
-      "views": 4894906,
-      "dayDelta": 0,
-      "likes": 218368
+      "views": 4894977,
+      "dayDelta": 71,
+      "likes": 218371
     },
     {
       "videoId": "rCr57C1F_38",
@@ -750,9 +750,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2017-07-14",
-      "views": 4803028,
-      "dayDelta": 0,
-      "likes": 264863
+      "views": 4803050,
+      "dayDelta": 22,
+      "likes": 264862
     },
     {
       "videoId": "RHpwpBnfLco",
@@ -761,8 +761,8 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2017-07-13",
-      "views": 7894225,
-      "dayDelta": 0,
+      "views": 7894256,
+      "dayDelta": 31,
       "likes": 378642
     },
     {
@@ -772,9 +772,9 @@
       "tag": "DP",
       "channel": "BLACKPINK",
       "publishedAt": "2017-06-24",
-      "views": 319921970,
-      "dayDelta": 0,
-      "likes": 3257477
+      "views": 319926578,
+      "dayDelta": 4608,
+      "likes": 3257488
     },
     {
       "videoId": "Amq-qlqbjYA",
@@ -783,9 +783,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2017-06-22",
-      "views": 1554690635,
-      "dayDelta": 0,
-      "likes": 14354893
+      "views": 1554725960,
+      "dayDelta": 35325,
+      "likes": 14354955
     },
     {
       "videoId": "NvWfJTbrTBY",
@@ -794,8 +794,8 @@
       "tag": "DP",
       "channel": "BLACKPINK",
       "publishedAt": "2016-11-04",
-      "views": 244239935,
-      "dayDelta": 0,
+      "views": 244242403,
+      "dayDelta": 2468,
       "likes": 2497250
     },
     {
@@ -805,9 +805,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2016-10-31",
-      "views": 387651818,
-      "dayDelta": 0,
-      "likes": 6459095
+      "views": 387656223,
+      "dayDelta": 4405,
+      "likes": 6459110
     },
     {
       "videoId": "9pdj4iJD08s",
@@ -816,9 +816,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2016-10-31",
-      "views": 986008593,
-      "dayDelta": 0,
-      "likes": 9358024
+      "views": 986033596,
+      "dayDelta": 25003,
+      "likes": 9358070
     },
     {
       "videoId": "ivoS3HUJB3Q",
@@ -827,9 +827,9 @@
       "tag": "DP",
       "channel": "BLACKPINK",
       "publishedAt": "2016-08-20",
-      "views": 347378196,
-      "dayDelta": 0,
-      "likes": 3385945
+      "views": 347381224,
+      "dayDelta": 3028,
+      "likes": 3385937
     },
     {
       "videoId": "1kYrp_Bs8DU",
@@ -838,9 +838,9 @@
       "tag": "DP",
       "channel": "BLACKPINK",
       "publishedAt": "2016-08-18",
-      "views": 197512066,
-      "dayDelta": 0,
-      "likes": 2211474
+      "views": 197513412,
+      "dayDelta": 1346,
+      "likes": 2211482
     },
     {
       "videoId": "dISNgvVpWlo",
@@ -849,9 +849,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2016-08-08",
-      "views": 973294928,
-      "dayDelta": 0,
-      "likes": 10699372
+      "views": 973304646,
+      "dayDelta": 9718,
+      "likes": 10699367
     },
     {
       "videoId": "bwmSjveL3Lc",
@@ -860,9 +860,9 @@
       "tag": "MV",
       "channel": "BLACKPINK",
       "publishedAt": "2016-08-08",
-      "views": 1911670805,
-      "dayDelta": 0,
-      "likes": 17643806
+      "views": 1911694089,
+      "dayDelta": 23284,
+      "likes": 17643779
     },
     {
       "videoId": "3fg8pyLKvXE",
@@ -871,12 +871,12 @@
       "tag": "DP",
       "channel": "BLACKPINK",
       "publishedAt": "2016-07-06",
-      "views": 95458644,
-      "dayDelta": 0,
-      "likes": 3136339
+      "views": 95459124,
+      "dayDelta": 480,
+      "likes": 3136324
     }
   ],
-  "totalViews2026": 108290049,
-  "totalLikes2026": 4197288,
+  "totalViews2026": 108306895,
+  "totalLikes2026": 4197316,
   "videoCount2026": 2
 }
