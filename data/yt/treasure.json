@@ -3,12 +3,19 @@
   "slug": "treasure",
   "channelId": "UCx9hXYOCvUYwrprEqe4ZQHA",
   "autoDiscover": true,
-  "updatedAt": null,
-  "subscribers": 0,
-  "totalViews": 0,
-  "totalLikes": 0,
+  "updatedAt": "2026-12-10T09:03:40.977Z",
+  "subscribers": 8090000,
+  "totalViews": 717463613,
+  "totalLikes": 7897237,
   "dayDelta": 0,
-  "history": [],
+  "history": [
+    {
+      "date": "2026-12-10",
+      "views": 717463613,
+      "likes": 7897237,
+      "subscribers": 8090000
+    }
+  ],
   "releases": [
     {
       "videoId": "JSAfPh1A25E",
@@ -16,10 +23,10 @@
       "title": "TREASURE - 'BOY' M/V",
       "tag": "MV",
       "channel": "TREASURE (트레저)",
-      "publishedAt": "",
-      "views": 0,
+      "publishedAt": "2020-08-07",
+      "views": 130111596,
       "dayDelta": 0,
-      "likes": 0
+      "likes": 2953707
     },
     {
       "videoId": "EKHd0OgwabY",
@@ -27,10 +34,10 @@
       "title": "TREASURE - 'BOY' SPECIAL PERFORMANCE VIDEO",
       "tag": "PF",
       "channel": "TREASURE (트레저)",
-      "publishedAt": "",
-      "views": 0,
+      "publishedAt": "2020-08-20",
+      "views": 5497327,
       "dayDelta": 0,
-      "likes": 0
+      "likes": 417171
     },
     {
       "videoId": "jMuos6u0cFg",
@@ -38,10 +45,10 @@
       "title": "TREASURE - 'BOY' DANCE PRACTICE VIDEO",
       "tag": "DP",
       "channel": "TREASURE (트레저)",
-      "publishedAt": "",
-      "views": 0,
+      "publishedAt": "2020-08-10",
+      "views": 16797500,
       "dayDelta": 0,
-      "likes": 0
+      "likes": 746104
     },
     {
       "videoId": "aPd9exmH17o",
@@ -49,10 +56,10 @@
       "title": "TREASURE - 'HELLO' M/V",
       "tag": "MV",
       "channel": "TREASURE (트레저)",
-      "publishedAt": "",
-      "views": 0,
+      "publishedAt": "2022-10-04",
+      "views": 97469065,
       "dayDelta": 0,
-      "likes": 0
+      "likes": 1450889
     },
     {
       "videoId": "nDhIZIGz0xo",
@@ -60,10 +67,10 @@
       "title": "TREASURE - 'HELLO' SPECIAL PERFORMANCE VIDEO",
       "tag": "PF",
       "channel": "TREASURE (트레저)",
-      "publishedAt": "",
-      "views": 0,
+      "publishedAt": "2022-10-20",
+      "views": 5915602,
       "dayDelta": 0,
-      "likes": 0
+      "likes": 301833
     },
     {
       "videoId": "kDkdtNoW9Rw",
@@ -71,10 +78,153 @@
       "title": "TREASURE - 'HELLO' DANCE PRACTICE VIDEO",
       "tag": "DP",
       "channel": "TREASURE (트레저)",
-      "publishedAt": "",
-      "views": 0,
+      "publishedAt": "2022-10-08",
+      "views": 12670716,
       "dayDelta": 0,
-      "likes": 0
+      "likes": 359815
+    },
+    {
+      "videoId": "AOUl5O58zYM",
+      "song": null,
+      "title": "‘SHOCK’ M/V Performance Clip 3",
+      "tag": "MV",
+      "channel": "TREASURE (트레저)",
+      "publishedAt": "2026-11-14",
+      "views": 52797,
+      "dayDelta": 0,
+      "likes": 10029
+    },
+    {
+      "videoId": "tvlqQ2VfHbE",
+      "song": null,
+      "title": "‘SHOCK’ M/V Performance Clip 2",
+      "tag": "MV",
+      "channel": "TREASURE (트레저)",
+      "publishedAt": "2026-11-14",
+      "views": 43231,
+      "dayDelta": 0,
+      "likes": 10356
+    },
+    {
+      "videoId": "HxzlF7WRclo",
+      "song": null,
+      "title": "‘SHOCK’ M/V Performance Clip 1",
+      "tag": "MV",
+      "channel": "TREASURE (트레저)",
+      "publishedAt": "2026-11-14",
+      "views": 44676,
+      "dayDelta": 0,
+      "likes": 10214
+    },
+    {
+      "videoId": "ZLVUhdCilVw",
+      "song": null,
+      "title": "TREASURE - 'SHOCK’ M/V HIGHLIGHT CLIP",
+      "tag": "MV",
+      "channel": "TREASURE (트레저)",
+      "publishedAt": "2026-11-03",
+      "views": 60893,
+      "dayDelta": 0,
+      "likes": 11146
+    },
+    {
+      "videoId": "u_hpZueWI9g",
+      "song": null,
+      "title": "TREASURE - ‘SHOCK’ M/V",
+      "tag": "MV",
+      "channel": "TREASURE (트레저)",
+      "publishedAt": "2026-11-02",
+      "views": 113512276,
+      "dayDelta": 0,
+      "likes": 271836
+    },
+    {
+      "videoId": "DIxRlfHq9Fo",
+      "song": null,
+      "title": "TREASURE – ‘DANGER’ DANCE PERFORMANCE VIDEO",
+      "tag": "PF",
+      "channel": "TREASURE (트레저)",
+      "publishedAt": "2026-08-23",
+      "views": 30932572,
+      "dayDelta": 0,
+      "likes": 113894
+    },
+    {
+      "videoId": "vW-FVdrv_8Q",
+      "song": null,
+      "title": "TREASURE – ‘난리나 (NALLY-NA) (HYUNHAYO)’ DANCE PERFORMANCE VIDEO",
+      "tag": "PF",
+      "channel": "TREASURE (트레저)",
+      "publishedAt": "2026-06-24",
+      "views": 29119780,
+      "dayDelta": 0,
+      "likes": 64029
+    },
+    {
+      "videoId": "Oe8E5bTtRpk",
+      "song": null,
+      "title": "TREASURE - '난리나 (NALLY-NA) (HYUNHAYO)’ M/V HIGHLIGHT CLIP",
+      "tag": "MV",
+      "channel": "TREASURE (트레저)",
+      "publishedAt": "2026-06-23",
+      "views": 61823,
+      "dayDelta": 0,
+      "likes": 7654
+    },
+    {
+      "videoId": "GCedXwbwMfQ",
+      "song": null,
+      "title": "TREASURE - '난리나 (NALLY-NA) (HYUNHAYO)’ M/V",
+      "tag": "MV",
+      "channel": "TREASURE (트레저)",
+      "publishedAt": "2026-06-22",
+      "views": 58120091,
+      "dayDelta": 0,
+      "likes": 189952
+    },
+    {
+      "videoId": "nSKPJ2UmnqU",
+      "song": null,
+      "title": "TREASURE - ‘ZOOM ZOOM’ DANCE PRACTICE VIDEO",
+      "tag": "DP",
+      "channel": "TREASURE (트레저)",
+      "publishedAt": "2026-06-16",
+      "views": 31724458,
+      "dayDelta": 0,
+      "likes": 159753
+    },
+    {
+      "videoId": "WL5PnZkZ7oM",
+      "song": null,
+      "title": "TREASURE - ‘IF I’ DANCE PERFORMANCE VIDEO",
+      "tag": "PF",
+      "channel": "TREASURE (트레저)",
+      "publishedAt": "2026-06-02",
+      "views": 42689007,
+      "dayDelta": 0,
+      "likes": 151808
+    },
+    {
+      "videoId": "QERKD90hG98",
+      "song": null,
+      "title": "TREASURE - ‘IF I’ M/V",
+      "tag": "MV",
+      "channel": "TREASURE (트레저)",
+      "publishedAt": "2026-06-01",
+      "views": 127484281,
+      "dayDelta": 0,
+      "likes": 536965
+    },
+    {
+      "videoId": "DgpA8_aeJMQ",
+      "song": null,
+      "title": "TREASURE - ‘IF I’ M/V TRAILER",
+      "tag": "MV",
+      "channel": "TREASURE (트레저)",
+      "publishedAt": "2026-05-26",
+      "views": 15155922,
+      "dayDelta": 0,
+      "likes": 130082
     }
   ]
 }
