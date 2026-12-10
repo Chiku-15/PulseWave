@@ -3,19 +3,12 @@
   "slug": "blackpink",
   "channelId": "UCOmHUn--16B90oW2L6FRR3A",
   "autoDiscover": true,
-  "updatedAt": "2026-12-09T17:43:51.873Z",
-  "subscribers": 102000000,
-  "totalViews": 13820839445,
-  "totalLikes": 251459907,
+  "updatedAt": null,
+  "subscribers": 0,
+  "totalViews": 0,
+  "totalLikes": 0,
   "dayDelta": 0,
-  "history": [
-    {
-      "date": "2026-12-09",
-      "views": 13820839445,
-      "likes": 251459907,
-      "subscribers": 102000000
-    }
-  ],
+  "history": [],
   "releases": [
     {
       "videoId": "ioNng23DkIM",
@@ -23,10 +16,10 @@
       "title": "BLACKPINK - 'How You Like That' M/V",
       "tag": "MV",
       "channel": "BLACKPINK",
-      "publishedAt": "2020-06-26",
-      "views": 1385565363,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 25302217
+      "likes": 0
     },
     {
       "videoId": "32si5cfrCNc",
@@ -34,10 +27,10 @@
       "title": "BLACKPINK - 'How You Like That' DANCE PERFORMANCE VIDEO",
       "tag": "PF",
       "channel": "BLACKPINK",
-      "publishedAt": "2020-07-06",
-      "views": 2076452462,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 20480357
+      "likes": 0
     },
     {
       "videoId": "gQlMMD8auMs",
@@ -45,10 +38,10 @@
       "title": "BLACKPINK - 'Pink Venom' M/V",
       "tag": "MV",
       "channel": "BLACKPINK",
-      "publishedAt": "2022-08-19",
-      "views": 1119609137,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 17681705
+      "likes": 0
     },
     {
       "videoId": "RFMi3v0TXP8",
@@ -56,10 +49,10 @@
       "title": "BLACKPINK - 'Pink Venom' DANCE PRACTICE VIDEO",
       "tag": "DP",
       "channel": "BLACKPINK",
-      "publishedAt": "2022-08-24",
-      "views": 325291096,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 5240815
+      "likes": 0
     },
     {
       "videoId": "CgCVZdcKcqY",
@@ -67,516 +60,10 @@
       "title": "BLACKPINK - '뛰어(JUMP)' M/V",
       "tag": "MV",
       "channel": "BLACKPINK",
-      "publishedAt": "2025-07-11",
-      "views": 456883308,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 6917138
-    },
-    {
-      "videoId": "PWBgiqpOQqo",
-      "song": null,
-      "title": "BLACKPINK - ‘GO’ M/V HIGHLIGHT CLIP",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2026-02-28",
-      "views": 4006911,
-      "dayDelta": 0,
-      "likes": 313457
-    },
-    {
-      "videoId": "2GJfWMYCWY0",
-      "song": null,
-      "title": "BLACKPINK - ‘GO’ M/V",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2026-02-27",
-      "views": 104205461,
-      "dayDelta": 0,
-      "likes": 3883462
-    },
-    {
-      "videoId": "1noaDd1kRIM",
-      "song": null,
-      "title": "BLACKPINK - ‘뛰어(JUMP)’ OUT NOW #BLACKPINK #블랙핑크 #뛰어 #JUMP #MV #OUTNOW #YG",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2025-07-11",
-      "views": 5510699,
-      "dayDelta": 0,
-      "likes": 402399
-    },
-    {
-      "videoId": "bofHLLv7bmk",
-      "song": null,
-      "title": "BLACKPINK - 'Kill This Love' M/V HITS 2 BILLION VIEWS #BLACKPINK #블랙핑크 #KILLTHISLOVE #MV #2BILLION",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2024-08-30",
-      "views": 5475125,
-      "dayDelta": 0,
-      "likes": 412898
-    },
-    {
-      "videoId": "goSpfTTWM1Q",
-      "song": null,
-      "title": "BLACKPINK - 'Ice Cream (with Selena Gomez)' M/V HITS 900 MILLION VIEWS #BLACKPINK #IceCream",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2024-04-07",
-      "views": 6437189,
-      "dayDelta": 0,
-      "likes": 527159
-    },
-    {
-      "videoId": "F4d52OxVYFY",
-      "song": null,
-      "title": "BLACKPINK - 'Shut Down' M/V HITS 600 MILLION VIEWS #BLACKPINK #블랙핑크 #ShutDown #MV #600MILLION",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2024-03-20",
-      "views": 3994479,
-      "dayDelta": 0,
-      "likes": 360096
-    },
-    {
-      "videoId": "fbn5QoWk1js",
-      "song": null,
-      "title": "BLACKPINK - 'Pink Venom' M/V HITS 800 MILLION VIEWS #BLACKPINK #블랙핑크 #PinkVenom #MV #800MILLION",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2024-01-27",
-      "views": 5197347,
-      "dayDelta": 0,
-      "likes": 449717
-    },
-    {
-      "videoId": "oD8QEoA0bdY",
-      "song": null,
-      "title": "BLACKPINK - 'Kill This Love' M/V HITS 1.9 BILLION VIEWS",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2023-12-04",
-      "views": 6290686,
-      "dayDelta": 0,
-      "likes": 502754
-    },
-    {
-      "videoId": "jFJzCODStOQ",
-      "song": null,
-      "title": "JENNIE - ‘You & Me’ DANCE PERFORMANCE VIDEO HIGHLIGHT CLIP",
-      "tag": "PF",
-      "channel": "BLACKPINK",
-      "publishedAt": "2023-10-07",
-      "views": 20747077,
-      "dayDelta": 0,
-      "likes": 1583112
-    },
-    {
-      "videoId": "eQNHDV7lKgE",
-      "song": null,
-      "title": "JENNIE - ‘You & Me’ DANCE PERFORMANCE VIDEO",
-      "tag": "PF",
-      "channel": "BLACKPINK",
-      "publishedAt": "2023-10-06",
-      "views": 267823803,
-      "dayDelta": 0,
-      "likes": 3897434
-    },
-    {
-      "videoId": "va6ituuGqQc",
-      "song": null,
-      "title": "JISOO - '꽃(FLOWER)' M/V HITS 400 MILLION VIEWS",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2023-10-03",
-      "views": 5274142,
-      "dayDelta": 0,
-      "likes": 540446
-    },
-    {
-      "videoId": "G6yvzF1Wdt0",
-      "song": null,
-      "title": "BLACKPINK - 'How You Like That' DANCE PERFORMANCE VIDEO HITS 1.5 BILLION VIEWS",
-      "tag": "PF",
-      "channel": "BLACKPINK",
-      "publishedAt": "2023-09-26",
-      "views": 7636442,
-      "dayDelta": 0,
-      "likes": 673046
-    },
-    {
-      "videoId": "Tn3l0OIU3m4",
-      "song": null,
-      "title": "LISA - 'MONEY' EXCLUSIVE PERFORMANCE VIDEO HITS 900 MILLION VIEWS",
-      "tag": "PF",
-      "channel": "BLACKPINK",
-      "publishedAt": "2023-09-18",
-      "views": 6897115,
-      "dayDelta": 0,
-      "likes": 650270
-    },
-    {
-      "videoId": "cSqOY5nktfg",
-      "song": null,
-      "title": "BLACKPINK THE GAME - ‘THE GIRLS’ MV",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2023-08-25",
-      "views": 143727884,
-      "dayDelta": 0,
-      "likes": 2330597
-    },
-    {
-      "videoId": "baLouMhCMIc",
-      "song": null,
-      "title": "BLACKPINK - 'Lovesick Girls' M/V HITS 700 MILLION VIEWS",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2023-08-15",
-      "views": 2866236,
-      "dayDelta": 0,
-      "likes": 354668
-    },
-    {
-      "videoId": "7dv_GMB3oxo",
-      "song": null,
-      "title": "BLACKPINK - 'Shut Down' M/V HITS 500 MILLION VIEWS",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2023-08-13",
-      "views": 2741243,
-      "dayDelta": 0,
-      "likes": 281604
-    },
-    {
-      "videoId": "gWMC22gQqn8",
-      "song": null,
-      "title": "BLACKPINK - 'Pink Venom' M/V HITS 700 MILLION VIEWS",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2023-08-04",
-      "views": 2531387,
-      "dayDelta": 0,
-      "likes": 308668
-    },
-    {
-      "videoId": "xhDXOgkqCNM",
-      "song": null,
-      "title": "BLACKPINK - '뚜두뚜두 (DDU-DU DDU-DU)' M/V HITS 2.1 BILLION VIEWS",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2023-07-30",
-      "views": 3585142,
-      "dayDelta": 0,
-      "likes": 377827
-    },
-    {
-      "videoId": "lDJrRqhhoIE",
-      "song": null,
-      "title": "BLACKPINK - '마지막처럼 (AS IF IT'S YOUR LAST)' M/V HITS 1.3 BILLION VIEWS",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2023-07-15",
-      "views": 5594331,
-      "dayDelta": 0,
-      "likes": 525304
-    },
-    {
-      "videoId": "zObNLXkdkvc",
-      "song": null,
-      "title": "JISOO - '꽃(FLOWER)' DANCE PERFORMANCE VIDEO HITS 100 MILLION VIEWS",
-      "tag": "PF",
-      "channel": "BLACKPINK",
-      "publishedAt": "2023-07-07",
-      "views": 6570412,
-      "dayDelta": 0,
-      "likes": 539592
-    },
-    {
-      "videoId": "X66KkzMJCKE",
-      "song": null,
-      "title": "BLACKPINK - '붐바야 (BOOMBAYAH)' M/V HITS 1.6 BILLION VIEWS",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2023-07-03",
-      "views": 3381422,
-      "dayDelta": 0,
-      "likes": 408524
-    },
-    {
-      "videoId": "Hmo-BJ9VKDk",
-      "song": null,
-      "title": "JISOO - '꽃(FLOWER)' M/V HITS 300 MILLION VIEWS",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2023-06-27",
-      "views": 4135763,
-      "dayDelta": 0,
-      "likes": 442842
-    },
-    {
-      "videoId": "_dzZa83LL2g",
-      "song": null,
-      "title": "BLACKPINK - 'Kill This Love' M/V HITS 1.8 BILLION VIEWS",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2023-05-25",
-      "views": 4226075,
-      "dayDelta": 0,
-      "likes": 399110
-    },
-    {
-      "videoId": "-rzQhaOvol0",
-      "song": null,
-      "title": "JISOO - ‘꽃(FLOWER)’ M/V HIGHLIGHT CLIP #2",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2023-04-06",
-      "views": 4739021,
-      "dayDelta": 0,
-      "likes": 531323
-    },
-    {
-      "videoId": "4XZz3WXRw0A",
-      "song": null,
-      "title": "JISOO - ‘꽃(FLOWER)’ DANCE PERFORMANCE VIDEO",
-      "tag": "PF",
-      "channel": "BLACKPINK",
-      "publishedAt": "2023-04-05",
-      "views": 223598536,
-      "dayDelta": 0,
-      "likes": 3384281
-    },
-    {
-      "videoId": "Do0G--EYVAU",
-      "song": null,
-      "title": "JISOO - ‘꽃(FLOWER)’ M/V HIGHLIGHT CLIP #1",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2023-04-04",
-      "views": 7565738,
-      "dayDelta": 0,
-      "likes": 602498
-    },
-    {
-      "videoId": "YudHcBIxlYw",
-      "song": null,
-      "title": "JISOO - ‘꽃(FLOWER)’ M/V",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2023-03-31",
-      "views": 667344716,
-      "dayDelta": 0,
-      "likes": 11457030
-    },
-    {
-      "videoId": "PjrAwC4TIPA",
-      "song": null,
-      "title": "BLACKPINK - ‘Shut Down’ DANCE PERFORMANCE VIDEO",
-      "tag": "PF",
-      "channel": "BLACKPINK",
-      "publishedAt": "2022-09-18",
-      "views": 252376427,
-      "dayDelta": 0,
-      "likes": 4107521
-    },
-    {
-      "videoId": "POe9SOEKotk",
-      "song": null,
-      "title": "BLACKPINK - ‘Shut Down’ M/V",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2022-09-16",
-      "views": 837271189,
-      "dayDelta": 0,
-      "likes": 12305227
-    },
-    {
-      "videoId": "7WyHtSlvHD4",
-      "song": null,
-      "title": "BLACKPINK X PUBG MOBILE - ‘Ready For Love’ M/V",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2022-07-29",
-      "views": 192606315,
-      "dayDelta": 0,
-      "likes": 5533504
-    },
-    {
-      "videoId": "fr-eHz87XoM",
-      "song": null,
-      "title": "LISA - 'MONEY' DANCE PRACTICE VIDEO",
-      "tag": "DP",
-      "channel": "BLACKPINK",
-      "publishedAt": "2021-10-10",
-      "views": 149616980,
-      "dayDelta": 0,
-      "likes": 3825224
-    },
-    {
-      "videoId": "dNCWe_6HAM8",
-      "song": null,
-      "title": "LISA - 'MONEY' EXCLUSIVE PERFORMANCE VIDEO",
-      "tag": "PF",
-      "channel": "BLACKPINK",
-      "publishedAt": "2021-09-23",
-      "views": 1259334631,
-      "dayDelta": 0,
-      "likes": 15710959
-    },
-    {
-      "videoId": "ZJ6QQLDIzrI",
-      "song": null,
-      "title": "LISA - 'LALISA' DANCE PRACTICE VIDEO",
-      "tag": "DP",
-      "channel": "BLACKPINK",
-      "publishedAt": "2021-09-16",
-      "views": 101120924,
-      "dayDelta": 0,
-      "likes": 3059169
-    },
-    {
-      "videoId": "a7n_Wtl8ed4",
-      "song": null,
-      "title": "LISA - 'LALISA' M/V HIGHLIGHT CLIP #3",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2021-09-13",
-      "views": 11920883,
-      "dayDelta": 0,
-      "likes": 1257314
-    },
-    {
-      "videoId": "eokZngzGScM",
-      "song": null,
-      "title": "LISA - 'LALISA' M/V HIGHLIGHT CLIP #2",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2021-09-12",
-      "views": 10491607,
-      "dayDelta": 0,
-      "likes": 1219582
-    },
-    {
-      "videoId": "oOZSe1qPj9E",
-      "song": null,
-      "title": "LISA - 'LALISA' M/V HIGHLIGHT CLIP #1",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2021-09-11",
-      "views": 11035432,
-      "dayDelta": 0,
-      "likes": 1414004
-    },
-    {
-      "videoId": "awkkyBH2zEo",
-      "song": null,
-      "title": "LISA - 'LALISA' M/V",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2021-09-10",
-      "views": 787737118,
-      "dayDelta": 0,
-      "likes": 17756484
-    },
-    {
-      "videoId": "DjL9di-UIYc",
-      "song": null,
-      "title": "BLACKPINK - 「How you like that -JP Ver.-」 MV",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2021-08-02",
-      "views": 28903626,
-      "dayDelta": 0,
-      "likes": 1536766
-    },
-    {
-      "videoId": "ds0fyCwym6o",
-      "song": null,
-      "title": "BLACKPINK - 「Lovesick Girls - JP Ver.-」 MV",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2021-07-12",
-      "views": 23714562,
-      "dayDelta": 0,
-      "likes": 1768776
-    },
-    {
-      "videoId": "K9_VFxzCuQ0",
-      "song": null,
-      "title": "ROSÉ - 'Gone' M/V",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2021-04-04",
-      "views": 351050269,
-      "dayDelta": 0,
-      "likes": 7873320
-    },
-    {
-      "videoId": "z6CSW2yu8Mg",
-      "song": null,
-      "title": "ROSÉ - 'On The Ground' Dance Performance",
-      "tag": "PF",
-      "channel": "BLACKPINK",
-      "publishedAt": "2021-03-22",
-      "views": 124612841,
-      "dayDelta": 0,
-      "likes": 3414001
-    },
-    {
-      "videoId": "CKZvWhCqx1s",
-      "song": null,
-      "title": "ROSÉ - 'On The Ground' M/V",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2021-03-12",
-      "views": 395565670,
-      "dayDelta": 0,
-      "likes": 11606752
-    },
-    {
-      "videoId": "YxksUfnuEbI",
-      "song": null,
-      "title": "BLACKPINK - 'Lovesick Girls' DANCE PRACTICE VIDEO",
-      "tag": "DP",
-      "channel": "BLACKPINK",
-      "publishedAt": "2020-10-08",
-      "views": 343442136,
-      "dayDelta": 0,
-      "likes": 5752946
-    },
-    {
-      "videoId": "dyRsYk0LyA8",
-      "song": null,
-      "title": "BLACKPINK - 'Lovesick Girls' M/V",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2020-10-02",
-      "views": 875237921,
-      "dayDelta": 0,
-      "likes": 16254502
-    },
-    {
-      "videoId": "27h9SJcIdM0",
-      "song": null,
-      "title": "BLACKPINK X Selena Gomez - 'Ice Cream' DANCE PERFORMANCE VIDEO (in ZEPETO)",
-      "tag": "PF",
-      "channel": "BLACKPINK",
-      "publishedAt": "2020-09-02",
-      "views": 149047378,
-      "dayDelta": 0,
-      "likes": 4689203
-    },
-    {
-      "videoId": "vRXZj0DzXIA",
-      "song": null,
-      "title": "BLACKPINK - 'Ice Cream (with Selena Gomez)' M/V",
-      "tag": "MV",
-      "channel": "BLACKPINK",
-      "publishedAt": "2020-08-28",
-      "views": 1019847788,
-      "dayDelta": 0,
-      "likes": 20612303
+      "likes": 0
     }
   ]
 }

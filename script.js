@@ -902,6 +902,7 @@ window.pwLoadArtistYT = function(name, cb){
       });
       if(window.pwRefreshDirectoryCards) window.pwRefreshDirectoryCards();
       if(window.pwRefreshOpenProfile) window.pwRefreshOpenProfile();
+      if(window.pwRefreshBeranda) window.pwRefreshBeranda();
     }).catch(function(){});
 })();
 
@@ -1163,18 +1164,42 @@ function drawFallbackCurve(){
 }
 
 /* Terapkan rentang waktu: kurva + ringkasan metrik ikut berganti */
+function ytLiveAggregate(){
+  if(!window.PW_LIVE_YT || !window.PW_LIVE_YT.artists) return null;
+  var totalViews = 0, dayDelta = 0, totalLikes = 0;
+  Object.keys(window.PW_LIVE_YT.artists).forEach(function(k){
+    var m = window.PW_LIVE_YT.artists[k] || {};
+    totalViews += Number(m.totalViews || 0);
+    dayDelta += Number(m.dayDelta || 0);
+    totalLikes += Number(m.totalLikes || 0);
+  });
+  return totalViews > 0 ? { totalViews: totalViews, dayDelta: dayDelta, totalLikes: totalLikes } : null;
+}
 function renderRange(key){
   var cfg = RANGES[key];
+  var liveAgg = ytLiveAggregate();
   data = cfg.make();
   labels = cfg.xAxis(data.length);
+  if(!pwSeasonOn() && liveAgg){
+    var baseDay = liveAgg.dayDelta > 0 ? liveAgg.dayDelta : Math.round(liveAgg.totalViews * 0.0005);
+    if(key === "1H"){
+      data = labels.map(function(_, i){ return Math.max(1, Math.round((baseDay / 24) * (0.75 + 0.5 * Math.sin(i / 3)))); });
+    } else if(key === "all"){
+      data = careerSeries(liveAgg.totalViews, labels.length, "yt|all");
+    } else {
+      data = labels.map(function(_, i){ return Math.max(1, Math.round(baseDay * (0.85 + 0.3 * Math.sin(i / 2.2)))); });
+    }
+  }
   var sum = data.reduce(function(s, v){ return s + v; }, 0);
-  elAvg.textContent = fmtCompact.format(sum / data.length);
+  elAvg.textContent = fmtCompact.format(sum / (data.length || 1));
   elAvgLbl.textContent = cfg.m1;
-  elTotal.textContent = fmtCompact.format(sum);
-  elTotLbl.textContent = cfg.m2;
+  elTotal.textContent = (!pwSeasonOn() && liveAgg && key === "all") ? fmtCompact.format(liveAgg.totalViews) : fmtCompact.format(sum);
+  elTotLbl.textContent = (!pwSeasonOn() && liveAgg && key === "all") ? "Total Views YouTube (YG)" : cfg.m2;
   elGrowth.textContent = cfg.growthFn ? cfg.growthFn() : cfg.growth;
   elGrtLbl.textContent = cfg.m3;
-  elSub.textContent = pwSeasonOn() ? cfg.sub : "Menunggu Grand Launch Musim 2027 · data otomatis aktif 1 Januari 2027";
+  elSub.textContent = pwSeasonOn()
+    ? cfg.sub
+    : (liveAgg ? "📊 Data YouTube Live aktif (" + fmtCompact.format(liveAgg.totalViews) + " views) · Grand Launch Musim 2027: 1 Januari 2027" : "Menunggu Grand Launch Musim 2027 · data otomatis aktif 1 Januari 2027");
   pwSetPeriod("livePeriodBadge", currentRange, 2016);
   if(chart){
     chart.data.labels = labels;
@@ -1182,6 +1207,7 @@ function renderRange(key){
     chart.update();
   } else if(canvas){ drawFallbackCurve(); }
 }
+window.pwRefreshBeranda = function(){ renderRange(currentRange); };
 
 initChart();
 renderRange(currentRange);

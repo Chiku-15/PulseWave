@@ -3,19 +3,12 @@
   "slug": "bigbang",
   "channelId": "UCzw-C7fNfs018R1FzIKnlaA",
   "autoDiscover": true,
-  "updatedAt": "2026-12-09T17:43:51.873Z",
-  "subscribers": 17000000,
-  "totalViews": 3610762055,
-  "totalLikes": 37343270,
+  "updatedAt": null,
+  "subscribers": 0,
+  "totalViews": 0,
+  "totalLikes": 0,
   "dayDelta": 0,
-  "history": [
-    {
-      "date": "2026-12-09",
-      "views": 3610762055,
-      "likes": 37343270,
-      "subscribers": 17000000
-    }
-  ],
+  "history": [],
   "releases": [
     {
       "videoId": "2ips2mM7Zqw",
@@ -23,10 +16,10 @@
       "title": "BIGBANG - 뱅뱅뱅 (BANG BANG BANG) M/V",
       "tag": "MV",
       "channel": "BIGBANG",
-      "publishedAt": "2015-06-01",
-      "views": 864856633,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 8174817
+      "likes": 0
     },
     {
       "videoId": "1CTced9CMMk",
@@ -34,10 +27,10 @@
       "title": "BIGBANG - LOSER M/V",
       "tag": "MV",
       "channel": "BIGBANG",
-      "publishedAt": "2015-04-30",
-      "views": 310286614,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 2260394
+      "likes": 0
     },
     {
       "videoId": "eN5mG_yMDiM",
@@ -45,10 +38,10 @@
       "title": "BIGBANG - '봄여름가을겨울 (Still Life)' M/V",
       "tag": "MV",
       "channel": "BIGBANG",
-      "publishedAt": "2022-04-04",
-      "views": 126140836,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 3326534
+      "likes": 0
     },
     {
       "videoId": "B5u8JiGVI_k",
@@ -56,417 +49,10 @@
       "title": "BIGBANG - 'BiiiG' DANCE PRACTICE",
       "tag": "DP",
       "channel": "BIGBANG",
-      "publishedAt": "2026-08-24",
-      "views": 7219011,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 139597
-    },
-    {
-      "videoId": "EWLIVoDJ26s",
-      "song": null,
-      "title": "BIGBANG - ‘기립 (GiiiRIP)’ PERFORMANCE VIDEO",
-      "tag": "PF",
-      "channel": "BIGBANG",
-      "publishedAt": "2026-12-04",
-      "views": 2423785,
-      "dayDelta": 0,
-      "likes": 70080
-    },
-    {
-      "videoId": "kAntuOrfDS8",
-      "song": null,
-      "title": "BIGBANG - 'BiiiG’ M/V HIGHLIGHT CLIP",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2026-08-20",
-      "views": 681268,
-      "dayDelta": 0,
-      "likes": 31470
-    },
-    {
-      "videoId": "L8ZnXgbyUuc",
-      "song": null,
-      "title": "BIGBANG - ‘BiiiG’ M/V",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2026-08-19",
-      "views": 22977113,
-      "dayDelta": 0,
-      "likes": 736949
-    },
-    {
-      "videoId": "pcnwkQvIBpc",
-      "song": null,
-      "title": "V.I (from BIGBANG) - WHERE R U FROM feat. MINO (from WINNER) M/V (JP Ver.)",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2018-08-23",
-      "views": 619494,
-      "dayDelta": 0,
-      "likes": 34220
-    },
-    {
-      "videoId": "tWkiBxs4_Uc",
-      "song": null,
-      "title": "SEUNGRI - GOOD LUCK TO YOU Rehearsal",
-      "tag": "DP",
-      "channel": "BIGBANG",
-      "publishedAt": "2018-08-09",
-      "views": 281768,
-      "dayDelta": 0,
-      "likes": 22109
-    },
-    {
-      "videoId": "zNgulxS28Xc",
-      "song": null,
-      "title": "V.I (from BIGBANG) - 1, 2, 3! M/V (JP Ver.)",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2018-08-08",
-      "views": 691553,
-      "dayDelta": 0,
-      "likes": 42890
-    },
-    {
-      "videoId": "m2MtOeuCgh8",
-      "song": null,
-      "title": "SEUNGRI - ‘WHERE R U FROM (Feat. MINO)’ M/V",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2018-07-27",
-      "views": 20421444,
-      "dayDelta": 0,
-      "likes": 591696
-    },
-    {
-      "videoId": "0P0zJ3UW1-k",
-      "song": null,
-      "title": "SEUNGRI - ‘셋 셀테니 (1, 2, 3!)’ DANCE PRACTICE VIDEO (MOVING VER.)",
-      "tag": "DP",
-      "channel": "BIGBANG",
-      "publishedAt": "2018-07-23",
-      "views": 2878988,
-      "dayDelta": 0,
-      "likes": 118983
-    },
-    {
-      "videoId": "Q7sHwg2Z21U",
-      "song": null,
-      "title": "SEUNGRI - '셋 셀테니 (1, 2, 3!)' M/V",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2018-07-20",
-      "views": 30656772,
-      "dayDelta": 0,
-      "likes": 789295
-    },
-    {
-      "videoId": "rsurABMcy2M",
-      "song": null,
-      "title": "SEUNGRI - MUSIC VIDEO SET TOUR 'THE GREAT STAFF'",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2018-07-03",
-      "views": 128010,
-      "dayDelta": 0,
-      "likes": 13511
-    },
-    {
-      "videoId": "sADc7TdrC5w",
-      "song": null,
-      "title": "D-LITE (from BIGBANG) - 'そばにいてよ' M/V",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2017-12-05",
-      "views": 549532,
-      "dayDelta": 0,
-      "likes": 22925
-    },
-    {
-      "videoId": "guLwnto07ww",
-      "song": null,
-      "title": "D-LITE (from BIGBANG) - 'あ・ぜ・ちょ！' M/V",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2017-11-27",
-      "views": 3304304,
-      "dayDelta": 0,
-      "likes": 87143
-    },
-    {
-      "videoId": "Y3llkgySKLY",
-      "song": null,
-      "title": "D-LITE (from BIGBANG) - '違う、そうじゃない' M/V",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2017-11-24",
-      "views": 400987,
-      "dayDelta": 0,
-      "likes": 18175
-    },
-    {
-      "videoId": "k24UEMaLwEk",
-      "song": null,
-      "title": "TAEYANG - ‘DARLING' M/V",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2017-08-16",
-      "views": 14317357,
-      "dayDelta": 0,
-      "likes": 411922
-    },
-    {
-      "videoId": "gerhTWvUfJQ",
-      "song": null,
-      "title": "TAEYANG - ‘WAKE ME UP’ M/V",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2017-08-16",
-      "views": 13085280,
-      "dayDelta": 0,
-      "likes": 406425
-    },
-    {
-      "videoId": "MlDRgxce3JQ",
-      "song": null,
-      "title": "TAEYANG - WHITE NIGHT 'Intro' M/V",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2017-08-09",
-      "views": 5597795,
-      "dayDelta": 0,
-      "likes": 235753
-    },
-    {
-      "videoId": "9kaCAbIXuyg",
-      "song": null,
-      "title": "G-DRAGON - '무제(無題) (Untitled, 2014)' M/V",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2017-06-08",
-      "views": 180072970,
-      "dayDelta": 0,
-      "likes": 1938077
-    },
-    {
-      "videoId": "_o0Rflp16L0",
-      "song": null,
-      "title": "D-LITE (from BIGBANG) - 'D-Day' M/V",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2017-03-13",
-      "views": 3453478,
-      "dayDelta": 0,
-      "likes": 168521
-    },
-    {
-      "videoId": "iIPH8LFYFRk",
-      "song": null,
-      "title": "BIGBANG - ‘에라 모르겠다(FXXK IT)’ M/V",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2016-12-12",
-      "views": 243352826,
-      "dayDelta": 0,
-      "likes": 2609241
-    },
-    {
-      "videoId": "--zku6TB5NY",
-      "song": null,
-      "title": "BIGBANG - ‘LAST DANCE’ M/V",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2016-12-12",
-      "views": 173387275,
-      "dayDelta": 0,
-      "likes": 1567926
-    },
-    {
-      "videoId": "Heoy9qyRRxY",
-      "song": null,
-      "title": "BIGBANG - BANG BANG BANG M/V (JP Short Ver.)",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2016-01-06",
-      "views": 21336498,
-      "dayDelta": 0,
-      "likes": 121817
-    },
-    {
-      "videoId": "54dhms9DNLM",
-      "song": null,
-      "title": "BIGBANG - LOSER M/V (JP Short Ver.)",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2016-01-06",
-      "views": 2953987,
-      "dayDelta": 0,
-      "likes": 31251
-    },
-    {
-      "videoId": "cBRaZT1KqGc",
-      "song": null,
-      "title": "BIGBANG(GD&T.O.P) - '쩔어(ZUTTER)' DANCE PRACTICE",
-      "tag": "DP",
-      "channel": "BIGBANG",
-      "publishedAt": "2015-08-06",
-      "views": 15655892,
-      "dayDelta": 0,
-      "likes": 226511
-    },
-    {
-      "videoId": "D8t8A8E_Tqc",
-      "song": null,
-      "title": "BIGBANG(GD&T.O.P) - 쩔어(ZUTTER) M/V",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2015-08-04",
-      "views": 95367650,
-      "dayDelta": 0,
-      "likes": 1081005
-    },
-    {
-      "videoId": "9jTo6hTZmiQ",
-      "song": null,
-      "title": "BIGBANG - 우리 사랑하지 말아요(LET'S NOT FALL IN LOVE) M/V",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2015-08-04",
-      "views": 293179378,
-      "dayDelta": 0,
-      "likes": 2119147
-    },
-    {
-      "videoId": "MBNQgq56egk",
-      "song": null,
-      "title": "BIGBANG - 맨정신(SOBER) M/V",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2015-06-30",
-      "views": 192776723,
-      "dayDelta": 0,
-      "likes": 1534075
-    },
-    {
-      "videoId": "uxqjsXjSKPk",
-      "song": null,
-      "title": "BIGBANG - '뱅뱅뱅(BANG BANG BANG)' DANCE PRACTICE",
-      "tag": "DP",
-      "channel": "BIGBANG",
-      "publishedAt": "2015-06-05",
-      "views": 159077853,
-      "dayDelta": 0,
-      "likes": 1470799
-    },
-    {
-      "videoId": "oFmfi1vM7co",
-      "song": null,
-      "title": "BIGBANG - WE LIKE 2 PARTY M/V",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2015-06-04",
-      "views": 100024810,
-      "dayDelta": 0,
-      "likes": 981710
-    },
-    {
-      "videoId": "fjj2FDPYaAM",
-      "song": null,
-      "title": "BIGBANG - 'LOSER' M/V SOLO CLIP : T.O.P",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2015-05-23",
-      "views": 1733254,
-      "dayDelta": 0,
-      "likes": 50332
-    },
-    {
-      "videoId": "xpSzjldA5YA",
-      "song": null,
-      "title": "BIGBANG - 'LOSER' M/V SOLO CLIP : G-DRAGON & SEUNGRI",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2015-05-22",
-      "views": 1346919,
-      "dayDelta": 0,
-      "likes": 43021
-    },
-    {
-      "videoId": "kOvL0F_rCLA",
-      "song": null,
-      "title": "BIGBANG - 'LOSER' M/V SOLO CLIP : TAEYANG",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2015-05-20",
-      "views": 1318254,
-      "dayDelta": 0,
-      "likes": 41893
-    },
-    {
-      "videoId": "KHsupDWJBrE",
-      "song": null,
-      "title": "BIGBANG - ‘LOSER’ M/V SOLO CLIP : DAESUNG",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2015-05-19",
-      "views": 1230168,
-      "dayDelta": 0,
-      "likes": 52987
-    },
-    {
-      "videoId": "TKD03uPVD-Q",
-      "song": null,
-      "title": "BIGBANG - BAE BAE M/V",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2015-04-30",
-      "views": 166399497,
-      "dayDelta": 0,
-      "likes": 1335379
-    },
-    {
-      "videoId": "cZPYWcAg86Q",
-      "song": null,
-      "title": "GD X TAEYANG - 'GOOD BOY' DANCE PRACTICE VIDEO",
-      "tag": "DP",
-      "channel": "BIGBANG",
-      "publishedAt": "2014-12-08",
-      "views": 102084922,
-      "dayDelta": 0,
-      "likes": 992091
-    },
-    {
-      "videoId": "1ZRb1we80kM",
-      "song": null,
-      "title": "GD X TAEYANG - GOOD BOY M/V",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2014-11-20",
-      "views": 424956971,
-      "dayDelta": 0,
-      "likes": 3365936
-    },
-    {
-      "videoId": "n29nvR7j8Yg",
-      "song": null,
-      "title": "D-LITE - 'ナルバキスン' 振り付け講座 & 歌詞付きM/V",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2014-10-24",
-      "views": 851320,
-      "dayDelta": 0,
-      "likes": 12112
-    },
-    {
-      "videoId": "nJwYRxKSIxE",
-      "song": null,
-      "title": "D-LITE - SHUT UP M/V (Short Ver.)",
-      "tag": "MV",
-      "channel": "BIGBANG",
-      "publishedAt": "2014-10-21",
-      "views": 2682866,
-      "dayDelta": 0,
-      "likes": 64551
+      "likes": 0
     }
   ]
 }
