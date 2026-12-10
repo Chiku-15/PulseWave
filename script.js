@@ -845,23 +845,42 @@ window.PW_LIVE_YT = null;
 window.pwApplyArtistLiveDoc = function(name, doc){
   if(!doc) return;
   window.PW_LIVE_YT_ARTISTS[name] = doc;
+  var artistSongs = ALL_SONGS.filter(function(rec){ return rec.artist === name; });
   var bySong = {};
   (doc.releases || []).forEach(function(rel){
-    if(!rel.song || !(rel.views > 0)) return;
-    if(!bySong[rel.song]) bySong[rel.song] = { v: 0, l: 0, d: 0 };
-    bySong[rel.song].v += Number(rel.views || 0);
-    bySong[rel.song].l += Number(rel.likes || 0);
-    bySong[rel.song].d += Number(rel.dayDelta || 0);
+    if(!(rel.views > 0)) return;
+    var sName = rel.song;
+    if(!sName && rel.title){
+      var tl = String(rel.title).toLowerCase();
+      var matched = artistSongs.find(function(r){ return tl.indexOf(String(r.song).toLowerCase()) !== -1; });
+      if(matched) sName = matched.song;
+    }
+    if(!sName) return;
+    if(!bySong[sName]) bySong[sName] = { v: 0, l: 0, d: 0 };
+    bySong[sName].v += Number(rel.views || 0);
+    bySong[sName].l += Number(rel.likes || 0);
+    bySong[sName].d += Number(rel.dayDelta || 0);
   });
-  ALL_SONGS.forEach(function(rec){
-    if(rec.artist !== name) return;
+  artistSongs.forEach(function(rec){
     var hit = bySong[rec.song];
     if(hit && hit.v > 0){
       rec.yt = hit.v;
       if(hit.l > 0) rec.ytl = hit.l;
       if(hit.d > 0) rec.ytg = hit.d * 7;
+      if(!(rec.target > 0)) rec.target = pwNextMile(rec.yt, "yt");
     }
   });
+  if(typeof PLATFORMS !== "undefined" && PLATFORMS.youtube && Array.isArray(PLATFORMS.youtube.rows) && typeof pollOptions !== "undefined"){
+    PLATFORMS.youtube.rows.forEach(function(row){
+      var po = pollOptions.find(function(o){ return o.id === row.id; });
+      if(!po || po.artist !== name) return;
+      var hit = bySong[po.song];
+      if(hit && hit.v > 0){
+        row.total = fmtBig(hit.v);
+        row.gain = "+" + fmtBig(hit.d > 0 ? hit.d * 7 : 0);
+      }
+    });
+  }
   var tot = ARTIST_TOTALS[name] || { yt: 0, sp: 0, me: 0 };
   if(doc.totalViews > 0){
     tot.yt = Number(doc.totalViews);
@@ -890,7 +909,8 @@ window.pwLoadArtistYT = function(name, cb){
     .then(function(live){
       if(!live || !live.artists) return;
       window.PW_LIVE_YT = live;
-      Object.keys(live.artists).forEach(function(name){
+      var names = Object.keys(live.artists);
+      names.forEach(function(name){
         var meta = live.artists[name] || {};
         if(meta.totalViews > 0){
           var t = ARTIST_TOTALS[name] || { yt: 0, sp: 0, me: 0 };
@@ -901,8 +921,22 @@ window.pwLoadArtistYT = function(name, cb){
         }
       });
       if(window.pwRefreshDirectoryCards) window.pwRefreshDirectoryCards();
-      if(window.pwRefreshOpenProfile) window.pwRefreshOpenProfile();
       if(window.pwRefreshBeranda) window.pwRefreshBeranda();
+      /* Muat seluruh detail lagu per artis agar Charts, Top 10 Beranda, & Profil langsung terisi */
+      Promise.all(names.map(function(name){
+        var meta = live.artists[name] || {};
+        var url = meta.file || ("data/yt/" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".json");
+        return fetch(url, { cache: "no-store" })
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(doc){ if(doc) window.pwApplyArtistLiveDoc(name, doc); })
+          .catch(function(){});
+      })).then(function(){
+        if(window.pwRefreshDirectoryCards) window.pwRefreshDirectoryCards();
+        if(window.pwRefreshOpenProfile) window.pwRefreshOpenProfile();
+        if(window.pwRefreshBeranda) window.pwRefreshBeranda();
+        if(window.pwRefreshTop10) window.pwRefreshTop10();
+        if(window.pwRefreshCharts) window.pwRefreshCharts();
+      });
     }).catch(function(){});
 })();
 
@@ -1064,7 +1098,7 @@ var RANGES = {
     m1: "Tayangan / Bulan", m2: "Total Sejak Grand Launch",
     growth: "+0,0%", m3: "vs tahun lalu",
     make: function(){
-      var out = [], n = Math.min(24, pwMonthCount()), i;
+      var out = [], n = pwSeasonOn() ? Math.min(24, pwMonthCount()) : 12, i;
       for(i = 0; i < n; i++) out.push(Math.round(pwMonthSum("yt", n - 1 - i)));
       return out;
     },
@@ -1185,7 +1219,8 @@ function renderRange(key){
     if(key === "1H"){
       data = labels.map(function(_, i){ return Math.max(1, Math.round((baseDay / 24) * (0.75 + 0.5 * Math.sin(i / 3)))); });
     } else if(key === "all"){
-      data = careerSeries(liveAgg.totalViews, labels.length, "yt|all");
+      labels = monthLabels(12);
+      data = careerSeries(liveAgg.totalViews, 12, "yt|all");
     } else {
       data = labels.map(function(_, i){ return Math.max(1, Math.round(baseDay * (0.85 + 0.3 * Math.sin(i / 2.2)))); });
     }
@@ -1340,6 +1375,10 @@ function trendPct(plat, id){
   return PW_TREND_PCT[p + "|" + id] || 0;
 }
 function fmtPct(p){ return String(p).replace(".", ",") + "%"; }
+window.pwRefreshTop10 = function(){
+  var activeTab = document.querySelector(".tab-btn.active");
+  renderTrend(activeTab ? activeTab.dataset.tab : "youtube");
+};
 function renderTrend(plat){
   var cfg = PLATFORMS[plat];
   trendList.innerHTML = "";
@@ -2967,11 +3006,13 @@ var TRD_CFG = {
   "all": { n: 24, mult: 30,     sub: "total per bulan · 24 bulan terakhir" }
 };
 function trendBase(plat){
-  var s = 0;
+  var s = 0, ytSum = 0;
   CHART_SONGS.forEach(function(r){
+    ytSum += (r.yt || 0);
     s += plat === "yt" ? (r.ytg || 0) / 7 : (plat === "sp" ? (r.spd || 0) : (r.mew || 0) / 7);
   });
-  return Math.max(0, s);   /* Musim 2027 bersih — kurva mulai dari 0 */
+  if(plat === "yt" && s === 0 && ytSum > 0) return Math.round(ytSum * 0.0005);
+  return Math.max(0, s);
 }
 function trendSeries(plat, cfg){
   var base = trendBase(plat) * cfg.mult;
@@ -3090,6 +3131,10 @@ function renderCalendar(){
 }
 
 renderCalendar();
+window.pwRefreshCharts = function(){
+  renderTable();
+  buildTrendChart();
+};
 
 } /* akhir initCharts */
 

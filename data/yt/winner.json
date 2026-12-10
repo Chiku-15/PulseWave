@@ -3,19 +3,12 @@
   "slug": "winner",
   "channelId": "UCayQxFAoFCvGariuQCtHRGQ",
   "autoDiscover": true,
-  "updatedAt": "2026-12-10T09:03:40.977Z",
-  "subscribers": 4010000,
-  "totalViews": 423400433,
-  "totalLikes": 5770268,
+  "updatedAt": null,
+  "subscribers": 0,
+  "totalViews": 0,
+  "totalLikes": 0,
   "dayDelta": 0,
-  "history": [
-    {
-      "date": "2026-12-10",
-      "views": 423400433,
-      "likes": 5770268,
-      "subscribers": 4010000
-    }
-  ],
+  "history": [],
   "releases": [
     {
       "videoId": "4tBnF46ybZk",
@@ -23,10 +16,10 @@
       "title": "WINNER - 'REALLY REALLY' M/V",
       "tag": "MV",
       "channel": "WINNER",
-      "publishedAt": "2017-04-04",
-      "views": 223874979,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 2436323
+      "likes": 0
     },
     {
       "videoId": "R006vItSMKk",
@@ -34,10 +27,10 @@
       "title": "WINNER - 'REALLY REALLY' DANCE PRACTICE VIDEO",
       "tag": "DP",
       "channel": "WINNER",
-      "publishedAt": "2017-04-12",
-      "views": 16314591,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 330972
+      "likes": 0
     },
     {
       "videoId": "d1D1SJ-KqaQ",
@@ -45,10 +38,10 @@
       "title": "WINNER - 'EVERYDAY' M/V",
       "tag": "MV",
       "channel": "WINNER",
-      "publishedAt": "2018-04-04",
-      "views": 81489839,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 1275904
+      "likes": 0
     },
     {
       "videoId": "PHmBGkEFW78",
@@ -56,285 +49,10 @@
       "title": "WINNER - 'EVERYDAY' DANCE PRACTICE VIDEO (MOVING VER.)",
       "tag": "DP",
       "channel": "WINNER",
-      "publishedAt": "2018-04-06",
-      "views": 9533067,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 270442
-    },
-    {
-      "videoId": "XBLVvMkI-88",
-      "song": null,
-      "title": "KANG SEUNG YOON - 'ME (美)' DANCE PRACTICE VIDEO",
-      "tag": "DP",
-      "channel": "WINNER",
-      "publishedAt": "2025-11-06",
-      "views": 5093670,
-      "dayDelta": 0,
-      "likes": 5213
-    },
-    {
-      "videoId": "Z7vQKI06c9k",
-      "song": null,
-      "title": "KANG SEUNG YOON - 'ME (美)' M/V HIGHLIGHT CLIP #KANGSEUNGYOON #WINNER #2ndFULLALBUM #HIGHLIGHTCLIP",
-      "tag": "MV",
-      "channel": "WINNER",
-      "publishedAt": "2025-11-04",
-      "views": 23435,
-      "dayDelta": 0,
-      "likes": 1701
-    },
-    {
-      "videoId": "VaMbRB1DPgU",
-      "song": null,
-      "title": "KANG SEUNG YOON - 'ME (美)' M/V OUT NOW #KANGSEUNGYOON #WINNER #2ndFULLALBUM #PAGE2 #ME #OUTNOW",
-      "tag": "MV",
-      "channel": "WINNER",
-      "publishedAt": "2025-11-03",
-      "views": 27906,
-      "dayDelta": 0,
-      "likes": 2503
-    },
-    {
-      "videoId": "XfuGz5LwrjA",
-      "song": null,
-      "title": "KANG SEUNG YOON - 'ME (美)' M/V",
-      "tag": "MV",
-      "channel": "WINNER",
-      "publishedAt": "2025-11-03",
-      "views": 18999321,
-      "dayDelta": 0,
-      "likes": 27766
-    },
-    {
-      "videoId": "f0huO3UxJ6g",
-      "song": null,
-      "title": "LEE SEUNGHOON - '딱 내 스타일이야 (MY TYPE)’ PERFORMANCE VIDEO",
-      "tag": "PF",
-      "channel": "WINNER",
-      "publishedAt": "2024-07-19",
-      "views": 607035,
-      "dayDelta": 0,
-      "likes": 17613
-    },
-    {
-      "videoId": "famURY7BVP8",
-      "song": null,
-      "title": "WINNER - 'REALLY REALLY' M/V HITS 200 MILLION VIEWS",
-      "tag": "MV",
-      "channel": "WINNER",
-      "publishedAt": "2024-01-14",
-      "views": 157167,
-      "dayDelta": 0,
-      "likes": 14029
-    },
-    {
-      "videoId": "-z9xXDU4vdc",
-      "song": null,
-      "title": "WINNER - ‘I LOVE U’ M/V EXTRA CUT #3 (feat. ENDING FAIRY🧚‍♂️)",
-      "tag": "MV",
-      "channel": "WINNER",
-      "publishedAt": "2022-07-22",
-      "views": 35947,
-      "dayDelta": 0,
-      "likes": 4559
-    },
-    {
-      "videoId": "r5Fa_I8EORY",
-      "song": null,
-      "title": "WINNER - ‘I LOVE U’ M/V EXTRA CUT #2 (feat. CUPID MINO & HOONY💘)",
-      "tag": "MV",
-      "channel": "WINNER",
-      "publishedAt": "2022-07-21",
-      "views": 86411,
-      "dayDelta": 0,
-      "likes": 7902
-    },
-    {
-      "videoId": "62A2xU5MV3I",
-      "song": null,
-      "title": "WINNER - ‘I LOVE U’ M/V EXTRA CUT #1 (feat. KNIGHT YOON & JINU⚔️)",
-      "tag": "MV",
-      "channel": "WINNER",
-      "publishedAt": "2022-07-21",
-      "views": 30090,
-      "dayDelta": 0,
-      "likes": 3705
-    },
-    {
-      "videoId": "XwETZc87kGA",
-      "song": null,
-      "title": "WINNER - ‘I LOVE U’ DANCE PRACTICE VIDEO",
-      "tag": "DP",
-      "channel": "WINNER",
-      "publishedAt": "2022-07-14",
-      "views": 956267,
-      "dayDelta": 0,
-      "likes": 46045
-    },
-    {
-      "videoId": "kNo5-F6rWRk",
-      "song": null,
-      "title": "WINNER - 'I LOVE U' M/V #JINU CAM",
-      "tag": "MV",
-      "channel": "WINNER",
-      "publishedAt": "2022-07-07",
-      "views": 43589,
-      "dayDelta": 0,
-      "likes": 6870
-    },
-    {
-      "videoId": "Oj3kEB0KEmA",
-      "song": null,
-      "title": "WINNER - 'I LOVE U' M/V #MINO CAM",
-      "tag": "MV",
-      "channel": "WINNER",
-      "publishedAt": "2022-07-07",
-      "views": 92659,
-      "dayDelta": 0,
-      "likes": 11252
-    },
-    {
-      "videoId": "bH8GULFAzdE",
-      "song": null,
-      "title": "WINNER - 'I LOVE U' M/V #HOONY CAM",
-      "tag": "MV",
-      "channel": "WINNER",
-      "publishedAt": "2022-07-07",
-      "views": 22094,
-      "dayDelta": 0,
-      "likes": 4153
-    },
-    {
-      "videoId": "kuTbNKAGvNs",
-      "song": null,
-      "title": "WINNER - 'I LOVE U' M/V #YOON CAM",
-      "tag": "MV",
-      "channel": "WINNER",
-      "publishedAt": "2022-07-07",
-      "views": 75586,
-      "dayDelta": 0,
-      "likes": 9163
-    },
-    {
-      "videoId": "waMAVn2hHBM",
-      "song": null,
-      "title": "WINNER - ‘I LOVE U’ M/V",
-      "tag": "MV",
-      "channel": "WINNER",
-      "publishedAt": "2022-07-05",
-      "views": 22534655,
-      "dayDelta": 0,
-      "likes": 342623
-    },
-    {
-      "videoId": "oU6UH1QU9w0",
-      "song": null,
-      "title": "WINNER - 'I LOVE U' M/V HIGHLIGHT PREVIEW #YOON",
-      "tag": "MV",
-      "channel": "WINNER",
-      "publishedAt": "2022-06-30",
-      "views": 68885,
-      "dayDelta": 0,
-      "likes": 10955
-    },
-    {
-      "videoId": "ls3kxBHtAYk",
-      "song": null,
-      "title": "WINNER - 'I LOVE U' M/V HIGHLIGHT PREVIEW #JINU",
-      "tag": "MV",
-      "channel": "WINNER",
-      "publishedAt": "2022-06-30",
-      "views": 31521,
-      "dayDelta": 0,
-      "likes": 6130
-    },
-    {
-      "videoId": "rE8enpe91vQ",
-      "song": null,
-      "title": "WINNER - 'I LOVE U' M/V HIGHLIGHT PREVIEW #MINO",
-      "tag": "MV",
-      "channel": "WINNER",
-      "publishedAt": "2022-06-30",
-      "views": 86861,
-      "dayDelta": 0,
-      "likes": 11502
-    },
-    {
-      "videoId": "9TDYTSRE-Vc",
-      "song": null,
-      "title": "WINNER - 'I LOVE U' M/V HIGHLIGHT PREVIEW #HOONY",
-      "tag": "MV",
-      "channel": "WINNER",
-      "publishedAt": "2022-06-30",
-      "views": 40319,
-      "dayDelta": 0,
-      "likes": 6698
-    },
-    {
-      "videoId": "9mrlCwoOQtQ",
-      "song": null,
-      "title": "강승윤 (KANG SEUNG YOON) - 'BORN TO LOVE YOU' M/V",
-      "tag": "MV",
-      "channel": "WINNER",
-      "publishedAt": "2022-03-14",
-      "views": 12755855,
-      "dayDelta": 0,
-      "likes": 334151
-    },
-    {
-      "videoId": "QtKkcYXInWc",
-      "song": null,
-      "title": "MINO - ‘탕!♡ (TANG!♡)’ DANCE PRACTICE VIDEO",
-      "tag": "DP",
-      "channel": "WINNER",
-      "publishedAt": "2021-12-14",
-      "views": 613190,
-      "dayDelta": 0,
-      "likes": 29360
-    },
-    {
-      "videoId": "VAEEblk-qDU",
-      "song": null,
-      "title": "MINO - '탕!♡ (TANG!♡)' M/V",
-      "tag": "MV",
-      "channel": "WINNER",
-      "publishedAt": "2021-12-07",
-      "views": 16255723,
-      "dayDelta": 0,
-      "likes": 230472
-    },
-    {
-      "videoId": "qM-zLDJNNMU",
-      "song": null,
-      "title": "강승윤(KANG SEUNG YOON) - '아이야 (IYAH)' SPECIAL DANCE PERFORMANCE VIDEO",
-      "tag": "PF",
-      "channel": "WINNER",
-      "publishedAt": "2021-04-08",
-      "views": 145724,
-      "dayDelta": 0,
-      "likes": 22315
-    },
-    {
-      "videoId": "PdpLid25oOA",
-      "song": null,
-      "title": "강승윤(KANG SEUNG YOON) - '아이야 (IYAH)' DANCE PRACTICE VIDEO",
-      "tag": "DP",
-      "channel": "WINNER",
-      "publishedAt": "2021-03-30",
-      "views": 306287,
-      "dayDelta": 0,
-      "likes": 41608
-    },
-    {
-      "videoId": "-HVfBljdSWE",
-      "song": null,
-      "title": "강승윤(KANG SEUNG YOON) - '아이야 (IYAH)' M/V",
-      "tag": "MV",
-      "channel": "WINNER",
-      "publishedAt": "2021-03-29",
-      "views": 13097760,
-      "dayDelta": 0,
-      "likes": 258339
+      "likes": 0
     }
   ]
 }

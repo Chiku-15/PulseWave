@@ -3,19 +3,12 @@
   "slug": "jennie",
   "channelId": "UCNYi_zGmR519r5gYdOKLTjQ",
   "autoDiscover": true,
-  "updatedAt": "2026-12-10T09:03:40.977Z",
-  "subscribers": 18700000,
-  "totalViews": 2865130759,
-  "totalLikes": 47825826,
+  "updatedAt": null,
+  "subscribers": 0,
+  "totalViews": 0,
+  "totalLikes": 0,
   "dayDelta": 0,
-  "history": [
-    {
-      "date": "2026-12-10",
-      "views": 2865130759,
-      "likes": 47825826,
-      "subscribers": 18700000
-    }
-  ],
+  "history": [],
   "releases": [
     {
       "videoId": "bB3-CUMERIU",
@@ -23,10 +16,10 @@
       "title": "JENNIE - Mantra (Official Video)",
       "tag": "MV",
       "channel": "JennieRubyJaneVEVO",
-      "publishedAt": "2024-10-11",
-      "views": 263149024,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 4133990
+      "likes": 0
     },
     {
       "videoId": "V5bVtAej1hs",
@@ -34,10 +27,10 @@
       "title": "JENNIE - Mantra (Official Performance Video)",
       "tag": "PF",
       "channel": "JennieRubyJaneVEVO",
-      "publishedAt": "2024-10-25",
-      "views": 65446451,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 784278
+      "likes": 0
     },
     {
       "videoId": "6vOm3gWQinQ",
@@ -45,10 +38,10 @@
       "title": "JENNIE - Mantra MV Rehearsal",
       "tag": "DP",
       "channel": "JENNIE",
-      "publishedAt": "2024-10-15",
-      "views": 31916926,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 773199
+      "likes": 0
     },
     {
       "videoId": "JSFG-IE8n_c",
@@ -56,10 +49,10 @@
       "title": "JENNIE - like JENNIE (Official Video)",
       "tag": "MV",
       "channel": "JennieRubyJaneVEVO",
-      "publishedAt": "2025-03-07",
-      "views": 310848596,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 4599529
+      "likes": 0
     },
     {
       "videoId": "b73BI9eUkjM",
@@ -67,10 +60,10 @@
       "title": "JENNIE - 'SOLO' M/V",
       "tag": "MV",
       "channel": "BLACKPINK",
-      "publishedAt": "2018-11-12",
-      "views": 1094192696,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 15330678
+      "likes": 0
     },
     {
       "videoId": "vdDuCvCrcKg",
@@ -78,197 +71,10 @@
       "title": "JENNIE - 'SOLO' CHOREOGRAPHY UNEDITED VERSION",
       "tag": "DP",
       "channel": "BLACKPINK",
-      "publishedAt": "2018-11-16",
-      "views": 318012872,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 4574911
-    },
-    {
-      "videoId": "s466YCiHfKw",
-      "song": null,
-      "title": "JENNIE - FALLEN ANGEL (Official Video)",
-      "tag": "MV",
-      "channel": "JENNIE",
-      "publishedAt": "2026-08-28",
-      "views": 35501947,
-      "dayDelta": 0,
-      "likes": 1437551
-    },
-    {
-      "videoId": "_IT83Y_HcAw",
-      "song": null,
-      "title": "JENNIE - Less than a Lover (Official Video)",
-      "tag": "MV",
-      "channel": "JENNIE",
-      "publishedAt": "2026-07-24",
-      "views": 34018910,
-      "dayDelta": 0,
-      "likes": 1299686
-    },
-    {
-      "videoId": "e9FcjwpE0Kw",
-      "song": null,
-      "title": "Less than a Lover MV this friday",
-      "tag": "MV",
-      "channel": "JENNIE",
-      "publishedAt": "2026-07-22",
-      "views": 4352022,
-      "dayDelta": 0,
-      "likes": 326064
-    },
-    {
-      "videoId": "9JYL03FS2N4",
-      "song": null,
-      "title": "JENNIE - 2025 MMA Performance Rehearsal",
-      "tag": "DP",
-      "channel": "JENNIE",
-      "publishedAt": "2025-12-23",
-      "views": 35550054,
-      "dayDelta": 0,
-      "likes": 849513
-    },
-    {
-      "videoId": "Ao2GsXHMD_4",
-      "song": null,
-      "title": "JENNIE - Seoul City (Official Video)",
-      "tag": "MV",
-      "channel": "JENNIE",
-      "publishedAt": "2025-04-26",
-      "views": 62322042,
-      "dayDelta": 0,
-      "likes": 1220792
-    },
-    {
-      "videoId": "bKtKkHtOFkk",
-      "song": null,
-      "title": "JENNIE - start a war (Official Live Performance Video)",
-      "tag": "PF",
-      "channel": "JENNIE",
-      "publishedAt": "2025-03-28",
-      "views": 6483564,
-      "dayDelta": 0,
-      "likes": 268122
-    },
-    {
-      "videoId": "KKB-BAXa8qk",
-      "song": null,
-      "title": "JENNIE - Handlebars (Official Live Performance Video l NPOP LIMITED EDITION - SIDE A)",
-      "tag": "PF",
-      "channel": "JENNIE",
-      "publishedAt": "2025-03-13",
-      "views": 8499910,
-      "dayDelta": 0,
-      "likes": 234177
-    },
-    {
-      "videoId": "XD00TJ-6WSw",
-      "song": null,
-      "title": "JENNIE - like JENNIE (Official Live Performance Video l NPOP LIMITED EDITION - SIDE A)",
-      "tag": "PF",
-      "channel": "JENNIE",
-      "publishedAt": "2025-03-12",
-      "views": 222400934,
-      "dayDelta": 0,
-      "likes": 2073948
-    },
-    {
-      "videoId": "FqsexTeHx-4",
-      "song": null,
-      "title": "Handlebars MV Out Now 💜🦄",
-      "tag": "MV",
-      "channel": "JENNIE",
-      "publishedAt": "2025-03-10",
-      "views": 3173011,
-      "dayDelta": 0,
-      "likes": 276225
-    },
-    {
-      "videoId": "seARsMwjbEU",
-      "song": null,
-      "title": "JENNIE & Dua Lipa - Handlebars (Official Video)",
-      "tag": "MV",
-      "channel": "JENNIE",
-      "publishedAt": "2025-03-10",
-      "views": 49782816,
-      "dayDelta": 0,
-      "likes": 1215886
-    },
-    {
-      "videoId": "eWAdpUyzCkI",
-      "song": null,
-      "title": "JENNIE, Doechii - ExtraL (Official Video)",
-      "tag": "MV",
-      "channel": "JENNIE",
-      "publishedAt": "2025-02-21",
-      "views": 142402872,
-      "dayDelta": 0,
-      "likes": 2621221
-    },
-    {
-      "videoId": "dND3IMDFuzU",
-      "song": null,
-      "title": "JENNIE - Love Hangover (Official Live Performance Video)",
-      "tag": "PF",
-      "channel": "JENNIE",
-      "publishedAt": "2025-02-12",
-      "views": 4577452,
-      "dayDelta": 0,
-      "likes": 370600
-    },
-    {
-      "videoId": "GA6oQU4fwMw",
-      "song": null,
-      "title": "MV out now",
-      "tag": "MV",
-      "channel": "JENNIE",
-      "publishedAt": "2025-01-31",
-      "views": 2412431,
-      "dayDelta": 0,
-      "likes": 298116
-    },
-    {
-      "videoId": "23urWKmHS6o",
-      "song": null,
-      "title": "JENNIE & Dominic Fike - Love Hangover (Official Video)",
-      "tag": "MV",
-      "channel": "JENNIE",
-      "publishedAt": "2025-01-31",
-      "views": 66699588,
-      "dayDelta": 0,
-      "likes": 2050704
-    },
-    {
-      "videoId": "cXmYNmQ4BuM",
-      "song": null,
-      "title": "JENNIE - ZEN (Official Video)",
-      "tag": "MV",
-      "channel": "JENNIE",
-      "publishedAt": "2025-01-25",
-      "views": 97221414,
-      "dayDelta": 0,
-      "likes": 2456475
-    },
-    {
-      "videoId": "t4CXAFf7SrA",
-      "song": null,
-      "title": "Mantra Official Performance Video out now on YouTube 〽️",
-      "tag": "PF",
-      "channel": "JENNIE",
-      "publishedAt": "2024-10-25",
-      "views": 2701042,
-      "dayDelta": 0,
-      "likes": 270862
-    },
-    {
-      "videoId": "OB5Gu6KOuds",
-      "song": null,
-      "title": "Mantra MV Rehearsal out now on YouTube 〽️",
-      "tag": "MV",
-      "channel": "JENNIE",
-      "publishedAt": "2024-10-15",
-      "views": 3464185,
-      "dayDelta": 0,
-      "likes": 359299
+      "likes": 0
     }
   ]
 }

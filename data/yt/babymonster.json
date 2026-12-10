@@ -3,19 +3,12 @@
   "slug": "babymonster",
   "channelId": "UCqwUnggBBct-AY2lAdI88jQ",
   "autoDiscover": true,
-  "updatedAt": "2026-12-10T09:03:40.977Z",
-  "subscribers": 13700000,
-  "totalViews": 2229570332,
-  "totalLikes": 21860561,
+  "updatedAt": null,
+  "subscribers": 0,
+  "totalViews": 0,
+  "totalLikes": 0,
   "dayDelta": 0,
-  "history": [
-    {
-      "date": "2026-12-10",
-      "views": 2229570332,
-      "likes": 21860561,
-      "subscribers": 13700000
-    }
-  ],
+  "history": [],
   "releases": [
     {
       "videoId": "Zp-Jhuhq0bQ",
@@ -23,10 +16,10 @@
       "title": "BABYMONSTER - 'DRIP' M/V",
       "tag": "MV",
       "channel": "BABYMONSTER",
-      "publishedAt": "2024-11-01",
-      "views": 428257000,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 3413943
+      "likes": 0
     },
     {
       "videoId": "cxhqqpVk65Q",
@@ -34,10 +27,10 @@
       "title": "BABYMONSTER - 'DRIP' PERFORMANCE VIDEO",
       "tag": "PF",
       "channel": "BABYMONSTER",
-      "publishedAt": "2024-11-05",
-      "views": 218152928,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 1474582
+      "likes": 0
     },
     {
       "videoId": "IApenpQjcuI",
@@ -45,10 +38,10 @@
       "title": "BABYMONSTER - 'DRIP' SPECIAL PERFORMANCE VIDEO",
       "tag": "PF",
       "channel": "BABYMONSTER",
-      "publishedAt": "2024-11-08",
-      "views": 27296731,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 526374
+      "likes": 0
     },
     {
       "videoId": "olDWm2veCrM",
@@ -56,10 +49,10 @@
       "title": "BABYMONSTER - 'BATTER UP' M/V",
       "tag": "MV",
       "channel": "BABYMONSTER",
-      "publishedAt": "2023-11-26",
-      "views": 355514714,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 3131286
+      "likes": 0
     },
     {
       "videoId": "B17yoLxkbPA",
@@ -67,10 +60,10 @@
       "title": "BABYMONSTER - 'BATTER UP' DANCE PERFORMANCE (DEBUT SPECIAL)",
       "tag": "PF",
       "channel": "BABYMONSTER",
-      "publishedAt": "2023-12-03",
-      "views": 84521633,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 915406
+      "likes": 0
     },
     {
       "videoId": "buFQulSu-C4",
@@ -78,384 +71,10 @@
       "title": "BABYMONSTER - 'BATTER UP' DANCE PRACTICE VIDEO",
       "tag": "DP",
       "channel": "BABYMONSTER",
-      "publishedAt": "2023-12-12",
-      "views": 40853304,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 684440
-    },
-    {
-      "videoId": "yMMtiFhXtFk",
-      "song": null,
-      "title": "BABYMONSTER - ‘DESERVE’ M/V HIGHLIGHT CLIP",
-      "tag": "MV",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-10-24",
-      "views": 831507,
-      "dayDelta": 0,
-      "likes": 93325
-    },
-    {
-      "videoId": "lai5nyrWOVs",
-      "song": null,
-      "title": "‘DESERVE’ M/V OUT NOW",
-      "tag": "MV",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-10-23",
-      "views": 1117042,
-      "dayDelta": 0,
-      "likes": 122971
-    },
-    {
-      "videoId": "oC6brLXQe4I",
-      "song": null,
-      "title": "BABYMONSTER - 'DESERVE' M/V",
-      "tag": "MV",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-10-23",
-      "views": 127851796,
-      "dayDelta": 0,
-      "likes": 963689
-    },
-    {
-      "videoId": "Cof2_dZwxY8",
-      "song": null,
-      "title": "RUKA’s solo dance practice🩶",
-      "tag": "DP",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-08-20",
-      "views": 1950851,
-      "dayDelta": 0,
-      "likes": 174356
-    },
-    {
-      "videoId": "R5KZon9z5_c",
-      "song": null,
-      "title": "RUKA’s solo dance practice🩶",
-      "tag": "DP",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-08-20",
-      "views": 1163277,
-      "dayDelta": 0,
-      "likes": 83105
-    },
-    {
-      "videoId": "a4Scq6U0CvI",
-      "song": null,
-      "title": "ASA’s solo dance practice🖤",
-      "tag": "DP",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-08-13",
-      "views": 1895503,
-      "dayDelta": 0,
-      "likes": 159784
-    },
-    {
-      "videoId": "YzBNFKaAv3M",
-      "song": null,
-      "title": "ASA’s solo dance practice🖤",
-      "tag": "DP",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-08-13",
-      "views": 1178002,
-      "dayDelta": 0,
-      "likes": 100151
-    },
-    {
-      "videoId": "LYbHsAsj6i8",
-      "song": null,
-      "title": "BABYMONSTER - 'MOON' PERFORMANCE VIDEO",
-      "tag": "PF",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-08-04",
-      "views": 41502970,
-      "dayDelta": 0,
-      "likes": 321749
-    },
-    {
-      "videoId": "hzG5FaL91gM",
-      "song": null,
-      "title": "BABYMONSTER - ‘MOON’ M/V HIGHLIGHT CLIP",
-      "tag": "MV",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-08-04",
-      "views": 1099385,
-      "dayDelta": 0,
-      "likes": 109120
-    },
-    {
-      "videoId": "qjAI1Odu53g",
-      "song": null,
-      "title": "[춤 (CHOOM)] ‘MOON’ M/V OUT NOW",
-      "tag": "MV",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-08-02",
-      "views": 1663524,
-      "dayDelta": 0,
-      "likes": 149377
-    },
-    {
-      "videoId": "xXZwZ0DolJc",
-      "song": null,
-      "title": "BABYMONSTER - 'MOON' M/V",
-      "tag": "MV",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-08-02",
-      "views": 95486176,
-      "dayDelta": 0,
-      "likes": 876000
-    },
-    {
-      "videoId": "46GMs-4TayE",
-      "song": null,
-      "title": "‘I LIKE IT’ Dance Practice Video Focus Cut #4",
-      "tag": "DP",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-07-12",
-      "views": 3090969,
-      "dayDelta": 0,
-      "likes": 194774
-    },
-    {
-      "videoId": "pvpRC17TbnM",
-      "song": null,
-      "title": "‘I LIKE IT’ Dance Practice Video Focus Cut #3",
-      "tag": "DP",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-07-12",
-      "views": 3485778,
-      "dayDelta": 0,
-      "likes": 196733
-    },
-    {
-      "videoId": "UJW5gsnkq7M",
-      "song": null,
-      "title": "‘I LIKE IT’ Dance Practice Video Focus Cut #2",
-      "tag": "DP",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-07-11",
-      "views": 2798665,
-      "dayDelta": 0,
-      "likes": 169606
-    },
-    {
-      "videoId": "buxrq6ZLpr4",
-      "song": null,
-      "title": "‘I LIKE IT’ Dance Practice Video Focus Cut #1",
-      "tag": "DP",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-07-11",
-      "views": 4823193,
-      "dayDelta": 0,
-      "likes": 269038
-    },
-    {
-      "videoId": "8Gn8EksHj_8",
-      "song": null,
-      "title": "CHIQUITA’s solo dance practice 🐈‍⬛",
-      "tag": "DP",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-07-08",
-      "views": 14992699,
-      "dayDelta": 0,
-      "likes": 699725
-    },
-    {
-      "videoId": "QqvZAUEOrAQ",
-      "song": null,
-      "title": "CHIQUITA’s solo dance practice 🐈‍⬛",
-      "tag": "DP",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-07-08",
-      "views": 1945632,
-      "dayDelta": 0,
-      "likes": 89454
-    },
-    {
-      "videoId": "eavWa3nXFXM",
-      "song": null,
-      "title": "BABYMONSTER - ‘I LIKE IT’ M/V HIGHLIGHT CLIP",
-      "tag": "MV",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-07-07",
-      "views": 904511,
-      "dayDelta": 0,
-      "likes": 89612
-    },
-    {
-      "videoId": "EaMoA4cvisA",
-      "song": null,
-      "title": "[춤 (CHOOM)] ‘I LIKE IT’ M/V OUT NOW",
-      "tag": "MV",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-07-05",
-      "views": 1551398,
-      "dayDelta": 0,
-      "likes": 143491
-    },
-    {
-      "videoId": "9cS2wv6AfHk",
-      "song": null,
-      "title": "BABYMONSTER - 'I LIKE IT' M/V",
-      "tag": "MV",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-07-05",
-      "views": 108289597,
-      "dayDelta": 0,
-      "likes": 946631
-    },
-    {
-      "videoId": "SsuCimm5BIU",
-      "song": null,
-      "title": "BABYMONSTER - 'SUGAR HONEY ICE TEA' PERFORMANCE VIDEO",
-      "tag": "PF",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-06-10",
-      "views": 74134042,
-      "dayDelta": 0,
-      "likes": 376531
-    },
-    {
-      "videoId": "AvW56ozFj1s",
-      "song": null,
-      "title": "BABYMONSTER - ‘SUGAR HONEY ICE TEA’ M/V HIGHLIGHT CLIP",
-      "tag": "MV",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-06-09",
-      "views": 1623044,
-      "dayDelta": 0,
-      "likes": 99547
-    },
-    {
-      "videoId": "6uwco57FAA4",
-      "song": null,
-      "title": "‘SUGAR HONEY ICE TEA’ M/V OUT NOW",
-      "tag": "MV",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-06-07",
-      "views": 1363931,
-      "dayDelta": 0,
-      "likes": 122615
-    },
-    {
-      "videoId": "naoGk-Zjc1s",
-      "song": null,
-      "title": "BABYMONSTER - 'SUGAR HONEY ICE TEA' M/V",
-      "tag": "MV",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-06-07",
-      "views": 157410308,
-      "dayDelta": 0,
-      "likes": 1263629
-    },
-    {
-      "videoId": "f24AQVmooUk",
-      "song": null,
-      "title": "BABYMONSTER - ‘춤 (CHOOM)’ M/V HITS 100 MILLION VIEWS",
-      "tag": "MV",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-05-18",
-      "views": 1175668,
-      "dayDelta": 0,
-      "likes": 93122
-    },
-    {
-      "videoId": "wqSHogLRtJI",
-      "song": null,
-      "title": "BABYMONSTER - '춤 (CHOOM)' PERFORMANCE VIDEO",
-      "tag": "PF",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-05-05",
-      "views": 102704805,
-      "dayDelta": 0,
-      "likes": 558853
-    },
-    {
-      "videoId": "8ZAwr530ftw",
-      "song": null,
-      "title": "베몬 매거진 EP.1 로라의 '춤 (CHOOM)' M/V 비하인드 ₊˚⊹",
-      "tag": "MV",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-05-05",
-      "views": 936885,
-      "dayDelta": 0,
-      "likes": 82143
-    },
-    {
-      "videoId": "skPUaxd1muU",
-      "song": null,
-      "title": "BABYMONSTER - ‘춤 (CHOOM)’ M/V HIGHLIGHT CLIP",
-      "tag": "MV",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-05-05",
-      "views": 1440606,
-      "dayDelta": 0,
-      "likes": 120701
-    },
-    {
-      "videoId": "Y9_W_hg99RA",
-      "song": null,
-      "title": "‘춤 (CHOOM)’ M/V OUT NOW",
-      "tag": "MV",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-05-04",
-      "views": 2383894,
-      "dayDelta": 0,
-      "likes": 157737
-    },
-    {
-      "videoId": "x3eqqoZPV_E",
-      "song": null,
-      "title": "BABYMONSTER - '춤 (CHOOM)' M/V",
-      "tag": "MV",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2026-05-04",
-      "views": 218439651,
-      "dayDelta": 0,
-      "likes": 1696504
-    },
-    {
-      "videoId": "sdCLxCkXM1M",
-      "song": null,
-      "title": "⋆ ˚｡⋆ SUPA DUPA LUV ˚｡⋆୨୧˚ choreography by RURU & CANNY",
-      "tag": "DP",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2025-12-23",
-      "views": 5570917,
-      "dayDelta": 0,
-      "likes": 234434
-    },
-    {
-      "videoId": "7lq1dFGuHkM",
-      "song": null,
-      "title": "BABYMONSTER - ‘SUPA DUPA LUV’ M/V HIGHLIGHT CLIP",
-      "tag": "MV",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2025-12-20",
-      "views": 1538822,
-      "dayDelta": 0,
-      "likes": 92034
-    },
-    {
-      "videoId": "SFQy2bYJqGE",
-      "song": null,
-      "title": "[WE GO UP] ‘SUPA DUPA LUV' M/V OUT NOW",
-      "tag": "MV",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2025-12-18",
-      "views": 1814737,
-      "dayDelta": 0,
-      "likes": 117409
-    },
-    {
-      "videoId": "SbdOIdg2McI",
-      "song": null,
-      "title": "BABYMONSTER - ‘SUPA DUPA LUV’ M/V",
-      "tag": "MV",
-      "channel": "BABYMONSTER",
-      "publishedAt": "2025-12-18",
-      "views": 86814237,
-      "dayDelta": 0,
-      "likes": 746580
+      "likes": 0
     }
   ]
 }
