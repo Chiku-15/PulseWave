@@ -95,10 +95,10 @@
               <select class="range-select" id="trendRangeSelect" aria-label="Rentang waktu grafik tren streaming">
                 <option value="1H">1 Hari</option>
                 <option value="1M">1 Minggu</option>
-                <option value="1B" selected>1 Bulan</option>
+                <option value="1B">1 Bulan</option>
                 <option value="6B">6 Bulan</option>
                 <option value="1T">1 Tahun</option>
-                <option value="all">Semua</option>
+                <option value="all" selected>Semua</option>
               </select>
             </label>
           </div>
@@ -141,6 +141,13 @@
             <input id="songSearch" type="text" placeholder="Cari judul lagu atau artis..." autocomplete="off" aria-label="Cari judul lagu atau artis">
           </form>
           <label class="sort-wrap">
+            <span>Periode</span>
+            <select class="sort-select" id="periodSelect" aria-label="Filter periode rilis">
+              <option value="all" selected>Sejak Debut (All-Time)</option>
+              <option value="2026">Mulai 2026 (2026+)</option>
+            </select>
+          </label>
+          <label class="sort-wrap">
             <span>Urutkan</span>
             <select class="sort-select" id="sortSelect" aria-label="Urutkan tabel">
               <option value="total" selected>YouTube Views</option>
@@ -164,7 +171,7 @@
         </div>
         <div class="empty-state" id="chartEmpty">Tidak ada lagu yang cocok dengan pencarian, filter kategori, atau fokus artis saat ini. Coba kombinasi lain. 🎵</div>
 
-        <p class="chart-note">📌 Satuan: <b>M = miliar · Jt = juta · rb = ribu</b>. Kolom &amp; tab filter berganti otomatis per platform — <b>YouTube</b>: tab Jenis Video (MV = Music Video · PV = Performance Video · DP = Dance Practice) plus kolom Likes; <b>Spotify</b>: tab Kategori Rilis (Lagu · Album · Single) plus kolom <b>Selisih (± / %)</b> yang menampilkan angka pasti dan persentase sekaligus (contoh: <b>+12.400 (+1,1%)</b> hijau saat naik, merah saat turun) vs hari sebelumnya; <b>MelOn</b>: posisi puncak Top 100, Hot 100, pergerakan ▲/▼ Daily Chart, likes ♥, dan estimasi total streams. Badge warna di samping judul = <b>jenis lagu</b> — arahkan kursor untuk label lengkap (mendukung 29 jenis: Title Track, Pre-Release Single, B-Side, OST, Debut Song, Remix, Live Version, dll). Prediksi milestone dihitung otomatis: <b>target berikutnya ÷ pertumbuhan terkini</b>. Per Grand Launch 1 Jan 2027 seluruh angka musim dimulai bersih dari 0 — terisi otomatis begitu data musim tersedia.</p>
+        <p class="chart-note">📌 Semua angka ditampilkan lengkap dan detail dengan pemisah ribuan. Kolom &amp; tab filter berganti otomatis per platform — <b>YouTube</b>: tab Jenis Video (MV = Music Video · PV = Performance Video · DP = Dance Practice) plus kolom Likes; <b>Spotify</b>: tab Kategori Rilis (Lagu · Album · Single) plus kolom <b>Selisih (± / %)</b> yang menampilkan angka pasti dan persentase sekaligus (contoh: <b>+12.400 (+1,1%)</b> hijau saat naik, merah saat turun) vs hari sebelumnya; <b>MelOn</b>: posisi puncak Top 100, Hot 100, pergerakan ▲/▼ Daily Chart, likes ♥, dan estimasi total streams. Badge warna di samping judul = <b>jenis lagu</b> — arahkan kursor untuk label lengkap (mendukung 29 jenis: Title Track, Pre-Release Single, B-Side, OST, Debut Song, Remix, Live Version, dll). Prediksi milestone dihitung otomatis: <b>target berikutnya ÷ pertumbuhan terkini</b>. Per Grand Launch 1 Jan 2027 seluruh angka musim dimulai bersih dari 0 — terisi otomatis begitu data musim tersedia.</p>
       </div>
     </div>
   </section>

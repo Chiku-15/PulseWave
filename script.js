@@ -250,17 +250,8 @@ function fmtDate(iso){
 
 /* Formatter angka gaya Indonesia: 1,23 M (miliar) · 45,6 Jt (juta) · 789 rb */
 function fmtBig(n){
-  function part(x){
-    var s = x >= 100 ? x.toFixed(0) : (x >= 10 ? x.toFixed(1) : x.toFixed(2));
-    /* Hapus nol tak berguna HANYA di belakang desimal ("2,10" -> "2,1",
-       "30,0" -> "30") — nol di belakang bilangan bulat tetap utuh ("890"). */
-    s = s.replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "").replace(".", ",");
-    return s;
-  }
-  if(n >= 1e9) return part(n / 1e9) + " M";
-  if(n >= 1e6) return part(n / 1e6) + " Jt";
-  if(n >= 1e3) return part(n / 1e3) + " rb";
-  return String(Math.round(n));
+  var v = Math.round(Number(n) || 0);
+  return v.toLocaleString("id-ID");
 }
 
 /* ---------- 3b-bis) TOMBOL ← KEMBALI DI NAVBAR (semua tampilan detail) ----------
@@ -1096,11 +1087,11 @@ var RANGES = {
     xAxis: function(n){ return monthLabels(n); }
   },
   "all": {
-    sub: "Tayangan MV per bulan · sejak Grand Launch Musim 2027 (Januari 2027)",
-    m1: "Tayangan / Bulan", m2: "Total Sejak Grand Launch",
+    sub: "Tayangan MV per bulan · seluruh riwayat multi-tahun (sejak debut artis)",
+    m1: "Tayangan / Bulan", m2: "Total Keseluruhan",
     growth: "+0,0%", m3: "vs tahun lalu",
     make: function(){
-      var out = [], n = pwSeasonOn() ? Math.min(24, pwMonthCount()) : 12, i;
+      var out = [], n = pwSeasonOn() ? Math.max(24, Math.min(120, pwMonthCount())) : 60, i;
       for(i = 0; i < n; i++) out.push(Math.round(pwMonthSum("yt", n - 1 - i)));
       return out;
     },
@@ -1114,7 +1105,7 @@ var RANGES = {
   }
 };
 
-var currentRange = "1H";
+var currentRange = "all";
 var elSub    = document.getElementById("liveSub");
 var elAvg    = document.getElementById("mAvg");
 var elAvgLbl = document.getElementById("mAvgLabel");
@@ -1163,7 +1154,7 @@ function initChart(){
             grid: { color: cssVar("--border-color") },
             ticks: {
               color: cssVar("--text-muted"), font: { size: 10, weight: "600" }, maxTicksLimit: 5,
-              callback: function(v){ return fmtCompact.format(v); }
+              callback: function(v){ return fmtBig(v); }
             }
           }
         },
@@ -1221,22 +1212,22 @@ function renderRange(key){
     if(key === "1H"){
       data = labels.map(function(_, i){ return Math.max(1, Math.round((baseDay / 24) * (0.75 + 0.5 * Math.sin(i / 3)))); });
     } else if(key === "all"){
-      labels = monthLabels(12);
-      data = careerSeries(liveAgg.totalViews, 12, "yt|all");
+      labels = monthLabels(60);
+      data = careerSeries(liveAgg.totalViews, 60, "yt|all");
     } else {
       data = labels.map(function(_, i){ return Math.max(1, Math.round(baseDay * (0.85 + 0.3 * Math.sin(i / 2.2)))); });
     }
   }
   var sum = data.reduce(function(s, v){ return s + v; }, 0);
-  elAvg.textContent = fmtCompact.format(sum / (data.length || 1));
+  elAvg.textContent = fmtBig(sum / (data.length || 1));
   elAvgLbl.textContent = cfg.m1;
-  elTotal.textContent = (!pwSeasonOn() && liveAgg && key === "all") ? fmtCompact.format(liveAgg.totalViews) : fmtCompact.format(sum);
+  elTotal.textContent = (!pwSeasonOn() && liveAgg && key === "all") ? fmtBig(liveAgg.totalViews) : fmtBig(sum);
   elTotLbl.textContent = (!pwSeasonOn() && liveAgg && key === "all") ? "Total Views YouTube (YG)" : cfg.m2;
   elGrowth.textContent = cfg.growthFn ? cfg.growthFn() : cfg.growth;
   elGrtLbl.textContent = cfg.m3;
   elSub.textContent = pwSeasonOn()
     ? cfg.sub
-    : (liveAgg ? "📊 Data YouTube Live aktif (" + fmtCompact.format(liveAgg.totalViews) + " views) · Grand Launch Musim 2027: 1 Januari 2027" : "Menunggu Grand Launch Musim 2027 · data otomatis aktif 1 Januari 2027");
+    : (liveAgg ? "📊 Data YouTube Live aktif (" + fmtBig(liveAgg.totalViews) + " views) · Grand Launch Musim 2027: 1 Januari 2027" : "Menunggu Grand Launch Musim 2027 · data otomatis aktif 1 Januari 2027");
   pwSetPeriod("livePeriodBadge", currentRange, 2016);
   if(chart){
     chart.data.labels = labels;
@@ -1260,8 +1251,8 @@ setInterval(function(){
     chart.update();
   } else if(canvas){ drawFallbackCurve(); }
   var sum = data.reduce(function(s, v){ return s + v; }, 0);
-  elAvg.textContent = fmtCompact.format(sum / data.length);
-  elTotal.textContent = fmtCompact.format(sum);
+  elAvg.textContent = fmtBig(sum / data.length);
+  elTotal.textContent = fmtBig(sum);
 }, 2500);
 
 /* Dropdown Rentang Waktu Seragam (6 pilihan: 1 Hari · 1 Minggu · 1 Bulan ·
@@ -1462,6 +1453,7 @@ var apTab      = "yt";   /* tab katalog aktif: yt | sp | me */
 var apVt       = "all";  /* filter tag video YouTube */
 var apRels     = "lagu"; /* filter jenis rilisan katalog: lagu | album | single (tanpa "Semua") */
 var apSort     = "total";/* urutan katalog: total | daily | new */
+var apPeriod   = "all";  /* periode katalog: all (sejak debut) | 2026 (mulai 2026) */
 var apRange    = "all";  /* rentang waktu grafik profil (dropdown seragam 6 pilihan) */
 var apCurName  = null;   /* artis yang profilnya sedang terbuka */
 var pageHeadEl = document.querySelector(".page-head");
@@ -1822,6 +1814,12 @@ function apFilterBar(){
         '<option value="new"'   + (apSort === "new"   ? " selected" : "") + '>Terbaru</option>' +
       '</select>' +
     '</label>' +
+    '<label class="ap-sortwrap"><span class="vt-label">Periode:</span>' +
+      '<select class="ap-sort" data-apperiod aria-label="Filter periode rilis katalog">' +
+        '<option value="all"'  + (apPeriod === "all"  ? " selected" : "") + '>Sejak Debut</option>' +
+        '<option value="2026"' + (apPeriod === "2026" ? " selected" : "") + '>Mulai 2026</option>' +
+      '</select>' +
+    '</label>' +
   '</div>';
   return html;
 }
@@ -1857,6 +1855,7 @@ function apSongRowHTML(s, i, met){
    · single = hanya lagu berjenis single mandiri. */
 function apApplyFilterSort(rows){
   var out = rows.filter(function(r){
+    if(apPeriod === "2026" && (r.rel || "") < "2026-01-01") return false;
     if(r.kind === "album") return apRels === "album";
     if(apRels === "album") return false;
     if(apRels === "single") return r.rec.unit === "single";
@@ -2069,6 +2068,12 @@ function bindCatalogControls(scope){
   scope.querySelectorAll("select[data-apsort]").forEach(function(sel){
     sel.addEventListener("change", function(){
       apSort = sel.value;
+      paintProfileTabs();
+    });
+  });
+  scope.querySelectorAll("select[data-apperiod]").forEach(function(sel){
+    sel.addEventListener("change", function(){
+      apPeriod = sel.value;
       paintProfileTabs();
     });
   });
@@ -2769,7 +2774,7 @@ var platDot    = document.getElementById("platDot");
 var platSelect = document.getElementById("platformSelect");
 var sortSelect = document.getElementById("sortSelect");
 var songSearch = document.getElementById("songSearch");
-var state = { q: "", plat: "yt", vt: "all", sort: "total" };
+var state = { q: "", plat: "yt", vt: "all", sort: "total", period: "all" };
 
 /* Tab filter dinamis per platform — konten tombol dirender ulang saat platform
    diganti: YouTube = jenis video (Semua · MV · PV · DP), Spotify & MelOn =
@@ -2856,6 +2861,7 @@ function currentRows(){
   var src = (state.plat === "yt" && ytLiveChartRows()) || CHART_SONGS;
   var rows = src.filter(function(s){
     if(focusName && s.artist !== focusName) return false;
+    if(state.period === "2026" && (s.rel || "") < "2026-01-01") return false;
     if(!filterMatch(s)) return false;
     if(q && (s.song + " " + s.artist).toLowerCase().indexOf(q) === -1) return false;
     return true;
@@ -3005,6 +3011,14 @@ sortSelect.addEventListener("change", function(){
   state.sort = this.value;
   renderTable();
 });
+var periodSelectEl = document.getElementById("periodSelect");
+if(periodSelectEl){
+  periodSelectEl.addEventListener("change", function(){
+    state.period = this.value;
+    chartRowLimit = 50;
+    renderTable();
+  });
+}
 platSelect.addEventListener("change", function(){
   state.plat = this.value;
   state.vt = "all"; /* reset tab filter saat berganti platform */
@@ -3038,14 +3052,14 @@ renderTable();
    sama dengan grafik lain: setiap pilihan memperbarui kurva & label sumbu. */
 var trendCanvas = document.getElementById("trendChartCanvas");
 var trendChart  = null;
-var trendRange  = "1B";
+var trendRange  = "all";
 var TRD_CFG = {
   "1H":  { n: 24, mult: 1 / 24, sub: "rata-rata per jam · 24 jam terakhir" },
   "1M":  { n: 7,  mult: 1,      sub: "total per hari · 7 hari terakhir" },
   "1B":  { n: 30, mult: 1,      sub: "total per hari · 30 hari terakhir" },
   "6B":  { n: 26, mult: 7,      sub: "total per minggu · 6 bulan terakhir" },
   "1T":  { n: 12, mult: 30,     sub: "total per bulan · 12 bulan terakhir" },
-  "all": { n: 24, mult: 30,     sub: "total per bulan · 24 bulan terakhir" }
+  "all": { n: 60, mult: 30,     sub: "total per bulan · 5 tahun terakhir (multi-tahun)" }
 };
 function trendBase(plat){
   var s = 0, ytSum = 0;
@@ -3787,11 +3801,7 @@ function fillNoMatchPanel(ev){
    Y = total views pada rentang waktu terpilih · SEMUA titik berukuran
    sama rata (seragam) agar bersih & mudah dibaca · titik bisa diklik →
    gulir ke detail artis */
-function fmtCompact(v){
-  if(v >= 1e6) return (Math.round(v / 1e5) / 10) + " Jt";
-  if(v >= 1e3) return Math.round(v / 1e3) + " Rb";
-  return String(v);
-}
+function fmtCompact(v){ return Math.round(Number(v) || 0).toLocaleString("id-ID"); }
 
 /* Plugin: gambar garis tipis putus-putus penghubung antar artis yang tampil
    bersama di panggung kolaborasi — hanya saat toggle "Sertakan Artis
@@ -7727,13 +7737,7 @@ if(page === "charts"){
       return (h2 >>> 0);
     }
     function hofrN(n){ return Math.round(n).toLocaleString("id-ID"); }
-    function hofrBig(n){
-      if(n >= 1e12) return (n / 1e12).toFixed(2).replace(".", ",") + " T";
-      if(n >= 1e9)  return (n / 1e9).toFixed(2).replace(".", ",") + " M";
-      if(n >= 1e6)  return (n / 1e6).toFixed(1).replace(".", ",") + " Jt";
-      if(n >= 1e3)  return (n / 1e3).toFixed(1).replace(".", ",") + " rb";
-      return hofrN(n);
-    }
+    function hofrBig(n){ return hofrN(n); }
     function hofrCard(icon, kicker, main, sub, foot, cls){
       return '<div class="hofr-card' + (cls ? " " + cls : "") + '">' +
         '<span class="hofr-ic" aria-hidden="true">' + icon + '</span>' +

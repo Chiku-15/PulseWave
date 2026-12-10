@@ -148,6 +148,9 @@ async function main() {
     let totalViews = 0;
     let totalLikes = 0;
     let totalDayDelta = 0;
+    let totalViews2026 = 0;
+    let totalLikes2026 = 0;
+    let videoCount2026 = 0;
 
     for (const rel of doc.releases || []) {
       if (rel.videoId && vidMap.has(rel.videoId)) {
@@ -160,13 +163,23 @@ async function main() {
         if (!rel.channel && fresh.channel) rel.channel = fresh.channel;
         if (!rel.publishedAt && fresh.publishedAt) rel.publishedAt = fresh.publishedAt;
       }
-      totalViews += Number(rel.views || 0);
-      totalLikes += Number(rel.likes || 0);
+      const rv = Number(rel.views || 0);
+      const rl = Number(rel.likes || 0);
+      totalViews += rv;
+      totalLikes += rl;
       totalDayDelta += Number(rel.dayDelta || 0);
+      if ((rel.publishedAt || "") >= "2026-01-01") {
+        totalViews2026 += rv;
+        totalLikes2026 += rl;
+        videoCount2026 += 1;
+      }
     }
 
     doc.totalViews = totalViews;
     doc.totalLikes = totalLikes;
+    doc.totalViews2026 = totalViews2026;
+    doc.totalLikes2026 = totalLikes2026;
+    doc.videoCount2026 = videoCount2026;
     doc.dayDelta = totalDayDelta;
     doc.updatedAt = nowIso;
 
@@ -185,6 +198,9 @@ async function main() {
     meta.subscribers = doc.subscribers || 0;
     meta.totalViews = totalViews;
     meta.totalLikes = totalLikes;
+    meta.totalViews2026 = totalViews2026;
+    meta.totalLikes2026 = totalLikes2026;
+    meta.videoCount2026 = videoCount2026;
     meta.dayDelta = totalDayDelta;
     meta.videoCount = (doc.releases || []).length;
   }
