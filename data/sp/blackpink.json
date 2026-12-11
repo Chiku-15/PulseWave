@@ -2,12 +2,956 @@
   "artist": "BLACKPINK",
   "slug": "blackpink",
   "spotifyId": "41MozSoPIsD1dJM0CLPjZF",
-  "followers": 0,
-  "monthlyListeners": 0,
+  "followers": 61827324,
+  "monthlyListeners": 17926582,
   "popularity": 0,
-  "totalStreams": 0,
-  "dayDelta": 0,
-  "updatedAt": null,
-  "releases": [],
-  "history": []
+  "totalStreams": 19151568569,
+  "dayDelta": 2101225,
+  "updatedAt": "2026-12-11T12:22:06.329Z",
+  "releases": [
+    {
+      "trackId": "4SFknyjLcyTLJFPKD2m96o",
+      "title": "How You Like That",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1311045740,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "6hvczQ05jc1yGlp9zhb95V",
+      "title": "Kill This Love",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1091453544,
+      "dayDelta": 155831
+    },
+    {
+      "trackId": "5zwwW9Oq7ubSxoCGyW1nbY",
+      "title": "Pink Venom",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1054142828,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "7gRFDGEzF9UkBV233yv2dc",
+      "title": "Shut Down",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 927971306,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "4lQsB3ERTWSNaAN1IkuNRl",
+      "title": "DDU-DU DDU-DU",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 906016425,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "4ZxOuNHhpyOj4gv52MtQpT",
+      "title": "As If It's Your Last",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 837109207,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "0UFm20Nq9Si8dynAEFsUQ3",
+      "title": "Kiss And Make Up",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 793500052,
+      "dayDelta": 134472
+    },
+    {
+      "trackId": "4Ws314Ylb27BVsvlZOy30C",
+      "title": "Lovesick Girls",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 778658063,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "13MF2TYuyfITClL1R2ei6e",
+      "title": "BOOMBAYAH",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 744085546,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "5jQ3mnhNhs9VuEvmVKllWM",
+      "title": "JUMP",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 736351176,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "4JUPEh2DVSXFGExu4Uxevz",
+      "title": "Ice Cream (with Selena Gomez)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 682178350,
+      "dayDelta": 76811
+    },
+    {
+      "trackId": "1XnpzbOGptRwfJhZgLbmSr",
+      "title": "Pretty Savage",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 607526859,
+      "dayDelta": 144903
+    },
+    {
+      "trackId": "7qmvLmX9tyaTiBAVNI6YEn",
+      "title": "PLAYING WITH FIRE",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 581390444,
+      "dayDelta": 167598
+    },
+    {
+      "trackId": "6NEoeBLQbOMw92qMeLfI40",
+      "title": "WHISTLE",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 517882060,
+      "dayDelta": 127216
+    },
+    {
+      "trackId": "6ZMeStEX2VHPkrBQYiDF3h",
+      "title": "Typa Girl",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 493819579,
+      "dayDelta": 101079
+    },
+    {
+      "trackId": "6veFyjNycn6EaNCKhkPXUY",
+      "title": "Forever Young",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 460561924,
+      "dayDelta": 127063
+    },
+    {
+      "trackId": "6R6ZoHTypt5lt68MWbzZXv",
+      "title": "Sour Candy (with BLACKPINK)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 431185191,
+      "dayDelta": 55679
+    },
+    {
+      "trackId": "38SKB7UfhL6Sd6Joxex5yK",
+      "title": "Don't Know What To Do",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 375019963,
+      "dayDelta": 76603
+    },
+    {
+      "trackId": "6wXsbgTd5PDNEClVdmZU5z",
+      "title": "Tally",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 350254953,
+      "dayDelta": 59465
+    },
+    {
+      "trackId": "7iKDsPfLT0d5mu2htfMKBZ",
+      "title": "Love To Hate Me",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 299186135,
+      "dayDelta": 60485
+    },
+    {
+      "trackId": "3tP6QKbXvtrxiDI7QwKyUf",
+      "title": "STAY",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 294178307,
+      "dayDelta": 70988
+    },
+    {
+      "trackId": "7qq0EOPW4RRlqdvMBmdd73",
+      "title": "Crazy Over You",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 286997708,
+      "dayDelta": 50286
+    },
+    {
+      "trackId": "1AigcD5jRDRZeSUwbDebgW",
+      "title": "Hard to Love",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 278369228,
+      "dayDelta": 44691
+    },
+    {
+      "trackId": "7iAgNZdotu40NwtoIWJHFe",
+      "title": "Bet You Wanna (feat. Cardi B)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 225769834,
+      "dayDelta": 26891
+    },
+    {
+      "trackId": "39kzWAiVPpycdMpr745oPj",
+      "title": "You Never Know",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 210528058,
+      "dayDelta": 34018
+    },
+    {
+      "trackId": "2URMA0ap6SAI8wFmcY1yta",
+      "title": "Really",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 202350316,
+      "dayDelta": 35433
+    },
+    {
+      "trackId": "4rsoLz7ZY1Ldz8dpm4Lqtg",
+      "title": "Kick It",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 195879575,
+      "dayDelta": 38704
+    },
+    {
+      "trackId": "2REoTZjaB3jyAt5dgkV5GK",
+      "title": "See U Later",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 177573453,
+      "dayDelta": 38551
+    },
+    {
+      "trackId": "1mFpMoeZfkIqtqW2AfQ8ba",
+      "title": "THE GIRLS - BLACKPINK THE GAME OST",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 171061348,
+      "dayDelta": 36182
+    },
+    {
+      "trackId": "7AdGloF1UHKe1vAZPbqIXH",
+      "title": "The Happiest Girl",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 169536039,
+      "dayDelta": 33282
+    },
+    {
+      "trackId": "1Wwh6gmMeolwzbRzfZMY5b",
+      "title": "Ready For Love",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 155188049,
+      "dayDelta": 33751
+    },
+    {
+      "trackId": "5y4WmuvFX1t3NdSId0MFOh",
+      "title": "Yeah Yeah Yeah",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 151035813,
+      "dayDelta": 24382
+    },
+    {
+      "trackId": "3eZD5DZGibwxMAOaCMBg3k",
+      "title": "Hope Not",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 144377211,
+      "dayDelta": 24141
+    },
+    {
+      "trackId": "0mYa3o6tlUN5HRippmKmwH",
+      "title": "GO",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 115719581,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "5nIjOnMbC0QDMrYFLGx0yV",
+      "title": "BOOMBAYAH - Japanese Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 101009996,
+      "dayDelta": 10282
+    },
+    {
+      "trackId": "4sz6sircK4Jn2SZSHgd96h",
+      "title": "DDU-DU DDU-DU - Remix",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 96154177,
+      "dayDelta": 13640
+    },
+    {
+      "trackId": "4jUEHIrc443f743JbyLN0y",
+      "title": "DDU-DU DDU-DU - Japanese Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 82419385,
+      "dayDelta": 9422
+    },
+    {
+      "trackId": "20MOKIGONywL5xIoB7RRAR",
+      "title": "WHISTLE - Acoustic Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 82132115,
+      "dayDelta": 13151
+    },
+    {
+      "trackId": "1fMXWEkJpIH483OrKn1zFV",
+      "title": "SO HOT - THEBLACKLABEL REMIX BLACKPINK ARENA TOUR 2018 \"SPECIAL FINAL IN KYOCERA DOME OSAKA\"",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 80785377,
+      "dayDelta": 11937
+    },
+    {
+      "trackId": "5DVgfulxeJZJYc8FseyfUf",
+      "title": "AS IF IT’S YOUR LAST - Japanese Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 57711804,
+      "dayDelta": 12599
+    },
+    {
+      "trackId": "3oraRy91vke1aof4tIrQfr",
+      "title": "Champion",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 57689893,
+      "dayDelta": 75361
+    },
+    {
+      "trackId": "02h4inVwwNX1cMuGCDtsgV",
+      "title": "FOREVER YOUNG - Japanese Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 47257945,
+      "dayDelta": 5910
+    },
+    {
+      "trackId": "3sgrwjWNJy753U30irIdEN",
+      "title": "WHISTLE - Japanese Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 46644518,
+      "dayDelta": 3469
+    },
+    {
+      "trackId": "29x3S9kmzTGHswtjSVeUPr",
+      "title": "PLAYING WITH FIRE - Japanese Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 44584903,
+      "dayDelta": 3967
+    },
+    {
+      "trackId": "437Wn1icOBdhQaVnpJpl0F",
+      "title": "DDU-DU DDU-DU - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 11100643,
+      "dayDelta": 2089
+    },
+    {
+      "trackId": "5MXcM263QvCTWriH3nVusc",
+      "title": "Me and my",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 40873320,
+      "dayDelta": 56580
+    },
+    {
+      "trackId": "7IS4NciwYPs1wMywOKx69z",
+      "title": "SEE U LATER - Japanese Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 40361701,
+      "dayDelta": 4808
+    },
+    {
+      "trackId": "6OKXcx7tClGAS0o2cOTl2v",
+      "title": "REALLY - Japanese Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 38914875,
+      "dayDelta": 5104
+    },
+    {
+      "trackId": "4AESxPBujvuBbCAfBuA2sq",
+      "title": "STAY - Japanese Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 38431471,
+      "dayDelta": 3056
+    },
+    {
+      "trackId": "3mpGXkkjhY8K5C9OsaCMBo",
+      "title": "KILL THIS LOVE - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 38040772,
+      "dayDelta": 1958
+    },
+    {
+      "trackId": "6X9DNG2WR3IclfneGurU0T",
+      "title": "Kiss and Make Up - BLACKPINK ARENA TOUR 2018 \"SPECIAL FINAL IN KYOCERA DOME OSAKA\"",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 34240310,
+      "dayDelta": 9532
+    },
+    {
+      "trackId": "7m0duH1vdTNxM2g8BLfR0F",
+      "title": "Fxxxboy",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 28924401,
+      "dayDelta": 31618
+    },
+    {
+      "trackId": "7Iv6YcXoLNhTPYhHqtyNUy",
+      "title": "LET IT BE〜 YOU&I〜 ONLY LOOK AT ME / ROSÉ - BLACKPINK ARENA TOUR 2018 \"SPECIAL FINAL IN KYOCERA DOME",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 25290918,
+      "dayDelta": 5016
+    },
+    {
+      "trackId": "3wKCldl6riuEKxXlvuxFJ2",
+      "title": "Pretty Savage - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 20516378,
+      "dayDelta": 1680
+    },
+    {
+      "trackId": "1sIKkwYIffUw0vLU8RsWIR",
+      "title": "雪の華 / JISOO - LIVE BLACKPINK ARENA TOUR 2018 \"SPECIAL FINAL IN KYOCERA DOME OSAKA\"",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 15322289,
+      "dayDelta": 2473
+    },
+    {
+      "trackId": "04LWm93tY9nwdlI9EO54HP",
+      "title": "DDU-DU DDU-DU - Remix -JP Ver.-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 14282415,
+      "dayDelta": 1067
+    },
+    {
+      "trackId": "3ua8wdqzl3SdgElppgcuf2",
+      "title": "Pretty Savage - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 13010879,
+      "dayDelta": 2553
+    },
+    {
+      "trackId": "59DULbyccrhJJb3Ko2bXFz",
+      "title": "YOU & I + ONLY LOOK AT ME - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 11584001,
+      "dayDelta": 2619
+    },
+    {
+      "trackId": "3822UZ47KvFXH7Gy8AFY4P",
+      "title": "How You Like That - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 11497600,
+      "dayDelta": 3741
+    },
+    {
+      "trackId": "20O6VxUyfLn6Zk8izFpMeu",
+      "title": "Crazy Over You - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 11290611,
+      "dayDelta": 1581
+    },
+    {
+      "trackId": "56kudbKiRjWCwiAS3FRHCL",
+      "title": "Sour Candy (with BLACKPINK) - Shygirl & Mura Masa Remix",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 9666729,
+      "dayDelta": 812
+    },
+    {
+      "trackId": "76F0GgW1qB7nED5CQeZSrX",
+      "title": "Love To Hate Me + You Never Know - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 9197772,
+      "dayDelta": 1629
+    },
+    {
+      "trackId": "7jKhvwWoXGmfc8Ehc4kFrt",
+      "title": "PLAYING WITH FIRE - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5508182,
+      "dayDelta": 668
+    },
+    {
+      "trackId": "6BYdrWzCp2tL2RKSoncArx",
+      "title": "Don't Know What To Do - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 8888532,
+      "dayDelta": 1361
+    },
+    {
+      "trackId": "7fqjqOu4HKTN2yP6aV8lpQ",
+      "title": "DDU-DU DDU-DU - JP Ver./ BLACKPINK 2019-2020 WORLD TOUR IN YOUR AREA -TOKYO DOME-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 8715103,
+      "dayDelta": 514
+    },
+    {
+      "trackId": "2jjh53eV2QVGIRjGTawheD",
+      "title": "WHISTLE - Acoustic Ver.　Japanese Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 7924626,
+      "dayDelta": 428
+    },
+    {
+      "trackId": "3RTSq1hwAr5CHB10SiWeDX",
+      "title": "Forever Young - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5897076,
+      "dayDelta": 944
+    },
+    {
+      "trackId": "1kUXkPQh6G8GLAIVIMgJwk",
+      "title": "BOOMBAYAH - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 6552223,
+      "dayDelta": 894
+    },
+    {
+      "trackId": "5dUFWYt4BJfWlhC9CxWFGe",
+      "title": "WHISTLE - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4632264,
+      "dayDelta": 342
+    },
+    {
+      "trackId": "40HHE2cHpWC3JajQytQUtD",
+      "title": "SOLO - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 6976909,
+      "dayDelta": 699
+    },
+    {
+      "trackId": "5ROltcFSXdACTwRwOyJRzv",
+      "title": "As If It's Your Last - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5282114,
+      "dayDelta": 590
+    },
+    {
+      "trackId": "60IHvjpylI1IZHVSZnQSKJ",
+      "title": "Kill This Love - JP Ver./ BLACKPINK 2019-2020 WORLD TOUR IN YOUR AREA -TOKYO DOME-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 6662507,
+      "dayDelta": 769
+    },
+    {
+      "trackId": "6149wOhItvVX0zoa1KK5hw",
+      "title": "ラスト・クリスマス 〜 赤鼻のトナカイ - BLACKPINK ARENA TOUR 2018 \"SPECIAL FINAL IN KYOCERA DOME OSAKA\"",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5936109,
+      "dayDelta": 4950
+    },
+    {
+      "trackId": "38eKmp6QjELXKgLh0pePfG",
+      "title": "DON'T KNOW WHAT TO DO - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5705790,
+      "dayDelta": 877
+    },
+    {
+      "trackId": "1b7PAugOHr8ZjD1Dbj8fON",
+      "title": "DDU DDU-DU (Remix Version) - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5694768,
+      "dayDelta": 417
+    },
+    {
+      "trackId": "3F7VrA3ttl6i6Z4b2KJ9YR",
+      "title": "FOREVER YOUNG - JP Ver./ BLACKPINK 2019-2020 WORLD TOUR IN YOUR AREA -TOKYO DOME-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5605691,
+      "dayDelta": 681
+    },
+    {
+      "trackId": "6zlLFk0ZjBkA80p6xcZ8Ac",
+      "title": "STAY (Remix Version) - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5392397,
+      "dayDelta": 405
+    },
+    {
+      "trackId": "6w5egqwHmhrBJsw8soFcuU",
+      "title": "WHISTLE (Remix Version) - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5375529,
+      "dayDelta": 625
+    },
+    {
+      "trackId": "3mGle2Kpzw3E6G0g0T79QN",
+      "title": "Really (Reggae Version) - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5336117,
+      "dayDelta": 456
+    },
+    {
+      "trackId": "2u8Msh7gewUrmJ74K8HZNq",
+      "title": "BOOMBAYAH - JP Ver./ BLACKPINK 2019-2020 WORLD TOUR IN YOUR AREA -TOKYO DOME-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5085551,
+      "dayDelta": 712
+    },
+    {
+      "trackId": "7ov2yk9ZbtJoOpcd7QoRwd",
+      "title": "STAY - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4675750,
+      "dayDelta": 614
+    },
+    {
+      "trackId": "3u6Knotm44XwggprlvmPtW",
+      "title": "Don’t Know What To Do - JP Ver./ BLACKPINK 2019-2020 WORLD TOUR IN YOUR AREA -TOKYO DOME-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4594723,
+      "dayDelta": 339
+    },
+    {
+      "trackId": "3iC3qlIi0KqATuA86pRGcZ",
+      "title": "WHISTLE - JP Ver./ BLACKPINK 2019-2020 WORLD TOUR IN YOUR AREA -TOKYO DOME-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4583740,
+      "dayDelta": 530
+    },
+    {
+      "trackId": "7pt16OMGqeqivEeI1PzkfC",
+      "title": "STAY - Remix / JP Ver./ BLACKPINK 2019-2020 WORLD TOUR IN YOUR AREA -TOKYO DOME-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4409479,
+      "dayDelta": 332
+    },
+    {
+      "trackId": "07RKTVjYGuNTDb00I84wiE",
+      "title": "You Never Know - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4282481,
+      "dayDelta": 572
+    },
+    {
+      "trackId": "6HHbjSWWGh6j9JcmLZ41Py",
+      "title": "KICK IT - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4258391,
+      "dayDelta": 836
+    },
+    {
+      "trackId": "04xEHIAK4MsI7ZSN1hSDQN",
+      "title": "HOPE NOT - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4232781,
+      "dayDelta": 662
+    },
+    {
+      "trackId": "6PDvHZDWtGSVr8LXN3stsH",
+      "title": "DDU-DU DDU-DU - BLACKPINK ARENA TOUR 2018 \"SPECIAL FINAL IN KYOCERA DOME OSAKA\"",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4107850,
+      "dayDelta": 435
+    },
+    {
+      "trackId": "0ZnRursj0XlLszToN6wNV2",
+      "title": "See U Later - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4046772,
+      "dayDelta": 423
+    },
+    {
+      "trackId": "1hPIpoUwxbXBp5fGMSDcXx",
+      "title": "AS IF IT’S YOUR LAST - JP Ver./ BLACKPINK 2019-2020 WORLD TOUR IN YOUR AREA -TOKYO DOME-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4026690,
+      "dayDelta": 594
+    },
+    {
+      "trackId": "6P8SQWN3pcLKChWHt73fZV",
+      "title": "Kiss and Make Up (Remix) [Mixed]",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3883745,
+      "dayDelta": 226
+    },
+    {
+      "trackId": "5IKRga8drUYZ5IqON5xXbx",
+      "title": "REALLY - JP Ver./ BLACKPINK 2019-2020 WORLD TOUR IN YOUR AREA -TOKYO DOME-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3687100,
+      "dayDelta": 258
+    },
+    {
+      "trackId": "614TWJTbiXsJCPxMpnKi0L",
+      "title": "PLAYING WITH FIRE - JP Ver./ BLACKPINK 2019-2020 WORLD TOUR IN YOUR AREA -TOKYO DOME-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3675902,
+      "dayDelta": 318
+    },
+    {
+      "trackId": "3oZWZlxfXuUbbUPndAfmRR",
+      "title": "Kick It - JP Ver./ BLACKPINK 2019-2020 WORLD TOUR IN YOUR AREA -TOKYO DOME-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3548319,
+      "dayDelta": 252
+    },
+    {
+      "trackId": "06WghRVH4Yyvu4mtDJ0bfU",
+      "title": "SEE U LATER - JP Ver./ BLACKPINK 2019-2020 WORLD TOUR IN YOUR AREA -TOKYO DOME-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3091926,
+      "dayDelta": 213
+    },
+    {
+      "trackId": "1uK64bAOSKhKFTUwrF2r2p",
+      "title": "BOOMBAYAH - BLACKPINK ARENA TOUR 2018 \"SPECIAL FINAL IN KYOCERA DOME OSAKA\"",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3034052,
+      "dayDelta": 297
+    },
+    {
+      "trackId": "32ssBfmhrG6qbEapVNwAOm",
+      "title": "FOREVER YOUNG - BLACKPINK ARENA TOUR 2018 \"SPECIAL FINAL IN KYOCERA DOME OSAKA\"",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3015914,
+      "dayDelta": 305
+    },
+    {
+      "trackId": "3QuzFJUtG9H4RoEv5J9mCP",
+      "title": "WHISTLE - Acoustic Ver. BLACKPINK ARENA TOUR 2018 \"SPECIAL FINAL IN KYOCERA DOME OSAKA\"",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2831734,
+      "dayDelta": 239
+    },
+    {
+      "trackId": "5x9VzjchhXQfDBZcnO5xPM",
+      "title": "STAY - BLACKPINK ARENA TOUR 2018 \"SPECIAL FINAL IN KYOCERA DOME OSAKA\"",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2770603,
+      "dayDelta": 294
+    },
+    {
+      "trackId": "4sB4UCnEu6UVC0dWtCqUAT",
+      "title": "AS IF IT’S YOUR LAST - BLACKPINK ARENA TOUR 2018 \"SPECIAL FINAL IN KYOCERA DOME OSAKA\"",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2583896,
+      "dayDelta": 319
+    },
+    {
+      "trackId": "6b5xktkZLF96lv5HrFucu4",
+      "title": "PLAYING WITH FIRE - BLACKPINK ARENA TOUR 2018 \"SPECIAL FINAL IN KYOCERA DOME OSAKA\"",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2419868,
+      "dayDelta": 243
+    },
+    {
+      "trackId": "7nWREW5AWOgLMmW6jKJUEz",
+      "title": "REALLY - BLACKPINK ARENA TOUR 2018 \"SPECIAL FINAL IN KYOCERA DOME OSAKA\"",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2232944,
+      "dayDelta": 231
+    },
+    {
+      "trackId": "5dYjvCegNq6LbwWTzy1xIC",
+      "title": "SEE U LATER - BLACKPINK ARENA TOUR 2018 \"SPECIAL FINAL IN KYOCERA DOME OSAKA\"",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2107814,
+      "dayDelta": 202
+    },
+    {
+      "trackId": "1GrGs8HBvOHHdeho4w1ZkH",
+      "title": "Kill This Love - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1091453544,
+      "dayDelta": 0
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-11",
+      "followers": 61827324,
+      "monthlyListeners": 17926582,
+      "streams": 19151568569
+    }
+  ]
 }

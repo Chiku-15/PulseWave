@@ -2,12 +2,2207 @@
   "artist": "BIGBANG",
   "slug": "bigbang",
   "spotifyId": "4Kxlr1PRlDKEB0ekOCyHgX",
-  "followers": 0,
-  "monthlyListeners": 0,
+  "followers": 6944921,
+  "monthlyListeners": 7569891,
   "popularity": 0,
-  "totalStreams": 0,
-  "dayDelta": 0,
-  "updatedAt": null,
-  "releases": [],
-  "history": []
+  "totalStreams": 3518621335,
+  "dayDelta": 674315860,
+  "updatedAt": "2026-12-11T12:22:06.329Z",
+  "releases": [
+    {
+      "trackId": "6iu311jZAJFLPgoIWgrA72",
+      "title": "BANG BANG BANG - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 446384932,
+      "dayDelta": 219459
+    },
+    {
+      "trackId": "4qTysgid6tdondU8lf2i0P",
+      "title": "FXXK IT - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 170824984,
+      "dayDelta": 39944
+    },
+    {
+      "trackId": "1L4d2lafz1odpIMe8va21X",
+      "title": "Haru Haru",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 169630822,
+      "dayDelta": 156225
+    },
+    {
+      "trackId": "6z9QmF22YIe05yvG18awfE",
+      "title": "IF YOU",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 157344799,
+      "dayDelta": 117260
+    },
+    {
+      "trackId": "6cwSbxCqAwBNbCqaLMZgbT",
+      "title": "LOSER - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 156408068,
+      "dayDelta": 89516
+    },
+    {
+      "trackId": "26eV0R7nbqtlzh316ncU99",
+      "title": "Fantastic Baby",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 154845942,
+      "dayDelta": 151509
+    },
+    {
+      "trackId": "0oZT2aKB40fzyHzqcXE3H3",
+      "title": "Let's not fall in love - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 130456093,
+      "dayDelta": 51642
+    },
+    {
+      "trackId": "4LOLvDtzykDC7y9WehFoOi",
+      "title": "Blue",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 114066341,
+      "dayDelta": 103141014
+    },
+    {
+      "trackId": "6cMpMygFRbnQsI1m5oq8dp",
+      "title": "SOBER - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 107698257,
+      "dayDelta": 78878
+    },
+    {
+      "trackId": "26JeAi8xsSvLRoNsl9B8Js",
+      "title": "FANTASTIC BABY - Japanese ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 105514222,
+      "dayDelta": 30095
+    },
+    {
+      "trackId": "2AK8ykSbnsmsfBKGYl2joX",
+      "title": "LAST DANCE - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 105033340,
+      "dayDelta": 48030
+    },
+    {
+      "trackId": "7qPzWJGFP6KO6JgDqKdjDK",
+      "title": "BAE BAE - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 104866588,
+      "dayDelta": 59767
+    },
+    {
+      "trackId": "3TSLqZssCoCdDlMhCJ08XW",
+      "title": "Still Life",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 102003576,
+      "dayDelta": 49084
+    },
+    {
+      "trackId": "54SpjxPioot7g7hVfbrXHh",
+      "title": "Lies",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 69973117,
+      "dayDelta": 65885
+    },
+    {
+      "trackId": "7GLlnuHjYIKy3YR59ziaQe",
+      "title": "BAD BOY",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 21796282,
+      "dayDelta": 13079
+    },
+    {
+      "trackId": "370HUQ80ZczhMaWuFZO54Q",
+      "title": "FLOWER ROAD - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 49384662,
+      "dayDelta": 29277
+    },
+    {
+      "trackId": "6tTEVnwV1CChwKMshrd9V5",
+      "title": "WE LIKE 2 PARTY - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 47173010,
+      "dayDelta": 28223
+    },
+    {
+      "trackId": "0GbUoVa3SmgyuLqt9VKjTx",
+      "title": "MONSTER - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 44432355,
+      "dayDelta": 18808
+    },
+    {
+      "trackId": "3qHBjPdFZeS0tfXywAxOKq",
+      "title": "Sunset Glow",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 156232,
+      "dayDelta": 127
+    },
+    {
+      "trackId": "7gXUOGqAtHJV3g1zYv2IfO",
+      "title": "TONIGHT - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 32128174,
+      "dayDelta": 38832
+    },
+    {
+      "trackId": "5wRP4v8xeZ0i1FgeFbnVYN",
+      "title": "LOVE SONG - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 30526446,
+      "dayDelta": 19830
+    },
+    {
+      "trackId": "2ispu3yKamZhCGf2Aj4roe",
+      "title": "BANG BANG BANG",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 446613848,
+      "dayDelta": 418797313
+    },
+    {
+      "trackId": "7vK3i8Nb070RB6eaAY1yXw",
+      "title": "LAST FAREWELL - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 27796140,
+      "dayDelta": 31883
+    },
+    {
+      "trackId": "77njDhDTpBQQOXOvO0n4d0",
+      "title": "GIRLFRIEND - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 27528626,
+      "dayDelta": 10857
+    },
+    {
+      "trackId": "0VC5xxxnR60IMlKQpQN33R",
+      "title": "BiiiG",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 23795109,
+      "dayDelta": 131547
+    },
+    {
+      "trackId": "1Nf7pFiwgVvINOOFimM8Nl",
+      "title": "STUPID LIAR - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 23196739,
+      "dayDelta": 28467
+    },
+    {
+      "trackId": "2RErRJd0RANa5dH2AGLQSx",
+      "title": "Still Alive",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 19765548,
+      "dayDelta": 10408
+    },
+    {
+      "trackId": "0gv0RfD6suinIgK2crLC6E",
+      "title": "HEAVEN - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 18612261,
+      "dayDelta": 21830
+    },
+    {
+      "trackId": "6mTFH5acKqe2fpxuFmiDjr",
+      "title": "Love Dust (사랑 먼지)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 18358055,
+      "dayDelta": 10804
+    },
+    {
+      "trackId": "4u1QbtSuXlaUQf9cI7gvCt",
+      "title": "CAFE - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 18008005,
+      "dayDelta": 12639
+    },
+    {
+      "trackId": "5IkdyEY7cLaMi3JjbzaHkw",
+      "title": "LA-LA-LA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 14962844,
+      "dayDelta": 10412
+    },
+    {
+      "trackId": "2eDGx6nbrznlTmf6YMjrRi",
+      "title": "LOLLIPOP",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 775598,
+      "dayDelta": 211
+    },
+    {
+      "trackId": "2BLYXxyrBvCCrzvtVFtPWc",
+      "title": "This Love (G-Dragon Solo)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 13009380,
+      "dayDelta": 12993
+    },
+    {
+      "trackId": "0Giq3MZBi5aieIjBq91C8W",
+      "title": "SOMEBODY TO LOVE - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 11726143,
+      "dayDelta": 7455
+    },
+    {
+      "trackId": "4ay2yecNFJtNuPOVojzHEZ",
+      "title": "Ain't No Fun (재미없어)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 11525979,
+      "dayDelta": 6760
+    },
+    {
+      "trackId": "73uroRA4ybShIFywRma50p",
+      "title": "Haru Haru - Acoustic Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 11450888,
+      "dayDelta": 9005
+    },
+    {
+      "trackId": "4i115Ijs5MbfNBYpNsM0Sq",
+      "title": "GiiiRIP",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 11465238,
+      "dayDelta": 458930
+    },
+    {
+      "trackId": "0VpEWyA1qlKP9XkQ6f4mWB",
+      "title": "Wings (날개) [Daesung Solo]",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 10555853,
+      "dayDelta": 12066
+    },
+    {
+      "trackId": "4CHpoZ8tK0Xagah6Lcey0C",
+      "title": "A Fool Of Tears",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 10514748,
+      "dayDelta": 13498
+    },
+    {
+      "trackId": "4cIQtPxVSVEFlCfFyS6M38",
+      "title": "Bingle Bingle",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 9774839,
+      "dayDelta": 3154
+    },
+    {
+      "trackId": "5brqQm02a7xLvdStXioywi",
+      "title": "ガラガラ GO！！",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 8214590,
+      "dayDelta": 19290
+    },
+    {
+      "trackId": "4MLG6zErgxqstorf0dNsmD",
+      "title": "EGO - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 8067039,
+      "dayDelta": 5735
+    },
+    {
+      "trackId": "7FXxI7DL2BDc2VgE9gRoUA",
+      "title": "Top Of The World",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 7817789,
+      "dayDelta": 16845
+    },
+    {
+      "trackId": "0YTfEQrejYBahTXkObzrB7",
+      "title": "HANDS UP - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 7181366,
+      "dayDelta": 17812
+    },
+    {
+      "trackId": "71T60VheC8ctbicTuBWPkq",
+      "title": "WE BELONG TOGETHER",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 6492768,
+      "dayDelta": 6986
+    },
+    {
+      "trackId": "0ncaOFo7rlFimt0qFptPWe",
+      "title": "LOSER",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 156504255,
+      "dayDelta": 150072387
+    },
+    {
+      "trackId": "4aIgmON0kGOFooTuiIh2KS",
+      "title": "Always",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 6332485,
+      "dayDelta": 7342
+    },
+    {
+      "trackId": "2QmqLQ4cBrdMnPAWmSI0n4",
+      "title": "FEELING - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5851898,
+      "dayDelta": 9763
+    },
+    {
+      "trackId": "5NnjXRvnm2xGwBA3dnO8Mq",
+      "title": "Wonderful",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5423925,
+      "dayDelta": 7713
+    },
+    {
+      "trackId": "4G1DVtcCpyzcA3tBjOvF38",
+      "title": "Intro (Alive)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5265434,
+      "dayDelta": 1979
+    },
+    {
+      "trackId": "2C0LOJPcnVcSKCX3N0DqEn",
+      "title": "Untitled, 2014 - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4201214,
+      "dayDelta": 5177
+    },
+    {
+      "trackId": "0Q3Jvg2T5iMdqZFnbvxmSF",
+      "title": "TONIGHT",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4063553,
+      "dayDelta": 7942
+    },
+    {
+      "trackId": "06Y6it9MNZVoGxxKcZ4qps",
+      "title": "声をきかせて - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4014418,
+      "dayDelta": 3771
+    },
+    {
+      "trackId": "0DQ8eRAcGG1iUIdqk6RFhq",
+      "title": "Baby Baby - Japanese Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3907135,
+      "dayDelta": 4865
+    },
+    {
+      "trackId": "7czVcA9IUsAy61QdQaX2Tw",
+      "title": "Forever With U (Feat. Park Bom)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3585583,
+      "dayDelta": 4005
+    },
+    {
+      "trackId": "0waIm4YC88mWbGL1eHEyEn",
+      "title": "MONSTER - Japanese Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3326122,
+      "dayDelta": 3933
+    },
+    {
+      "trackId": "0yZKieKXhoehUMVpYiGwWj",
+      "title": "Dirty Cash",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3212222,
+      "dayDelta": 5070
+    },
+    {
+      "trackId": "3zXL187ljM6hMO5PdhmjFk",
+      "title": "Foolish Love",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3100456,
+      "dayDelta": 1539
+    },
+    {
+      "trackId": "4SWHjD4dAeAXH195K88WE3",
+      "title": "ガラガラ GO!! - BIGBANG10 THE CONCERT : 0.TO.10 IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3099457,
+      "dayDelta": 987
+    },
+    {
+      "trackId": "4aAZew1RkrjfYkFo1n0Zd8",
+      "title": "LAST DANCE - KR Ver. BIGBANG SPECIAL EVENT 2017",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2872043,
+      "dayDelta": 99
+    },
+    {
+      "trackId": "2qryu1nWXEYJTNqwCP1V36",
+      "title": "FEELING",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2742536,
+      "dayDelta": 3988
+    },
+    {
+      "trackId": "0cpy1DlTlpNI0w826ecuXu",
+      "title": "FXXK IT - KR Ver. BIGBANG SPECIAL EVENT 2017",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2487296,
+      "dayDelta": 71
+    },
+    {
+      "trackId": "2KoajfF5gKcxJq1abHcQhg",
+      "title": "EGO",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2374929,
+      "dayDelta": 2075
+    },
+    {
+      "trackId": "72NpoBNUwJFDHMbyV2iMYv",
+      "title": "A Good Man",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2298698,
+      "dayDelta": 1325
+    },
+    {
+      "trackId": "7cEowM5L6ahBydSsEJYAxs",
+      "title": "WE LIKE 2 PARTY - KR Ver. BIGBANG SPECIAL EVENT 2017",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2296517,
+      "dayDelta": 102
+    },
+    {
+      "trackId": "4G0pjBhf4CRe27CQxthFv6",
+      "title": "Lies - Remix Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2193717,
+      "dayDelta": 1336
+    },
+    {
+      "trackId": "0MTvnT0Hn4UUnqY6Z8PieG",
+      "title": "Big Boy (T.O.P Solo)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2179226,
+      "dayDelta": 589
+    },
+    {
+      "trackId": "7vbSARXsGOhAEiLLYhR6NF",
+      "title": "HaruHaru - (Japanese Version) BIGBANG JAPAN DOME TOUR 2014～2015 \"X\"",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2169735,
+      "dayDelta": 2986
+    },
+    {
+      "trackId": "2GrmNtTCulwxR9lk8NQBAD",
+      "title": "SUPER STAR - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2142117,
+      "dayDelta": 809
+    },
+    {
+      "trackId": "27vEqY0DyEDGXVFIb66kuL",
+      "title": "Oh Ma Baby",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2127770,
+      "dayDelta": 1266
+    },
+    {
+      "trackId": "64qFuih3SyIO4AYGxlsUPa",
+      "title": "Oh, Ah, Oh",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2016215,
+      "dayDelta": 1697
+    },
+    {
+      "trackId": "5LkYB8BCNIDf6ZWwrRNacI",
+      "title": "HaruHaru - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1955301,
+      "dayDelta": 1941
+    },
+    {
+      "trackId": "06NMu4JoNGm61R4y2k53hR",
+      "title": "Always - Japanese Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1948353,
+      "dayDelta": 2823
+    },
+    {
+      "trackId": "3qtZyPlAqtNYVoN1ECWNJy",
+      "title": "Oh My Friend",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1908063,
+      "dayDelta": 1616
+    },
+    {
+      "trackId": "3CXBq32gcN5wlsg4TEPWe9",
+      "title": "Lady",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1883306,
+      "dayDelta": 1267
+    },
+    {
+      "trackId": "5gE2yPrsKkVIQ2WXzEKJTF",
+      "title": "NUMBER 1",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 506465,
+      "dayDelta": 435
+    },
+    {
+      "trackId": "5crgHI4qrCm8ayPms3EGhS",
+      "title": "Ms.LIAR",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1822646,
+      "dayDelta": 2385
+    },
+    {
+      "trackId": "4Acgbu9GayanAEkB6xiZUn",
+      "title": "Pretended",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1745224,
+      "dayDelta": 851
+    },
+    {
+      "trackId": "7jJnHoPel2hxKFlcLgTmoJ",
+      "title": "Lollipop Part.2",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1726236,
+      "dayDelta": 1166
+    },
+    {
+      "trackId": "2be0imtEf5gBqkFcWyuoxv",
+      "title": "Ma Girl (Taeyang Solo)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1520995,
+      "dayDelta": 656
+    },
+    {
+      "trackId": "4htKGodc5AtGNX4aYmfzjf",
+      "title": "CRAZY DOG",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1515508,
+      "dayDelta": 1470
+    },
+    {
+      "trackId": "1mzmgFQDG6DECxJWlqLzY8",
+      "title": "HaruHaru - Japanese Version [BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE-]",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1498034,
+      "dayDelta": 1538
+    },
+    {
+      "trackId": "3ZsfUGSRLBjY6LgRvdzQAv",
+      "title": "She Can't Get Enough",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1489896,
+      "dayDelta": 1158
+    },
+    {
+      "trackId": "5LzGmu7vvcm7IOd7bDlET2",
+      "title": "Last Farewell - Remix Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1397226,
+      "dayDelta": 685
+    },
+    {
+      "trackId": "2dSUbidMWyOS4NrfPy32FI",
+      "title": "Remember",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1283727,
+      "dayDelta": 665
+    },
+    {
+      "trackId": "6XwxW14pYZ7I3D1gkeXTsf",
+      "title": "Shake It",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1263888,
+      "dayDelta": 933
+    },
+    {
+      "trackId": "0VQXG8zWL7rJwi1bdgZbDj",
+      "title": "You Are My Light",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1260390,
+      "dayDelta": 655
+    },
+    {
+      "trackId": "6b6wrV3LTXnblffTLHpRSx",
+      "title": "Unknown Number",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1236992,
+      "dayDelta": 944
+    },
+    {
+      "trackId": "7wGCQysY5jU2e30VlOVy4y",
+      "title": "BIGBANG",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1147933,
+      "dayDelta": 2405
+    },
+    {
+      "trackId": "4DOvi3I7GtgVErqXnjAs3o",
+      "title": "SOBER - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1147327,
+      "dayDelta": 381
+    },
+    {
+      "trackId": "3kseM0JJ9CgrCKAv1uoQmu",
+      "title": "BANG BANG BANG - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 208543,
+      "dayDelta": 95
+    },
+    {
+      "trackId": "42e6dogVzAPSudzaBqRUIV",
+      "title": "HANDS UP - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1134590,
+      "dayDelta": 511
+    },
+    {
+      "trackId": "7ADw9GQ6A97ytTLwUAciFa",
+      "title": "Haru Haru - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 147519,
+      "dayDelta": 99
+    },
+    {
+      "trackId": "55iMEsMm9td9daH0mHPoBG",
+      "title": "BANG BANG BANG - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1075667,
+      "dayDelta": 524
+    },
+    {
+      "trackId": "0OSjOehp22c4a81vT8z94m",
+      "title": "V.I.P",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1039941,
+      "dayDelta": 1120
+    },
+    {
+      "trackId": "2ODw60NRN4agCHqTgaCtOw",
+      "title": "Laugh It Off (DaeSung Solo)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 992618,
+      "dayDelta": 642
+    },
+    {
+      "trackId": "1UDfTHHD7kKWKvYj9EFYJo",
+      "title": "Intro - Everybody Scream",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 932069,
+      "dayDelta": 306
+    },
+    {
+      "trackId": "4bfKZmzdoP3mJdAYZ8tqw7",
+      "title": "Intro - Stand Up",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 911262,
+      "dayDelta": 854
+    },
+    {
+      "trackId": "3dxIPZ3T6Z5cKewkC5qWCj",
+      "title": "MY HEAVEN - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 873277,
+      "dayDelta": 929
+    },
+    {
+      "trackId": "6nrgWCby7MpEpbcRJxRRZ9",
+      "title": "EYES, NOSE, LIPS - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 139315,
+      "dayDelta": 47
+    },
+    {
+      "trackId": "2Q9pnomg0opqQMzU0gXla5",
+      "title": "MY HEAVEN - BIGBANG JAPAN DOME TOUR 2014～2015 \"X\"",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 857422,
+      "dayDelta": 2038
+    },
+    {
+      "trackId": "3RVgqjACPWt7LC7TgcCD7w",
+      "title": "WE LIKE 2 PARTY - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 828130,
+      "dayDelta": 319
+    },
+    {
+      "trackId": "5Ym7yyiFy5Z2GW8zYH45ms",
+      "title": "FXXK IT - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 809333,
+      "dayDelta": 203
+    },
+    {
+      "trackId": "09evj5XqnVuZg7RX5CFhD4",
+      "title": "Intro - We Are BIGBANG",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 769901,
+      "dayDelta": 1060
+    },
+    {
+      "trackId": "5wmUNZ7P5GUjZ0JBWKBDZs",
+      "title": "GOOD BOY - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 752010,
+      "dayDelta": 183
+    },
+    {
+      "trackId": "31jPf3RQi35D9NaOIgwX4P",
+      "title": "FANTASTIC BABY - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 738686,
+      "dayDelta": 259
+    },
+    {
+      "trackId": "7kBSj85ufJ1VpvSqLAr75X",
+      "title": "LOSER - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 733426,
+      "dayDelta": 214
+    },
+    {
+      "trackId": "6HldMPK1mbjgI0Y5t370j9",
+      "title": "BAD BOY - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 730583,
+      "dayDelta": 341
+    },
+    {
+      "trackId": "79DHO17WwaP5WIlCPiVPQr",
+      "title": "LAST DANCE - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 726758,
+      "dayDelta": 663
+    },
+    {
+      "trackId": "4bM8Dk18yt92bQrF9FQSuY",
+      "title": "IF YOU - BIGBANG10 THE CONCERT : 0.TO.10 IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 723452,
+      "dayDelta": 1222
+    },
+    {
+      "trackId": "2GP3zOx8exaZarHCGeoKuY",
+      "title": "声をきかせて - [BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE-]",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 665490,
+      "dayDelta": 484
+    },
+    {
+      "trackId": "0zJ4e2KOoNZQrzQJPladQ1",
+      "title": "Fantastic Baby - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 117906,
+      "dayDelta": 39
+    },
+    {
+      "trackId": "0EHbiPZE3LQGUvtMYG2uCn",
+      "title": "Next Day (SeungRi Solo)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 638715,
+      "dayDelta": 153
+    },
+    {
+      "trackId": "1p6RyfavTo5AJbia63WvMN",
+      "title": "ガラガラ GO!! - BIGBANG10 THE CONCERT : 0.TO.10 -THE FINAL-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 625161,
+      "dayDelta": 172
+    },
+    {
+      "trackId": "0ef8MHtNbX0gCvdHlW9s7X",
+      "title": "GOOD BYE BABY",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 622695,
+      "dayDelta": 901
+    },
+    {
+      "trackId": "5OHhhfHHyuPQynY3DUAtSC",
+      "title": "MY HEAVEN - [BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE-]",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 620193,
+      "dayDelta": 2829
+    },
+    {
+      "trackId": "3SgqaUT4PjwO84nO6OIhyI",
+      "title": "Good Boy - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 589530,
+      "dayDelta": 222
+    },
+    {
+      "trackId": "6QSOFd0GsAak8g475qvaIg",
+      "title": "BANG BANG BANG - [BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE-]",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 578907,
+      "dayDelta": 184
+    },
+    {
+      "trackId": "5Ob9zuplyo4FRsd1rmWkd7",
+      "title": "FANTASTIC BABY - BIGBANG SPECIAL EVENT 2017",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 578646,
+      "dayDelta": 66
+    },
+    {
+      "trackId": "4GJOtpnNkqbTMddCajjrau",
+      "title": "FANTASTIC BABY - [BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE-]",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 555719,
+      "dayDelta": 167
+    },
+    {
+      "trackId": "14mr0P41t409AtL2M3wu04",
+      "title": "SOBER - KR Ver. [BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE-]",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 554002,
+      "dayDelta": 205
+    },
+    {
+      "trackId": "3emIcxw9NWVwKEdaXvXxF7",
+      "title": "WAKE ME UP - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 553691,
+      "dayDelta": 116
+    },
+    {
+      "trackId": "4ZwAoMpjNLmcoxQWYqHIEJ",
+      "title": "HaruHaru - Japanese Version BIGBANG10 THE CONCERT : 0.TO.10 -THE FINAL-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 542143,
+      "dayDelta": 119
+    },
+    {
+      "trackId": "4Hvr1qGTbXJ3vskvaL4lCp",
+      "title": "BLUE - BIGBANG SPECIAL EVENT @ KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 531948,
+      "dayDelta": 202
+    },
+    {
+      "trackId": "3TYUkcXWMD65YB70LNsWKZ",
+      "title": "BANG BANG BANG - BIGBANG SPECIAL EVENT 2017",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 526420,
+      "dayDelta": 104
+    },
+    {
+      "trackId": "6iCrpFpnNJO7FY8Iu7z7Hf",
+      "title": "FXXK IT - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 525061,
+      "dayDelta": 146
+    },
+    {
+      "trackId": "3pP5rsaeJMIovsClmJmh3i",
+      "title": "DARLING - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 523568,
+      "dayDelta": 113
+    },
+    {
+      "trackId": "4bJXr7Cfyhxfo63rWfBQpq",
+      "title": "SOBER - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 149333,
+      "dayDelta": 60
+    },
+    {
+      "trackId": "74xNledzihr6yzU422m6Jc",
+      "title": "BAE BAE - KR Ver. BIGBANG SPECIAL EVENT 2017",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 516192,
+      "dayDelta": 40
+    },
+    {
+      "trackId": "36uTWoCYuYtO1Qp9u7a7hF",
+      "title": "Tonight - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 118770,
+      "dayDelta": 407
+    },
+    {
+      "trackId": "5gmc3b0nn5R5ZrlFaJtlrP",
+      "title": "BANG BANG BANG - BIGBANG10 THE CONCERT : 0.TO.10 -THE FINAL-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 498525,
+      "dayDelta": 135
+    },
+    {
+      "trackId": "1nk3F27gclpNkgrBsnodu1",
+      "title": "IF YOU - BIGBANG SPECIAL EVENT 2017",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 492120,
+      "dayDelta": 81
+    },
+    {
+      "trackId": "3RuVX5AayTRntSnfR5pUoK",
+      "title": "FANTASTIC BABY - BIGBANG10 THE CONCERT : 0.TO.10 -THE FINAL-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 485419,
+      "dayDelta": 136
+    },
+    {
+      "trackId": "0rIG7kMITEho6EaWw14gCH",
+      "title": "声をきかせて - BIGBANG10 THE CONCERT : 0.TO.10 -THE FINAL-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 482051,
+      "dayDelta": 484
+    },
+    {
+      "trackId": "4yozvOf9kFUbDiVvITiT3a",
+      "title": "MY HEAVEN - BIGBANG10 THE CONCERT : 0.TO.10 -THE FINAL-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 477035,
+      "dayDelta": 205
+    },
+    {
+      "trackId": "7LfrP6RxGo9dMZYKVwewgC",
+      "title": "Stupid Liar - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 476655,
+      "dayDelta": 309
+    },
+    {
+      "trackId": "0PRny2NKo7iBdU47zTOoSJ",
+      "title": "BAD BOY - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 129587,
+      "dayDelta": 43
+    },
+    {
+      "trackId": "7ijpfBQv7sW0EHwbzRgI1a",
+      "title": "IF YOU - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 460289,
+      "dayDelta": 341
+    },
+    {
+      "trackId": "4Oq7zp72QZLwNbLlwvcSAz",
+      "title": "BAE BAE - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 328630,
+      "dayDelta": 100
+    },
+    {
+      "trackId": "0NrxiPKyunidihOEUb3gyY",
+      "title": "HANDS UP - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 456038,
+      "dayDelta": 158
+    },
+    {
+      "trackId": "6Q00t2IdzTzcWgaevt2AQ7",
+      "title": "D-Day - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 454810,
+      "dayDelta": 148
+    },
+    {
+      "trackId": "6KUp9fOxpfRB0wUa1u2omF",
+      "title": "声をきかせて - BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 454543,
+      "dayDelta": 993
+    },
+    {
+      "trackId": "3yfcH0kOXWgc95wdL62tPw",
+      "title": "Blue - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 454258,
+      "dayDelta": 265
+    },
+    {
+      "trackId": "3GIyMx0Nsd8NbkXllBn5jh",
+      "title": "HaruHaru - Japanese ver. BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 451884,
+      "dayDelta": 87
+    },
+    {
+      "trackId": "6kU6FwBEX3dbx0zA3wdqbk",
+      "title": "FXXK IT - KR Ver. [BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE-]",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 445742,
+      "dayDelta": 357
+    },
+    {
+      "trackId": "0JjVRt1wZ3uUyaTIdOSbDE",
+      "title": "BAD BOY - [BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE-]",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 443512,
+      "dayDelta": 134
+    },
+    {
+      "trackId": "0iAgdDYh8Y9CETXoz1psiV",
+      "title": "IF YOU - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 109282,
+      "dayDelta": 43
+    },
+    {
+      "trackId": "35abENo05VtmkRAIIwA5fa",
+      "title": "LAST DANCE - KR Ver. [BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE-]",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 437753,
+      "dayDelta": 185
+    },
+    {
+      "trackId": "7D3mXc4XWqF3WwraXL5iDa",
+      "title": "Make Love",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 435306,
+      "dayDelta": 526
+    },
+    {
+      "trackId": "6JMTRW79SQeJqjY5OSuNn3",
+      "title": "HaruHaru - Japanese Version BIGBANG10 THE CONCERT : 0.TO.10 IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 435048,
+      "dayDelta": 134
+    },
+    {
+      "trackId": "5RcJp2r9ZHREM56nV2lTp5",
+      "title": "LOSER - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 133201,
+      "dayDelta": 52
+    },
+    {
+      "trackId": "11oSTYHmGDpHca355x5rNZ",
+      "title": "ナルバキスン (Look at me, Gwisun) - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 432274,
+      "dayDelta": 164
+    },
+    {
+      "trackId": "7efFRFZXZEwXCYrvFvNnOy",
+      "title": "Zutter - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 432247,
+      "dayDelta": 177
+    },
+    {
+      "trackId": "7qNbhOwprI6rymWTl18aYG",
+      "title": "LAST DANCE - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 428068,
+      "dayDelta": 163
+    },
+    {
+      "trackId": "6rxMYaoZlTWqWRyCDMHo0s",
+      "title": "Crooked - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 410565,
+      "dayDelta": 223
+    },
+    {
+      "trackId": "1zq8heBhjwmCnqx4RSZhb7",
+      "title": "WE LIKE 2 PARTY - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 114907,
+      "dayDelta": 37
+    },
+    {
+      "trackId": "1neHDuop44u74OREakrpTJ",
+      "title": "WE LIKE 2 PARTY - KR Ver. [BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE-]",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 401345,
+      "dayDelta": 187
+    },
+    {
+      "trackId": "2e1B8It187VDZajJB0JO0h",
+      "title": "あ・ぜ・ちょ! - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 399163,
+      "dayDelta": 122
+    },
+    {
+      "trackId": "00LVGq9hkKK4aP5i9Z14nj",
+      "title": "LOSER - [BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE-]",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 381287,
+      "dayDelta": 123
+    },
+    {
+      "trackId": "6QI5BWZkRghCcwYFhuJ3BT",
+      "title": "声をきかせて - BIGBANG10 THE CONCERT : 0.TO.10 IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 377957,
+      "dayDelta": 353
+    },
+    {
+      "trackId": "1y0eKlLI9LVG3aEy5dHmhG",
+      "title": "BAD BOY - BIGBANG SPECIAL EVENT 2017",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 374607,
+      "dayDelta": 65
+    },
+    {
+      "trackId": "1xwb72ylhFQQmzzWrr580e",
+      "title": "SOBER - KR Ver. BIGBANG10 THE CONCERT : 0.TO.10 -THE FINAL-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 372471,
+      "dayDelta": 143
+    },
+    {
+      "trackId": "5LEG9hUd91QAVq2zreXGP3",
+      "title": "GIRLFRIEND - BIGBANG SPECIAL EVENT @ KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 372119,
+      "dayDelta": 330
+    },
+    {
+      "trackId": "0klb2vxJ2ht87NyP2cPlio",
+      "title": "LOSER - BIGBANG SPECIAL EVENT 2017",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 368335,
+      "dayDelta": 61
+    },
+    {
+      "trackId": "3uCouS3EbYTBPIXnBvrduf",
+      "title": "LIES - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 113046,
+      "dayDelta": 41
+    },
+    {
+      "trackId": "56TET1MKKqADdn4iIkZwL7",
+      "title": "GIRLFRIEND - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 363355,
+      "dayDelta": 510
+    },
+    {
+      "trackId": "2DcOhk7VrtahPDRlS7s4B9",
+      "title": "So Fresh, So Cool",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 362201,
+      "dayDelta": 370
+    },
+    {
+      "trackId": "45mMN0OSFF5Nv7hBmeOUQx",
+      "title": "HEAVEN - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 128061,
+      "dayDelta": 120
+    },
+    {
+      "trackId": "4ByWhsiixtqtSizWlPcPB3",
+      "title": "BAE BAE - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 348665,
+      "dayDelta": 119
+    },
+    {
+      "trackId": "0753tiqVdX34CvtoMgVYZF",
+      "title": "Doom Dada - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 345660,
+      "dayDelta": 107
+    },
+    {
+      "trackId": "3hhZWoEqCsnYQSWQrCKNug",
+      "title": "BLUE - [BIGBANG SPECIAL EVENT]",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 342552,
+      "dayDelta": 165
+    },
+    {
+      "trackId": "0XPUnaQCaHgGBzqzS0FHuO",
+      "title": "アイなんていらない [COME TO MY] - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 338640,
+      "dayDelta": 73
+    },
+    {
+      "trackId": "0fIiCm9Pf19dcIrmZ7stf8",
+      "title": "PRETENDED - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 329645,
+      "dayDelta": 95
+    },
+    {
+      "trackId": "4tsay6uWEzD3EcO7OHCU9x",
+      "title": "IF YOU - [BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE-]",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 325728,
+      "dayDelta": 120
+    },
+    {
+      "trackId": "5E5puodwGkehPWEbp2iuf8",
+      "title": "FEELING - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 325479,
+      "dayDelta": 241
+    },
+    {
+      "trackId": "5nCb4Tk58aQHEYfCk8NamG",
+      "title": "BANG BANG BANG - BIGBANG10 THE CONCERT : 0.TO.10 IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 323095,
+      "dayDelta": 102
+    },
+    {
+      "trackId": "6scSU9Z9H4KATAbJdjQzZm",
+      "title": "Bang Bang Bang (Encore) - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 313637,
+      "dayDelta": 148
+    },
+    {
+      "trackId": "2Gu2yJtqxaJsq0fEozyChQ",
+      "title": "I KNOW - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 307774,
+      "dayDelta": 78
+    },
+    {
+      "trackId": "2q3GN6d4pkOQrQSRCPbb2D",
+      "title": "MY HEAVEN - BIGBANG10 THE CONCERT : 0.TO.10 IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 305381,
+      "dayDelta": 161
+    },
+    {
+      "trackId": "2wkZiEA1coK9AoDNQLCQ2A",
+      "title": "WE LIKE 2 PARTY - KR Ver. BIGBANG10 THE CONCERT : 0.TO.10 -THE FINAL-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 302067,
+      "dayDelta": 104
+    },
+    {
+      "trackId": "18I6Sg8Avsf5LIAzyYiNYH",
+      "title": "Lies (Encore) - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 299138,
+      "dayDelta": 212
+    },
+    {
+      "trackId": "7v0NitEwd7HMFo2BwVnMaU",
+      "title": "BANG BANG BANG - KR Ver. (BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 296971,
+      "dayDelta": 129
+    },
+    {
+      "trackId": "4li3pC6WcilQzcJrgE2mNJ",
+      "title": "BAD BOY - BIGBANG10 THE CONCERT : 0.TO.10 -THE FINAL-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 293245,
+      "dayDelta": 71
+    },
+    {
+      "trackId": "20pYEzY4JZorie32op242u",
+      "title": "FANTASTIC BABY - BIGBANG10 THE CONCERT : 0.TO.10 IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 289180,
+      "dayDelta": 99
+    },
+    {
+      "trackId": "1pZ0Jyel2umwXgCyjirFns",
+      "title": "HANDS UP - BIGBANG10 THE CONCERT : 0.TO.10 -THE FINAL-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 280032,
+      "dayDelta": 85
+    },
+    {
+      "trackId": "1eLelDOIIG8ovXqDmE2xUE",
+      "title": "GIRLFRIEND - KR Ver. [BIGBANG SPECIAL EVENT]",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 279951,
+      "dayDelta": 107
+    },
+    {
+      "trackId": "0tYT6RdFKcSgBiaMfs3mdR",
+      "title": "HANDS UP - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 278791,
+      "dayDelta": 406
+    },
+    {
+      "trackId": "4KptDBTPXv8kHxAC6AOAow",
+      "title": "HaruHaru - Japanese Version (BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 272790,
+      "dayDelta": 445
+    },
+    {
+      "trackId": "1Tt1fO7HfvPeQ1LOQFfC86",
+      "title": "BAE BAE - KR Ver. [BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE-]",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 269999,
+      "dayDelta": 97
+    },
+    {
+      "trackId": "1lMzcHux93Gb83EHeVavBU",
+      "title": "BLUE - BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 260441,
+      "dayDelta": 58
+    },
+    {
+      "trackId": "2oi5XbzyCuPgSEsWSqlT7S",
+      "title": "LAST FAREWELL - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 260339,
+      "dayDelta": 105
+    },
+    {
+      "trackId": "54grx49WqXCNMYslquykBW",
+      "title": "LAST DANCE - KR Ver. BIGBANG SPECIAL EVENT -HAJIMARI NO SAYONARA-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 259477,
+      "dayDelta": 54
+    },
+    {
+      "trackId": "7EoaDV14YB1aqZjqiP2pda",
+      "title": "LOSER - BIGBANG10 THE CONCERT : 0.TO.10 -THE FINAL-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 252656,
+      "dayDelta": 62
+    },
+    {
+      "trackId": "3vG5OctNjOeRjZwxzAXTNv",
+      "title": "We Like 2 Party (Encore) - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 243498,
+      "dayDelta": 146
+    },
+    {
+      "trackId": "74Mj5sHboQ4o9Zo7Y5WVft",
+      "title": "FEELING - [BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE-]",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 237068,
+      "dayDelta": 84
+    },
+    {
+      "trackId": "7dVs1oS7CShbWC3Of58JlL",
+      "title": "FEELING - BIGBANG SPECIAL EVENT 2017",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 236918,
+      "dayDelta": 42
+    },
+    {
+      "trackId": "1z0FM4koxyQC0jJ9Gslz0O",
+      "title": "Intro (Put your hands up)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 233793,
+      "dayDelta": 248
+    },
+    {
+      "trackId": "0b1RkBxhh8130Tgj6c8Oj2",
+      "title": "LAST FAREWELL + FEELING + LIES - BIGBANG10 THE CONCERT : 0.TO.10 -THE FINAL-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 229139,
+      "dayDelta": 71
+    },
+    {
+      "trackId": "4Sq2qAyYOpAeVETzyWcGDF",
+      "title": "Monster - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 227318,
+      "dayDelta": 58
+    },
+    {
+      "trackId": "5XGGyTx1meVvA7ZNMMuYS7",
+      "title": "IF YOU - BIGBANG10 THE CONCERT : 0.TO.10 -THE FINAL-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 225769,
+      "dayDelta": 44
+    },
+    {
+      "trackId": "3nDTY9h224ZLtgUlJ64Bly",
+      "title": "BAE BAE - KR Ver. BIGBANG10 THE CONCERT : 0.TO.10 -THE FINAL-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 209290,
+      "dayDelta": 80
+    },
+    {
+      "trackId": "3kzAnLEdQTlK2Ledezn84p",
+      "title": "Stylish (The FILA)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 203459,
+      "dayDelta": 554
+    },
+    {
+      "trackId": "246mU2a0oA0hztwz0kTK05",
+      "title": "BANG BANG BANG - BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 203152,
+      "dayDelta": 99
+    },
+    {
+      "trackId": "7bsMomcj13Myhogq5hzUi7",
+      "title": "BAD BOY - BIGBANG10 THE CONCERT : 0.TO.10 IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 197269,
+      "dayDelta": 72
+    },
+    {
+      "trackId": "3BH7dgnovhpgTH0p8IrTog",
+      "title": "Victory (Intro)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 196766,
+      "dayDelta": 149
+    },
+    {
+      "trackId": "4znrIPhmds0AJyVgoCyynY",
+      "title": "SOBER - KR Ver. BIGBANG10 THE CONCERT : 0.TO.10 IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 194775,
+      "dayDelta": 76
+    },
+    {
+      "trackId": "2haRO3Sz1atnli1f3oG6Vy",
+      "title": "WE LIKE 2 PARTY - KR Ver. BIGBANG10 THE CONCERT : 0.TO.10 IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 190348,
+      "dayDelta": 82
+    },
+    {
+      "trackId": "6TNRVzFt06v5wQqQBsGfFp",
+      "title": "ALWAYS - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 185238,
+      "dayDelta": 378
+    },
+    {
+      "trackId": "5Cnt2UgBxTIO65mlD5ELeQ",
+      "title": "Strong Baby - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 181767,
+      "dayDelta": 63
+    },
+    {
+      "trackId": "0lHZseB4BJkY4ZUIgKw7NF",
+      "title": "FANTASTIC BABY - BIGBANG JAPAN DOME TOUR 2014～2015 \"X\"",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 179868,
+      "dayDelta": 110
+    },
+    {
+      "trackId": "5Psu0hPbazevfmm8aJOFOi",
+      "title": "FEELING - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 175806,
+      "dayDelta": 56
+    },
+    {
+      "trackId": "0MnIauA5m89DWJ58L6gkp0",
+      "title": "TONIGHT - BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 175760,
+      "dayDelta": 281
+    },
+    {
+      "trackId": "0Rp9LxYfvBkamLigUM62ih",
+      "title": "HANDS UP - BIGBANG10 THE CONCERT : 0.TO.10 IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 174899,
+      "dayDelta": 72
+    },
+    {
+      "trackId": "5AmaHZZpbPLpoWbTLoz87j",
+      "title": "LAST FAREWELL + SUNSET GLOW + LIES - BIGBANG10 THE CONCERT : 0.TO.10 IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 169405,
+      "dayDelta": 111
+    },
+    {
+      "trackId": "2wqmlo2Qzn4cuzWk8DQqW0",
+      "title": "HALLELUJAH",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 166219,
+      "dayDelta": 134
+    },
+    {
+      "trackId": "0G1gfu9ceV5WNI2FgNUyB3",
+      "title": "LOSER - BIGBANG10 THE CONCERT : 0.TO.10 IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 163308,
+      "dayDelta": 68
+    },
+    {
+      "trackId": "2rtgbBv0GrD1yR9FakoDES",
+      "title": "声をきかせて - BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 160015,
+      "dayDelta": 293
+    },
+    {
+      "trackId": "3iQzSltcXh89skAuBgXiOa",
+      "title": "Crooked (G-Dragon Solo) - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 151289,
+      "dayDelta": 132
+    },
+    {
+      "trackId": "5tEZuIJrE5BgHC7vLj3zx7",
+      "title": "STUPID LIAR - BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 148334,
+      "dayDelta": 128
+    },
+    {
+      "trackId": "2mYTfHz0wolZrAlF2bEX6M",
+      "title": "Wings - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 144955,
+      "dayDelta": 65
+    },
+    {
+      "trackId": "5LCtKsjgc2mPac3W789HbH",
+      "title": "STUPID LIAR - BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 142051,
+      "dayDelta": 167
+    },
+    {
+      "trackId": "6aCbDnjvkfrJ6lwoPjyZal",
+      "title": "TONIGHT - BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 139920,
+      "dayDelta": 200
+    },
+    {
+      "trackId": "6373zzsuFOrU7XtgwkXnFZ",
+      "title": "FANTASTIC BABY - BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 135774,
+      "dayDelta": 75
+    },
+    {
+      "trackId": "4kgrd7097CAECOoe6Hl3y3",
+      "title": "STUPID LIAR - BIGBANG JAPAN DOME TOUR 2014～2015 \"X\"",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 134121,
+      "dayDelta": 256
+    },
+    {
+      "trackId": "6KKkD8UiESoSRgjKCACvtR",
+      "title": "TONIGHT - BIGBANG JAPAN DOME TOUR 2014～2015 \"X\"",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 127440,
+      "dayDelta": 145
+    },
+    {
+      "trackId": "5cq7DG1qsQjJ3TS9evc7S1",
+      "title": "IF YOU - KR Ver. (BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 123848,
+      "dayDelta": 84
+    },
+    {
+      "trackId": "7sUU9XmIFGkuCtUQA2gxX9",
+      "title": "A Fool of Tears - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 122813,
+      "dayDelta": 153
+    },
+    {
+      "trackId": "4mAcdJUO8ScZGQXmIGE40R",
+      "title": "BAE BAE - KR Ver. BIGBANG10 THE CONCERT : 0.TO.10 IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 121243,
+      "dayDelta": 61
+    },
+    {
+      "trackId": "498rPfxoG3eBSz45DUDZgG",
+      "title": "LOSER - KR Ver. (BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 120274,
+      "dayDelta": 71
+    },
+    {
+      "trackId": "6d2oKH9hojDDir2IyWnu45",
+      "title": "SOBER - KR Ver. (BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 119610,
+      "dayDelta": 82
+    },
+    {
+      "trackId": "1mJGiBNyWqdhn9w0s77uDc",
+      "title": "Café - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 105881,
+      "dayDelta": 70
+    },
+    {
+      "trackId": "1DaPGwV3uGxGUrBiYQY0NT",
+      "title": "FEELING - BIGBANG10 THE CONCERT : 0.TO.10 IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 116788,
+      "dayDelta": 50
+    },
+    {
+      "trackId": "19BxhotZDJBUf9LG6lozBO",
+      "title": "BLUE - BIGBANG JAPAN DOME TOUR 2013〜2014",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 115287,
+      "dayDelta": 40
+    },
+    {
+      "trackId": "6kda9UgS9aL8x3LfxgPYoQ",
+      "title": "BAE BAE - KR Ver. (BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 114790,
+      "dayDelta": 67
+    },
+    {
+      "trackId": "47Dy2AYT2dkbsM40dWlNgD",
+      "title": "Haru Haru (Orchestra Ver.)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 113268,
+      "dayDelta": 98
+    },
+    {
+      "trackId": "2XZOeTxdtNmMQIEMd4Prdj",
+      "title": "FANTASTIC BABY - BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 110940,
+      "dayDelta": 35
+    },
+    {
+      "trackId": "3hvPpZPoqh41Zpin3P4k3K",
+      "title": "MY HEAVEN - BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 110096,
+      "dayDelta": 75
+    },
+    {
+      "trackId": "3AHbh0raIljfzTh0bP658u",
+      "title": "BLUE - BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 109289,
+      "dayDelta": 61
+    },
+    {
+      "trackId": "158biVEYpheq4Xbq3nL7Ha",
+      "title": "MY HEAVEN - BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 105042,
+      "dayDelta": 115
+    },
+    {
+      "trackId": "04ByY4xVNuB5GOEQOC1lgO",
+      "title": "RED SUNSET - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 104272,
+      "dayDelta": 50
+    },
+    {
+      "trackId": "4j4oW0Yb7SIw0BJRb95tOo",
+      "title": "FANTASTIC BABY - TOKYO DOME 2012.12.05",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 102979,
+      "dayDelta": 46
+    },
+    {
+      "trackId": "0Vhmd3nrLXS9cVMiFaXg1T",
+      "title": "RINGA LINGA - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 102513,
+      "dayDelta": 83
+    },
+    {
+      "trackId": "3gUSmSBeeYsSMWECJcQW8w",
+      "title": "SOBER",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 107779949,
+      "dayDelta": 0
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-11",
+      "followers": 6944921,
+      "monthlyListeners": 7569891,
+      "streams": 3518621335
+    }
+  ]
 }

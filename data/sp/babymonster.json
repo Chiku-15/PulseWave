@@ -2,12 +2,407 @@
   "artist": "BABYMONSTER",
   "slug": "babymonster",
   "spotifyId": "1SIocsqdEefUTE6XKGUiVS",
-  "followers": 0,
-  "monthlyListeners": 0,
+  "followers": 9704982,
+  "monthlyListeners": 7481705,
   "popularity": 0,
-  "totalStreams": 0,
-  "dayDelta": 0,
-  "updatedAt": null,
-  "releases": [],
-  "history": []
+  "totalStreams": 2672574257,
+  "dayDelta": 1085533,
+  "updatedAt": "2026-12-11T12:22:06.329Z",
+  "releases": [
+    {
+      "trackId": "1njlnn8ZKHI77Pe9szIONR",
+      "title": "SHEESH",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 443464507,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "198zDKzyktXRG1PGpidY9h",
+      "title": "DRIP",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 334331480,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "6b6KXDbDn0s0Jepxm8a3nr",
+      "title": "FOREVER",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 245845531,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "7GDgpad2BQVuDUzaxHFakc",
+      "title": "LIKE THAT",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 233125061,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "49DTiFx70EuJLV7hDsCo6z",
+      "title": "WE GO UP",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 130679935,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "7jp2VW62Yt2bDOaRas3hR6",
+      "title": "PSYCHO",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 120241630,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "4cox7ONwuCwUvfZ9fsGDVu",
+      "title": "CHOOM",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 106893777,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "0QICKhP44TRnb4EurQ3tN9",
+      "title": "BILLIONAIRE",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 101870641,
+      "dayDelta": 95838
+    },
+    {
+      "trackId": "0Rq9lIn9fl4wiW9Tg72ifr",
+      "title": "CLIK CLAK",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 94448862,
+      "dayDelta": 85138
+    },
+    {
+      "trackId": "0zXGUUy3TtLH9Oo0FRgbB8",
+      "title": "HOT SAUCE",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 88617350,
+      "dayDelta": 96872
+    },
+    {
+      "trackId": "3entdIWiOuQfcXIkJEABsV",
+      "title": "Really Like You",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 87710441,
+      "dayDelta": 102202
+    },
+    {
+      "trackId": "580sy6eZ6j0LrjvayPKD0k",
+      "title": "DREAM",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 72414863,
+      "dayDelta": 80786
+    },
+    {
+      "trackId": "1Ad4anaX6hJyfZvVDkrKQg",
+      "title": "Stuck In The Middle",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 63821853,
+      "dayDelta": 42107
+    },
+    {
+      "trackId": "7uGZIgNGAM4y7cyLj9SPlw",
+      "title": "Love In My Heart",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 57019205,
+      "dayDelta": 71731
+    },
+    {
+      "trackId": "16ck09A3j0tqvV6t3fW1DD",
+      "title": "SUGAR HONEY ICE TEA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 55326234,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "5S0QxfYABBoLI4sMk2aCa2",
+      "title": "SUPA DUPA LUV",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 41778024,
+      "dayDelta": 58851
+    },
+    {
+      "trackId": "2TDIYXFSaesHBw3ZtWpFev",
+      "title": "MONSTERS (Intro)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 39273887,
+      "dayDelta": 33570
+    },
+    {
+      "trackId": "4ni36cZOQZldZGpHyLHFqX",
+      "title": "MOON",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 36204894,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "2prYdDrdqzyZgk2PyXps1F",
+      "title": "Woke Up In Tokyo (RUKA & ASA)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 34982106,
+      "dayDelta": 31118
+    },
+    {
+      "trackId": "5Mysty4YeFTdu2Xm7O2yHM",
+      "title": "Love, Maybe",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 33564170,
+      "dayDelta": 27345
+    },
+    {
+      "trackId": "2MQmaHNnCCuisRHu551ZQq",
+      "title": "BATTER UP (7 ver.)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 31747613,
+      "dayDelta": 23502
+    },
+    {
+      "trackId": "7vKgGaEDN3shr8HBlCbIWg",
+      "title": "I LIKE IT",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 29308875,
+      "dayDelta": 92948
+    },
+    {
+      "trackId": "37qlRGMmN1tStZS0elymXg",
+      "title": "Ghost",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 26756154,
+      "dayDelta": 36813
+    },
+    {
+      "trackId": "2fJgQ2gjt5boaD9sMqwMTw",
+      "title": "Stuck In The Middle (Remix)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 24698535,
+      "dayDelta": 13014
+    },
+    {
+      "trackId": "7It5Iy4mnJWMhESt7qfipt",
+      "title": "DESERVE",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 24601727,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "4s31m7ZtBWsK3BfndIGP4E",
+      "title": "WILD",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 23609435,
+      "dayDelta": 43757
+    },
+    {
+      "trackId": "3RbulqgQKpX4OvvESysMI1",
+      "title": "Stuck In The Middle (7 ver.)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 22398505,
+      "dayDelta": 14902
+    },
+    {
+      "trackId": "1vvoCAUWVRBjCarEvB6Khd",
+      "title": "LOCKED IN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 15688196,
+      "dayDelta": 44070
+    },
+    {
+      "trackId": "0cbsrQokJdLSJSmIh2yIi7",
+      "title": "BATTER UP (Remix) - Bonus Track",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 14976792,
+      "dayDelta": 14452
+    },
+    {
+      "trackId": "37Md0gjwNkqK7hwJEnTeNH",
+      "title": "BATTER UP -JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 12380511,
+      "dayDelta": 22109
+    },
+    {
+      "trackId": "1bQJ6yV9pX39EAiQVVIn19",
+      "title": "DRIP (Remix) - Live Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2855646,
+      "dayDelta": 5038
+    },
+    {
+      "trackId": "2QUXe4UdzwuDUG7HMJwVYT",
+      "title": "CLAP YOUR HANDS ～ Go Away (2NE1 Cover) - Live Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2610394,
+      "dayDelta": 8730
+    },
+    {
+      "trackId": "2Fv6ExytN2R2t7eulA0RH8",
+      "title": "BATTER UP - Live Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2290616,
+      "dayDelta": 5022
+    },
+    {
+      "trackId": "34EpRuC8cHDA7Bu1p7psAe",
+      "title": "SHEESH - Live Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2123209,
+      "dayDelta": 4449
+    },
+    {
+      "trackId": "7t52nyhDgvEjmrOjqkjxe5",
+      "title": "CLIK CLAK - Live Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2028213,
+      "dayDelta": 3579
+    },
+    {
+      "trackId": "3YtM4yX5TnyH4faW7AAZb4",
+      "title": "LIKE THAT - Live Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1938161,
+      "dayDelta": 3868
+    },
+    {
+      "trackId": "6bHm7vxU8xUrLFqzFF2wzZ",
+      "title": "BILLIONAIRE - Live Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1715861,
+      "dayDelta": 3415
+    },
+    {
+      "trackId": "7ry3S9PuQILIWa6eerHmiY",
+      "title": "Really Like You - Live Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1665943,
+      "dayDelta": 3379
+    },
+    {
+      "trackId": "4lgUZTacVsjJQWygyiRXpd",
+      "title": "Love In My Heart - Live Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1649584,
+      "dayDelta": 4696
+    },
+    {
+      "trackId": "2MqZsUDQ0uUh0Gb298ZYHu",
+      "title": "DREAM - Live Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1602270,
+      "dayDelta": 3828
+    },
+    {
+      "trackId": "02TOwv0p8ILEyMbPQB2WP4",
+      "title": "FOREVER - Live Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1581274,
+      "dayDelta": 3270
+    },
+    {
+      "trackId": "4Agq7rg61ozrRpHIJ79Bsm",
+      "title": "Woke Up In Tokyo (RUKA & ASA) - Live Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1436210,
+      "dayDelta": 2700
+    },
+    {
+      "trackId": "4PrBX9DDuDlXlrEkarHmbR",
+      "title": "Love, Maybe - Live Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1296082,
+      "dayDelta": 2434
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-11",
+      "followers": 9704982,
+      "monthlyListeners": 7481705,
+      "streams": 2672574257
+    }
+  ]
 }
