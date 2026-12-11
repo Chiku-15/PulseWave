@@ -141,20 +141,6 @@
             <input id="songSearch" type="text" placeholder="Cari judul lagu atau artis..." autocomplete="off" aria-label="Cari judul lagu atau artis">
           </form>
           <label class="sort-wrap">
-            <span>Periode</span>
-            <select class="sort-select" id="periodSelect" aria-label="Filter tahun rilis">
-              <option value="all" selected>Semua Tahun (All-Time)</option>
-              <option value="1y">1 Tahun Terakhir</option>
-              <option value="2026">Tahun 2026</option>
-              <option value="2025">Tahun 2025</option>
-              <option value="2024">Tahun 2024</option>
-              <option value="2023">Tahun 2023</option>
-              <option value="2022">Tahun 2022</option>
-              <option value="2021">Tahun 2021</option>
-              <option value="<=2020">2020 &amp; Sebelumnya</option>
-            </select>
-          </label>
-          <label class="sort-wrap">
             <span>Urutkan</span>
             <select class="sort-select" id="sortSelect" aria-label="Urutkan tabel">
               <option value="total" selected>YouTube Views</option>
@@ -179,6 +165,23 @@
         <div class="empty-state" id="chartEmpty">Tidak ada lagu yang cocok dengan pencarian, filter kategori, atau fokus artis saat ini. Coba kombinasi lain. 🎵</div>
 
         <p class="chart-note">📌 Semua angka ditampilkan lengkap dan detail dengan pemisah ribuan. Kolom &amp; tab filter berganti otomatis per platform — <b>YouTube</b>: tab Jenis Video (MV = Music Video · PV = Performance Video · DP = Dance Practice) plus kolom Likes; <b>Spotify</b>: tab Kategori Rilis (Lagu · Album · Single) plus kolom <b>Selisih (± / %)</b> yang menampilkan angka pasti dan persentase sekaligus (contoh: <b>+12.400 (+1,1%)</b> hijau saat naik, merah saat turun) vs hari sebelumnya; <b>MelOn</b>: posisi puncak Top 100, Hot 100, pergerakan ▲/▼ Daily Chart, likes ♥, dan estimasi total streams. Badge warna di samping judul = <b>jenis lagu</b> — arahkan kursor untuk label lengkap (mendukung 29 jenis: Title Track, Pre-Release Single, B-Side, OST, Debut Song, Remix, Live Version, dll). Prediksi milestone dihitung otomatis: <b>target berikutnya ÷ pertumbuhan terkini</b>. Per Grand Launch 1 Jan 2027 seluruh angka musim dimulai bersih dari 0 — terisi otomatis begitu data musim tersedia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 📅 ARSIP RILIS PER TAHUN (fitur tersendiri di bawah Papan Peringkat) ============ -->
+  <section class="chart-section" id="yearArchiveSection" aria-label="Arsip Rilis per Tahun">
+    <div class="container">
+      <div class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">📅 Arsip Rilis per Tahun <span class="grad">· Sejak Debut</span></h2>
+            <span class="chart-sub">Jelajahi katalog video &amp; lagu berdasarkan tahun rilis (dari tahun debut artis hingga sekarang) tanpa memenuhi tabel utama di atas. Klik salah satu kartu tahun untuk melihat peringkat lagu di tahun tersebut.</span>
+          </div>
+          <span class="scope-pill" id="yearArchiveScope">🌐 Semua Artis</span>
+        </div>
+        <div id="yearArchiveGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;margin-top:12px"></div>
+        <div id="yearArchiveDetail" style="margin-top:16px"></div>
       </div>
     </div>
   </section>

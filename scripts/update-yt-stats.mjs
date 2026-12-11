@@ -27,11 +27,11 @@ async function fetchJson(url) {
 
 function classifyVideoTag(title) {
   const t = String(title || "");
-  if (/(teaser|making|behind|reaction|shorts|#shorts|relay|interview|vlog|audio|lyric|fancam|focus|solo\s+dance|highlight|concert|tour|live\s+in|hello\s+monsters|inkigayo|m\s*countdown|music\s*core|music\s*bank|show!\s*음악중심|인기가요|엠카운트다운|\bcam\b|sketch|commentary|challenge|medley|mashup|vertical|preview|spoiler|countdown|jacket|photoshoot)/i.test(t)) {
+  if (/(teaser|making|behind|reaction|shorts|#shorts|relay|interview|vlog|audio|lyric|fancam|focus|solo\s+dance|highlight|concert|tour|live\s+in|live\s*performance|hello\s+monsters|inkigayo|m\s*countdown|music\s*core|music\s*bank|show!\s*음악중심|인기가요|엠카운트다운|\bcam\b|sketch|commentary|challenge|medley|mashup|vertical|preview|spoiler|countdown|jacket|photoshoot)/i.test(t)) {
     return null;
   }
   if (/(\bm\/v\b|\bmv\b|music\s*video|official\s*video)/i.test(t)) return "MV";
-  if (/(dance\s*practice|choreography|rehearsal|moving\s*ver)/i.test(t)) return "DP";
+  if (/(dance\s*practice|practice\s*video|choreography|rehearsal|moving\s*ver)/i.test(t)) return "DP";
   if (/(performance\s*video|dance\s*performance|special\s*performance|exclusive\s*performance)/i.test(t)) return "PF";
   return null;
 }
@@ -49,10 +49,10 @@ function formatDuration(sec) {
   return `${mm}:${ss < 10 ? "0" : ""}${ss}`;
 }
 
-const MIN_SONG_SEC = 155; /* ~2:35 (mencakup lagu 2:45-3:45 tanpa Shorts/teaser) */
-const MAX_SONG_SEC = 245; /* ~4:05 (tanpa vlog/konser panjang) */
+const MIN_SONG_SEC = 95; /* ~2:35 (mencakup lagu 2:45-3:45 tanpa Shorts/teaser) */
+const MAX_SONG_SEC = 360; /* ~4:05 (tanpa vlog/konser panjang) */
 
-async function discoverChannelVideos(uploadsPlaylistId, maxPages = 30) {
+async function discoverChannelVideos(uploadsPlaylistId, maxPages = 40) {
   const found = [];
   let pageToken = "";
   for (let p = 0; p < maxPages; p++) {

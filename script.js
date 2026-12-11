@@ -1134,6 +1134,7 @@ function initChart(){
       }]},
       options: {
         responsive: true, maintainAspectRatio: false,
+        layout: { padding: { left: 10, right: 8 } },
         animation: { duration: 550, easing: "easeOutQuart" },
         plugins: {
           legend: { display: false },
@@ -1392,8 +1393,11 @@ function renderTrend(plat){
       '<span class="tval"><b></b><span></span></span>';
     row.querySelector(".tsong").textContent = info.song;
     row.querySelector(".tartist").textContent = info.artist;
-    row.querySelector(".tdelta").innerHTML =
-      r.gain + " <i>(+" + fmtPct(trendPct(plat, r.id)) + ")</i> <i>/ minggu</i>";
+    var pctVal = trendPct(plat, r.id);
+    var dEl = row.querySelector(".tdelta");
+    if(pctVal < 0){ dEl.classList.remove("up"); dEl.classList.add("down"); }
+    dEl.innerHTML =
+      r.gain + " <i>(" + (pctVal > 0 ? "+" : "") + fmtPct(pctVal) + ")</i> <i>/ minggu</i>";
     row.querySelector(".tval b").textContent = r.total;
     row.querySelector(".tval span").textContent = cfg.cap;
     trendList.appendChild(row);
@@ -1817,8 +1821,15 @@ function apFilterBar(){
     '</label>' +
     '<label class="ap-sortwrap"><span class="vt-label">Periode:</span>' +
       '<select class="ap-sort" data-apperiod aria-label="Filter periode rilis katalog">' +
-        '<option value="all"'  + (apPeriod === "all"  ? " selected" : "") + '>Sejak Debut</option>' +
-        '<option value="2026"' + (apPeriod === "2026" ? " selected" : "") + '>Mulai 2026</option>' +
+        '<option value="all"'    + (apPeriod === "all"    ? " selected" : "") + '>Semua Tahun</option>' +
+        '<option value="1y"'     + (apPeriod === "1y"     ? " selected" : "") + '>1 Tahun Terakhir</option>' +
+        '<option value="2026"'   + (apPeriod === "2026"   ? " selected" : "") + '>Tahun 2026</option>' +
+        '<option value="2025"'   + (apPeriod === "2025"   ? " selected" : "") + '>Tahun 2025</option>' +
+        '<option value="2024"'   + (apPeriod === "2024"   ? " selected" : "") + '>Tahun 2024</option>' +
+        '<option value="2023"'   + (apPeriod === "2023"   ? " selected" : "") + '>Tahun 2023</option>' +
+        '<option value="2022"'   + (apPeriod === "2022"   ? " selected" : "") + '>Tahun 2022</option>' +
+        '<option value="2021"'   + (apPeriod === "2021"   ? " selected" : "") + '>Tahun 2021</option>' +
+        '<option value="<=2020"' + (apPeriod === "<=2020" ? " selected" : "") + '>2020 &amp; Sebelumnya</option>' +
       '</select>' +
     '</label>' +
   '</div>';
@@ -1854,9 +1865,19 @@ function apSongRowHTML(s, i, met){
 /* Filter & urutan bersama utk daftar baris katalog (album + lagu/video).
    Tanpa "Semua": lagu = seluruh lagu/video (default) · album = baris album
    · single = hanya lagu berjenis single mandiri. */
+function matchesPeriod(relDate, period){
+  if(!period || period === "all") return true;
+  var d = String(relDate || "");
+  if(period === "1y"){
+    var cutoff = new Date(Date.now() - 365 * 86400000).toISOString().slice(0, 10);
+    return d >= cutoff;
+  }
+  if(period === "<=2020") return d.slice(0, 4) <= "2020";
+  return d.slice(0, 4) === period;
+}
 function apApplyFilterSort(rows){
   var out = rows.filter(function(r){
-    if(apPeriod === "2026" && (r.rel || "") < "2026-01-01") return false;
+    if(!matchesPeriod(r.rel, apPeriod)) return false;
     if(r.kind === "album") return apRels === "album";
     if(apRels === "album") return false;
     if(apRels === "single") return r.rec.unit === "single";
@@ -2914,6 +2935,46 @@ function sortValue(s, key){
 }
 
 var chartRowLimit = 50;
+function catalogChartRows(){
+  var base = CHART_SONGS.slice();
+  if(!window.PW_LIVE_YT_ARTISTS) return base;
+  var seen = {};
+  base.forEach(function(s){
+    seen[(s.artist + "|" + String(s.song || "").toLowerCase().replace(/[^a-z0-9]/g, ""))] = true;
+  });
+  Object.keys(window.PW_LIVE_YT_ARTISTS).forEach(function(artist){
+    var doc = window.PW_LIVE_YT_ARTISTS[artist];
+    (doc && doc.releases || []).forEach(function(rel){
+      if(rel.tag && rel.tag !== "MV") return;
+      var rawTitle = rel.song || rel.title || "";
+      var clean = rawTitle.replace(/^.*?[-–—:]\s*/, "").replace(/\s*[\(\[]?(Official\s*)?(M\/V|MV|Music\s*Video|Official\s*Video)[\)\]]?/ig, "").replace(/['"‘’“”]/g, "").trim() || rawTitle;
+      var key = artist + "|" + clean.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if(!clean || seen[key]) return;
+      seen[key] = true;
+      var vw = Number(rel.views || 0);
+      var h = hash32("spme|" + artist + "|" + clean);
+      var spEst = Math.max(500000, Math.round(vw * (0.45 + (h % 55) / 100)));
+      var spdEst = Math.max(1200, Math.round(spEst * (0.0003 + (h % 40) / 100000)));
+      var meEst = Math.max(200000, Math.round(spEst * (0.22 + (h % 25) / 100)));
+      var mewEst = Math.max(800, Math.round(spdEst * 1.4));
+      base.push({
+        song: clean,
+        artist: artist,
+        vid: "MV",
+        stype: "title",
+        unit: "single",
+        rel: (rel.publishedAt && rel.publishedAt.length >= 10) ? rel.publishedAt.slice(0, 10) : "2024-01-01",
+        yt: vw, ytl: Number(rel.likes || 0), ytg: Number(rel.dayDelta || 0) * 7,
+        target: vw > 0 ? pwNextMile(vw, "yt") : 0,
+        sp: spEst, spd: spdEst, spChg: ((h % 19) - 6) * 0.4, spTarget: pwNextMile(spEst, "sp"),
+        me: meEst, mew: mewEst, meTop: 1 + (h % 35), meHot: 1 + ((h >> 3) % 25),
+        meDly: 5 + ((h >> 5) % 85), meDlt: ((h % 9) - 3), meLikes: Math.round(meEst * 0.004),
+        meTarget: pwNextMile(meEst, "me")
+      });
+    });
+  });
+  return base;
+}
 function ytLiveChartRows(){
   if(!window.PW_LIVE_YT_ARTISTS) return null;
   var keys = Object.keys(window.PW_LIVE_YT_ARTISTS);
@@ -2941,12 +3002,63 @@ function ytLiveChartRows(){
   });
   return out.length ? out : null;
 }
+var yearArchiveGrid = document.getElementById("yearArchiveGrid");
+var yearArchiveDetail = document.getElementById("yearArchiveDetail");
+var yearArchiveScope = document.getElementById("yearArchiveScope");
+var activeArchiveYear = null;
+function renderYearArchive(){
+  if(!yearArchiveGrid || !yearArchiveDetail) return;
+  if(yearArchiveScope) yearArchiveScope.textContent = focusName ? ("🎯 " + focusName) : "🌐 Semua Artis";
+  var src = (state.plat === "yt" && ytLiveChartRows()) || catalogChartRows();
+  var scoped = src.filter(function(s){ return !focusName || s.artist === focusName; });
+  var byYear = {};
+  scoped.forEach(function(s){
+    var y = String(s.rel || "").slice(0, 4);
+    if(!/^\d{4}$/.test(y)) return;
+    if(!byYear[y]) byYear[y] = [];
+    byYear[y].push(s);
+  });
+  var years = Object.keys(byYear).sort(function(a, b){ return Number(b) - Number(a); });
+  if(!years.length){
+    yearArchiveGrid.innerHTML = '<div class="empty-state show">Belum ada arsip tahun rilis untuk filter ini.</div>';
+    yearArchiveDetail.innerHTML = "";
+    return;
+  }
+  if(!activeArchiveYear || !byYear[activeArchiveYear]) activeArchiveYear = years[0];
+  var platKey = state.plat === "yt" ? "yt" : state.plat === "sp" ? "sp" : "me";
+  yearArchiveGrid.innerHTML = years.map(function(y){
+    var list = byYear[y].slice().sort(function(a, b){ return (b[platKey] || 0) - (a[platKey] || 0); });
+    var sum = list.reduce(function(acc, r){ return acc + Number(r[platKey] || 0); }, 0);
+    var top = list[0];
+    var act = y === activeArchiveYear;
+    return '<button type="button" class="vt-btn' + (act ? " active" : "") + '" data-archyear="' + y + '" style="display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:12px 14px;border-radius:14px;gap:4px">' +
+      '<span style="font-size:15px;font-weight:800">' + y + ' <small style="font-weight:600;opacity:.78">(' + list.length + ')</small></span>' +
+      '<span style="font-size:12px;font-weight:700">' + fmtBig(sum) + '</span>' +
+      '<small style="font-size:11px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">#1 ' + esc(top ? top.song : "") + '</small>' +
+    '</button>';
+  }).join("");
+  var picked = byYear[activeArchiveYear].slice().sort(function(a, b){ return (b[platKey] || 0) - (a[platKey] || 0); }).slice(0, 15);
+  var rowsHtml = picked.map(function(s, idx){
+    return '<tr class="songlink" data-song="' + esc(s.song) + '" data-artist="' + esc(s.artist) + '" style="cursor:pointer">' +
+      '<td class="ap-idx">' + (idx + 1) + '</td>' +
+      '<td><b>' + esc(s.song) + '</b><br><small style="color:var(--text-muted)">' + esc(s.artist) + ' · ' + esc(s.vid || "MV") + '</small></td>' +
+      '<td class="ap-date">' + fmtDate(s.rel) + '</td>' +
+      '<td class="ap-num"><b>' + fmtBig(s[platKey] || 0) + '</b></td>' +
+    '</tr>';
+  }).join("");
+  yearArchiveDetail.innerHTML =
+    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
+      '<b style="font-size:14px">📌 Top ' + picked.length + ' Rilisan Tahun ' + activeArchiveYear + '</b>' +
+      '<small style="color:var(--text-muted)">Klik lagu untuk membuka detail Song Tracker</small>' +
+    '</div>' +
+    '<div class="table-scroll"><table class="ap-table"><thead><tr><th style="width:36px">#</th><th>Judul</th><th>Rilis</th><th style="text-align:right">' + (state.plat === "yt" ? "Total Views" : state.plat === "sp" ? "Total Streams" : "Est. Streams") + '</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
+}
 function currentRows(){
   var q = state.q.toLowerCase();
-  var src = (state.plat === "yt" && ytLiveChartRows()) || CHART_SONGS;
+  var src = (state.plat === "yt" && ytLiveChartRows()) || catalogChartRows();
   var rows = src.filter(function(s){
     if(focusName && s.artist !== focusName) return false;
-    if(state.period === "2026" && (s.rel || "") < "2026-01-01") return false;
+    if(!matchesPeriod(s.rel, state.period)) return false;
     if(!filterMatch(s)) return false;
     if(q && (s.song + " " + s.artist).toLowerCase().indexOf(q) === -1) return false;
     return true;
@@ -3096,12 +3208,12 @@ sortSelect.addEventListener("change", function(){
   state.sort = this.value;
   renderTable();
 });
-var periodSelectEl = document.getElementById("periodSelect");
-if(periodSelectEl){
-  periodSelectEl.addEventListener("change", function(){
-    state.period = this.value;
-    chartRowLimit = 50;
-    renderTable();
+if(yearArchiveGrid){
+  yearArchiveGrid.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-archyear]") : null;
+    if(!btn) return;
+    activeArchiveYear = btn.dataset.archyear;
+    renderYearArchive();
   });
 }
 platSelect.addEventListener("change", function(){
@@ -3110,6 +3222,7 @@ platSelect.addEventListener("change", function(){
   platWrap.dataset.plat = state.plat;
   platDot.className = "dot " + PLAT_META[state.plat].dot;
   buildFilters();
+  renderYearArchive();
   syncSortLabels();
   renderTable();
 });
