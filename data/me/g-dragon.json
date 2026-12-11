@@ -6,7 +6,22 @@
   "totalStreams": 0,
   "totalLikes": 0,
   "dayDelta": 0,
-  "updatedAt": null,
-  "releases": [],
-  "history": []
+  "updatedAt": "2026-12-11T03:49:25.957Z",
+  "releases": [
+    {
+      "songId": "38242510",
+      "title": "HOME SWEET HOME (feat. 태양, 대성)",
+      "dailyRank": 46,
+      "dailyDelta": 0,
+      "top100Peak": 46,
+      "streams": 0,
+      "likes": 0
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-11",
+      "chartingCount": 1
+    }
+  ]
 }

@@ -1,12 +1,17 @@
 {
-  "artist": "ROS\u00c9",
+  "artist": "ROSÉ",
   "slug": "rose",
   "melonId": "",
   "fans": 0,
   "totalStreams": 0,
   "totalLikes": 0,
   "dayDelta": 0,
-  "updatedAt": null,
+  "updatedAt": "2026-12-11T03:49:25.957Z",
   "releases": [],
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-11",
+      "chartingCount": 0
+    }
+  ]
 }

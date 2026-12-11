@@ -6,7 +6,40 @@
   "totalStreams": 0,
   "totalLikes": 0,
   "dayDelta": 0,
-  "updatedAt": null,
-  "releases": [],
-  "history": []
+  "updatedAt": "2026-12-11T03:49:25.957Z",
+  "releases": [
+    {
+      "songId": "32061975",
+      "title": "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",
+      "dailyRank": 20,
+      "dailyDelta": 0,
+      "top100Peak": 20,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "601719416",
+      "title": "기쁨, 슬픔, 아름다운 마음",
+      "dailyRank": 27,
+      "dailyDelta": 0,
+      "top100Peak": 27,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "601719413",
+      "title": "소문의 낙원",
+      "dailyRank": 48,
+      "dailyDelta": 0,
+      "top100Peak": 48,
+      "streams": 0,
+      "likes": 0
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-11",
+      "chartingCount": 3
+    }
+  ]
 }
