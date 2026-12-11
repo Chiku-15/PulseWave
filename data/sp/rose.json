@@ -2,12 +2,191 @@
   "artist": "ROSÉ",
   "slug": "rose",
   "spotifyId": "3eVa5w3URK5duf6eyVDbu9",
-  "followers": 0,
-  "monthlyListeners": 0,
+  "followers": 16697475,
+  "monthlyListeners": 23218844,
   "popularity": 0,
-  "totalStreams": 0,
-  "dayDelta": 0,
-  "updatedAt": null,
-  "releases": [],
-  "history": []
+  "totalStreams": 6069420851,
+  "dayDelta": 422888,
+  "updatedAt": "2026-12-11T12:08:21.383Z",
+  "releases": [
+    {
+      "trackId": "4wJ5Qq0jBN4ajy7ouZIV1c",
+      "title": "APT.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2738009287,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "2pn8dNVSpYnAtlKFC8Q0DJ",
+      "title": "On The Ground",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 603130955,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "1z5ebC9238uGoBgzYyvGpQ",
+      "title": "toxic till the end",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 507228617,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "2dHoVW9AxJVSRebPRyV2aA",
+      "title": "Gone",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 484453123,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "1lcBt7LoEikqYmhUoa2cez",
+      "title": "number one girl",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 386169590,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "6Wobsw9uZ0D0xkfOjxXSq9",
+      "title": "Messy (From F1® The Movie)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 213058796,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "1tMRh8jiYlmatpVeWWesCe",
+      "title": "On My Mind",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 158287396,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "3fpWkbEZMP1BgOOfymwoaS",
+      "title": "drinks or coffee",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 151108224,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "5OdI6v2L7Aez4cclpbojiZ",
+      "title": "stay a little longer",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 123090289,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "3V375E3xldRPEEcIKiw83l",
+      "title": "Without You (Feat. ROSE)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 108331679,
+      "dayDelta": 48026
+    },
+    {
+      "trackId": "3y4q6bBdbXsTIaPiwiiUfy",
+      "title": "3am",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 106605384,
+      "dayDelta": 74149
+    },
+    {
+      "trackId": "4HxGH28DitgAuuKpEVrLzN",
+      "title": "two years",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 103390817,
+      "dayDelta": 86913
+    },
+    {
+      "trackId": "77n3jFGqPPxYrEGwrWylNv",
+      "title": "gameboy",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 98665988,
+      "dayDelta": 50961
+    },
+    {
+      "trackId": "3tDF6qjNrabjnb23RB2rpa",
+      "title": "too bad for us",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 63455276,
+      "dayDelta": 46215
+    },
+    {
+      "trackId": "50aQbgfdydBXABx2gATQHn",
+      "title": "dance all night",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 62861081,
+      "dayDelta": 38854
+    },
+    {
+      "trackId": "5a3tLTGA0HIDtrvnszXXBN",
+      "title": "call it the end",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 51854618,
+      "dayDelta": 41100
+    },
+    {
+      "trackId": "67siqMtQTGPpJZI4Dz8OpM",
+      "title": "not the same",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 50056252,
+      "dayDelta": 31392
+    },
+    {
+      "trackId": "5lnmMdUf1ifC0Oa8wsKuyW",
+      "title": "Gone - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 31315795,
+      "dayDelta": 5278
+    },
+    {
+      "trackId": "5GKBPdWbW4RQtx9VkQ6xKO",
+      "title": "new trick",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 28347684,
+      "dayDelta": 0
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-11",
+      "followers": 16697475,
+      "monthlyListeners": 23218844,
+      "streams": 6069420851
+    }
+  ]
 }

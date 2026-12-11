@@ -1,13 +1,1434 @@
 {
   "artist": "TREASURE",
   "slug": "treasure",
-  "spotifyId": "",
-  "followers": 0,
-  "monthlyListeners": 0,
+  "spotifyId": "3KonOYiLsU53m4yT7gNotP",
+  "followers": 3972076,
+  "monthlyListeners": 1971076,
   "popularity": 0,
-  "totalStreams": 0,
-  "dayDelta": 0,
-  "updatedAt": null,
-  "releases": [],
-  "history": []
+  "totalStreams": 1443263913,
+  "dayDelta": 2415029,
+  "updatedAt": "2026-12-11T12:08:21.383Z",
+  "releases": [
+    {
+      "trackId": "0dcnrLo8s1rhjm8euGjI4n",
+      "title": "DARARI",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 285386992,
+      "dayDelta": 400101
+    },
+    {
+      "trackId": "2bnJ8IxZnVc2YmUaX0sZap",
+      "title": "JIKJIN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 151576470,
+      "dayDelta": 186161
+    },
+    {
+      "trackId": "1ex8euBuzVyqjThnYfwY2k",
+      "title": "HELLO",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 99218979,
+      "dayDelta": 162945
+    },
+    {
+      "trackId": "1SxqqC1aQ8JiLyfMrHYmnF",
+      "title": "I LOVE YOU",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5713430,
+      "dayDelta": 2178
+    },
+    {
+      "trackId": "18uXUUPFfj6XF4hsmp65gB",
+      "title": "BOY",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5434008,
+      "dayDelta": 1817
+    },
+    {
+      "trackId": "6YFzL1910P0fRFh865HmI3",
+      "title": "GOING CRAZY",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 54324369,
+      "dayDelta": 12240
+    },
+    {
+      "trackId": "0IkWksfw3Qxob96bjFKhyF",
+      "title": "BONA BONA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 52374982,
+      "dayDelta": 8498
+    },
+    {
+      "trackId": "09QE4VI4P2ZIFHmVxeUSKd",
+      "title": "ORANGE",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 48805163,
+      "dayDelta": 9230
+    },
+    {
+      "trackId": "7DlfhY3YfQKi97j0DXihen",
+      "title": "MMM",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4951759,
+      "dayDelta": 1760
+    },
+    {
+      "trackId": "4Dq2FjRkOTHcssggMdYK8J",
+      "title": "MY TREASURE",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5855012,
+      "dayDelta": 1905
+    },
+    {
+      "trackId": "7dOvUyWUlpZP4UjwQY9fzk",
+      "title": "YELLOW",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 40881625,
+      "dayDelta": 220518
+    },
+    {
+      "trackId": "41GW9sI7kajNmon5HJGNH9",
+      "title": "THANK YOU (ASAHI x HARUTO Unit)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 40501765,
+      "dayDelta": 11779
+    },
+    {
+      "trackId": "6ce3rQ3j3vfRics2YiHWbW",
+      "title": "MOVE (T5)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 38415285,
+      "dayDelta": 8346
+    },
+    {
+      "trackId": "406szmvIaQo0EATtjcf19k",
+      "title": "BEAUTIFUL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 37094062,
+      "dayDelta": 9619
+    },
+    {
+      "trackId": "4ZcAPS5AXNBI6aH8OMjCDF",
+      "title": "KING KONG",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 30271145,
+      "dayDelta": 8359
+    },
+    {
+      "trackId": "4OVdshr1CletoUtcrLE0ZV",
+      "title": "B.O.M.B",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 28713349,
+      "dayDelta": 8072
+    },
+    {
+      "trackId": "1jkO79LWdg5RjkSZ2VfuTo",
+      "title": "COME TO ME",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4597986,
+      "dayDelta": 1962
+    },
+    {
+      "trackId": "6m0pwEawaU2NIygsdc8OPP",
+      "title": "IF I",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 28693798,
+      "dayDelta": 303717
+    },
+    {
+      "trackId": "5NIHhuAdsaZHmGeEoHiGY7",
+      "title": "U",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 28248334,
+      "dayDelta": 4056
+    },
+    {
+      "trackId": "0daxn4ZBkfgJdCKqRmiDcT",
+      "title": "SLOWMOTION",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 28029102,
+      "dayDelta": 4798
+    },
+    {
+      "trackId": "0x7FHlHcZT0awEVE0Ahuhl",
+      "title": "B.L.T (BLING LIKE THIS)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 27701629,
+      "dayDelta": 4652
+    },
+    {
+      "trackId": "7oTNnuN87SQ7ZUfY5Zmnzq",
+      "title": "LAST NIGHT",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 26164935,
+      "dayDelta": 11561
+    },
+    {
+      "trackId": "1hnUnUBYHDwjTbz3UbYibb",
+      "title": "PARADISE",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 26279532,
+      "dayDelta": 131849
+    },
+    {
+      "trackId": "2ctJxfMEz5NUS7OoG4RFPp",
+      "title": "IT’S OKAY",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 24585994,
+      "dayDelta": 4527
+    },
+    {
+      "trackId": "3DroKwwfUSuNPqft7adpVm",
+      "title": "I WANT YOUR LOVE",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 22053088,
+      "dayDelta": 7823
+    },
+    {
+      "trackId": "4LuSCNN7wRs6hqouAkGh9C",
+      "title": "CLAP!",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 21972417,
+      "dayDelta": 5253
+    },
+    {
+      "trackId": "3i4LLVEBdrk4Bp23OQlcK9",
+      "title": "HOLD IT IN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 20973428,
+      "dayDelta": 5383
+    },
+    {
+      "trackId": "782NR6j9LjIfZg4BbCcJdl",
+      "title": "BE WITH ME",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4390559,
+      "dayDelta": 1646
+    },
+    {
+      "trackId": "7BooMOppMbKhIRH6zrZUJB",
+      "title": "VolKno (CHOI HYUN SUK x YOSHI x HARUTO Unit)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 17479192,
+      "dayDelta": 4420
+    },
+    {
+      "trackId": "0ysmlwFy5XcYm1tVJFaE2U",
+      "title": "RUN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 17111502,
+      "dayDelta": 6656
+    },
+    {
+      "trackId": "1mCVcDmg7jXFKXOfhcn1Kh",
+      "title": "SARURU",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 17053164,
+      "dayDelta": 11037
+    },
+    {
+      "trackId": "5bmDeCYksJWvW95E2rSH2G",
+      "title": "STUPID",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 16575300,
+      "dayDelta": 6202
+    },
+    {
+      "trackId": "7glixbukBA4wh4yD0d1PM3",
+      "title": "LOVESICK",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 11790819,
+      "dayDelta": 5072
+    },
+    {
+      "trackId": "6OmHcaaSV2xVENrnL7Ep8v",
+      "title": "WONDERLAND",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 11437792,
+      "dayDelta": 4018
+    },
+    {
+      "trackId": "6Tb0YsLZ3V6M0EiNobm7Fi",
+      "title": "G.O.A.T (RAP Unit)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 10188215,
+      "dayDelta": 3787
+    },
+    {
+      "trackId": "435tPAXJyzIEBzxYsHeUhd",
+      "title": "B.O.M.B - KABOOM ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 9970925,
+      "dayDelta": 4711
+    },
+    {
+      "trackId": "098yqVQHwObj19A8Uv5Odu",
+      "title": "ZOOM ZOOM",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 9813749,
+      "dayDelta": 128420
+    },
+    {
+      "trackId": "4iO8XuuvaATbSTeigzScDA",
+      "title": "EVERYTHING",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 9558627,
+      "dayDelta": 7826
+    },
+    {
+      "trackId": "2c42MAkCp7pFbGgJ7xg7xi",
+      "title": "THE WAY TO (VOCAL Unit)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 9403029,
+      "dayDelta": 3044
+    },
+    {
+      "trackId": "7Gsg7hBOiuOb3Q3cYw6YFE",
+      "title": "BETTER THAN ME",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 9348121,
+      "dayDelta": 7595
+    },
+    {
+      "trackId": "6e6hxOpfLx48YnjAI5H3VI",
+      "title": "NOW FOREVER",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 9062681,
+      "dayDelta": 7602
+    },
+    {
+      "trackId": "1g7cAcQF4Ax0Ek5CYaXtyg",
+      "title": "WHATEVER, WHENEVER",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 9050476,
+      "dayDelta": 5902
+    },
+    {
+      "trackId": "3twfdYYw1Taz2SQZfnvy3J",
+      "title": "NALLY-NA (HYUNHAYO)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 8638873,
+      "dayDelta": 99190
+    },
+    {
+      "trackId": "2jblLaJWB4NvMNuiVHjhAn",
+      "title": "ミチョガネ (GOING CRAZY)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 7630230,
+      "dayDelta": 1301
+    },
+    {
+      "trackId": "319qDCUNGnrZR4RjQ94rtD",
+      "title": "オレンジ",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 7241733,
+      "dayDelta": 2693
+    },
+    {
+      "trackId": "6b4izesieqwehnnyg8uFCP",
+      "title": "DANGER",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 6962912,
+      "dayDelta": 82728
+    },
+    {
+      "trackId": "2svjqad0qwiEYps5QLR7rZ",
+      "title": "SHOCK",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5789535,
+      "dayDelta": 452137
+    },
+    {
+      "trackId": "5KlKadHo3z2nuSpWZNgpj3",
+      "title": "REVERSE",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3988413,
+      "dayDelta": 2080
+    },
+    {
+      "trackId": "5HR3P4Geb4mNrWPPHfLo6D",
+      "title": "YELLOW - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3229449,
+      "dayDelta": 3101
+    },
+    {
+      "trackId": "6vcNwgGAmINOsAznFM46SK",
+      "title": "REVERSE - Drama Edit",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3114498,
+      "dayDelta": 2027
+    },
+    {
+      "trackId": "6Lei1zVuEuI65ZqlqXLPDL",
+      "title": "PARADISE - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1889564,
+      "dayDelta": 1960
+    },
+    {
+      "trackId": "48Gb4GOhh8FGtB74jy9y7Y",
+      "title": "BFF (Best Friend Forever) - TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1523354,
+      "dayDelta": 1056
+    },
+    {
+      "trackId": "4JN8j0fC9c5Wzmr5s3lN2d",
+      "title": "LAST NIGHT - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1064687,
+      "dayDelta": 891
+    },
+    {
+      "trackId": "728NGqvqcMp5WhBpqrjymi",
+      "title": "DARARI - ROCK REMIX - TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1034623,
+      "dayDelta": 279
+    },
+    {
+      "trackId": "0t4OA7yFxOgQtpO7s6Cnnl",
+      "title": "EVERYTHING - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 767478,
+      "dayDelta": 633
+    },
+    {
+      "trackId": "3YcyrGRmOzUAujtZVkao29",
+      "title": "BANG BANG BANG - TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 742289,
+      "dayDelta": 259
+    },
+    {
+      "trackId": "5aXCPuPdTyGGp5Qb8B11hY",
+      "title": "Happiness - 2025 TREASURE FAN CONCERT [SPECIAL MOMENT] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 738812,
+      "dayDelta": 471
+    },
+    {
+      "trackId": "4wtCKLpsi8sV85uyTKlECb",
+      "title": "GOING CRAZY (Remix) + B.L.T (BLING LIKE THIS) (Remix) + ORANGE (Remix) - TREASURE JAPAN TOUR 2022-2",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 732724,
+      "dayDelta": 350
+    },
+    {
+      "trackId": "1XafsGIvtS027z2nGX7C9N",
+      "title": "RHYTHM TA - REMIX -Rock Ver.- TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 720757,
+      "dayDelta": 269
+    },
+    {
+      "trackId": "641zHbuOHbNVZnRYSMug7F",
+      "title": "THANK YOU - DOYOUNG / SO JUNG HWAN Ver. - 2025 TREASURE FAN CONCERT [SPECIAL MOMENT] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 711620,
+      "dayDelta": 625
+    },
+    {
+      "trackId": "4ec08XucrmY07aMvv9AuQ8",
+      "title": "ありがとう (ASAHI x HARUTO Unit) - TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 565380,
+      "dayDelta": 221
+    },
+    {
+      "trackId": "3iEd0mTmjBWRm2l4McR0Mm",
+      "title": "MMM - Rock Ver. -JP Ver.- TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 561445,
+      "dayDelta": 138
+    },
+    {
+      "trackId": "3f0nqmq26zsvTWyMQ17eqV",
+      "title": "JIKJIN - JP Ver.- TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 529301,
+      "dayDelta": 94
+    },
+    {
+      "trackId": "15tbjRo64EFZykW6nYxUyq",
+      "title": "BAD BOY - YOSHI / JUNKYU / YOON JAE HYUK / ASAHI / HARUTO / PARK JEONG WOO Ver. - 2025 TREASURE FAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 525670,
+      "dayDelta": 409
+    },
+    {
+      "trackId": "3Dkf4jepWvqxbz7hz1u3lW",
+      "title": "I LOVE YOU - JP Ver.- TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 500071,
+      "dayDelta": 82
+    },
+    {
+      "trackId": "1L1X2XHBWIxWPfbPuZu7JQ",
+      "title": "GOING CRAZY - TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 483912,
+      "dayDelta": 109
+    },
+    {
+      "trackId": "1iMOuYK3K7c5AwuwMaAOEC",
+      "title": "Don't Leave + HIGH HIGH - CHOI HYUN SUK / YOSHI / HARUTO Ver. - 2025 TREASURE FAN CONCERT [SPECIAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 478488,
+      "dayDelta": 415
+    },
+    {
+      "trackId": "3B5YpW7q3A21IncGwh42FQ",
+      "title": "病 - TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 477629,
+      "dayDelta": 135
+    },
+    {
+      "trackId": "3VxmwhaIfUPczKvbDHtOG2",
+      "title": "BANG BANG BANG + FANTASTIC BABY - 2025 TREASURE FAN CONCERT [SPECIAL MOMENT] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 476084,
+      "dayDelta": 394
+    },
+    {
+      "trackId": "2v1mHlKpo7J2fYMZ2YKODX",
+      "title": "YELLOW - JP Ver. - 2025 TREASURE FAN CONCERT [SPECIAL MOMENT] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 449808,
+      "dayDelta": 219
+    },
+    {
+      "trackId": "65KNeawQ2mnP8WfmbgvmYw",
+      "title": "HOLD IT IN - TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 445653,
+      "dayDelta": 115
+    },
+    {
+      "trackId": "2e5fMUeP3Kg9acT4PN6cIY",
+      "title": "DARARI - ROCK REMIX -2024 TREASURE FAN MEETING~WONDERLAND~",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 422543,
+      "dayDelta": 327
+    },
+    {
+      "trackId": "1hT2ZMKeTqcVhdnbGpL3d7",
+      "title": "オレンジ - TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 420202,
+      "dayDelta": 154
+    },
+    {
+      "trackId": "2TZojAGvGDoXOUcEWvPMIl",
+      "title": "BOY - JP Ver.- TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 415527,
+      "dayDelta": 68
+    },
+    {
+      "trackId": "6nrnqqCswnwn2VdHTdcKKp",
+      "title": "HELLO - JP Ver.- TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 412359,
+      "dayDelta": 73
+    },
+    {
+      "trackId": "75v2tRDhpTzssI4sXAoGK5",
+      "title": "Here I Stand - TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 412053,
+      "dayDelta": 88
+    },
+    {
+      "trackId": "4YRYXYjjrnBdurLOEeR6sI",
+      "title": "VolKno (CHOI HYUN SUK x YOSHI x HARUTO Unit) - TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCE",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 410582,
+      "dayDelta": 95
+    },
+    {
+      "trackId": "1BLSJHvH4va8aMQ2WBi5kJ",
+      "title": "DARARI (ROCK REMIX) - 2025 TREASURE FAN CONCERT [SPECIAL MOMENT] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 406664,
+      "dayDelta": 323
+    },
+    {
+      "trackId": "3IIBFi5TXeMEhHtycclTZc",
+      "title": "SARURU - 2025 TREASURE FAN CONCERT [SPECIAL MOMENT] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 404943,
+      "dayDelta": 214
+    },
+    {
+      "trackId": "6JsydpaLfFzCGIYvGcFXrb",
+      "title": "Kill This Love - CHOI HYUN SUK / JIHOON / DOYOUNG / SO JUNG HWAN Ver. - 2025 TREASURE FAN CONCERT [",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 395812,
+      "dayDelta": 247
+    },
+    {
+      "trackId": "6gnNK32TOUpfPPU0eibmfv",
+      "title": "B.L.T (BLING LIKE THIS) - TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 390719,
+      "dayDelta": 74
+    },
+    {
+      "trackId": "2q2gDhXfr7CfuUXEeHoUNp",
+      "title": "COME TO ME - TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 389471,
+      "dayDelta": 88
+    },
+    {
+      "trackId": "1Z8irITHEIHpiOESTpEGo8",
+      "title": "BEAUTIFUL - TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 377553,
+      "dayDelta": 110
+    },
+    {
+      "trackId": "4hahIAi3x3THHG45Wdlhds",
+      "title": "CLAP! - TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 369203,
+      "dayDelta": 78
+    },
+    {
+      "trackId": "7gA83aSpBfslvnEU4ipggA",
+      "title": "LAST NIGHT - 2025 TREASURE FAN CONCERT [SPECIAL MOMENT] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 355872,
+      "dayDelta": 315
+    },
+    {
+      "trackId": "4Qgkz57Y2KXAs4el527CQ2",
+      "title": "MOVE - CHOI HYUN SUK / YOSHI / ASAHI / HARUTO / PARK JEONG WOO Ver. - 2025 TREASURE FAN CONCERT [SP",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 352673,
+      "dayDelta": 214
+    },
+    {
+      "trackId": "6pxoxLu1KWKwoLnmfXwutc",
+      "title": "SLOWMOTION - TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 352077,
+      "dayDelta": 83
+    },
+    {
+      "trackId": "6azGhZeUIhNYkKwFYr1K1N",
+      "title": "IT’S OKAY - TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 346638,
+      "dayDelta": 84
+    },
+    {
+      "trackId": "3HprjbbAL3NUKV66EaVsdw",
+      "title": "ありがとう (ASAHI x HARUTO Unit) - 2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 339244,
+      "dayDelta": 209
+    },
+    {
+      "trackId": "5NqC8crHNXoihch1Hmvt5X",
+      "title": "KING KONG - 2024 TREASURE FAN MEETING~WONDERLAND~",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 334972,
+      "dayDelta": 83
+    },
+    {
+      "trackId": "704iVB0fEyv3UTy8YhRNBP",
+      "title": "VolKno - JIHOON / JUNKYU / YOON JAE HYUK Ver. - 2025 TREASURE FAN CONCERT [SPECIAL MOMENT] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 316818,
+      "dayDelta": 170
+    },
+    {
+      "trackId": "1ZsoqPFGvH1jrRh8QqGW4F",
+      "title": "DARARI - TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 314405,
+      "dayDelta": 73
+    },
+    {
+      "trackId": "6hq5pq7rgTMsfa6qwigKb7",
+      "title": "DARARI - ROCK REMIX -2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 309429,
+      "dayDelta": 162
+    },
+    {
+      "trackId": "6kUkierl2uChy5oSXIn0OA",
+      "title": "MY TREASURE - JP Ver.- TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 305017,
+      "dayDelta": 71
+    },
+    {
+      "trackId": "0WWyP2iHfFaSa1yBHZ5cqN",
+      "title": "U - TREASURE JAPAN TOUR 2022-23 ~HELLO~ SPECIAL in KYOCERA DOME OSAKA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 295693,
+      "dayDelta": 69
+    },
+    {
+      "trackId": "0y66GtqCitw3p65HBYrYZn",
+      "title": "Here I Stand - 2025 TREASURE FAN CONCERT [SPECIAL MOMENT] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 292186,
+      "dayDelta": 160
+    },
+    {
+      "trackId": "3ijH8BfzNJO9KdXnYyqZ3s",
+      "title": "病 - 2025 TREASURE FAN CONCERT [SPECIAL MOMENT] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 274057,
+      "dayDelta": 159
+    },
+    {
+      "trackId": "5bwLaRm4LOgZ3YewLAYxeA",
+      "title": "STUPID - 2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 272905,
+      "dayDelta": 130
+    },
+    {
+      "trackId": "5GV3ObHMxhBJN9nEoV806O",
+      "title": "RUN - 2025 TREASURE FAN CONCERT [SPECIAL MOMENT] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 271693,
+      "dayDelta": 155
+    },
+    {
+      "trackId": "5FiuYf9SrMImPQiUnl2xuF",
+      "title": "KING KONG - JP Ver. - 2025 TREASURE FAN CONCERT [SPECIAL MOMENT] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 268687,
+      "dayDelta": 130
+    },
+    {
+      "trackId": "4cbUjIGbv9m6QM97LJLACw",
+      "title": "B.O.M.B + I LOVE YOU + LAST NIGHT + GOING CRAZY + STUPID + NOW FOREVER (REMIX) - 2025-26 TREASURE T",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 268531,
+      "dayDelta": 548
+    },
+    {
+      "trackId": "4Sl7cGdadqeO2sMcEhxYaI",
+      "title": "BOY - JP Ver. -2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 267668,
+      "dayDelta": 69
+    },
+    {
+      "trackId": "68VEw7wOxSaCKU4Eo1dyec",
+      "title": "SARURU - ENCORE - 2025 TREASURE FAN CONCERT [SPECIAL MOMENT] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 258575,
+      "dayDelta": 165
+    },
+    {
+      "trackId": "5qYhBOQFF0oUNw3CeuutDv",
+      "title": "ORANGE - 2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 258024,
+      "dayDelta": 175
+    },
+    {
+      "trackId": "3x2jYYUe8ulkX4xbMLTvDz",
+      "title": "I WANT YOUR LOVE - 2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 256047,
+      "dayDelta": 125
+    },
+    {
+      "trackId": "5SmuZybKCGr1i4A7LOXmgx",
+      "title": "BONA BONA - JP Ver. -2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 246675,
+      "dayDelta": 80
+    },
+    {
+      "trackId": "243vW3PmLDBWtzlMvgmrAB",
+      "title": "MOVE (T5) - 2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 244778,
+      "dayDelta": 113
+    },
+    {
+      "trackId": "5LRYPTssTgfb2IVB8rIrrB",
+      "title": "MMM - Rock Ver. -JP Ver. ‐2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 237163,
+      "dayDelta": 93
+    },
+    {
+      "trackId": "6NR2cdJZVtlgtnc9SB3LNE",
+      "title": "RUN - 2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 229349,
+      "dayDelta": 112
+    },
+    {
+      "trackId": "7ltv6iiOX7XUkeWyhHTJ3c",
+      "title": "LET IT BURN - 2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 226866,
+      "dayDelta": 80
+    },
+    {
+      "trackId": "0O3i7CNBaq09dQSSHsAOHM",
+      "title": "B.L.T (BLING LIKE THIS) - 2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 226243,
+      "dayDelta": 77
+    },
+    {
+      "trackId": "4RW7naiVElVrh8LW88LFEf",
+      "title": "JIKJIN - JP Ver. -2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 225754,
+      "dayDelta": 72
+    },
+    {
+      "trackId": "6woBuZAFKFxU8xfYOuMbVD",
+      "title": "HOLD IT IN - 2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 221124,
+      "dayDelta": 135
+    },
+    {
+      "trackId": "5fKoCdRsKBGed3Rw0E6AJx",
+      "title": "PARADISE - 2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 218261,
+      "dayDelta": 375
+    },
+    {
+      "trackId": "1B5X7bWoxOmAXtcnnFMFGS",
+      "title": "WONDERLAND - 2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 211394,
+      "dayDelta": 133
+    },
+    {
+      "trackId": "28CVxsKdALu83246B4PUEM",
+      "title": "REVERSE - 2024 TREASURE FAN MEETING~WONDERLAND~",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 207953,
+      "dayDelta": 86
+    },
+    {
+      "trackId": "4EzkI0eBGYqh37hf0ezPGj",
+      "title": "LET IT BURN - 2024 TREASURE FAN MEETING~WONDERLAND~",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 207912,
+      "dayDelta": 98
+    },
+    {
+      "trackId": "5eP1Cq4fSBAY4R31zJexSb",
+      "title": "HELLO - JP Ver. -2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 207739,
+      "dayDelta": 65
+    },
+    {
+      "trackId": "0bACew0JJ8sqq7E9QjdSVw",
+      "title": "Here I Stand - 2024 TREASURE FAN MEETING~WONDERLAND~",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 207390,
+      "dayDelta": 54
+    },
+    {
+      "trackId": "3PDThx9pVHCPfaPdUTy8gb",
+      "title": "B.O.M.B - JP Ver. -2024 TREASURE FAN MEETING~WONDERLAND~",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 207258,
+      "dayDelta": 62
+    },
+    {
+      "trackId": "2G0pdSVy1IZKrFaK0XLNFX",
+      "title": "MMM - JP Ver. -2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 199478,
+      "dayDelta": 227
+    },
+    {
+      "trackId": "6Fxr4XmGJTwhUVxLhLDMY6",
+      "title": "I LOVE YOU - JP Ver. -2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 195908,
+      "dayDelta": 89
+    },
+    {
+      "trackId": "4fxaLdbFmi9k1xJm3Y89Ut",
+      "title": "病 - 2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 195469,
+      "dayDelta": 83
+    },
+    {
+      "trackId": "4h3HovZZOX4mxNvAjdORuK",
+      "title": "ありがとう (ASAHI x HARUTO Unit) - 2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 190456,
+      "dayDelta": 317
+    },
+    {
+      "trackId": "1cZPSjUEWShSlED5Nb76iK",
+      "title": "B.O.M.B - JP Ver. -2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 188232,
+      "dayDelta": 90
+    },
+    {
+      "trackId": "4bmsWtPuisZNvweSmmNGuo",
+      "title": "G.O.A.T (CHOI HYUN SUK × YOSHI × HARUTO Unit) - 2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 185192,
+      "dayDelta": 115
+    },
+    {
+      "trackId": "3xYJjG1pr0zge777xcw0s2",
+      "title": "BONA BONA - JP Ver. -2024 TREASURE FAN MEETING~WONDERLAND~",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 179912,
+      "dayDelta": 51
+    },
+    {
+      "trackId": "79J2pb1uuzxGqipdPdBU2h",
+      "title": "HELLO - JP Ver. -2024 TREASURE FAN MEETING~WONDERLAND~",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 177475,
+      "dayDelta": 51
+    },
+    {
+      "trackId": "1d9YQuYNpvL44FE243kyvK",
+      "title": "KING KONG - JP Ver. -2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 166284,
+      "dayDelta": 190
+    },
+    {
+      "trackId": "54ANVhRCoeClz6MY2DR22A",
+      "title": "VolKno (CHOI HYUN SUK x YOSHI x HARUTO Unit) - 2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 158005,
+      "dayDelta": 58
+    },
+    {
+      "trackId": "3XkYkGKo3DDDcQBjMeIdMl",
+      "title": "Here I Stand - 2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 154918,
+      "dayDelta": 61
+    },
+    {
+      "trackId": "0GOdCrIk125mOTSAJiiVAm",
+      "title": "VolKno (CHOI HYUN SUK x YOSHI x HARUTO Unit) - 2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 151667,
+      "dayDelta": 169
+    },
+    {
+      "trackId": "3VKVX7jv07d0K1WnAtt9Yr",
+      "title": "NOW FOREVER - 2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 151274,
+      "dayDelta": 239
+    },
+    {
+      "trackId": "69l6Y5B1OGuePFWyhwZKph",
+      "title": "I WANT YOUR LOVE - 2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 150831,
+      "dayDelta": 223
+    },
+    {
+      "trackId": "2oZRVzirm4aTNVENbnuD9u",
+      "title": "THE WAY TO (JIHOON × JUNKYU × PARK JEONG WOO Unit) - 2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 148384,
+      "dayDelta": 73
+    },
+    {
+      "trackId": "2H2gZ9k2mIkQJ0BoGGR7dQ",
+      "title": "MY TREASURE - JP Ver. -2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 146777,
+      "dayDelta": 65
+    },
+    {
+      "trackId": "4x0NVknDuQd1eR4FikSJuz",
+      "title": "CLAP! - 2024 TREASURE TOUR REBOOT IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 144427,
+      "dayDelta": 67
+    },
+    {
+      "trackId": "754ozairPcGWIWYfFtZnuY",
+      "title": "YELLOW - JP Ver. -2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 141545,
+      "dayDelta": 198
+    },
+    {
+      "trackId": "27ejmyeWdm74bP1x1TNc6v",
+      "title": "SARURU - 2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 141102,
+      "dayDelta": 288
+    },
+    {
+      "trackId": "2qB9cdLhEWdwUyXmPwGTfZ",
+      "title": "MOVE (T5) - 2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 139461,
+      "dayDelta": 172
+    },
+    {
+      "trackId": "6vgR4j3zYmoCgqdvLNRhSC",
+      "title": "COME TO ME - 2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 137327,
+      "dayDelta": 183
+    },
+    {
+      "trackId": "09gzyAJM45TqScZd7FrsuO",
+      "title": "BETTER THAN ME - 2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 136339,
+      "dayDelta": 208
+    },
+    {
+      "trackId": "0dMYLXdy2INKuqO5TJzqxA",
+      "title": "BONA BONA - JP Ver. -2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 134862,
+      "dayDelta": 164
+    },
+    {
+      "trackId": "1beK2cluwY0UljvGZ4OBlO",
+      "title": "JIKJIN - JP Ver. -2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 134338,
+      "dayDelta": 163
+    },
+    {
+      "trackId": "6JCncKoqcw72avBrz5ytph",
+      "title": "EVERYTHING - 2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 133840,
+      "dayDelta": 190
+    },
+    {
+      "trackId": "19l3EuqmeyoEoKOGGTrWPQ",
+      "title": "B.L.T (BLING LIKE THIS) - 2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 123492,
+      "dayDelta": 270
+    },
+    {
+      "trackId": "4fITLg7CPGx4GsqMQLknrI",
+      "title": "花束のかわりにメロディーを (PARK JEONG WOO) - TREASURE THE STAGE 2026 NEW WAV : LIVE IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 122675,
+      "dayDelta": 1346
+    },
+    {
+      "trackId": "6tiBmu3rCTqXOX8FzHwKbu",
+      "title": "BOY - JP Ver. -2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 121480,
+      "dayDelta": 157
+    },
+    {
+      "trackId": "06k1XXZFurGww1PLCt997B",
+      "title": "RUN - 2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 116205,
+      "dayDelta": 156
+    },
+    {
+      "trackId": "3dnwgqId7xpLNnMlgtOONi",
+      "title": "DARARI - ROCK REMIX -2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 115401,
+      "dayDelta": 199
+    },
+    {
+      "trackId": "0VXQrMDID4NEtxqPJwoaMK",
+      "title": "HELLO - JP Ver. -2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 112603,
+      "dayDelta": 161
+    },
+    {
+      "trackId": "71WWQoH92YlQUoO0rIAmpP",
+      "title": "病 - 2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 111336,
+      "dayDelta": 176
+    },
+    {
+      "trackId": "0pWMluocdMP8pHT5gytSep",
+      "title": "BEAUTIFUL - 2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 108429,
+      "dayDelta": 142
+    },
+    {
+      "trackId": "5dZT7kbBZSfmYXaJzpmTcN",
+      "title": "Here I Stand - 2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 107860,
+      "dayDelta": 153
+    },
+    {
+      "trackId": "0DOnIXNWzEzijr6An38RWh",
+      "title": "LET IT BURN - 2025-26 TREASURE TOUR [PULSE ON] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 106484,
+      "dayDelta": 184
+    },
+    {
+      "trackId": "02K9uatmKj1Qn5TNHQqGsm",
+      "title": "IF I - TREASURE THE STAGE 2026 NEW WAV : LIVE IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 101476,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "4ZmYVZ4rc4ibq6Vng8jKu0",
+      "title": "イケナイ太陽 (YOON JAE HYUK × ASAHI × PARK JEONG WOO Unit) - TREASURE THE STAGE 2026 NEW WAV : LIVE IN JA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 100487,
+      "dayDelta": 0
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-11",
+      "followers": 3972076,
+      "monthlyListeners": 1971076,
+      "streams": 1443263913
+    }
+  ]
 }

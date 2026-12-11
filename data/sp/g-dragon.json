@@ -1,13 +1,1011 @@
 {
   "artist": "G-DRAGON",
   "slug": "g-dragon",
-  "spotifyId": "",
-  "followers": 0,
-  "monthlyListeners": 0,
+  "spotifyId": "30b9WulBM8sFuBo17nNq9c",
+  "followers": 4401389,
+  "monthlyListeners": 3349882,
   "popularity": 0,
-  "totalStreams": 0,
-  "dayDelta": 0,
-  "updatedAt": null,
-  "releases": [],
-  "history": []
+  "totalStreams": 1751264906,
+  "dayDelta": 3389618,
+  "updatedAt": "2026-12-11T12:08:21.383Z",
+  "releases": [
+    {
+      "trackId": "3y7ByLZ05tluscOTRgEJ9Y",
+      "title": "Palette (feat. G-DRAGON)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 155430069,
+      "dayDelta": 23937
+    },
+    {
+      "trackId": "5doooVlMVRZztQbySqARMI",
+      "title": "HOME SWEET HOME (feat. TAEYANG & DAESUNG)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 148880980,
+      "dayDelta": 536984
+    },
+    {
+      "trackId": "3mb0tvqsU8IPaAYvyf55az",
+      "title": "CROOKED",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 141049350,
+      "dayDelta": 467971
+    },
+    {
+      "trackId": "16BS342F89MDqouSxgLaUK",
+      "title": "무제(無題) (Untitled, 2014)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 124022274,
+      "dayDelta": 249972
+    },
+    {
+      "trackId": "3V375E3xldRPEEcIKiw83l",
+      "title": "Without You (Feat. ROSE)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 108622262,
+      "dayDelta": 290583
+    },
+    {
+      "trackId": "0Q7PMMu2ZDQDF5VjlCOBfc",
+      "title": "POWER",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 103808930,
+      "dayDelta": 368122
+    },
+    {
+      "trackId": "44f1TNdoQUgf3PUYraCTsH",
+      "title": "Black (Feat. JENNIE of BLACKPINK)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 78223878,
+      "dayDelta": 360994
+    },
+    {
+      "trackId": "334sBXJEz428B63ANg52sq",
+      "title": "I Need a Girl",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 67506731,
+      "dayDelta": 33140
+    },
+    {
+      "trackId": "7g97EfyxPG5XZgYmLig9ML",
+      "title": "That XX",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 67117575,
+      "dayDelta": 24995
+    },
+    {
+      "trackId": "0GOqhXyouUxqPEw9ypTOLm",
+      "title": "TOO BAD",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 66977199,
+      "dayDelta": 153244
+    },
+    {
+      "trackId": "4uS12OS6QeNgiCHpaqwvlR",
+      "title": "WHO YOU?",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 63516211,
+      "dayDelta": 173174
+    },
+    {
+      "trackId": "4CjVeLvm8hSVV2XO6997MS",
+      "title": "WDA (Whole Different Animal) (feat. G-DRAGON)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 57875442,
+      "dayDelta": 123764
+    },
+    {
+      "trackId": "1HMbjnCFGOWd8Sqou4maxM",
+      "title": "Crayon",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 47280872,
+      "dayDelta": 155575
+    },
+    {
+      "trackId": "0tnGCQAvjrRkB79fDMqV9z",
+      "title": "개소리 (BULLSHIT)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 43656020,
+      "dayDelta": 11177
+    },
+    {
+      "trackId": "3vIkVVbhpMvsOJ1BKWT0nT",
+      "title": "TAKE ME",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 39396295,
+      "dayDelta": 220945
+    },
+    {
+      "trackId": "3BqfHyw9cLm6POreivziWN",
+      "title": "Missing You (Feat. Kim Yuna)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 35400489,
+      "dayDelta": 14891
+    },
+    {
+      "trackId": "4n5GvONt7Niv5In6awXHR7",
+      "title": "Heartbreaker",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 286380,
+      "dayDelta": 145
+    },
+    {
+      "trackId": "6CtYW6EWGMbfe96eqwCThq",
+      "title": "One Of A Kind",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 28362059,
+      "dayDelta": 12262
+    },
+    {
+      "trackId": "5Pixk2d6ey48MKVq5W6HWt",
+      "title": "DRAMA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 28160269,
+      "dayDelta": 13231
+    },
+    {
+      "trackId": "1JaGOGGmxiMUlQ2SGwheLk",
+      "title": "Only Look At Me",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 27157911,
+      "dayDelta": 17251
+    },
+    {
+      "trackId": "4zXViIlvKDAjvIG5Keff87",
+      "title": "A Boy",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 374654,
+      "dayDelta": 429
+    },
+    {
+      "trackId": "4C2KCXzqC0kwNyTilyRLUx",
+      "title": "IBELONGIIU",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 22174249,
+      "dayDelta": 12887
+    },
+    {
+      "trackId": "3iBJHz5krbr4zUM40zzwcJ",
+      "title": "R.O.D.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 22040248,
+      "dayDelta": 8422
+    },
+    {
+      "trackId": "3v7M2SwKHQZ8domnAQV2DJ",
+      "title": "Complex (Feat. G-DRAGON)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 20636516,
+      "dayDelta": 6493
+    },
+    {
+      "trackId": "1WbFTVU0fj89qGAtHYSOnJ",
+      "title": "SUPER STAR",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 19371750,
+      "dayDelta": 6466
+    },
+    {
+      "trackId": "1SYcF2fUYDYQsISyFehQYI",
+      "title": "COUP D'ETAT",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 19169698,
+      "dayDelta": 5516
+    },
+    {
+      "trackId": "1J9rrJC0aYnjYwlqFLDjs4",
+      "title": "CROOKED - JPN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 16808718,
+      "dayDelta": 12157
+    },
+    {
+      "trackId": "0ZzINCbYHNFtlGGjhNqTf3",
+      "title": "INTRO. 권지용 (Middle Fingers-Up)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 16467293,
+      "dayDelta": 5654
+    },
+    {
+      "trackId": "6fbS9Lbyv6L4tz7tcmBGKh",
+      "title": "보나마나 (BONAMANA)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 14437424,
+      "dayDelta": 5407
+    },
+    {
+      "trackId": "1jZBYmBLMTEtRvUB1w2QeF",
+      "title": "GYRO-DROP",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 14186929,
+      "dayDelta": 4891
+    },
+    {
+      "trackId": "7BYGfn9F73atTWMdAHVdPk",
+      "title": "BLACK",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 13448609,
+      "dayDelta": 3207
+    },
+    {
+      "trackId": "4Hznsw4SROqqX8T54Syguv",
+      "title": "STAY WITH ME",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 13137769,
+      "dayDelta": 5692
+    },
+    {
+      "trackId": "0tsbMAxGvVrTTufKgcT7Q7",
+      "title": "Today (Feat. Kim Jong Wan)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 12390277,
+      "dayDelta": 6531
+    },
+    {
+      "trackId": "46D6LQo5pQtkLGa7wTdTnK",
+      "title": "OUTRO. 신곡(神曲) (Divina Commedia)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 12294134,
+      "dayDelta": 3917
+    },
+    {
+      "trackId": "1imQ171KZ2OrWdltEvatcv",
+      "title": "ミチGO",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 12231407,
+      "dayDelta": 4987
+    },
+    {
+      "trackId": "62qrReIGZC8zzdmw9DXEuS",
+      "title": "NILIRIA - Missy Elliott Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 11933492,
+      "dayDelta": 3081
+    },
+    {
+      "trackId": "3k8nvicUBXisxer57q4LWc",
+      "title": "The Leaders (Feat. Teddy, CL)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 213611,
+      "dayDelta": 95
+    },
+    {
+      "trackId": "2tNdosMthOOTnH1KYdKl16",
+      "title": "I LOVE IT",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 7479169,
+      "dayDelta": 3290
+    },
+    {
+      "trackId": "3jeGRLccqBJ0CxkUVZQKxE",
+      "title": "SHAKE THE WORLD",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 7149366,
+      "dayDelta": 2822
+    },
+    {
+      "trackId": "2rR2h6ApCN1NG8fi4pq85G",
+      "title": "Butterfly (Feat. Jin Jung)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 127506,
+      "dayDelta": 60
+    },
+    {
+      "trackId": "2BuTpwslHfdOnvb800nT6p",
+      "title": "FACT",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5152286,
+      "dayDelta": 1024
+    },
+    {
+      "trackId": "4SinziOMDPR58wWHakWP9v",
+      "title": "Good Day 2025 (Telepathy + By the Moonlight Window)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5071190,
+      "dayDelta": 3387
+    },
+    {
+      "trackId": "6wCNJoZaOLnFzXoNFlR65V",
+      "title": "RUNAWAY",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5022465,
+      "dayDelta": 1688
+    },
+    {
+      "trackId": "4afjJiKWON0PV4GSPe5tPV",
+      "title": "Breathe",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4982506,
+      "dayDelta": 3235
+    },
+    {
+      "trackId": "3ABbq44lsSl31kgcE8Ji7L",
+      "title": "Annayatsu",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4471702,
+      "dayDelta": 2577
+    },
+    {
+      "trackId": "5q56EIQGye3cS86ui2t39G",
+      "title": "1 Year",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 155821,
+      "dayDelta": 113
+    },
+    {
+      "trackId": "7nySA2CVivNXZvjwJLe9dG",
+      "title": "YOU DO (Outro)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4252263,
+      "dayDelta": 1530
+    },
+    {
+      "trackId": "2C0LOJPcnVcSKCX3N0DqEn",
+      "title": "Untitled, 2014 - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4174795,
+      "dayDelta": 5608
+    },
+    {
+      "trackId": "5HGtC1DZxHYWJiggLc0qaZ",
+      "title": "Only Look At Me Pt.2",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3083739,
+      "dayDelta": 2940
+    },
+    {
+      "trackId": "6JcKisIcNS6Pe3As4Alvmg",
+      "title": "TOO BAD - Alan Walker Remix",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2792034,
+      "dayDelta": 2225
+    },
+    {
+      "trackId": "3CqXsVC0JqWYxz5YQEwE9d",
+      "title": "She's Gone (Feat. KUSH)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 117410,
+      "dayDelta": 58
+    },
+    {
+      "trackId": "3q0s1lzYmm7fYIsSluGu4c",
+      "title": "Hello (Feat. DARA)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 165594,
+      "dayDelta": 69
+    },
+    {
+      "trackId": "2GrmNtTCulwxR9lk8NQBAD",
+      "title": "SUPER STAR - BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2137920,
+      "dayDelta": 978
+    },
+    {
+      "trackId": "2PAPZaGi99CaNivO5IHYLs",
+      "title": "Gossip Man (Feat. Kim Gun Mo)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 136603,
+      "dayDelta": 83
+    },
+    {
+      "trackId": "5mmzEA6NYltYrHBJVE1jqV",
+      "title": "Korean Dream (Feat. TAEYANG)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 134783,
+      "dayDelta": 65
+    },
+    {
+      "trackId": "3GELmqCvlrcUrYg9kq86vM",
+      "title": "GOOD BOY - BIGBANG10 THE CONCERT : 0.TO.10 -THE FINAL-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1673729,
+      "dayDelta": 953
+    },
+    {
+      "trackId": "3mJMYujXId1uKBjCjTy2Vh",
+      "title": "THIS LOVE - G-DRAGON 2013 WORLD TOUR 〜ONE OF A KIND〜 IN JAPAN DOME SPECIAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1564963,
+      "dayDelta": 1083
+    },
+    {
+      "trackId": "1TwEa4fa7UJKL1VHaxgfcb",
+      "title": "GOOD BOY - BIGBANG10 THE CONCERT : 0.TO.10 IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1127045,
+      "dayDelta": 154
+    },
+    {
+      "trackId": "05mUYNwDJBeUdWv94njtDN",
+      "title": "Blue Frog (Feat. G-DRAGON)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1106150,
+      "dayDelta": 670
+    },
+    {
+      "trackId": "1EcRVrbld8zdt7PMxk8fCt",
+      "title": "THE LEADERS - G-DRAGON 2013 WORLD TOUR 〜ONE OF A KIND〜 IN JAPAN DOME SPECIAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 988295,
+      "dayDelta": 102
+    },
+    {
+      "trackId": "2Ub2hha51JJ1FFKpNzDMYH",
+      "title": "BLACK - JPN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 872744,
+      "dayDelta": 466
+    },
+    {
+      "trackId": "1mLx6SvMCv1TSZsIrnLvIV",
+      "title": "LIGHT IT UP - G-DRAGON 2013 WORLD TOUR 〜ONE OF A KIND〜 IN JAPAN DOME SPECIAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 630448,
+      "dayDelta": 330
+    },
+    {
+      "trackId": "7nsdz4KlIj91cwCJ9m33Fx",
+      "title": "A Boy - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 593400,
+      "dayDelta": 311
+    },
+    {
+      "trackId": "7MV2jUJV2OCPD3PxkLD9p0",
+      "title": "Untitled, 2014 - KR Ver. [BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE-]",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 572092,
+      "dayDelta": 128
+    },
+    {
+      "trackId": "0e0s5CjQ9x1kqsyvLkqjY8",
+      "title": "HEARTBREAKER - G-DRAGON 2013 WORLD TOUR 〜ONE OF A KIND〜 IN JAPAN DOME SPECIAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 555861,
+      "dayDelta": 78
+    },
+    {
+      "trackId": "3bNTPfEavB3i1RD4g8AaDn",
+      "title": "Lies",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 540556,
+      "dayDelta": 1435
+    },
+    {
+      "trackId": "5hBKlbyPQ1Cs4CprhrOGbA",
+      "title": "HEARTBREAKER + CRAYON - BIGBANG10 THE CONCERT : 0.TO.10 -THE FINAL-",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 534441,
+      "dayDelta": 82
+    },
+    {
+      "trackId": "4eAbsf15Xi5ItqJiTOVHKQ",
+      "title": "This Love",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 510317,
+      "dayDelta": 390
+    },
+    {
+      "trackId": "6pxrme6UtEm7KaFI1RMdQl",
+      "title": "Without You - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 484767,
+      "dayDelta": 172
+    },
+    {
+      "trackId": "4bJHqZYoqvZL1AQvy7S3eO",
+      "title": "ピタカゲ (CROOKED) - BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 459671,
+      "dayDelta": 408
+    },
+    {
+      "trackId": "2uQmg7PVnneFNf59hPpLBL",
+      "title": "CRAYON + FANTASTIC BABY - G-DRAGON 2013 WORLD TOUR 〜ONE OF A KIND〜 IN JAPAN DOME SPECIAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 401158,
+      "dayDelta": 65
+    },
+    {
+      "trackId": "5OmzFuUbe7djQLT2uG6I3r",
+      "title": "Crayon - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 133788,
+      "dayDelta": 65
+    },
+    {
+      "trackId": "4BPQSMtw85E605KO2PceuO",
+      "title": "BUTTERFLY - G-DRAGON 2013 WORLD TOUR 〜ONE OF A KIND〜 IN JAPAN DOME SPECIAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 353588,
+      "dayDelta": 54
+    },
+    {
+      "trackId": "0X6VklUTqpsfIsUmSNqBcB",
+      "title": "A BOY - G-DRAGON 2013 WORLD TOUR 〜ONE OF A KIND〜 IN JAPAN DOME SPECIAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 352917,
+      "dayDelta": 72
+    },
+    {
+      "trackId": "48WMg0DXLkqOamrSoe0b1J",
+      "title": "WITHOUT YOU - G-DRAGON 2013 WORLD TOUR 〜ONE OF A KIND〜 IN JAPAN DOME SPECIAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 345898,
+      "dayDelta": 84
+    },
+    {
+      "trackId": "5DqnpFfkdNZGWjrj3XVZzI",
+      "title": "SUPER STAR - KR Ver. [BIGBANG JAPAN DOME TOUR 2017 -LAST DANCE-]",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 295089,
+      "dayDelta": 70
+    },
+    {
+      "trackId": "0Hd4Tei3olqMCG3S9944Rg",
+      "title": "ピタカゲ (CROOKED) - BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 292774,
+      "dayDelta": 88
+    },
+    {
+      "trackId": "2J7RfDZhlJo4PPcF6S3SuO",
+      "title": "Crayon + Fantastic Baby - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 276022,
+      "dayDelta": 99
+    },
+    {
+      "trackId": "62QLmXhOjh4iWC1CKy90xK",
+      "title": "That XX - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 273632,
+      "dayDelta": 219
+    },
+    {
+      "trackId": "4rvaLUIiyruxQd1cDzKZlY",
+      "title": "ミチGO - G-DRAGON 2013 WORLD TOUR 〜ONE OF A KIND〜 IN JAPAN DOME SPECIAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 261630,
+      "dayDelta": 49
+    },
+    {
+      "trackId": "4O4RlLbikjUvwCg15JwunK",
+      "title": "SHE'S GONE - G-DRAGON 2013 WORLD TOUR 〜ONE OF A KIND〜 IN JAPAN DOME SPECIAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 255368,
+      "dayDelta": 32
+    },
+    {
+      "trackId": "7fXiyGHH4odkYI6RsmK8TN",
+      "title": "ONE OF A KIND - G-DRAGON 2013 WORLD TOUR 〜ONE OF A KIND〜 IN JAPAN DOME SPECIAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 237354,
+      "dayDelta": 52
+    },
+    {
+      "trackId": "5KIPe6uCM6rosCxeGcfPTA",
+      "title": "GO - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 234400,
+      "dayDelta": 53
+    },
+    {
+      "trackId": "1WJ06AaEyTE2kcsm3PcHVf",
+      "title": "MISSING YOU - G-DRAGON 2013 WORLD TOUR 〜ONE OF A KIND〜 IN JAPAN DOME SPECIAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 209007,
+      "dayDelta": 42
+    },
+    {
+      "trackId": "4CxEcSx0FIYmzwDGDbUHoO",
+      "title": "Butterfly - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 208928,
+      "dayDelta": 45
+    },
+    {
+      "trackId": "4uov3g2rlZdNY9GORNsh4b",
+      "title": "LET’S TALK ABOUT LOVE - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 207866,
+      "dayDelta": 45
+    },
+    {
+      "trackId": "7KOhRTtj5go6aIJ2JHNkll",
+      "title": "HEARTBREAKER + CRAYON - BIGBANG10 THE CONCERT : 0.TO.10 IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 202790,
+      "dayDelta": 83
+    },
+    {
+      "trackId": "0fAeXI8WxncT8IkMaNI75c",
+      "title": "1 Year - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 202238,
+      "dayDelta": 42
+    },
+    {
+      "trackId": "1TkjST5uC2Kx4A6Ktg7RXV",
+      "title": "Obsession - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 199877,
+      "dayDelta": 83
+    },
+    {
+      "trackId": "4Kd5247oiHig9FuNfBItuO",
+      "title": "STATION OF ONE YEAR - G-DRAGON 2013 WORLD TOUR 〜ONE OF A KIND〜 IN JAPAN DOME SPECIAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 196139,
+      "dayDelta": 61
+    },
+    {
+      "trackId": "6gSO9nwQqrgfMBXEmWCyQL",
+      "title": "Missing You - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 191570,
+      "dayDelta": 59
+    },
+    {
+      "trackId": "5QIp9cwiXJdCI8Bz2k8i8c",
+      "title": "But I Love U",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 190678,
+      "dayDelta": 136
+    },
+    {
+      "trackId": "2E67Vqie3BPJtQIBdelkji",
+      "title": "Heartbreaker (CHOICE 37 Remix)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 188782,
+      "dayDelta": 253
+    },
+    {
+      "trackId": "1nDGyFGdUhVryXrJqQNHLl",
+      "title": "TODAY - G-DRAGON 2013 WORLD TOUR 〜ONE OF A KIND〜 IN JAPAN DOME SPECIAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 187628,
+      "dayDelta": 47
+    },
+    {
+      "trackId": "52fUpY23U2AsSdVCOcfK5v",
+      "title": "One of a Kind - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 182701,
+      "dayDelta": 59
+    },
+    {
+      "trackId": "1NwRlAXmRAUCvElwJnK2m9",
+      "title": "OBSESSION - G-DRAGON 2013 WORLD TOUR 〜ONE OF A KIND〜 IN JAPAN DOME SPECIAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 181626,
+      "dayDelta": 91
+    },
+    {
+      "trackId": "4oIb3679jChgRp9uOSOeiZ",
+      "title": "LIGHT IT UP",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 180711,
+      "dayDelta": 36
+    },
+    {
+      "trackId": "163261XJJ4vA69ZXKW6WeP",
+      "title": "This love (G.H remix)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 177388,
+      "dayDelta": 115
+    },
+    {
+      "trackId": "7GVT1u4kAKlIAkVkPaSZ9p",
+      "title": "Today - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 172737,
+      "dayDelta": 62
+    },
+    {
+      "trackId": "7zpZIVXLMV6ULZdifGkAI5",
+      "title": "THAT XX - G-DRAGON 2013 WORLD TOUR 〜ONE OF A KIND〜 IN JAPAN DOME SPECIAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 172232,
+      "dayDelta": 31
+    },
+    {
+      "trackId": "6E9qJkWX0Kae59pZelC02V",
+      "title": "She's Gone - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 172095,
+      "dayDelta": 67
+    },
+    {
+      "trackId": "2UuEyBindqvXI5EHmGS3eU",
+      "title": "GOOD BOY - BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 171928,
+      "dayDelta": 38
+    },
+    {
+      "trackId": "1iNWC4Bu09R0o9DJXlKJGF",
+      "title": "This Love - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 166951,
+      "dayDelta": 61
+    },
+    {
+      "trackId": "39vbH7sKf48hJaYXdXfb1D",
+      "title": "BREATHE - G-DRAGON 2013 WORLD TOUR 〜ONE OF A KIND〜 IN JAPAN DOME SPECIAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 144606,
+      "dayDelta": 25
+    },
+    {
+      "trackId": "6pcsEv1oLDQa3SggnaASsg",
+      "title": "A Boy (CHOICE 37 Remix)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 144429,
+      "dayDelta": 109
+    },
+    {
+      "trackId": "6asqAqKRwHKQh2ANgDiJXe",
+      "title": "CROOKED - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 143653,
+      "dayDelta": 68
+    },
+    {
+      "trackId": "1UCxJXvNpIEDmqxhJjKEaB",
+      "title": "GOOD BOY - BIGBANG WORLD TOUR 2015〜2016 [MADE] IN JAPAN : THE FINAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 132258,
+      "dayDelta": 44
+    },
+    {
+      "trackId": "02b9u4HtbgWDEDWmmkv061",
+      "title": "G-dragon + Storm + Hip Hop Gentlemen + G-Dragon",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 125576,
+      "dayDelta": 61
+    },
+    {
+      "trackId": "4CnkEnG9poJzBhd9ueF132",
+      "title": "WINDOW",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 114884,
+      "dayDelta": 111
+    },
+    {
+      "trackId": "6ByKEFKsM8U5ubK66oaDZQ",
+      "title": "Let's Talk About Love + Gotta Talk to U (SeungRi Solo) - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 112405,
+      "dayDelta": 39
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-11",
+      "followers": 4401389,
+      "monthlyListeners": 3349882,
+      "streams": 1751264906
+    }
+  ]
 }
