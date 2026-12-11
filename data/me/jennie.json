@@ -4,9 +4,9 @@
   "melonId": "",
   "fans": 0,
   "totalStreams": 0,
-  "totalLikes": 114742,
+  "totalLikes": 114747,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T12:22:19.339Z",
+  "updatedAt": "2026-12-11T16:01:52.573Z",
   "releases": [
     {
       "songId": "hist-jn-you-and-me",
@@ -76,7 +76,7 @@
       "dailyRank": 82,
       "dailyDelta": 0,
       "streams": 0,
-      "likes": 114742
+      "likes": 114747
     }
   ],
   "history": []

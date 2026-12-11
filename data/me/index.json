@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T12:22:19.339Z",
+  "updatedAt": "2026-12-11T16:01:52.573Z",
   "note": "Indeks ringkasan MelOn per artis (detail lagu di data/me/<slug>.json).",
   "artists": {
     "BABYMONSTER": {
@@ -8,7 +8,7 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 8132,
+      "totalLikes": 8143,
       "dayDelta": 0,
       "trackCount": 12
     },
@@ -18,7 +18,7 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 101219,
+      "totalLikes": 101223,
       "dayDelta": 0,
       "trackCount": 5
     },
@@ -38,7 +38,7 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 695121,
+      "totalLikes": 695163,
       "dayDelta": 0,
       "trackCount": 8
     },
@@ -48,7 +48,7 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 91029,
+      "totalLikes": 91068,
       "dayDelta": 0,
       "trackCount": 3
     },
@@ -88,7 +88,7 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 114742,
+      "totalLikes": 114747,
       "dayDelta": 0,
       "trackCount": 7
     },
@@ -108,7 +108,7 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 235413,
+      "totalLikes": 235420,
       "dayDelta": 0,
       "trackCount": 11
     },
@@ -118,7 +118,7 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 203294,
+      "totalLikes": 203302,
       "dayDelta": 0,
       "trackCount": 3
     }

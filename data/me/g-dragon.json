@@ -4,9 +4,9 @@
   "melonId": "",
   "fans": 0,
   "totalStreams": 0,
-  "totalLikes": 235413,
+  "totalLikes": 235420,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T12:22:19.339Z",
+  "updatedAt": "2026-12-11T16:01:52.573Z",
   "releases": [
     {
       "songId": "hist-gd-power",
@@ -116,7 +116,7 @@
       "dailyRank": 46,
       "dailyDelta": 0,
       "streams": 0,
-      "likes": 235413
+      "likes": 235420
     }
   ],
   "history": []
