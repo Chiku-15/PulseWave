@@ -1,20 +1,13 @@
 {
   "artist": "JENNIE",
   "slug": "jennie",
-  "spotifyId": "",
+  "spotifyId": "250b0Wlc5Vk0CoUsaCY84M",
   "followers": 0,
   "monthlyListeners": 0,
   "popularity": 0,
   "totalStreams": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T10:16:19.410Z",
+  "updatedAt": null,
   "releases": [],
-  "history": [
-    {
-      "date": "2026-12-11",
-      "followers": 0,
-      "monthlyListeners": 0,
-      "streams": 0
-    }
-  ]
+  "history": []
 }

@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-11T10:16:19.410Z",
+  "updatedAt": null,
   "note": "Indeks ringkasan Spotify per artis (detail lagu di data/sp/<slug>.json).",
   "artists": {
     "BABYMONSTER": {
       "slug": "babymonster",
       "file": "data/sp/babymonster.json",
-      "spotifyId": "",
+      "spotifyId": "1SIocsqdEefUTE6XKGUiVS",
       "followers": 0,
       "monthlyListeners": 0,
       "totalStreams": 0,
@@ -15,7 +15,7 @@
     "BLACKPINK": {
       "slug": "blackpink",
       "file": "data/sp/blackpink.json",
-      "spotifyId": "",
+      "spotifyId": "41MozSoPIsD1dJM0CLPjZF",
       "followers": 0,
       "monthlyListeners": 0,
       "totalStreams": 0,
@@ -45,7 +45,7 @@
     "BIGBANG": {
       "slug": "bigbang",
       "file": "data/sp/bigbang.json",
-      "spotifyId": "",
+      "spotifyId": "4Kxlr1PRlDKEB0ekOCyHgX",
       "followers": 0,
       "monthlyListeners": 0,
       "totalStreams": 0,
@@ -75,7 +75,7 @@
     "ROSÉ": {
       "slug": "rose",
       "file": "data/sp/rose.json",
-      "spotifyId": "",
+      "spotifyId": "3eVa5w3URK5duf6eyVDbu9",
       "followers": 0,
       "monthlyListeners": 0,
       "totalStreams": 0,
@@ -85,7 +85,7 @@
     "JENNIE": {
       "slug": "jennie",
       "file": "data/sp/jennie.json",
-      "spotifyId": "",
+      "spotifyId": "250b0Wlc5Vk0CoUsaCY84M",
       "followers": 0,
       "monthlyListeners": 0,
       "totalStreams": 0,
@@ -95,7 +95,7 @@
     "LISA": {
       "slug": "lisa",
       "file": "data/sp/lisa.json",
-      "spotifyId": "",
+      "spotifyId": "5L1lO4eRHmJ7a0Q6csE5cT",
       "followers": 0,
       "monthlyListeners": 0,
       "totalStreams": 0,

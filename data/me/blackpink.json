@@ -4,9 +4,9 @@
   "melonId": "",
   "fans": 0,
   "totalStreams": 0,
-  "totalLikes": 101214,
+  "totalLikes": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T10:16:35.351Z",
+  "updatedAt": "2026-12-11T09:57:31.306Z",
   "releases": [
     {
       "songId": "hist-bp-pink-venom",
@@ -47,16 +47,6 @@
       "dailyDelta": 0,
       "streams": 0,
       "likes": 0
-    },
-    {
-      "songId": "39298775",
-      "title": "뛰어(JUMP)",
-      "top100Peak": 75,
-      "hot100Peak": 0,
-      "dailyRank": 70,
-      "dailyDelta": 0,
-      "streams": 0,
-      "likes": 101214
     }
   ],
   "history": []

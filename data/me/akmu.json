@@ -4,10 +4,20 @@
   "melonId": "",
   "fans": 0,
   "totalStreams": 0,
-  "totalLikes": 695089,
+  "totalLikes": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T10:16:35.351Z",
+  "updatedAt": "2026-12-11T09:57:31.306Z",
   "releases": [
+    {
+      "songId": "hist-ak-how-can-i-love",
+      "title": "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",
+      "top100Peak": 8,
+      "hot100Peak": 0,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
     {
       "songId": "hist-ak-nakka",
       "title": "낙하 (with 아이유)",
@@ -49,44 +59,24 @@
       "likes": 0
     },
     {
-      "songId": "32061975",
-      "title": "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",
-      "top100Peak": 8,
-      "hot100Peak": 0,
-      "dailyRank": 20,
-      "dailyDelta": 0,
-      "streams": 0,
-      "likes": 497660
-    },
-    {
-      "songId": "601719416",
+      "songId": "hist-ak-joy-sorrow",
       "title": "기쁨, 슬픔, 아름다운 마음",
       "top100Peak": 1,
       "hot100Peak": 1,
-      "dailyRank": 27,
-      "dailyDelta": 0,
-      "streams": 0,
-      "likes": 99789
-    },
-    {
-      "songId": "601719413",
-      "title": "소문의 낙원",
-      "top100Peak": 1,
-      "hot100Peak": 1,
-      "dailyRank": 48,
-      "dailyDelta": 0,
-      "streams": 0,
-      "likes": 94143
-    },
-    {
-      "songId": "604129581",
-      "title": "손님",
-      "top100Peak": 0,
-      "hot100Peak": 60,
       "dailyRank": 0,
       "dailyDelta": 0,
       "streams": 0,
-      "likes": 3497
+      "likes": 0
+    },
+    {
+      "songId": "hist-ak-paradise-rumor",
+      "title": "소문의 낙원",
+      "top100Peak": 1,
+      "hot100Peak": 1,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
     }
   ],
   "history": []
