@@ -1,5 +1,5 @@
 {
-  "updatedAt": null,
+  "updatedAt": "2026-12-11T08:51:38.783Z",
   "season": 2027,
   "note": "Indeks ringkasan YouTube per artis (file detail video berada di data/yt/<slug>.json).",
   "artists": {
@@ -7,121 +7,157 @@
       "slug": "babymonster",
       "file": "data/yt/babymonster.json",
       "channelId": "UCqwUnggBBct-AY2lAdI88jQ",
-      "subscribers": 0,
-      "totalViews": 0,
-      "totalLikes": 0,
+      "subscribers": 13700000,
+      "totalViews": 5489483748,
+      "totalLikes": 48562236,
       "dayDelta": 0,
-      "videoCount": 6
+      "videoCount": 37,
+      "totalViews2026": 927073476,
+      "totalLikes2026": 7006806,
+      "videoCount2026": 8
     },
     "BLACKPINK": {
       "slug": "blackpink",
       "file": "data/yt/blackpink.json",
       "channelId": "UCOmHUn--16B90oW2L6FRR3A",
-      "subscribers": 0,
-      "totalViews": 0,
-      "totalLikes": 0,
+      "subscribers": 102000000,
+      "totalViews": 28472145144,
+      "totalLikes": 402942830,
       "dayDelta": 0,
-      "videoCount": 5
+      "videoCount": 51,
+      "totalViews2026": 104396275,
+      "totalLikes2026": 3884054,
+      "videoCount2026": 1
     },
     "TREASURE": {
       "slug": "treasure",
       "file": "data/yt/treasure.json",
       "channelId": "UCx9hXYOCvUYwrprEqe4ZQHA",
-      "subscribers": 0,
-      "totalViews": 0,
-      "totalLikes": 0,
+      "subscribers": 8100000,
+      "totalViews": 2257875370,
+      "totalLikes": 37633625,
       "dayDelta": 0,
-      "videoCount": 6
+      "videoCount": 61,
+      "totalViews2026": 433686823,
+      "totalLikes2026": 1488863,
+      "videoCount2026": 7
     },
     "AKMU": {
       "slug": "akmu",
       "file": "data/yt/akmu.json",
       "channelId": "UCIcXK1CI8URMIqNO_1cehiQ",
-      "subscribers": 0,
-      "totalViews": 0,
-      "totalLikes": 0,
+      "subscribers": 3570000,
+      "totalViews": 790124216,
+      "totalLikes": 11054515,
       "dayDelta": 0,
-      "videoCount": 2
+      "videoCount": 35,
+      "totalViews2026": 42817342,
+      "totalLikes2026": 446544,
+      "videoCount2026": 4
     },
     "BIGBANG": {
       "slug": "bigbang",
       "file": "data/yt/bigbang.json",
       "channelId": "UCzw-C7fNfs018R1FzIKnlaA",
-      "subscribers": 0,
-      "totalViews": 0,
-      "totalLikes": 0,
+      "subscribers": 17100000,
+      "totalViews": 6947670427,
+      "totalLikes": 63431807,
       "dayDelta": 0,
-      "videoCount": 4
+      "videoCount": 94,
+      "totalViews2026": 33167980,
+      "totalLikes2026": 950755,
+      "videoCount2026": 3
     },
     "2NE1": {
       "slug": "2ne1",
       "file": "data/yt/2ne1.json",
       "channelId": "UCnsQjCVzmEd-YvlQZbo6zCg",
-      "subscribers": 0,
-      "totalViews": 0,
-      "totalLikes": 0,
+      "subscribers": 6080000,
+      "totalViews": 1840849600,
+      "totalLikes": 18486983,
       "dayDelta": 0,
-      "videoCount": 4
+      "videoCount": 33,
+      "totalViews2026": 0,
+      "totalLikes2026": 0,
+      "videoCount2026": 0
     },
     "WINNER": {
       "slug": "winner",
       "file": "data/yt/winner.json",
       "channelId": "UCayQxFAoFCvGariuQCtHRGQ",
-      "subscribers": 0,
-      "totalViews": 0,
-      "totalLikes": 0,
+      "subscribers": 4010000,
+      "totalViews": 1040890693,
+      "totalLikes": 18623754,
       "dayDelta": 0,
-      "videoCount": 4
+      "videoCount": 63,
+      "totalViews2026": 0,
+      "totalLikes2026": 0,
+      "videoCount2026": 0
     },
     "ROSÉ": {
       "slug": "rose",
       "file": "data/yt/rose.json",
       "channelId": "UCBo1hnzxV9rz3WVsv__Rn1g",
-      "subscribers": 0,
-      "totalViews": 0,
-      "totalLikes": 0,
+      "subscribers": 20400000,
+      "totalViews": 3291084967,
+      "totalLikes": 27703128,
       "dayDelta": 0,
-      "videoCount": 3
+      "videoCount": 6,
+      "totalViews2026": 58160337,
+      "totalLikes2026": 1184105,
+      "videoCount2026": 1
     },
     "JENNIE": {
       "slug": "jennie",
       "file": "data/yt/jennie.json",
       "channelId": "UCNYi_zGmR519r5gYdOKLTjQ",
-      "subscribers": 0,
-      "totalViews": 0,
-      "totalLikes": 0,
+      "subscribers": 18700000,
+      "totalViews": 2572269165,
+      "totalLikes": 42500270,
       "dayDelta": 0,
-      "videoCount": 6
+      "videoCount": 13,
+      "totalViews2026": 69604861,
+      "totalLikes2026": 2737378,
+      "videoCount2026": 2
     },
     "LISA": {
       "slug": "lisa",
       "file": "data/yt/lisa.json",
       "channelId": "UC6-BgjsBa5R3PZQ_kZ8hKPg",
-      "subscribers": 0,
-      "totalViews": 0,
-      "totalLikes": 0,
+      "subscribers": 10000000,
+      "totalViews": 1550754874,
+      "totalLikes": 26595687,
       "dayDelta": 0,
-      "videoCount": 3
+      "videoCount": 12,
+      "totalViews2026": 402017039,
+      "totalLikes2026": 5541971,
+      "videoCount2026": 4
     },
     "G-DRAGON": {
       "slug": "g-dragon",
       "file": "data/yt/g-dragon.json",
       "channelId": "UCeU5qTuBiqTU5z-hyL6WITQ",
-      "subscribers": 0,
-      "totalViews": 0,
-      "totalLikes": 0,
+      "subscribers": 4310000,
+      "totalViews": 506432620,
+      "totalLikes": 5346127,
       "dayDelta": 0,
-      "videoCount": 2
+      "videoCount": 7,
+      "totalViews2026": 0,
+      "totalLikes2026": 0,
+      "videoCount2026": 0
     },
     "CL": {
       "slug": "cl",
       "file": "data/yt/cl.json",
       "channelId": "UCuX8lXIexG8dRXFx54CVm2Q",
-      "subscribers": 0,
-      "totalViews": 0,
-      "totalLikes": 0,
+      "subscribers": 2080000,
+      "totalViews": 233921270,
+      "totalLikes": 6633539,
       "dayDelta": 0,
-      "videoCount": 1
+      "videoCount": 21,
+      "totalViews2026": 1957475,
+      "totalLikes2026": 24158,
+      "videoCount2026": 2
     }
   }
 }
