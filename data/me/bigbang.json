@@ -4,9 +4,9 @@
   "melonId": "",
   "fans": 0,
   "totalStreams": 0,
-  "totalLikes": 91000,
+  "totalLikes": 91003,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T10:04:31.458Z",
+  "updatedAt": "2026-12-11T10:16:35.351Z",
   "releases": [
     {
       "songId": "hist-bb-still-life",
@@ -26,7 +26,7 @@
       "dailyRank": 14,
       "dailyDelta": 0,
       "streams": 0,
-      "likes": 30829
+      "likes": 30832
     },
     {
       "songId": "602839323",

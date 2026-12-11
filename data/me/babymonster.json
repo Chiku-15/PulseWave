@@ -4,9 +4,9 @@
   "melonId": "",
   "fans": 0,
   "totalStreams": 0,
-  "totalLikes": 8126,
+  "totalLikes": 8127,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T10:04:31.458Z",
+  "updatedAt": "2026-12-11T10:16:35.351Z",
   "releases": [
     {
       "songId": "hist-bm-batter-up",
@@ -126,7 +126,7 @@
       "dailyRank": 0,
       "dailyDelta": 0,
       "streams": 0,
-      "likes": 8126
+      "likes": 8127
     }
   ],
   "history": []

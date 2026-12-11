@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T10:04:31.458Z",
+  "updatedAt": "2026-12-11T10:16:35.351Z",
   "note": "Indeks ringkasan MelOn per artis (detail lagu di data/me/<slug>.json).",
   "artists": {
     "BABYMONSTER": {
@@ -8,7 +8,7 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 8126,
+      "totalLikes": 8127,
       "dayDelta": 0,
       "trackCount": 12
     },
@@ -38,7 +38,7 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 695079,
+      "totalLikes": 695089,
       "dayDelta": 0,
       "trackCount": 8
     },
@@ -48,7 +48,7 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 91000,
+      "totalLikes": 91003,
       "dayDelta": 0,
       "trackCount": 3
     },
