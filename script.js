@@ -1462,7 +1462,7 @@ function trendPct(plat, id){
 function fmtPct(p){ return String(p).replace(".", ",") + "%"; }
 window.pwRefreshTop10 = function(){
   var activeTab = document.querySelector(".tab-btn.active");
-  renderTrend(activeTab ? activeTab.dataset.tab : "youtube");
+  renderTrend(activeTab ? (activeTab.dataset.plat || "youtube") : "youtube");
 };
 function renderTrend(plat){
   var cfg = PLATFORMS[plat];
@@ -3007,7 +3007,11 @@ function sortValue(s, key){
 
 var chartRowLimit = 50;
 function catalogChartRows(){
-  var base = CHART_SONGS.slice();
+  var base = CHART_SONGS.map(function(s){
+    return Object.assign({}, s, {
+      me: 0, mew: 0, meTop: 0, meHot: 0, meDly: 0, meDlt: 0, meLikes: 0, meTarget: 0
+    });
+  });
   if(!window.PW_LIVE_YT_ARTISTS) return base;
   var seen = {};
   base.forEach(function(s){
@@ -3238,8 +3242,9 @@ function deltaHTML(v, unit){
 }
 /* Panah pergerakan posisi Daily Chart MelOn: ▲ naik · ▼ turun · – tetap */
 function mvHTML(d){
-  if(d > 0) return '<i class="mv up">▲' + d + '</i>';
-  if(d < 0) return '<i class="mv down">▼' + Math.abs(d) + '</i>';
+  var n = Math.round(Number(d) || 0);
+  if(n > 0) return '<i class="mv up">▲' + n + '</i>';
+  if(n < 0) return '<i class="mv down">▼' + Math.abs(n) + '</i>';
   return '<i class="mv flat">– tetap</i>';
 }
 
