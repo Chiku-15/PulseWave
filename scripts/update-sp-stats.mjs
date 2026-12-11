@@ -210,6 +210,49 @@ async function main() {
           if (aStats.monthlyListeners) {
             doc.monthlyListeners = Number(aStats.monthlyListeners);
           }
+          // Fetch all artist albums/mini-albums/singles if endpoint is available
+          const albUrls = [
+            `https://${RAPIDAPI_HOST}/artist/${encodeURIComponent(doc.spotifyId)}/albums`,
+            `https://${RAPIDAPI_HOST}/artists/${encodeURIComponent(doc.spotifyId)}/albums`,
+            `https://${RAPIDAPI_HOST}/artist/${encodeURIComponent(doc.spotifyId)}/discography`
+          ];
+          for (const aUrl of albUrls) {
+            const albData = await rapidGet(aUrl);
+            const albList = albData?.items || albData?.albums?.items || albData?.albums || [];
+            if (Array.isArray(albList) && albList.length) {
+              for (const alb of albList.slice(0, 25)) {
+                const albId = alb.id || "";
+                const albName = alb.name || "";
+                const albType = (alb.albumType || alb.album_type || alb.type || "single").toLowerCase();
+                const albRel = (alb.releaseDate || alb.release_date || "").slice(0, 10);
+                const albStats = albId ? await rapidGet(`https://${RAPIDAPI_HOST}/album/${encodeURIComponent(albId)}`) : null;
+                const trList = albStats?.tracks?.items || albStats?.tracks || [];
+                for (const it of Array.isArray(trList) ? trList : []) {
+                  const t = it.track || it;
+                  const tid = t.id || t.name;
+                  if (!tid) continue;
+                  const norm = String(t.name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+                  if (seenTitle.has(norm)) continue;
+                  seenTitle.add(norm);
+                  const prev = seenTrack.get(tid);
+                  const realStreams = Number(t.streamCount || t.playcount || t.streams || 0);
+                  const prevStreams = Number(prev?.streams || 0);
+                  const streams = realStreams > 0 ? realStreams : prevStreams;
+                  const dayDelta = (realStreams > 0 && prevStreams > 0) ? Math.max(0, realStreams - prevStreams) : Number(prev?.dayDelta || 0);
+                  seenTrack.set(tid, {
+                    trackId: tid,
+                    title: t.name || prev?.title || "",
+                    album: albName || prev?.album || "",
+                    type: albType === "album" ? "album" : "single",
+                    releasedAt: albRel || prev?.releasedAt || "",
+                    streams,
+                    dayDelta
+                  });
+                }
+              }
+              break;
+            }
+          }
           const topTracks = aStats.topTracks || aStats.top_tracks || [];
           for (const tr of Array.isArray(topTracks) ? topTracks : []) {
             const tid = tr.id || tr.trackId || tr.name;

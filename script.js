@@ -269,6 +269,16 @@ function etaDate(weeks){
   var d = new Date(Date.now() + weeks * 7 * 86400000);
   return "pada " + d.toLocaleDateString("id-ID", { month: "short", year: "numeric" });
 }
+function careerSeries(total, months, salt){
+  var arr = [], i, n = Math.max(2, months || 2);
+  for(i = 0; i < n; i++){
+    var t = i / (n - 1);
+    var v = total * Math.pow(t, 1.45) * (0.9 + (hash32(salt + "|" + i) % 11) / 100);
+    if(i === n - 1) v = total;
+    arr.push(Math.max(0, Math.round(v)));
+  }
+  return arr;
+}
 
 /* ---------- 3b-bis) TOMBOL ← KEMBALI DI NAVBAR (semua tampilan detail) ----------
    Detail Profil Artis · Detail Album · Song Tracker · Detail Stage Chart Events
@@ -1710,16 +1720,7 @@ function genLabel(a){
   return a.gen >= 2 ? "Gen " + a.gen : "Proyek Khusus";
 }
 /* Deret karier bulanan deterministik dari debut → hari ini (total = nilai akhir) */
-function careerSeries(total, months, salt){
-  var arr = [], i;
-  for(i = 0; i < months; i++){
-    var t = i / (months - 1);
-    var v = total * Math.pow(t, 1.45) * (0.9 + (hash32(salt + "|" + i) % 11) / 100);
-    if(i === months - 1) v = total;
-    arr.push(Math.max(0, Math.round(v)));
-  }
-  return arr;
-}
+
 function monthLabelsBetween(from, months){
   var out = [], d = new Date(from.getTime()), i;
   for(i = 0; i < months; i++){
@@ -3023,10 +3024,6 @@ function catalogChartRows(){
       seen[key] = true;
       var vw = Number(rel.views || 0);
       var h = hash32("spme|" + artist + "|" + clean);
-      var spEst = Math.max(500000, Math.round(vw * (0.45 + (h % 55) / 100)));
-      var spdEst = Math.max(1200, Math.round(spEst * (0.0003 + (h % 40) / 100000)));
-      var meEst = Math.max(200000, Math.round(spEst * (0.22 + (h % 25) / 100)));
-      var mewEst = Math.max(800, Math.round(spdEst * 1.4));
       base.push({
         song: clean,
         artist: artist,
@@ -3036,10 +3033,10 @@ function catalogChartRows(){
         rel: (rel.publishedAt && rel.publishedAt.length >= 10) ? rel.publishedAt.slice(0, 10) : "2024-01-01",
         yt: vw, ytl: Number(rel.likes || 0), ytg: Number(rel.dayDelta || 0) * 7,
         target: vw > 0 ? pwNextMile(vw, "yt") : 0,
-        sp: spEst, spd: spdEst, spChg: ((h % 19) - 6) * 0.4, spTarget: pwNextMile(spEst, "sp"),
-        me: meEst, mew: mewEst, meTop: 1 + (h % 35), meHot: 1 + ((h >> 3) % 25),
-        meDly: 5 + ((h >> 5) % 85), meDlt: ((h % 9) - 3), meLikes: Math.round(meEst * 0.004),
-        meTarget: pwNextMile(meEst, "me")
+        sp: 0, spd: 0, spChg: 0, spTarget: 0,
+        me: 0, mew: 0, meTop: 0, meHot: 0,
+        meDly: 0, meDlt: 0, meLikes: 0,
+        meTarget: 0
       });
     });
   });
@@ -3054,7 +3051,20 @@ function catalogChartRows(){
           hit.sp = Number(rel.streams);
           hit.spd = Number(rel.dayDelta || 0);
           hit.spTarget = pwNextMile(hit.sp, "sp");
+          if(rel.type) hit.unit = rel.type === "album" ? "album" : "single";
           if(rel.releasedAt) hit.rel = rel.releasedAt;
+        } else if(rel.title) {
+          base.push({
+            song: rel.title,
+            artist: artist,
+            vid: "MV",
+            stype: rel.type === "album" ? "bside" : "title",
+            unit: rel.type === "album" ? "album" : "single",
+            rel: (rel.releasedAt && rel.releasedAt.length >= 10) ? rel.releasedAt.slice(0, 10) : "2024-01-01",
+            yt: 0, ytl: 0, ytg: 0, target: 0,
+            sp: Number(rel.streams), spd: Number(rel.dayDelta || 0), spChg: 0, spTarget: pwNextMile(Number(rel.streams), "sp"),
+            me: 0, mew: 0, meTop: 0, meHot: 0, meDly: 0, meDlt: 0, meLikes: 0, meTarget: 0
+          });
         }
       });
     });
@@ -3067,7 +3077,8 @@ function catalogChartRows(){
         var hit = base.find(function(x){ return (x.artist + "|" + String(x.song || "").toLowerCase().replace(/[^a-z0-9]/g, "")) === key; });
         if(hit){
           if(rel.dailyRank > 0) hit.meDly = Number(rel.dailyRank);
-          if(rel.top100Peak > 0) hit.meTop = Number(rel.top100Peak);
+          if(rel.top100Rank > 0 || rel.top100Peak > 0) hit.meTop = Number(rel.top100Rank || rel.top100Peak);
+          if(rel.hot100Rank > 0) hit.meHot = Number(rel.hot100Rank);
           if(rel.dailyDelta !== undefined) hit.meDlt = Number(rel.dailyDelta);
           if(rel.streams > 0){ hit.me = Number(rel.streams); hit.meTarget = pwNextMile(hit.me, "me"); }
           if(rel.likes > 0) hit.meLikes = Number(rel.likes);
@@ -3263,18 +3274,18 @@ function renderTable(){
       var chg = s.spChg || 0;
       var sel = s.spd * chg / (100 + chg); /* hari ini − kemarin, konsisten dgn % */
       tds +=
-        '<td class="rk-val rk-gr">' + growthHTML(s, "sp") + '</td>' +
-        '<td class="rk-val">' + deltaPctHTML(sel, chg) + '<small class="rk-sub">vs kemarin · angka &amp; %</small></td>' +
-        '<td class="rk-val rk-main"><b>' + fmtBig(s.sp) + '</b>' +
-          '<small class="rk-sub">≈ ' + fmtBig(s.spd * 24) + ' pendengar bulanan</small></td>' +
+        '<td class="rk-val rk-gr">' + (s.sp > 0 ? growthHTML(s, "sp") : '<span class="tdelta flat">—</span>') + '</td>' +
+        '<td class="rk-val">' + (s.sp > 0 ? (deltaPctHTML(sel, chg) + '<small class="rk-sub">vs kemarin · angka &amp; %</small>') : '<span class="tdelta flat">—</span>') + '</td>' +
+        '<td class="rk-val rk-main"><b>' + (s.sp > 0 ? fmtBig(s.sp) : "—") + '</b>' +
+          '<small class="rk-sub">' + (s.sp > 0 ? "data real Spotify" : "menunggu data Spotify") + '</small></td>' +
         '<td class="rk-ms">' + milestoneHTML(s, "sp") + '</td>';
     }else{
       tds +=
-        '<td class="rk-val"><b class="rk-pos">#' + s.meTop + '</b><small class="rk-sub">puncak</small></td>' +
-        '<td class="rk-val"><b>#' + s.meHot + '</b></td>' +
-        '<td class="rk-val"><b>#' + s.meDly + '</b>' + mvHTML(s.meDlt) + '</td>' +
-        '<td class="rk-val"><b class="rk-heart">♥ ' + fmtBig(s.meLikes) + '</b></td>' +
-        '<td class="rk-val rk-main"><b>' + fmtBig(s.me) + '</b><small class="rk-sub">estimasi kumulatif</small></td>';
+        '<td class="rk-val"><b class="rk-pos">' + (s.meTop > 0 ? "#" + s.meTop : "—") + '</b><small class="rk-sub">' + (s.meTop > 0 ? "Top 100" : "di luar Top 100") + '</small></td>' +
+        '<td class="rk-val"><b>' + (s.meHot > 0 ? "#" + s.meHot : "—") + '</b></td>' +
+        '<td class="rk-val"><b>' + (s.meDly > 0 ? "#" + s.meDly : "—") + '</b>' + (s.meDly > 0 ? mvHTML(s.meDlt) : "") + '</td>' +
+        '<td class="rk-val"><b class="rk-heart">' + (s.meLikes > 0 ? "♥ " + fmtBig(s.meLikes) : "—") + '</b></td>' +
+        '<td class="rk-val rk-main"><b>' + (s.me > 0 ? fmtBig(s.me) : "—") + '</b><small class="rk-sub">' + (s.me > 0 ? "MelOn resmi" : "menunggu data MelOn") + '</small></td>';
     }
     tr.innerHTML = tds;
     tr.querySelector(".rk-tname").textContent = s.song;

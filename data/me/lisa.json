@@ -6,12 +6,7 @@
   "totalStreams": 0,
   "totalLikes": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T03:49:25.957Z",
+  "updatedAt": null,
   "releases": [],
-  "history": [
-    {
-      "date": "2026-12-11",
-      "chartingCount": 0
-    }
-  ]
+  "history": []
 }
