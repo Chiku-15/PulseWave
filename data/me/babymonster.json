@@ -4,9 +4,9 @@
   "melonId": "",
   "fans": 0,
   "totalStreams": 0,
-  "totalLikes": 8132,
+  "totalLikes": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T12:08:33.193Z",
+  "updatedAt": "2026-12-11T09:57:31.306Z",
   "releases": [
     {
       "songId": "hist-bm-batter-up",
@@ -117,16 +117,6 @@
       "dailyDelta": 0,
       "streams": 0,
       "likes": 0
-    },
-    {
-      "songId": "603689561",
-      "title": "DESERVE",
-      "top100Peak": 0,
-      "hot100Peak": 96,
-      "dailyRank": 0,
-      "dailyDelta": 0,
-      "streams": 0,
-      "likes": 8132
     }
   ],
   "history": []

@@ -483,7 +483,7 @@ function catalogVideos(rec){
 }
 /* SONG_ALBUMS → data-artists.js */
 
-function albumOfSong(rec){ return SONG_ALBUMS[rec.song] || (rec.unit === "album" ? rec.song + " — Album" : rec.song + " — Digital Single"); }
+function albumOfSong(rec){ return rec.album || SONG_ALBUMS[rec.song] || (rec.unit === "album" ? rec.song + " — Album" : rec.song + " — Digital Single"); }
 
 /* ====== KATALOG PROFIL ARTIS: jenis rilisan, album & metrik platform ======
    Dipakai katalog profil (artis.html), dropdown filter/urutkan & Album Tracker.
@@ -3063,12 +3063,14 @@ function catalogChartRows(){
           hit.sp = Number(rel.streams);
           hit.spd = Number(rel.dayDelta || 0);
           hit.spTarget = pwNextMile(hit.sp, "sp");
+          if(rel.album) hit.album = rel.album;
           if(rel.type) hit.unit = rel.type === "album" ? "album" : "single";
           if(rel.releasedAt) hit.rel = rel.releasedAt;
         } else if(rel.title) {
           base.push({
             song: rel.title,
             artist: artist,
+            album: rel.album || "",
             vid: "MV",
             stype: rel.type === "album" ? "bside" : "title",
             unit: rel.type === "album" ? "album" : "single",
@@ -3275,9 +3277,81 @@ function mvHTML(d){
   return '<i class="mv flat">– tetap</i>';
 }
 
+
+function pwAlbumBadge(albName, trackCount){
+  var n = String(albName || "");
+  if(/\b(live|tour|concert|dome|arena)\b/i.test(n)) return '<span class="alb-badge alb-live">ALBUM LIVE</span>';
+  if(trackCount >= 8 || /^(DRIP|THE ALBUM|BORN PINK|RUBY|ROSIE|ALTER EGO|ÜBERMENSCH|REBOOT|MADE|CRUSH|SAILING|CROSS|EXIT)$/i.test(n.trim())) return '<span class="alb-badge alb-full">ALBUM PENUH</span>';
+  return '<span class="alb-badge alb-mini">MINI ALBUM</span>';
+}
+function pwSpotifyAlbumRows(){
+  var src = catalogChartRows().filter(function(s){
+    if(focusName && s.artist !== focusName) return false;
+    if(state.q){
+      var q = state.q.toLowerCase();
+      if(s.song.toLowerCase().indexOf(q) < 0 && s.artist.toLowerCase().indexOf(q) < 0 && String(albumOfSong(s)).toLowerCase().indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+  var map = {}, out = [];
+  src.forEach(function(s){
+    var alb = albumOfSong(s);
+    if(!alb || /— Digital Single$/i.test(alb)) return;
+    var key = s.artist + "|" + alb;
+    if(!map[key]){
+      map[key] = { album: alb, artist: s.artist, rel: s.rel || "2024-01-01", sp: 0, spd: 0, tracks: 0 };
+      out.push(map[key]);
+    }
+    if(s.rel && s.rel < map[key].rel) map[key].rel = s.rel;
+    map[key].sp += Number(s.sp || 0);
+    map[key].spd += Number(s.spd || 0);
+    map[key].tracks += 1;
+  });
+  return out.filter(function(a){ return a.tracks >= 2 || a.sp > 0; }).sort(function(a, b){
+    if(state.sort === "new") return a.rel < b.rel ? 1 : -1;
+    if(state.sort === "gain") return b.spd - a.spd;
+    return b.sp - a.sp;
+  });
+}
+
 function renderTable(){
-  var rows = currentRows();
   var plat = state.plat;
+  if(plat === "sp" && state.vt === "album"){
+    var albRows = pwSpotifyAlbumRows();
+    rankHead.innerHTML = '<tr><th scope="col">#</th><th scope="col">Album</th><th scope="col">Rilis</th><th scope="col" class="rk-h-num">Harian</th><th scope="col" class="rk-h-num"><i class="dot dot-sp"></i>Total Streaming</th><th scope="col" class="rk-h-num">Lagu Dipantau</th></tr>';
+    tbody.innerHTML = "";
+    chartEmpty.classList.toggle("show", albRows.length === 0);
+    rankMeta.textContent = "Menampilkan " + albRows.length + " album" + (focusName ? " · Fokus " + focusName : " · Semua Artis");
+    tableScope.textContent = focusName ? "🎯 " + focusName : "🌐 Semua Artis";
+    var sumD = 0, sumS = 0, sumT = 0;
+    albRows.forEach(function(al, i){
+      sumD += al.spd; sumS += al.sp; sumT += al.tracks;
+      var t = THUMB[al.artist] || { ini: al.artist.slice(0, 2).toUpperCase(), c1: "#7C3AED", c2: "#EC4899" };
+      var tr = document.createElement("tr");
+      tr.className = "rk-row";
+      var rk = i === 0 ? " top1" : i === 1 ? " top2" : i === 2 ? " top3" : "";
+      tr.innerHTML =
+        '<td class="rk-num"><span class="rank' + rk + '">' + (i + 1) + '</span></td>' +
+        '<td class="rk-song"><div class="rk-swrap"><div class="rk-thumb" style="background:linear-gradient(135deg,' + t.c1 + ',' + t.c2 + ')"><b>' + t.ini + '</b></div><div class="rk-stxt"><div class="rk-trow"><b class="rk-tname">' + esc(al.album) + '</b>' + pwAlbumBadge(al.album, al.tracks) + '</div>' + (focusName ? '' : '<span class="rk-tartist">' + esc(al.artist) + '</span>') + '</div></div></td>' +
+        '<td class="rk-date">' + fmtDate(al.rel) + '</td>' +
+        '<td class="rk-val rk-gr">' + (al.spd > 0 ? '<span class="tdelta up">+' + fmtBig(al.spd) + '</span>' : '<span class="tdelta flat">—</span>') + '</td>' +
+        '<td class="rk-val rk-main"><b>' + (al.sp > 0 ? fmtBig(al.sp) : "—") + '</b></td>' +
+        '<td class="rk-val"><b>' + al.tracks + ' lagu</b></td>';
+      tbody.appendChild(tr);
+    });
+    if(albRows.length){
+      var sumTr = document.createElement("tr");
+      sumTr.className = "rk-summary-row";
+      sumTr.innerHTML =
+        '<td colspan="3"><span class="rk-summary-label">TOTAL STREAMING — ' + albRows.length + ' ALBUM</span></td>' +
+        '<td class="rk-val rk-gr">' + (sumD > 0 ? '<span class="tdelta up">+' + fmtBig(sumD) + '</span>' : '<span class="tdelta flat">—</span>') + '</td>' +
+        '<td class="rk-val rk-main"><b>' + (sumS > 0 ? fmtBig(sumS) : "—") + '</b></td>' +
+        '<td class="rk-val"><b>' + sumT + ' lagu</b></td>';
+      tbody.appendChild(sumTr);
+    }
+    return;
+  }
+  var rows = currentRows();
   rankHead.innerHTML = buildThead(plat);
   tbody.innerHTML = "";
   chartEmpty.classList.toggle("show", rows.length === 0);

@@ -4,9 +4,9 @@
   "melonId": "",
   "fans": 0,
   "totalStreams": 0,
-  "totalLikes": 235411,
+  "totalLikes": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T12:08:33.193Z",
+  "updatedAt": "2026-12-11T09:57:31.306Z",
   "releases": [
     {
       "songId": "hist-gd-power",
@@ -107,16 +107,6 @@
       "dailyDelta": 0,
       "streams": 0,
       "likes": 0
-    },
-    {
-      "songId": "38242510",
-      "title": "HOME SWEET HOME (feat. 태양, 대성)",
-      "top100Peak": 40,
-      "hot100Peak": 0,
-      "dailyRank": 46,
-      "dailyDelta": 0,
-      "streams": 0,
-      "likes": 235411
     }
   ],
   "history": []

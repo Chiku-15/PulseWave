@@ -3,19 +3,12 @@
   "slug": "rose",
   "channelId": "UCBo1hnzxV9rz3WVsv__Rn1g",
   "autoDiscover": true,
-  "updatedAt": "2026-12-11T12:09:55.370Z",
-  "subscribers": 20400000,
-  "totalViews": 3291314468,
-  "totalLikes": 27703710,
+  "updatedAt": null,
+  "subscribers": 0,
+  "totalViews": 0,
+  "totalLikes": 0,
   "dayDelta": 0,
-  "history": [
-    {
-      "date": "2026-12-11",
-      "views": 3291314468,
-      "likes": 27703710,
-      "subscribers": 20400000
-    }
-  ],
+  "history": [],
   "releases": [
     {
       "videoId": "ekr2nIex040",
@@ -23,12 +16,10 @@
       "title": "ROSÉ & Bruno Mars - APT. (Official Music Video)",
       "tag": "MV",
       "channel": "ROSÉ",
-      "publishedAt": "2024-10-18",
-      "views": 2798071570,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 18740663,
-      "duration": "2:54",
-      "durationSec": 174
+      "likes": 0
     },
     {
       "videoId": "eA0lHNZ1KCA",
@@ -36,12 +27,10 @@
       "title": "ROSÉ - toxic till the end (OFFICIAL MUSIC VIDEO)",
       "tag": "MV",
       "channel": "ROSÉ",
-      "publishedAt": "2024-12-06",
-      "views": 147185504,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 2728324,
-      "duration": "3:54",
-      "durationSec": 234
+      "likes": 0
     },
     {
       "videoId": "pZ1NdE69VTs",
@@ -49,54 +38,10 @@
       "title": "ROSÉ - number one girl (official music video)",
       "tag": "MV",
       "channel": "ROSÉ",
-      "publishedAt": "2024-11-22",
-      "views": 168690202,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 2742333,
-      "duration": "3:38",
-      "durationSec": 218
-    },
-    {
-      "videoId": "Lufa9QAFFeY",
-      "song": null,
-      "title": "ROSÉ - new trick (OFFICIAL MUSIC VIDEO)",
-      "tag": "MV",
-      "channel": "ROSÉ",
-      "publishedAt": "2026-09-17",
-      "views": 58166924,
-      "dayDelta": 0,
-      "likes": 1184154,
-      "duration": "3:02",
-      "durationSec": 182
-    },
-    {
-      "videoId": "ia2Ph61bYzc",
-      "song": null,
-      "title": "ROSÉ - Messy (From F1® The Movie) [Official Music Video]",
-      "tag": "MV",
-      "channel": "ROSÉ",
-      "publishedAt": "2025-05-08",
-      "views": 86663907,
-      "dayDelta": 0,
-      "likes": 1389577,
-      "duration": "3:05",
-      "durationSec": 185
-    },
-    {
-      "videoId": "qCepOLkcF_A",
-      "song": null,
-      "title": "ROSÉ - number one girl (performance video)",
-      "tag": "PF",
-      "channel": "ROSÉ",
-      "publishedAt": "2025-02-13",
-      "views": 32536361,
-      "dayDelta": 0,
-      "likes": 918659,
-      "duration": "3:34",
-      "durationSec": 214
+      "likes": 0
     }
-  ],
-  "totalViews2026": 58166924,
-  "totalLikes2026": 1184154,
-  "videoCount2026": 1
+  ]
 }

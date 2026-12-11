@@ -1,36 +1,36 @@
 {
-  "updatedAt": "2026-12-11T12:08:21.383Z",
+  "updatedAt": null,
   "note": "Indeks ringkasan Spotify per artis (detail lagu di data/sp/<slug>.json).",
   "artists": {
     "BABYMONSTER": {
       "slug": "babymonster",
       "file": "data/sp/babymonster.json",
       "spotifyId": "1SIocsqdEefUTE6XKGUiVS",
-      "followers": 9704982,
-      "monthlyListeners": 7481705,
-      "totalStreams": 2672574257,
-      "dayDelta": 1085533,
-      "trackCount": 43
+      "followers": 0,
+      "monthlyListeners": 0,
+      "totalStreams": 0,
+      "dayDelta": 0,
+      "trackCount": 0
     },
     "BLACKPINK": {
       "slug": "blackpink",
       "file": "data/sp/blackpink.json",
       "spotifyId": "41MozSoPIsD1dJM0CLPjZF",
-      "followers": 61827324,
-      "monthlyListeners": 17926582,
-      "totalStreams": 19151568569,
-      "dayDelta": 2101225,
-      "trackCount": 104
+      "followers": 0,
+      "monthlyListeners": 0,
+      "totalStreams": 0,
+      "dayDelta": 0,
+      "trackCount": 0
     },
     "TREASURE": {
       "slug": "treasure",
       "file": "data/sp/treasure.json",
-      "spotifyId": "3KonOYiLsU53m4yT7gNotP",
-      "followers": 3972076,
-      "monthlyListeners": 1971076,
-      "totalStreams": 1443263913,
-      "dayDelta": 2415029,
-      "trackCount": 157
+      "spotifyId": "",
+      "followers": 0,
+      "monthlyListeners": 0,
+      "totalStreams": 0,
+      "dayDelta": 0,
+      "trackCount": 0
     },
     "AKMU": {
       "slug": "akmu",
@@ -46,11 +46,11 @@
       "slug": "bigbang",
       "file": "data/sp/bigbang.json",
       "spotifyId": "4Kxlr1PRlDKEB0ekOCyHgX",
-      "followers": 6944921,
-      "monthlyListeners": 7569891,
-      "totalStreams": 3518621335,
-      "dayDelta": 674315860,
-      "trackCount": 243
+      "followers": 0,
+      "monthlyListeners": 0,
+      "totalStreams": 0,
+      "dayDelta": 0,
+      "trackCount": 0
     },
     "2NE1": {
       "slug": "2ne1",
@@ -76,41 +76,41 @@
       "slug": "rose",
       "file": "data/sp/rose.json",
       "spotifyId": "3eVa5w3URK5duf6eyVDbu9",
-      "followers": 16697475,
-      "monthlyListeners": 23218844,
-      "totalStreams": 6069420851,
-      "dayDelta": 422888,
-      "trackCount": 19
+      "followers": 0,
+      "monthlyListeners": 0,
+      "totalStreams": 0,
+      "dayDelta": 0,
+      "trackCount": 0
     },
     "JENNIE": {
       "slug": "jennie",
       "file": "data/sp/jennie.json",
       "spotifyId": "250b0Wlc5Vk0CoUsaCY84M",
-      "followers": 17416503,
-      "monthlyListeners": 48938205,
-      "totalStreams": 9169468930,
-      "dayDelta": 1493340,
-      "trackCount": 45
+      "followers": 0,
+      "monthlyListeners": 0,
+      "totalStreams": 0,
+      "dayDelta": 0,
+      "trackCount": 0
     },
     "LISA": {
       "slug": "lisa",
       "file": "data/sp/lisa.json",
       "spotifyId": "5L1lO4eRHmJ7a0Q6csE5cT",
-      "followers": 17270883,
-      "monthlyListeners": 17958939,
-      "totalStreams": 5911389614,
-      "dayDelta": 1393872,
-      "trackCount": 39
+      "followers": 0,
+      "monthlyListeners": 0,
+      "totalStreams": 0,
+      "dayDelta": 0,
+      "trackCount": 0
     },
     "G-DRAGON": {
       "slug": "g-dragon",
       "file": "data/sp/g-dragon.json",
-      "spotifyId": "30b9WulBM8sFuBo17nNq9c",
-      "followers": 4401389,
-      "monthlyListeners": 3349882,
-      "totalStreams": 1751264906,
-      "dayDelta": 3389618,
-      "trackCount": 110
+      "spotifyId": "",
+      "followers": 0,
+      "monthlyListeners": 0,
+      "totalStreams": 0,
+      "dayDelta": 0,
+      "trackCount": 0
     },
     "CL": {
       "slug": "cl",

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T12:08:33.193Z",
+  "updatedAt": "2026-12-11T09:57:31.306Z",
   "note": "Indeks ringkasan MelOn per artis (detail lagu di data/me/<slug>.json).",
   "artists": {
     "BABYMONSTER": {
@@ -8,9 +8,9 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 8132,
+      "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 12
+      "trackCount": 11
     },
     "BLACKPINK": {
       "slug": "blackpink",
@@ -18,9 +18,9 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 101217,
+      "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 5
+      "trackCount": 4
     },
     "TREASURE": {
       "slug": "treasure",
@@ -38,9 +38,9 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 695119,
+      "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 8
+      "trackCount": 7
     },
     "BIGBANG": {
       "slug": "bigbang",
@@ -48,7 +48,7 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 91025,
+      "totalLikes": 0,
       "dayDelta": 0,
       "trackCount": 3
     },
@@ -88,7 +88,7 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 114741,
+      "totalLikes": 0,
       "dayDelta": 0,
       "trackCount": 7
     },
@@ -108,9 +108,9 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 235411,
+      "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 11
+      "trackCount": 10
     },
     "CL": {
       "slug": "cl",
@@ -118,9 +118,9 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 203294,
+      "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 3
+      "trackCount": 2
     }
   }
 }
