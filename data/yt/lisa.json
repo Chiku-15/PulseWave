@@ -3,12 +3,19 @@
   "slug": "lisa",
   "channelId": "UC6-BgjsBa5R3PZQ_kZ8hKPg",
   "autoDiscover": true,
-  "updatedAt": null,
-  "subscribers": 0,
-  "totalViews": 0,
-  "totalLikes": 0,
+  "updatedAt": "2026-12-11T02:18:23.939Z",
+  "subscribers": 10000000,
+  "totalViews": 1412864367,
+  "totalLikes": 23511016,
   "dayDelta": 0,
-  "history": [],
+  "history": [
+    {
+      "date": "2026-12-11",
+      "views": 1412864367,
+      "likes": 23511016,
+      "subscribers": 10000000
+    }
+  ],
   "releases": [
     {
       "videoId": "hbcGx4MGUMg",
@@ -16,10 +23,12 @@
       "title": "LISA - ROCKSTAR (Official Music Video)",
       "tag": "MV",
       "channel": "LLOUD Official",
-      "publishedAt": "",
-      "views": 0,
+      "publishedAt": "2024-06-28",
+      "views": 423080911,
       "dayDelta": 0,
-      "likes": 0
+      "likes": 7143169,
+      "duration": "2:48",
+      "durationSec": 168
     },
     {
       "videoId": "pxGM_TOgHuM",
@@ -27,10 +36,12 @@
       "title": "LISA - MOONLIT FLOOR (Official Performance Video)",
       "tag": "PF",
       "channel": "LLOUD Official",
-      "publishedAt": "",
-      "views": 0,
+      "publishedAt": "2024-10-09",
+      "views": 112607361,
       "dayDelta": 0,
-      "likes": 0
+      "likes": 1518240,
+      "duration": "2:37",
+      "durationSec": 157
     },
     {
       "videoId": "UxXY_hR_wzo",
@@ -38,10 +49,106 @@
       "title": "LISA - NEW WOMAN feat. Rosalía (Official Music Video)",
       "tag": "MV",
       "channel": "LLOUD Official",
-      "publishedAt": "",
-      "views": 0,
+      "publishedAt": "2024-08-16",
+      "views": 211314356,
       "dayDelta": 0,
-      "likes": 0
+      "likes": 3614903,
+      "duration": "3:12",
+      "durationSec": 192
+    },
+    {
+      "videoId": "M8fO5lQpfrc",
+      "song": null,
+      "title": "LISA - Leave With Me (Featured in Always Lalisa) (Official Music Video)",
+      "tag": "MV",
+      "channel": "LLOUD Official",
+      "publishedAt": "2026-11-18",
+      "views": 10149478,
+      "dayDelta": 0,
+      "likes": 256128,
+      "duration": "3:03",
+      "durationSec": 183
+    },
+    {
+      "videoId": "-5ZXrO_lYSA",
+      "song": null,
+      "title": "LISA - Tarantino (Official Music Video)",
+      "tag": "MV",
+      "channel": "LLOUD Official",
+      "publishedAt": "2026-10-23",
+      "views": 93013623,
+      "dayDelta": 0,
+      "likes": 1295978,
+      "duration": "3:37",
+      "durationSec": 217
+    },
+    {
+      "videoId": "J77i-E_0JWg",
+      "song": null,
+      "title": "LISA - SaWaDiKa (Dance Performance Video)",
+      "tag": "PF",
+      "channel": "LLOUD Official",
+      "publishedAt": "2026-09-11",
+      "views": 32806046,
+      "dayDelta": 0,
+      "likes": 605342,
+      "duration": "3:09",
+      "durationSec": 189
+    },
+    {
+      "videoId": "FyS5dAywkEo",
+      "song": null,
+      "title": "LISA - SaWaDiKa (Official Music Video)",
+      "tag": "MV",
+      "channel": "LLOUD Official",
+      "publishedAt": "2026-09-04",
+      "views": 265591213,
+      "dayDelta": 0,
+      "likes": 3382999,
+      "duration": "3:07",
+      "durationSec": 187
+    },
+    {
+      "videoId": "wM--5vGraQQ",
+      "song": null,
+      "title": "LISA - WHEN I'M WITH YOU feat. Tyla (Official Music Video)",
+      "tag": "MV",
+      "channel": "LLOUD Official",
+      "publishedAt": "2025-05-16",
+      "views": 36939959,
+      "dayDelta": 0,
+      "likes": 911096,
+      "duration": "3:11",
+      "durationSec": 191
+    },
+    {
+      "videoId": "r5VRqWkFpEQ",
+      "song": null,
+      "title": "LISA - FUTW (Vixi Solo Version) (Official Music Video)",
+      "tag": "MV",
+      "channel": "LLOUD Official",
+      "publishedAt": "2025-02-28",
+      "views": 68077551,
+      "dayDelta": 0,
+      "likes": 1919731,
+      "duration": "3:48",
+      "durationSec": 228
+    },
+    {
+      "videoId": "kbEC-AGr9n0",
+      "song": null,
+      "title": "LISA - BORN AGAIN feat. Doja Cat & RAYE (Official Music Video)",
+      "tag": "MV",
+      "channel": "LLOUD Official",
+      "publishedAt": "2025-02-07",
+      "views": 159283869,
+      "dayDelta": 0,
+      "likes": 2863430,
+      "duration": "4:05",
+      "durationSec": 245
     }
-  ]
+  ],
+  "totalViews2026": 401560360,
+  "totalLikes2026": 5540447,
+  "videoCount2026": 4
 }
