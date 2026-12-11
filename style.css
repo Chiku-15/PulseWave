@@ -568,12 +568,12 @@ body{
 .ac-meta b{color:var(--text-color);font-weight:800}
 .ac-meta2{margin-top:-9px}
 .ac-stats{
-  display:grid;grid-template-columns:repeat(3,1fr);
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
   border-top:1px solid var(--border-color);padding-top:13px;margin-top:auto;
 }
-.ac-stat{text-align:center;padding:0 4px;min-width:0}
-.ac-stat + .ac-stat{border-left:1px solid var(--border-color)}
-.ac-stat b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;margin-top:2px}
+.ac-stat{text-align:center;padding:8px 10px;border-radius:10px;background:var(--card-bg-soft);border:1px solid var(--border-color);min-width:0}
+.ac-stat:first-child{grid-column:1 / -1}
+.ac-stat b{display:block;font-size:14px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;margin-top:2px}
 .ac-stat span{display:block;font-size:9.5px;font-weight:600;color:var(--text-muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ac-plat{display:block;font-size:9px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--ac);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ac-btn{

@@ -892,9 +892,9 @@ window.pwApplyArtistLiveDoc = function(name, doc){
       var po = pollOptions.find(function(o){ return o.id === row.id; });
       if(!po || po.artist !== name) return;
       var hit = bySong[po.song];
-      if(hit && hit.v > 0){
-        row.total = fmtBig(hit.v);
-        row.gain = "+" + fmtBig(hit.d > 0 ? hit.d * 7 : 0);
+      if(hit && hit.d > 0){
+        row.total = fmtBig(hit.d * 7);
+        row.gain = "+" + fmtBig(hit.d * 7);
       }
     });
   }
@@ -1241,6 +1241,7 @@ function initChart(){
             ticks: { color: cssVar("--text-muted"), font: { size: 10, weight: "600" }, maxTicksLimit: 6, maxRotation: 0 }
           },
           y: {
+            afterFit: function(axis){ axis.width = Math.max(axis.width, 98); },
             border: { display: false },
             grid: { color: cssVar("--border-color") },
             ticks: {
@@ -2910,7 +2911,7 @@ var PLAT_META = {
 function milestoneHTML(s, plat){
   var total  = plat === "yt" ? s.yt : plat === "sp" ? s.sp : s.me;
   var target = plat === "yt" ? s.target : plat === "sp" ? s.spTarget : s.meTarget;
-  if(!(target > 0)) return '<span class="ms-badge"><i>🎯</i><span class="ms-txt"><b>Menunggu data Musim 2027</b><small>milestone aktif setelah pertumbuhan musim tercatat</small></span></span>';
+  if(!(target > 0)) return '<span class="ms-badge"><i>🎯</i><span class="ms-txt"><b>Menunggu data platform</b><small>milestone aktif setelah data tersedia</small></span></span>';
   var wk     = plat === "yt" ? s.ytg : plat === "sp" ? s.spd * 7 : s.mew;
   if(!(wk > 0)) return '<span class="ms-badge"><i>🎯</i><span class="ms-txt"><b>Target ' + fmtBig(target) + '</b><small>menunggu pertumbuhan harian</small></span></span>';
   var weeks = (target - total) / wk;
@@ -3009,6 +3010,7 @@ var chartRowLimit = 50;
 function catalogChartRows(){
   var base = CHART_SONGS.map(function(s){
     return Object.assign({}, s, {
+      sp: 0, spd: 0, spChg: 0, spTarget: 0,
       me: 0, mew: 0, meTop: 0, meHot: 0, meDly: 0, meDlt: 0, meLikes: 0, meTarget: 0
     });
   });
@@ -3081,8 +3083,8 @@ function catalogChartRows(){
         var hit = base.find(function(x){ return (x.artist + "|" + String(x.song || "").toLowerCase().replace(/[^a-z0-9]/g, "")) === key; });
         if(hit){
           if(rel.dailyRank > 0) hit.meDly = Number(rel.dailyRank);
-          if(rel.top100Rank > 0 || rel.top100Peak > 0) hit.meTop = Number(rel.top100Rank || rel.top100Peak);
-          if(rel.hot100Rank > 0) hit.meHot = Number(rel.hot100Rank);
+          if(rel.top100Peak > 0 || rel.top100Rank > 0) hit.meTop = Number(rel.top100Peak || rel.top100Rank);
+          if(rel.hot100Peak > 0 || rel.hot100Rank > 0) hit.meHot = Number(rel.hot100Peak || rel.hot100Rank);
           if(rel.dailyDelta !== undefined) hit.meDlt = Number(rel.dailyDelta);
           if(rel.streams > 0){ hit.me = Number(rel.streams); hit.meTarget = pwNextMile(hit.me, "me"); }
           if(rel.likes > 0) hit.meLikes = Number(rel.likes);
@@ -3286,7 +3288,7 @@ function renderTable(){
         '<td class="rk-ms">' + milestoneHTML(s, "sp") + '</td>';
     }else{
       tds +=
-        '<td class="rk-val"><b class="rk-pos">' + (s.meTop > 0 ? "#" + s.meTop : "—") + '</b><small class="rk-sub">' + (s.meTop > 0 ? "Top 100" : "di luar Top 100") + '</small></td>' +
+        '<td class="rk-val"><b class="rk-pos">' + (s.meTop > 0 ? "#" + s.meTop : "—") + '</b><small class="rk-sub">' + (s.meTop > 0 ? "peak Top 100" : "di luar Top 100") + '</small></td>' +
         '<td class="rk-val"><b>' + (s.meHot > 0 ? "#" + s.meHot : "—") + '</b></td>' +
         '<td class="rk-val"><b>' + (s.meDly > 0 ? "#" + s.meDly : "—") + '</b>' + (s.meDly > 0 ? mvHTML(s.meDlt) : "") + '</td>' +
         '<td class="rk-val"><b class="rk-heart">' + (s.meLikes > 0 ? "♥ " + fmtBig(s.meLikes) : "—") + '</b></td>' +

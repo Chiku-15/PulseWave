@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T08:51:09.827Z",
+  "updatedAt": null,
   "note": "Indeks ringkasan Spotify per artis (detail lagu di data/sp/<slug>.json).",
   "artists": {
     "BABYMONSTER": {
@@ -72,7 +72,7 @@
       "dayDelta": 0,
       "trackCount": 0
     },
-    "ROSÉ": {
+    "ROS\u00c9": {
       "slug": "rose",
       "file": "data/sp/rose.json",
       "spotifyId": "",

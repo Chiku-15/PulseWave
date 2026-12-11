@@ -243,7 +243,7 @@ async function main() {
                     trackId: tid,
                     title: t.name || prev?.title || "",
                     album: albName || prev?.album || "",
-                    type: albType === "album" ? "album" : "single",
+                    type: (albType === "album" || albType === "ep" || (Array.isArray(trList) && trList.length >= 3)) ? "album" : "single",
                     releasedAt: albRel || prev?.releasedAt || "",
                     streams,
                     dayDelta

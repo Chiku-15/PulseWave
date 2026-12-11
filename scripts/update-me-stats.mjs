@@ -5,7 +5,7 @@ const PROXY_URL = process.env.MELON_PROXY_URL || "";
 const INDEX_PATH = path.resolve("data/me/index.json");
 const indexData = JSON.parse(fs.readFileSync(INDEX_PATH, "utf8"));
 
-async function fetchMelonPage(target) {
+async function fetchMelon(target) {
   const url = PROXY_URL ? `${PROXY_URL}${encodeURIComponent(target)}` : target;
   try {
     const res = await fetch(url, {
@@ -15,16 +15,14 @@ async function fetchMelonPage(target) {
       }
     });
     if (!res.ok) return null;
-    const html = await res.text();
-    if (!html.includes("lst50") && !html.includes("lst100")) return null;
-    return html;
+    return await res.text();
   } catch {
     return null;
   }
 }
 
 function parseMelonRows(html) {
-  if (!html) return [];
+  if (!html || (!html.includes("lst50") && !html.includes("lst100"))) return [];
   const rowRegex = /<tr class="lst(?:50|100)"[^>]*data-song-no="(\d+)"[\s\S]*?<div class="ellipsis rank01">[\s\S]*?<a[^>]*>([^<]+)<\/a>[\s\S]*?<div class="ellipsis rank02">[\s\S]*?<a[^>]*>([^<]+)<\/a>/g;
   const out = [];
   let m, rank = 1;
@@ -34,11 +32,27 @@ function parseMelonRows(html) {
   return out;
 }
 
+async function fetchSongLikes(songIds) {
+  const map = new Map();
+  if (!songIds.length) return map;
+  const txt = await fetchMelon(`https://www.melon.com/commonlike/getSongLike.json?contsIds=${songIds.join(",")}`);
+  if (!txt) return map;
+  try {
+    const json = JSON.parse(txt);
+    for (const row of json?.contsLike || []) {
+      const id = String(row.CONTSID || "");
+      const cnt = Number(row.SUMMCNT || 0);
+      if (id && cnt > 0) map.set(id, cnt);
+    }
+  } catch {}
+  return map;
+}
+
 async function main() {
   const [topHtml, hotHtml, dayHtml] = await Promise.all([
-    fetchMelonPage("https://www.melon.com/chart/index.htm"),
-    fetchMelonPage("https://www.melon.com/chart/hot100/index.htm"),
-    fetchMelonPage("https://www.melon.com/chart/day/index.htm")
+    fetchMelon("https://www.melon.com/chart/index.htm"),
+    fetchMelon("https://www.melon.com/chart/hot100/index.htm"),
+    fetchMelon("https://www.melon.com/chart/day/index.htm")
   ]);
 
   const topRows = parseMelonRows(topHtml);
@@ -51,7 +65,7 @@ async function main() {
   }
 
   const nowIso = new Date().toISOString();
-  const todayStr = nowIso.slice(0, 10);
+  const matchedIds = new Set();
 
   for (const [name, meta] of Object.entries(indexData.artists || {})) {
     const filePath = path.resolve(meta.file);
@@ -59,31 +73,54 @@ async function main() {
     const byId = new Map((doc.releases || []).map((r) => [r.songId, r]));
     const upper = name.toUpperCase();
 
-    const mergeList = (rows, field) => {
+    const mergePeak = (rows, peakField) => {
       for (const h of rows) {
         if (!h.artist.toUpperCase().includes(upper)) continue;
-        const prev = byId.get(h.songId) || { songId: h.songId, title: h.title, top100Rank: 0, hot100Rank: 0, dailyRank: 0, dailyDelta: 0, streams: 0, likes: 0 };
-        if (field === "dailyRank") {
-          prev.dailyDelta = prev.dailyRank > 0 ? (prev.dailyRank - h.rank) : 0;
-        }
-        prev[field] = h.rank;
+        matchedIds.add(h.songId);
+        const prev = byId.get(h.songId) || { songId: h.songId, title: h.title, top100Peak: 0, hot100Peak: 0, dailyRank: 0, dailyDelta: 0, streams: 0, likes: 0 };
+        prev[peakField] = prev[peakField] > 0 ? Math.min(prev[peakField], h.rank) : h.rank;
         byId.set(h.songId, prev);
       }
     };
 
-    mergeList(topRows, "top100Rank");
-    mergeList(hotRows, "hot100Rank");
-    mergeList(dayRows, "dailyRank");
+    mergePeak(topRows, "top100Peak");
+    mergePeak(hotRows, "hot100Peak");
+
+    for (const h of dayRows) {
+      if (!h.artist.toUpperCase().includes(upper)) continue;
+      matchedIds.add(h.songId);
+      const prev = byId.get(h.songId) || { songId: h.songId, title: h.title, top100Peak: 0, hot100Peak: 0, dailyRank: 0, dailyDelta: 0, streams: 0, likes: 0 };
+      prev.dailyDelta = prev.dailyRank > 0 ? (prev.dailyRank - h.rank) : 0;
+      prev.dailyRank = h.rank;
+      byId.set(h.songId, prev);
+    }
 
     doc.releases = Array.from(byId.values());
     doc.updatedAt = nowIso;
     fs.writeFileSync(filePath, JSON.stringify(doc, null, 2) + "\n", "utf8");
-    meta.trackCount = doc.releases.length;
+  }
+
+  // Fetch real MelOn likes for all matched songs
+  const likeMap = await fetchSongLikes([...matchedIds].slice(0, 100));
+  if (likeMap.size > 0) {
+    for (const [name, meta] of Object.entries(indexData.artists || {})) {
+      const filePath = path.resolve(meta.file);
+      const doc = JSON.parse(fs.readFileSync(filePath, "utf8"));
+      let totalLikes = 0;
+      for (const rel of doc.releases || []) {
+        if (likeMap.has(rel.songId)) rel.likes = likeMap.get(rel.songId);
+        totalLikes += Number(rel.likes || 0);
+      }
+      doc.totalLikes = totalLikes;
+      fs.writeFileSync(filePath, JSON.stringify(doc, null, 2) + "\n", "utf8");
+      meta.totalLikes = totalLikes;
+      meta.trackCount = (doc.releases || []).length;
+    }
   }
 
   indexData.updatedAt = nowIso;
   fs.writeFileSync(INDEX_PATH, JSON.stringify(indexData, null, 2) + "\n", "utf8");
-  console.log(`Updated MelOn official charts (Top100:${topRows.length}, Hot100:${hotRows.length}, Daily:${dayRows.length}) at ${nowIso}`);
+  console.log(`Updated MelOn official charts (Top100:${topRows.length}, Hot100:${hotRows.length}, Daily:${dayRows.length}, Likes:${likeMap.size}) at ${nowIso}`);
 }
 
 main().catch((err) => {

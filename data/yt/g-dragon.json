@@ -3,19 +3,12 @@
   "slug": "g-dragon",
   "channelId": "UCeU5qTuBiqTU5z-hyL6WITQ",
   "autoDiscover": true,
-  "updatedAt": "2026-12-11T08:51:38.783Z",
-  "subscribers": 4310000,
-  "totalViews": 506432620,
-  "totalLikes": 5346127,
+  "updatedAt": null,
+  "subscribers": 0,
+  "totalViews": 0,
+  "totalLikes": 0,
   "dayDelta": 0,
-  "history": [
-    {
-      "date": "2026-12-11",
-      "views": 506432620,
-      "likes": 5346127,
-      "subscribers": 4310000
-    }
-  ],
+  "history": [],
   "releases": [
     {
       "videoId": "NMjhjrBIrG8",
@@ -23,12 +16,10 @@
       "title": "G-DRAGON - POWER (Official Video)",
       "tag": "MV",
       "channel": "OfficialGDRAGON",
-      "publishedAt": "2024-10-31",
-      "views": 81364148,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 1425895,
-      "duration": "2:47",
-      "durationSec": 167
+      "likes": 0
     },
     {
       "videoId": "RKhsHGfrFmY",
@@ -36,80 +27,10 @@
       "title": "G-DRAGON - 삐딱하게(CROOKED) M/V",
       "tag": "MV",
       "channel": "BIGBANG",
-      "publishedAt": "2013-09-05",
-      "views": 297779331,
+      "publishedAt": "",
+      "views": 0,
       "dayDelta": 0,
-      "likes": 1946774,
-      "duration": "3:46",
-      "durationSec": 226
-    },
-    {
-      "videoId": "c3jK48Hy3u0",
-      "song": null,
-      "title": "G-DRAGON - 'TOO BAD (feat. Anderson .Paak)' Official Performance Video with RIEHATA",
-      "tag": "PF",
-      "channel": "OfficialGDRAGON",
-      "publishedAt": "2025-03-03",
-      "views": 10364430,
-      "dayDelta": 0,
-      "likes": 176347,
-      "duration": "2:41",
-      "durationSec": 161
-    },
-    {
-      "videoId": "o9DhvbqYzns",
-      "song": null,
-      "title": "G-DRAGON - TOO BAD (feat. Anderson .Paak) (Official Video)",
-      "tag": "MV",
-      "channel": "OfficialGDRAGON",
-      "publishedAt": "2025-02-25",
-      "views": 68907189,
-      "dayDelta": 0,
-      "likes": 797337,
-      "duration": "2:40",
-      "durationSec": 160
-    },
-    {
-      "videoId": "I8I51kSq448",
-      "song": null,
-      "title": "G-DRAGON - DRAMA (Official Video)",
-      "tag": "MV",
-      "channel": "OfficialGDRAGON",
-      "publishedAt": "2025-02-25",
-      "views": 34444411,
-      "dayDelta": 0,
-      "likes": 505130,
-      "duration": "4:05",
-      "durationSec": 245
-    },
-    {
-      "videoId": "bRanixEQNtI",
-      "song": null,
-      "title": "G-DRAGON - 'POWER' Official Dance Practice Video",
-      "tag": "DP",
-      "channel": "OfficialGDRAGON",
-      "publishedAt": "2024-11-08",
-      "views": 4256982,
-      "dayDelta": 0,
-      "likes": 184064,
-      "duration": "2:34",
-      "durationSec": 154
-    },
-    {
-      "videoId": "nobaBENXGho",
-      "song": null,
-      "title": "G-DRAGON - 'POWER' Official Performance Video",
-      "tag": "PF",
-      "channel": "OfficialGDRAGON",
-      "publishedAt": "2024-11-03",
-      "views": 9316129,
-      "dayDelta": 0,
-      "likes": 310580,
-      "duration": "2:37",
-      "durationSec": 157
+      "likes": 0
     }
-  ],
-  "totalViews2026": 0,
-  "totalLikes2026": 0,
-  "videoCount2026": 0
+  ]
 }
