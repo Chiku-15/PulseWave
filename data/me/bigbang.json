@@ -6,31 +6,7 @@
   "totalStreams": 0,
   "totalLikes": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T03:41:01.573Z",
-  "releases": [
-    {
-      "songId": "604028779",
-      "title": "기립 (GiiiRIP)",
-      "dailyRank": 14,
-      "dailyDelta": 0,
-      "top100Peak": 14,
-      "streams": 0,
-      "likes": 0
-    },
-    {
-      "songId": "602839323",
-      "title": "BiiiG",
-      "dailyRank": 50,
-      "dailyDelta": 0,
-      "top100Peak": 50,
-      "streams": 0,
-      "likes": 0
-    }
-  ],
-  "history": [
-    {
-      "date": "2026-12-11",
-      "chartingCount": 2
-    }
-  ]
+  "updatedAt": null,
+  "releases": [],
+  "history": []
 }

@@ -1,111 +1,13 @@
 {
   "artist": "TREASURE",
   "slug": "treasure",
-  "spotifyId": "3KonOYiLsU53m4yT7gNotP",
-  "followers": 3971569,
-  "monthlyListeners": 1971076,
+  "spotifyId": "",
+  "followers": 0,
+  "monthlyListeners": 0,
   "popularity": 0,
-  "totalStreams": 663242465,
+  "totalStreams": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T03:40:05.313Z",
-  "releases": [
-    {
-      "trackId": "2svjqad0qwiEYps5QLR7rZ",
-      "title": "SHOCK",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 5789535,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "6m0pwEawaU2NIygsdc8OPP",
-      "title": "IF I",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 28693798,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "0dcnrLo8s1rhjm8euGjI4n",
-      "title": "DARARI",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 285386992,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "7dOvUyWUlpZP4UjwQY9fzk",
-      "title": "YELLOW",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 40881625,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "1ex8euBuzVyqjThnYfwY2k",
-      "title": "HELLO",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 99218979,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "2bnJ8IxZnVc2YmUaX0sZap",
-      "title": "JIKJIN",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 151576470,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "098yqVQHwObj19A8Uv5Odu",
-      "title": "ZOOM ZOOM",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 9813749,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "20pXBnV8q1xnWzSijxq6QM",
-      "title": "PARADISE",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 26279532,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "3twfdYYw1Taz2SQZfnvy3J",
-      "title": "NALLY-NA (HYUNHAYO)",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 8638873,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "6b4izesieqwehnnyg8uFCP",
-      "title": "DANGER",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 6962912,
-      "dayDelta": 0
-    }
-  ],
-  "history": [
-    {
-      "date": "2026-12-11",
-      "followers": 3971569,
-      "monthlyListeners": 1971076,
-      "streams": 663242465
-    }
-  ]
+  "updatedAt": null,
+  "releases": [],
+  "history": []
 }

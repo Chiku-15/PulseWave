@@ -1,111 +1,13 @@
 {
   "artist": "G-DRAGON",
   "slug": "g-dragon",
-  "spotifyId": "30b9WulBM8sFuBo17nNq9c",
-  "followers": 4400287,
-  "monthlyListeners": 3349882,
+  "spotifyId": "",
+  "followers": 0,
+  "monthlyListeners": 0,
   "popularity": 0,
-  "totalStreams": 921778251,
+  "totalStreams": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T03:40:05.313Z",
-  "releases": [
-    {
-      "trackId": "5doooVlMVRZztQbySqARMI",
-      "title": "HOME SWEET HOME (feat. TAEYANG & DAESUNG)",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 148880980,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "4EwNWRBWdZ6bgvxRHlZ8OO",
-      "title": "CROOKED",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 141049350,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "0Q7PMMu2ZDQDF5VjlCOBfc",
-      "title": "POWER",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 103808930,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "44f1TNdoQUgf3PUYraCTsH",
-      "title": "Black (Feat. JENNIE of BLACKPINK)",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 78223878,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "16BS342F89MDqouSxgLaUK",
-      "title": "무제(無題) (Untitled, 2014)",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 124022274,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "3V375E3xldRPEEcIKiw83l",
-      "title": "Without You (Feat. ROSE)",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 108622262,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "3vIkVVbhpMvsOJ1BKWT0nT",
-      "title": "TAKE ME",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 39396295,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "0GOqhXyouUxqPEw9ypTOLm",
-      "title": "TOO BAD",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 66977199,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "7iT56ss42YdtYnNQEnxp9Z",
-      "title": "WHO YOU?",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 63516211,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "1HMbjnCFGOWd8Sqou4maxM",
-      "title": "Crayon",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 47280872,
-      "dayDelta": 0
-    }
-  ],
-  "history": [
-    {
-      "date": "2026-12-11",
-      "followers": 4400287,
-      "monthlyListeners": 3349882,
-      "streams": 921778251
-    }
-  ]
+  "updatedAt": null,
+  "releases": [],
+  "history": []
 }

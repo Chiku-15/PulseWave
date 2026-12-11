@@ -253,6 +253,22 @@ function fmtBig(n){
   var v = Math.round(Number(n) || 0);
   return v.toLocaleString("id-ID");
 }
+function matchesPeriod(relDate, period){
+  if(!period || period === "all") return true;
+  var d = String(relDate || "");
+  if(period === "1y"){
+    var cutoff = new Date(Date.now() - 365 * 86400000).toISOString().slice(0, 10);
+    return d >= cutoff;
+  }
+  if(period === "<=2020") return d.slice(0, 4) <= "2020";
+  return d.slice(0, 4) === period;
+}
+function etaDate(weeks){
+  if(!(weeks > 0) || !isFinite(weeks)) return "menunggu data harian";
+  if(weeks > 520) return "estimasi >10 tahun";
+  var d = new Date(Date.now() + weeks * 7 * 86400000);
+  return "pada " + d.toLocaleDateString("id-ID", { month: "short", year: "numeric" });
+}
 
 /* ---------- 3b-bis) TOMBOL ← KEMBALI DI NAVBAR (semua tampilan detail) ----------
    Detail Profil Artis · Detail Album · Song Tracker · Detail Stage Chart Events
@@ -802,7 +818,7 @@ function pwEngineApply(){
     rows.sort(function(a, b){ return b.wk - a.wk; });
     PLATFORMS[pl].rows = rows.map(function(r){
       PW_TREND_PCT[p + "|" + r.id] = r.pv > 0 ? Math.round((r.wk - r.pv) / r.pv * 1000) / 10 : 0;
-      return { id: r.id, total: fmtBig(Math.round(r.wk)), gain: "+" + fmtBig(Math.max(0, Math.round(r.wk - r.pv))) };
+      return { id: r.id, total: fmtBig(Math.round(r.wk)), gain: (Math.round(r.wk - r.pv) >= 0 ? "+" : "-") + fmtBig(Math.abs(Math.round(r.wk - r.pv))) };
     });
   });
 
@@ -1198,7 +1214,7 @@ function initChart(){
       }]},
       options: {
         responsive: true, maintainAspectRatio: false,
-        layout: { padding: { left: 10, right: 8 } },
+        layout: { padding: { left: 26, right: 8 } },
         animation: { duration: 550, easing: "easeOutQuart" },
         plugins: {
           legend: { display: false },
@@ -1929,16 +1945,6 @@ function apSongRowHTML(s, i, met){
 /* Filter & urutan bersama utk daftar baris katalog (album + lagu/video).
    Tanpa "Semua": lagu = seluruh lagu/video (default) · album = baris album
    · single = hanya lagu berjenis single mandiri. */
-function matchesPeriod(relDate, period){
-  if(!period || period === "all") return true;
-  var d = String(relDate || "");
-  if(period === "1y"){
-    var cutoff = new Date(Date.now() - 365 * 86400000).toISOString().slice(0, 10);
-    return d >= cutoff;
-  }
-  if(period === "<=2020") return d.slice(0, 4) <= "2020";
-  return d.slice(0, 4) === period;
-}
 function apApplyFilterSort(rows){
   var out = rows.filter(function(r){
     if(!matchesPeriod(r.rel, apPeriod)) return false;
@@ -3339,6 +3345,7 @@ filterBtns.addEventListener("click", function(e){
 buildFilters();
 syncSortLabels();
 renderTable();
+renderYearArchive();
 
 /* ====== GRAFIK TREN STREAMING 3 PLATFORM (dropdown rentang seragam) ======
    Kurva agregat estimasi seluruh lagu di katalog peringkat per platform
@@ -3484,6 +3491,7 @@ function renderCalendar(){
 renderCalendar();
 window.pwRefreshCharts = function(){
   renderTable();
+  renderYearArchive();
   buildTrendChart();
 };
 

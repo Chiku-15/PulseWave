@@ -1,111 +1,13 @@
 {
   "artist": "WINNER",
   "slug": "winner",
-  "spotifyId": "5DuzBeOgFwViFcv00Q5PFb",
-  "followers": 2486378,
-  "monthlyListeners": 859184,
+  "spotifyId": "",
+  "followers": 0,
+  "monthlyListeners": 0,
   "popularity": 0,
-  "totalStreams": 443635853,
+  "totalStreams": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T03:40:05.313Z",
-  "releases": [
-    {
-      "trackId": "3QwxneurkO1dhrLIdIXcMp",
-      "title": "REALLY REALLY",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 160400426,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "2ENZ9lWpoLAGFDJsDb2Cbt",
-      "title": "공허해 empty",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 40751585,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "1PoqPHvqIIZY9QOCFXWjre",
-      "title": "끼부리지마 Don't flirt",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 17373726,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "7nSbcCwzzF7WUjNU9h9uGE",
-      "title": "EVERYDAY",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 51098573,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "3tD44Gskm6tddukKisodcI",
-      "title": "AH YEAH",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 30708372,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "7000FosyVc1UpvN2Sckidx",
-      "title": "SENTIMENTAL",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 23633031,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "1mTlfqaoh3piVp3Uhdv7jB",
-      "title": "FOOL",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 35643246,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "7w9wEu1tcu6yBgAnjY0ez2",
-      "title": "ISLAND",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 31037114,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "1mNprAwCQaw9xRQItl1J2q",
-      "title": "MILLIONS",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 30917556,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "3JfiLS4Sr1FIoyck0QvhBC",
-      "title": "LOVE ME LOVE ME",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 22072224,
-      "dayDelta": 0
-    }
-  ],
-  "history": [
-    {
-      "date": "2026-12-11",
-      "followers": 2486378,
-      "monthlyListeners": 859184,
-      "streams": 443635853
-    }
-  ]
+  "updatedAt": null,
+  "releases": [],
+  "history": []
 }

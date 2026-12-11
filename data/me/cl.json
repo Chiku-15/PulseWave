@@ -6,22 +6,7 @@
   "totalStreams": 0,
   "totalLikes": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T03:41:01.573Z",
-  "releases": [
-    {
-      "songId": "37390939",
-      "title": "소나기",
-      "dailyRank": 42,
-      "dailyDelta": 0,
-      "top100Peak": 42,
-      "streams": 0,
-      "likes": 0
-    }
-  ],
-  "history": [
-    {
-      "date": "2026-12-11",
-      "chartingCount": 1
-    }
-  ]
+  "updatedAt": null,
+  "releases": [],
+  "history": []
 }

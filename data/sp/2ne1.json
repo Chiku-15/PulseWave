@@ -1,111 +1,13 @@
 {
   "artist": "2NE1",
   "slug": "2ne1",
-  "spotifyId": "1l0mKo96Jh9HVYONcRl3Yp",
-  "followers": 2973729,
-  "monthlyListeners": 2493067,
+  "spotifyId": "",
+  "followers": 0,
+  "monthlyListeners": 0,
   "popularity": 0,
-  "totalStreams": 512816582,
+  "totalStreams": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T03:40:05.313Z",
-  "releases": [
-    {
-      "trackId": "6aRr7IN6X7D7KbpWrafNtf",
-      "title": "I AM THE BEST",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 211416549,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "2EwOnaGCrPjbmyZlt76NN4",
-      "title": "Fire",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 23784862,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "63J1RStsmoVKXNTCHRNxii",
-      "title": "COME BACK HOME",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 69318583,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "14Pn9Vd2GKwQrVYADgCZ5l",
-      "title": "You and I (Park Bom)",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 35274229,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "1ErdaM9N7EJ7trhXFnDECg",
-      "title": "I Don't Care",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 25845196,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "11w8cBXQzIhvHi1BHu0kKK",
-      "title": "LONELY",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 52793777,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "2eDGx6nbrznlTmf6YMjrRi",
-      "title": "Lollipop",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 14063491,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "4ebNVkfNL5kHuxr3o5K93R",
-      "title": "Go Away",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 27279971,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "0duGEEnNcvRgkeoZVx6qFu",
-      "title": "I Am the Best (내가 제일 잘 나가)",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 23471148,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "5FahFQNnmxqiWzJbDNmeIY",
-      "title": "Ugly",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 29568776,
-      "dayDelta": 0
-    }
-  ],
-  "history": [
-    {
-      "date": "2026-12-11",
-      "followers": 2973729,
-      "monthlyListeners": 2493067,
-      "streams": 512816582
-    }
-  ]
+  "updatedAt": null,
+  "releases": [],
+  "history": []
 }

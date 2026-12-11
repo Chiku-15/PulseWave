@@ -1,111 +1,13 @@
 {
-  "artist": "ROSÉ",
+  "artist": "ROS\u00c9",
   "slug": "rose",
-  "spotifyId": "3eVa5w3URK5duf6eyVDbu9",
-  "followers": 16691156,
-  "monthlyListeners": 23218844,
+  "spotifyId": "",
+  "followers": 0,
+  "monthlyListeners": 0,
   "popularity": 0,
-  "totalStreams": 5392883961,
+  "totalStreams": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T03:40:05.313Z",
-  "releases": [
-    {
-      "trackId": "4wJ5Qq0jBN4ajy7ouZIV1c",
-      "title": "APT.",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 2738009287,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "1z5ebC9238uGoBgzYyvGpQ",
-      "title": "toxic till the end",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 507228617,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "1lcBt7LoEikqYmhUoa2cez",
-      "title": "number one girl",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 386169590,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "5GKBPdWbW4RQtx9VkQ6xKO",
-      "title": "new trick",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 28347684,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "6Wobsw9uZ0D0xkfOjxXSq9",
-      "title": "Messy (From F1® The Movie)",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 213058796,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "3lTTI3ldcvCbvQDfz7I49R",
-      "title": "On My Mind",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 158287396,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "2dHoVW9AxJVSRebPRyV2aA",
-      "title": "Gone",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 484453123,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "2pn8dNVSpYnAtlKFC8Q0DJ",
-      "title": "On The Ground",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 603130955,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "5OdI6v2L7Aez4cclpbojiZ",
-      "title": "stay a little longer",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 123090289,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "3fpWkbEZMP1BgOOfymwoaS",
-      "title": "drinks or coffee",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 151108224,
-      "dayDelta": 0
-    }
-  ],
-  "history": [
-    {
-      "date": "2026-12-11",
-      "followers": 16691156,
-      "monthlyListeners": 23218844,
-      "streams": 5392883961
-    }
-  ]
+  "updatedAt": null,
+  "releases": [],
+  "history": []
 }

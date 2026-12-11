@@ -1,111 +1,13 @@
 {
   "artist": "LISA",
   "slug": "lisa",
-  "spotifyId": "5L1lO4eRHmJ7a0Q6csE5cT",
-  "followers": 17260441,
-  "monthlyListeners": 17958939,
+  "spotifyId": "",
+  "followers": 0,
+  "monthlyListeners": 0,
   "popularity": 0,
-  "totalStreams": 3263913190,
+  "totalStreams": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T03:40:05.313Z",
-  "releases": [
-    {
-      "trackId": "1VWiDyYTrqQhhmnWANWkFa",
-      "title": "SaWaDiKa",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 141923447,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "3bgnrHHwyYRtz3ykzAVImy",
-      "title": "Tarantino",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 38180334,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "65ZihkVQO3KqPj7ZKxmcev",
-      "title": "Rockstar",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 661294013,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "7KNmIjcmGJIBrhP2s5Vioe",
-      "title": "Born Again (feat. Doja Cat & RAYE)",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 410728229,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "7hU3IHwjX150XLoTVmjD0q",
-      "title": "MONEY",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 1455393079,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "6SDT6lj8sVzFK0o8UI2Y2G",
-      "title": "Leave With Me",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 6574814,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "4QR40LqFAbMdabh4AoZJGZ",
-      "title": "Bad Angel (with LISA)",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 74310420,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "4NOZnyEKqujVEhHYobZfrk",
-      "title": "Cut U Off",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 10639369,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "2eyWFRvT7lOQmqfXI25oR1",
-      "title": "Moonlit Floor (Kiss Me)",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 454575265,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "4av2cMqArubiHt3SX95jdi",
-      "title": "Sweat",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 10294220,
-      "dayDelta": 0
-    }
-  ],
-  "history": [
-    {
-      "date": "2026-12-11",
-      "followers": 17260441,
-      "monthlyListeners": 17958939,
-      "streams": 3263913190
-    }
-  ]
+  "updatedAt": null,
+  "releases": [],
+  "history": []
 }

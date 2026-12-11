@@ -1,111 +1,13 @@
 {
   "artist": "CL",
   "slug": "cl",
-  "spotifyId": "78F6Xkd46aMHkr4AP60TXY",
-  "followers": 1126001,
-  "monthlyListeners": 12456860,
+  "spotifyId": "",
+  "followers": 0,
+  "monthlyListeners": 0,
   "popularity": 0,
-  "totalStreams": 776298949,
+  "totalStreams": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T03:40:05.313Z",
-  "releases": [
-    {
-      "trackId": "1nnh1lotoDxDMcIgiyB1zi",
-      "title": "Jukiar",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 31296013,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "6iWg7wVBXWwQYlVqp4UKPh",
-      "title": "BnB",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 99588541,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "4tAwuKIsQeflnb51Er77cU",
-      "title": "Ojos Brujos",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 43759180,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "21syhl9aagHDATZqFHkfjD",
-      "title": "LOVE",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 136626392,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "01xWRzLhSgANX9CGgBzssk",
-      "title": "$UELTA GATITA $UELTA",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 80079825,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "1i1VqbJKfTMZYyO4fcMBO1",
-      "title": "Dime Baby",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 43159985,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "4yWrEuYXr9YB1nHbuPxfUU",
-      "title": "Scat Pack",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 116075914,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "3EG3p1FMGWTPvVsBFRmOpN",
-      "title": "GANAS REMIXXX (feat. De La Rose, Blessd)",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 21160416,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "3nhB5nz4O63ohFO000UAvm",
-      "title": "Lágrimas De Alegría",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 9981728,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "5J2g1tI0XCARLcfbb1gD9C",
-      "title": "IA",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 194570955,
-      "dayDelta": 0
-    }
-  ],
-  "history": [
-    {
-      "date": "2026-12-11",
-      "followers": 1126001,
-      "monthlyListeners": 12456860,
-      "streams": 776298949
-    }
-  ]
+  "updatedAt": null,
+  "releases": [],
+  "history": []
 }

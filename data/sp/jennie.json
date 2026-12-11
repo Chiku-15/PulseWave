@@ -1,111 +1,13 @@
 {
   "artist": "JENNIE",
   "slug": "jennie",
-  "spotifyId": "250b0Wlc5Vk0CoUsaCY84M",
-  "followers": 17405039,
-  "monthlyListeners": 48938205,
+  "spotifyId": "",
+  "followers": 0,
+  "monthlyListeners": 0,
   "popularity": 0,
-  "totalStreams": 6026344451,
+  "totalStreams": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T03:40:05.313Z",
-  "releases": [
-    {
-      "trackId": "7CyPwkp0oE8Ro9Dd5CUDjW",
-      "title": "One Of The Girls (with JENNIE, Lily Rose Depp)",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 3011009829,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "5yvVYFDUpbnjcnRBgjwTzM",
-      "title": "Dracula (with JENNIE)",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 635775919,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "0fK7ie6XwGxQTIkpFoWkd1",
-      "title": "like JENNIE",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 996190996,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "19UnXjpLshSLobPspdyxlD",
-      "title": "Less than a Lover",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 94734512,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "1cyE4XiRueT0ANCp3CuJOK",
-      "title": "Power Trip (from GTAVI: The Album)",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 9648020,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "1kUyOJb3fzUo8r0OCz5SQk",
-      "title": "Mantra",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 603923555,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "75QkBCdRc5DGgcyPiVSg4b",
-      "title": "FALLEN ANGEL",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 45806414,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "4zUob9iYFS9TgAR0hgo5pR",
-      "title": "Seoul City",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 230481362,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "4EIFwndJvGpgFjsEbNuYif",
-      "title": "ExtraL (feat. Doechii)",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 367734702,
-      "dayDelta": 0
-    },
-    {
-      "trackId": "6uhCnqc4Tncn1vqkuGubPO",
-      "title": "HEAVEN",
-      "album": "",
-      "type": "single",
-      "releasedAt": "",
-      "streams": 31039142,
-      "dayDelta": 0
-    }
-  ],
-  "history": [
-    {
-      "date": "2026-12-11",
-      "followers": 17405039,
-      "monthlyListeners": 48938205,
-      "streams": 6026344451
-    }
-  ]
+  "updatedAt": null,
+  "releases": [],
+  "history": []
 }
