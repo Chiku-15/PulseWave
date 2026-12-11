@@ -6,7 +6,18 @@
   "totalStreams": 0,
   "totalLikes": 0,
   "dayDelta": 0,
-  "updatedAt": null,
-  "releases": [],
+  "updatedAt": "2026-12-11T08:51:13.535Z",
+  "releases": [
+    {
+      "songId": "38629386",
+      "title": "like JENNIE",
+      "top100Rank": 90,
+      "hot100Rank": 0,
+      "dailyRank": 82,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    }
+  ],
   "history": []
 }

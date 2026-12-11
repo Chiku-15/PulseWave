@@ -6,7 +6,18 @@
   "totalStreams": 0,
   "totalLikes": 0,
   "dayDelta": 0,
-  "updatedAt": null,
-  "releases": [],
+  "updatedAt": "2026-12-11T08:51:13.535Z",
+  "releases": [
+    {
+      "songId": "39298775",
+      "title": "뛰어(JUMP)",
+      "top100Rank": 75,
+      "hot100Rank": 0,
+      "dailyRank": 70,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    }
+  ],
   "history": []
 }

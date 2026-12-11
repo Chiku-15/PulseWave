@@ -1,5 +1,5 @@
 {
-  "updatedAt": null,
+  "updatedAt": "2026-12-11T08:51:13.535Z",
   "note": "Indeks ringkasan MelOn per artis (detail lagu di data/me/<slug>.json).",
   "artists": {
     "BABYMONSTER": {
@@ -10,7 +10,7 @@
       "totalStreams": 0,
       "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 0
+      "trackCount": 1
     },
     "BLACKPINK": {
       "slug": "blackpink",
@@ -20,7 +20,7 @@
       "totalStreams": 0,
       "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 0
+      "trackCount": 1
     },
     "TREASURE": {
       "slug": "treasure",
@@ -40,7 +40,7 @@
       "totalStreams": 0,
       "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 0
+      "trackCount": 4
     },
     "BIGBANG": {
       "slug": "bigbang",
@@ -50,7 +50,7 @@
       "totalStreams": 0,
       "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 0
+      "trackCount": 2
     },
     "2NE1": {
       "slug": "2ne1",
@@ -72,7 +72,7 @@
       "dayDelta": 0,
       "trackCount": 0
     },
-    "ROS\u00c9": {
+    "ROSÉ": {
       "slug": "rose",
       "file": "data/me/rose.json",
       "melonId": "",
@@ -90,7 +90,7 @@
       "totalStreams": 0,
       "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 0
+      "trackCount": 1
     },
     "LISA": {
       "slug": "lisa",
@@ -110,7 +110,7 @@
       "totalStreams": 0,
       "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 0
+      "trackCount": 1
     },
     "CL": {
       "slug": "cl",
@@ -120,7 +120,7 @@
       "totalStreams": 0,
       "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 0
+      "trackCount": 1
     }
   }
 }
