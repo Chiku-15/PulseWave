@@ -673,8 +673,8 @@ body{
 .rk-val .tdelta{display:inline-flex;margin-top:4px}
 /* Badge prediksi milestone */
 .ms-badge{
-  display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
-  background:var(--accent-soft);border-radius:999px;padding:5px 13px 5px 10px;
+  display:inline-flex;align-items:center;gap:8px;white-space:normal;
+  background:var(--accent-soft);border-radius:14px;padding:6px 13px 6px 10px;
 }
 .ms-badge i{font-style:normal;font-size:12px;line-height:1}
 .ms-txt{display:flex;flex-direction:column;line-height:1.3;text-align:left}
