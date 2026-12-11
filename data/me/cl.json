@@ -4,19 +4,29 @@
   "melonId": "",
   "fans": 0,
   "totalStreams": 0,
-  "totalLikes": 203288,
+  "totalLikes": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T09:29:58.521Z",
+  "updatedAt": "2026-12-11T09:57:31.306Z",
   "releases": [
     {
-      "songId": "37390939",
-      "title": "소나기",
-      "top100Peak": 47,
-      "hot100Peak": 0,
-      "dailyRank": 42,
+      "songId": "hist-cl-good-day-2025",
+      "title": "Good Day 2025",
+      "top100Peak": 5,
+      "hot100Peak": 1,
+      "dailyRank": 0,
       "dailyDelta": 0,
       "streams": 0,
-      "likes": 203288
+      "likes": 0
+    },
+    {
+      "songId": "hist-cl-say-it-to-my-face",
+      "title": "Say It to My Face",
+      "top100Peak": 0,
+      "hot100Peak": 42,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
     }
   ],
   "history": []

@@ -4,19 +4,49 @@
   "melonId": "",
   "fans": 0,
   "totalStreams": 0,
-  "totalLikes": 101215,
+  "totalLikes": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T09:29:58.521Z",
+  "updatedAt": "2026-12-11T09:57:31.306Z",
   "releases": [
     {
-      "songId": "39298775",
-      "title": "뛰어(JUMP)",
-      "top100Peak": 77,
+      "songId": "hist-bp-pink-venom",
+      "title": "Pink Venom",
+      "top100Peak": 1,
       "hot100Peak": 0,
-      "dailyRank": 70,
+      "dailyRank": 0,
       "dailyDelta": 0,
       "streams": 0,
-      "likes": 101215
+      "likes": 0
+    },
+    {
+      "songId": "hist-bp-shut-down",
+      "title": "Shut Down",
+      "top100Peak": 2,
+      "hot100Peak": 0,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-bp-jump",
+      "title": "JUMP",
+      "top100Peak": 2,
+      "hot100Peak": 1,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-bp-go",
+      "title": "GO",
+      "top100Peak": 8,
+      "hot100Peak": 2,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
     }
   ],
   "history": []

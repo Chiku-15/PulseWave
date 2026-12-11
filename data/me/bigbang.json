@@ -4,29 +4,39 @@
   "melonId": "",
   "fans": 0,
   "totalStreams": 0,
-  "totalLikes": 90994,
+  "totalLikes": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T09:29:58.521Z",
+  "updatedAt": "2026-12-11T09:57:31.306Z",
   "releases": [
     {
-      "songId": "604028779",
-      "title": "기립 (GiiiRIP)",
-      "top100Peak": 12,
-      "hot100Peak": 6,
-      "dailyRank": 14,
+      "songId": "hist-bb-still-life",
+      "title": "Still Life",
+      "top100Peak": 1,
+      "hot100Peak": 0,
+      "dailyRank": 0,
       "dailyDelta": 0,
       "streams": 0,
-      "likes": 30824
+      "likes": 0
     },
     {
-      "songId": "602839323",
+      "songId": "hist-bb-biiig",
       "title": "BiiiG",
-      "top100Peak": 44,
-      "hot100Peak": 0,
-      "dailyRank": 50,
+      "top100Peak": 1,
+      "hot100Peak": 1,
+      "dailyRank": 0,
       "dailyDelta": 0,
       "streams": 0,
-      "likes": 60170
+      "likes": 0
+    },
+    {
+      "songId": "hist-bb-giiirip",
+      "title": "기립 (GiiiRIP)",
+      "top100Peak": 8,
+      "hot100Peak": 1,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
     }
   ],
   "history": []

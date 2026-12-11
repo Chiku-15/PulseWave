@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T09:29:58.521Z",
+  "updatedAt": "2026-12-11T09:57:31.306Z",
   "note": "Indeks ringkasan MelOn per artis (detail lagu di data/me/<slug>.json).",
   "artists": {
     "BABYMONSTER": {
@@ -10,7 +10,7 @@
       "totalStreams": 0,
       "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 0
+      "trackCount": 11
     },
     "BLACKPINK": {
       "slug": "blackpink",
@@ -18,9 +18,9 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 101215,
+      "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 1
+      "trackCount": 4
     },
     "TREASURE": {
       "slug": "treasure",
@@ -30,7 +30,7 @@
       "totalStreams": 0,
       "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 0
+      "trackCount": 5
     },
     "AKMU": {
       "slug": "akmu",
@@ -38,9 +38,9 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 695074,
+      "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 4
+      "trackCount": 7
     },
     "BIGBANG": {
       "slug": "bigbang",
@@ -48,9 +48,9 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 90994,
+      "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 2
+      "trackCount": 3
     },
     "2NE1": {
       "slug": "2ne1",
@@ -70,7 +70,7 @@
       "totalStreams": 0,
       "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 0
+      "trackCount": 1
     },
     "ROSÉ": {
       "slug": "rose",
@@ -80,7 +80,7 @@
       "totalStreams": 0,
       "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 0
+      "trackCount": 8
     },
     "JENNIE": {
       "slug": "jennie",
@@ -88,9 +88,9 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 114739,
+      "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 1
+      "trackCount": 7
     },
     "LISA": {
       "slug": "lisa",
@@ -100,7 +100,7 @@
       "totalStreams": 0,
       "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 0
+      "trackCount": 3
     },
     "G-DRAGON": {
       "slug": "g-dragon",
@@ -108,9 +108,9 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 235407,
+      "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 1
+      "trackCount": 10
     },
     "CL": {
       "slug": "cl",
@@ -118,9 +118,9 @@
       "melonId": "",
       "fans": 0,
       "totalStreams": 0,
-      "totalLikes": 203288,
+      "totalLikes": 0,
       "dayDelta": 0,
-      "trackCount": 1
+      "trackCount": 2
     }
   }
 }

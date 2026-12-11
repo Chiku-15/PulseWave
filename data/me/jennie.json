@@ -4,19 +4,79 @@
   "melonId": "",
   "fans": 0,
   "totalStreams": 0,
-  "totalLikes": 114739,
+  "totalLikes": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T09:29:58.521Z",
+  "updatedAt": "2026-12-11T09:57:31.306Z",
   "releases": [
     {
-      "songId": "38629386",
-      "title": "like JENNIE",
-      "top100Peak": 89,
-      "hot100Peak": 0,
-      "dailyRank": 82,
+      "songId": "hist-jn-you-and-me",
+      "title": "You & Me",
+      "top100Peak": 2,
+      "hot100Peak": 1,
+      "dailyRank": 0,
       "dailyDelta": 0,
       "streams": 0,
-      "likes": 114739
+      "likes": 0
+    },
+    {
+      "songId": "hist-jn-spot",
+      "title": "SPOT!",
+      "top100Peak": 1,
+      "hot100Peak": 1,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-jn-mantra",
+      "title": "Mantra",
+      "top100Peak": 3,
+      "hot100Peak": 2,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-jn-love-hangover",
+      "title": "Love Hangover",
+      "top100Peak": 60,
+      "hot100Peak": 3,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-jn-extral",
+      "title": "ExtraL",
+      "top100Peak": 61,
+      "hot100Peak": 7,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-jn-like-jennie",
+      "title": "like JENNIE",
+      "top100Peak": 1,
+      "hot100Peak": 1,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-jn-less-than-a-lover",
+      "title": "Less than a Lover",
+      "top100Peak": 24,
+      "hot100Peak": 2,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
     }
   ],
   "history": []

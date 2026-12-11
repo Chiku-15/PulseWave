@@ -6,7 +6,118 @@
   "totalStreams": 0,
   "totalLikes": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T09:29:58.521Z",
-  "releases": [],
+  "updatedAt": "2026-12-11T09:57:31.306Z",
+  "releases": [
+    {
+      "songId": "hist-bm-batter-up",
+      "title": "BATTER UP",
+      "top100Peak": 0,
+      "hot100Peak": 11,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-bm-stuck-in-the-middle",
+      "title": "Stuck In The Middle",
+      "top100Peak": 0,
+      "hot100Peak": 22,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-bm-sheesh",
+      "title": "SHEESH",
+      "top100Peak": 8,
+      "hot100Peak": 2,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-bm-forever",
+      "title": "FOREVER",
+      "top100Peak": 0,
+      "hot100Peak": 16,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-bm-clik-clak",
+      "title": "CLIK CLAK",
+      "top100Peak": 0,
+      "hot100Peak": 18,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-bm-drip",
+      "title": "DRIP",
+      "top100Peak": 11,
+      "hot100Peak": 5,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-bm-really-like-you",
+      "title": "Really Like You",
+      "top100Peak": 0,
+      "hot100Peak": 64,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-bm-hot-sauce",
+      "title": "HOT SAUCE",
+      "top100Peak": 0,
+      "hot100Peak": 10,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-bm-we-go-up",
+      "title": "WE GO UP",
+      "top100Peak": 0,
+      "hot100Peak": 6,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-bm-choom",
+      "title": "CHOOM",
+      "top100Peak": 0,
+      "hot100Peak": 8,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-bm-sugar-honey-ice-tea",
+      "title": "SUGAR HONEY ICE TEA",
+      "top100Peak": 0,
+      "hot100Peak": 16,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    }
+  ],
   "history": []
 }

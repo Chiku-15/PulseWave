@@ -6,7 +6,18 @@
   "totalStreams": 0,
   "totalLikes": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T09:29:58.521Z",
-  "releases": [],
+  "updatedAt": "2026-12-11T09:57:31.306Z",
+  "releases": [
+    {
+      "songId": "hist-wn-i-love-u",
+      "title": "I LOVE U",
+      "top100Peak": 19,
+      "hot100Peak": 0,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    }
+  ],
   "history": []
 }

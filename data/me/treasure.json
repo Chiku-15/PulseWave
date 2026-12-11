@@ -6,7 +6,58 @@
   "totalStreams": 0,
   "totalLikes": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T09:29:58.521Z",
-  "releases": [],
+  "updatedAt": "2026-12-11T09:57:31.306Z",
+  "releases": [
+    {
+      "songId": "hist-tr-king-kong",
+      "title": "KING KONG",
+      "top100Peak": 0,
+      "hot100Peak": 32,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-tr-last-night",
+      "title": "LAST NIGHT",
+      "top100Peak": 0,
+      "hot100Peak": 17,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-tr-yellow",
+      "title": "YELLOW",
+      "top100Peak": 0,
+      "hot100Peak": 35,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-tr-paradise",
+      "title": "PARADISE",
+      "top100Peak": 0,
+      "hot100Peak": 10,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-tr-if-i",
+      "title": "IF I",
+      "top100Peak": 0,
+      "hot100Peak": 33,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    }
+  ],
   "history": []
 }

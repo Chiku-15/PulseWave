@@ -6,7 +6,88 @@
   "totalStreams": 0,
   "totalLikes": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T09:29:58.521Z",
-  "releases": [],
+  "updatedAt": "2026-12-11T09:57:31.306Z",
+  "releases": [
+    {
+      "songId": "hist-rs-apt",
+      "title": "APT.",
+      "top100Peak": 1,
+      "hot100Peak": 1,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-rs-number-one-girl",
+      "title": "number one girl",
+      "top100Peak": 20,
+      "hot100Peak": 3,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-rs-toxic-till-the-end",
+      "title": "toxic till the end",
+      "top100Peak": 4,
+      "hot100Peak": 1,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-rs-3am",
+      "title": "3am",
+      "top100Peak": 75,
+      "hot100Peak": 0,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-rs-two-years",
+      "title": "two years",
+      "top100Peak": 99,
+      "hot100Peak": 0,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-rs-gameboy",
+      "title": "gameboy",
+      "top100Peak": 100,
+      "hot100Peak": 0,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-rs-messy",
+      "title": "Messy",
+      "top100Peak": 0,
+      "hot100Peak": 7,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-rs-new-trick",
+      "title": "New Trick",
+      "top100Peak": 0,
+      "hot100Peak": 18,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    }
+  ],
   "history": []
 }

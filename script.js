@@ -3007,6 +3007,12 @@ function sortValue(s, key){
 }
 
 var chartRowLimit = 50;
+function pwNormTitle(s){
+  return String(s || "").normalize("NFKC").replace(/￦/g, "w").toLowerCase().replace(/\([^)]*\)|\[[^\]]*\]/g, function(m){
+    var a = m.replace(/[^a-z0-9]/gi, "");
+    return a ? " " + a + " " : " ";
+  }).replace(/[\s\p{P}\p{S}]+/gu, "");
+}
 function catalogChartRows(){
   var base = CHART_SONGS.map(function(s){
     return Object.assign({}, s, {
@@ -3051,8 +3057,8 @@ function catalogChartRows(){
       var doc = window.PW_LIVE_SP_ARTISTS[artist];
       (doc && doc.releases || []).forEach(function(rel){
         if(!(rel.streams > 0)) return;
-        var key = artist + "|" + String(rel.title || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-        var hit = base.find(function(x){ return (x.artist + "|" + String(x.song || "").toLowerCase().replace(/[^a-z0-9]/g, "")) === key; });
+        var key = artist + "|" + pwNormTitle(rel.title);
+        var hit = base.find(function(x){ return (x.artist + "|" + pwNormTitle(x.song)) === key; });
         if(hit){
           hit.sp = Number(rel.streams);
           hit.spd = Number(rel.dayDelta || 0);
@@ -3079,8 +3085,8 @@ function catalogChartRows(){
     Object.keys(window.PW_LIVE_ME_ARTISTS).forEach(function(artist){
       var doc = window.PW_LIVE_ME_ARTISTS[artist];
       (doc && doc.releases || []).forEach(function(rel){
-        var key = artist + "|" + String(rel.title || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-        var hit = base.find(function(x){ return (x.artist + "|" + String(x.song || "").toLowerCase().replace(/[^a-z0-9]/g, "")) === key; });
+        var key = artist + "|" + pwNormTitle(rel.title);
+        var hit = base.find(function(x){ return (x.artist + "|" + pwNormTitle(x.song)) === key; });
         if(hit){
           if(rel.dailyRank > 0) hit.meDly = Number(rel.dailyRank);
           if(rel.top100Peak > 0 || rel.top100Rank > 0) hit.meTop = Number(rel.top100Peak || rel.top100Rank);
@@ -3088,6 +3094,25 @@ function catalogChartRows(){
           if(rel.dailyDelta !== undefined) hit.meDlt = Number(rel.dailyDelta);
           if(rel.streams > 0){ hit.me = Number(rel.streams); hit.meTarget = pwNextMile(hit.me, "me"); }
           if(rel.likes > 0) hit.meLikes = Number(rel.likes);
+        } else if(rel.title && (rel.top100Peak > 0 || rel.hot100Peak > 0 || rel.dailyRank > 0 || rel.likes > 0)) {
+          base.push({
+            song: rel.title,
+            artist: artist,
+            vid: "MV",
+            stype: "title",
+            unit: "single",
+            rel: "2024-01-01",
+            yt: 0, ytl: 0, ytg: 0, target: 0,
+            sp: 0, spd: 0, spChg: 0, spTarget: 0,
+            me: Number(rel.streams || 0),
+            mew: 0,
+            meTop: Number(rel.top100Peak || rel.top100Rank || 0),
+            meHot: Number(rel.hot100Peak || rel.hot100Rank || 0),
+            meDly: Number(rel.dailyRank || 0),
+            meDlt: Number(rel.dailyDelta || 0),
+            meLikes: Number(rel.likes || 0),
+            meTarget: rel.streams > 0 ? pwNextMile(Number(rel.streams), "me") : 0
+          });
         }
       });
     });

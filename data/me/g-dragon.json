@@ -4,19 +4,109 @@
   "melonId": "",
   "fans": 0,
   "totalStreams": 0,
-  "totalLikes": 235407,
+  "totalLikes": 0,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T09:29:58.521Z",
+  "updatedAt": "2026-12-11T09:57:31.306Z",
   "releases": [
     {
-      "songId": "38242510",
-      "title": "HOME SWEET HOME (feat. 태양, 대성)",
-      "top100Peak": 41,
-      "hot100Peak": 0,
-      "dailyRank": 46,
+      "songId": "hist-gd-power",
+      "title": "POWER",
+      "top100Peak": 2,
+      "hot100Peak": 1,
+      "dailyRank": 0,
       "dailyDelta": 0,
       "streams": 0,
-      "likes": 235407
+      "likes": 0
+    },
+    {
+      "songId": "hist-gd-home-sweet-home",
+      "title": "HOME SWEET HOME",
+      "top100Peak": 1,
+      "hot100Peak": 1,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-gd-too-bad",
+      "title": "TOO BAD",
+      "top100Peak": 1,
+      "hot100Peak": 1,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-gd-drama",
+      "title": "DRAMA",
+      "top100Peak": 3,
+      "hot100Peak": 2,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-gd-take-me",
+      "title": "TAKE ME",
+      "top100Peak": 3,
+      "hot100Peak": 2,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-gd-ibelongiiu",
+      "title": "IBELONGIIU",
+      "top100Peak": 6,
+      "hot100Peak": 3,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-gd-bonamana",
+      "title": "보나마나 (BONAMANA)",
+      "top100Peak": 12,
+      "hot100Peak": 5,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-gd-gyro-drop",
+      "title": "GYRO-DROP",
+      "top100Peak": 14,
+      "hot100Peak": 6,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-gd-good-day-2025",
+      "title": "굿데이 2025",
+      "top100Peak": 5,
+      "hot100Peak": 1,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
+    },
+    {
+      "songId": "hist-gd-wda",
+      "title": "WDA (Whole Different Animal)",
+      "top100Peak": 10,
+      "hot100Peak": 3,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 0
     }
   ],
   "history": []
