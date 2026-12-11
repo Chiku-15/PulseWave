@@ -21,6 +21,7 @@ jobs:
           node-version: "20"
 
       - name: Fetch Spotify statistics
+        continue-on-error: true
         env:
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
