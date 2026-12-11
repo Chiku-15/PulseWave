@@ -41,6 +41,7 @@ jobs:
           git add data/sp/ data/me/
           if ! git diff --staged --quiet; then
             git commit -m "chore: update Spotify & MelOn stats [skip ci]"
+            git pull --rebase origin main
             git push
           else
             echo "No changes to commit."
