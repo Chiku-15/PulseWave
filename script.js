@@ -107,13 +107,119 @@ document.addEventListener("click", function(e){
     burger.setAttribute("aria-expanded", "false");
   }
 });
-/* Pencarian navbar (UI saja di fase ini) */
-document.getElementById("searchForm").addEventListener("submit", function(e){
-  e.preventDefault();
-  document.getElementById("searchInput").blur();
-});
+/* Pencarian navbar global (Artis, Lagu, Acara) */
+(function initGlobalSearch(){
+  var form = document.getElementById("searchForm");
+  var input = document.getElementById("searchInput");
+  if(!form || !input) return;
+  var dd = document.createElement("div");
+  dd.className = "pw-search-dd";
+  dd.id = "pwSearchDropdown";
+  dd.hidden = true;
+  form.appendChild(dd);
+
+  function getResults(q){
+    q = (q || "").trim().toLowerCase();
+    if(!q) return [];
+    var res = [];
+    if(typeof ARTISTS !== "undefined"){
+      ARTISTS.concat(typeof EXTRA_ARTISTS !== "undefined" ? EXTRA_ARTISTS : []).forEach(function(a){
+        if(a.name.toLowerCase().indexOf(q) !== -1 || (a.fandom && a.fandom.toLowerCase().indexOf(q) !== -1)){
+          res.push({ kind: "Artis", title: a.name, sub: "Gen " + a.gen + " · Fandom " + a.fandom, href: "artis.html#profil=" + encodeURIComponent(a.name) });
+        }
+      });
+    }
+    var songsPool = [];
+    if(typeof CHART_SONGS !== "undefined") songsPool = songsPool.concat(CHART_SONGS);
+    if(typeof EXTRA_SONGS !== "undefined") songsPool = songsPool.concat(EXTRA_SONGS);
+    songsPool.forEach(function(s){
+      if(s.song.toLowerCase().indexOf(q) !== -1 || s.artist.toLowerCase().indexOf(q) !== -1){
+        res.push({ kind: "Lagu", title: s.song, sub: s.artist + " · " + (s.vid || "MV"), href: "charts.html#lagu=" + encodeURIComponent(s.song) });
+      }
+    });
+    return res.slice(0, 8);
+  }
+
+  function renderDD(){
+    var items = getResults(input.value);
+    if(!input.value.trim()){ dd.hidden = true; dd.innerHTML = ""; return; }
+    if(!items.length){
+      dd.innerHTML = '<div class="pw-sd-empty">Tidak ada artis atau lagu yang cocok.</div>';
+      dd.hidden = false;
+      return;
+    }
+    dd.innerHTML = items.map(function(it){
+      return '<button type="button" class="pw-sd-item" data-href="' + pwEscAttr(it.href) + '">' +
+        '<span class="pw-sd-badge">' + pwEscAttr(it.kind) + '</span>' +
+        '<span class="pw-sd-info"><span class="pw-sd-title">' + pwEscAttr(it.title) + '</span>' +
+        '<span class="pw-sd-sub">' + pwEscAttr(it.sub) + '</span></span></button>';
+    }).join("");
+    dd.hidden = false;
+    dd.querySelectorAll(".pw-sd-item").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        dd.hidden = true;
+        location.href = btn.dataset.href;
+      });
+    });
+  }
+
+  input.addEventListener("input", renderDD);
+  input.addEventListener("focus", function(){ if(input.value.trim()) renderDD(); });
+  document.addEventListener("click", function(e){ if(!form.contains(e.target)) dd.hidden = true; });
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var items = getResults(input.value);
+    if(items.length){
+      dd.hidden = true;
+      location.href = items[0].href;
+    } else {
+      renderDD();
+    }
+  });
+})();
+
+/* Modal tombol ☕ Dukung (aktif di semua halaman) */
+(function initSupportModal(){
+  var btns = document.querySelectorAll(".btn-support");
+  if(!btns.length) return;
+  var backdrop = document.createElement("div");
+  backdrop.className = "pw-modal-backdrop";
+  backdrop.id = "pwSupportModal";
+  backdrop.hidden = true;
+  backdrop.innerHTML =
+    '<div class="pw-modal" role="dialog" aria-modal="true" aria-labelledby="pwSupTitle">' +
+      '<button type="button" class="pw-modal-close" aria-label="Tutup">✕</button>' +
+      '<h3 id="pwSupTitle">☕ Dukung PulseWave</h3>' +
+      '<p>PulseWave adalah pusat data &amp; komunitas K-Pop independen. Dukunganmu membantu biaya server, pembaruan API statistik real-time, dan pengembangan fitur baru.</p>' +
+      '<div class="pw-sup-list">' +
+        '<div class="pw-sup-card"><span>💛 Saweria / Trakteer</span><span class="pw-sup-tag">Segera Hadir</span></div>' +
+        '<div class="pw-sup-card"><span>☕ Ko-fi (Global)</span><span class="pw-sup-tag">Segera Hadir</span></div>' +
+        '<div class="pw-sup-card"><span>📣 Bagikan ke Fandom</span><span class="pw-sup-tag">Gratis &amp; Membantu!</span></div>' +
+      '</div>' +
+      '<p style="margin-bottom:0;font-size:12px">Tautan donasi resmi akan segera ditambahkan di sini. Terima kasih sudah berkunjung! 💜</p>' +
+    '</div>';
+  document.body.appendChild(backdrop);
+  function close(){ backdrop.hidden = true; }
+  backdrop.querySelector(".pw-modal-close").addEventListener("click", close);
+  backdrop.addEventListener("click", function(e){ if(e.target === backdrop) close(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !backdrop.hidden) close(); });
+  btns.forEach(function(b){
+    b.addEventListener("click", function(e){
+      e.preventDefault();
+      backdrop.hidden = false;
+    });
+  });
+})();
 /* Tahun footer */
 document.getElementById("year").textContent = new Date().getFullYear();
+
+
+function pwEscAttr(s){ return String(s || "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"); }
+function pwAvatarInner(img, ini, name){
+  if(!img) return '<b class="pw-ava-fallback">' + pwEscAttr(ini) + '</b>';
+  return '<img class="pw-ava-img" src="' + pwEscAttr(img) + '" alt="' + pwEscAttr(name) + '" loading="lazy" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'grid\'">' +
+         '<b class="pw-ava-fallback" style="display:none">' + pwEscAttr(ini) + '</b>';
+}
 
 /* ---------- 3b) DATA & HELPER BERSAMA (dipakai lintas halaman) ----------
    Thumbnail artis, registri jenis lagu (badge), formatter angka & tanggal.
@@ -122,23 +228,23 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 /* Thumbnail katalog (gaya kartu artis di Direktori): inisial + gradasi warna artis */
 var THUMB = {
-  "ROSÉ":          { ini: "RS",  c1: "#F472B6", c2: "#FDBA74" },
+  "ROSÉ":          { ini: "RS",  c1: "#F472B6", c2: "#FDBA74", img: "https://yg-life.com/wp-content/uploads/2016/06/c20d1c164e342ec9b4a0dddf121de461-e1466556939780.jpg" },
   "BTS":           { ini: "BTS", c1: "#8B5CF6", c2: "#C4B5FD" },
-  "BLACKPINK":     { ini: "BP",  c1: "#FF4E9B", c2: "#FF9EC4" },
+  "BLACKPINK":     { ini: "BP",  c1: "#FF4E9B", c2: "#FF9EC4", img: "https://ygfamily.com/contents/images/2026/02/profile%282560x1480%29_1.jpg" },
   "HUNTR/X":       { ini: "HX",  c1: "#7C3AED", c2: "#EC4899" },
   "JENNIE":        { ini: "JN",  c1: "#E11D48", c2: "#F97316" },
-  "BABYMONSTER":   { ini: "BM",  c1: "#FF5E7A", c2: "#FF9E9E" },
+  "BABYMONSTER":   { ini: "BM",  c1: "#FF5E7A", c2: "#FF9E9E", img: "https://ygfamily.com/contents/images/2026/10/profile%282560x1480%29.jpg" },
   "Stray Kids":    { ini: "SKZ", c1: "#EF4444", c2: "#FCA5A5" },
   "SEVENTEEN":     { ini: "SVT", c1: "#FB7BB2", c2: "#7FB3F5" },
-  "G-DRAGON":      { ini: "GD",  c1: "#A3E635", c2: "#FACC15" },
+  "G-DRAGON":      { ini: "GD",  c1: "#A3E635", c2: "#FACC15", img: "https://ygfamily.com/contents/images/2023/04/gd-album-coupdetat.jpg" },
   "aespa":         { ini: "AE",  c1: "#22D3EE", c2: "#818CF8" },
   "LE SSERAFIM":   { ini: "LSF", c1: "#0EA5E9", c2: "#67E8F9" },
   "NewJeans":      { ini: "NJ",  c1: "#60A5FA", c2: "#93C5FD" },
-  "LISA":          { ini: "LI",  c1: "#F59E0B", c2: "#FDE047" },
-  "TREASURE":      { ini: "TRS", c1: "#38BDF8", c2: "#6366F1" },
+  "LISA":          { ini: "LI",  c1: "#F59E0B", c2: "#FDE047", img: "https://imgnews.pstatic.net/image/311/2021/09/12/0001347318_001_20210912145815310.jpg?type=w430" },
+  "TREASURE":      { ini: "TRS", c1: "#38BDF8", c2: "#6366F1", img: "https://www.yg-treasure.com/music/2026/SHOCK/release/img/main_img_m.jpg" },
   "Hearts2Hearts": { ini: "H2H", c1: "#FF4D6D", c2: "#FFB37F" },
-  "BIGBANG":       { ini: "BB",  c1: "#FACC15", c2: "#EA580C" },
-  "CL":       { ini: "CL",  c1: "#F43F5E", c2: "#A855F7" },
+  "BIGBANG":       { ini: "BB",  c1: "#FACC15", c2: "#EA580C", img: "https://ygfamily.com/contents/images/2026/08/profile%282560x1480%29.jpg" },
+  "CL":       { ini: "CL",  c1: "#F43F5E", c2: "#A855F7", img: "https://yg-life.com/wp-content/uploads/2024/08/b69d55785df3a3a08b8001117bf554c7-e1723884101280.png" },
   "TWICE":     { ini: "TWI", c1: "#FF8FA3", c2: "#FFC2D1" },
   "IVE":       { ini: "IVE", c1: "#E11D48", c2: "#FDA4AF" },
   "ILLIT":     { ini: "ILT", c1: "#C084FC", c2: "#E9D5FF" },
@@ -164,7 +270,9 @@ var THUMB = {
   "CORTIS":    { ini: "CRT", c1: "#10B981", c2: "#6EE7B7" },
   "ALLDAY PROJECT": { ini: "ADP", c1: "#64748B", c2: "#94A3B8" },
   "PLAVE":     { ini: "PLV", c1: "#8B5CF6", c2: "#C4B5FD" },
-  "AKMU":      { ini: "AKM", c1: "#F59E0B", c2: "#FDE68A" },
+  "2NE1":      { ini: "21",  c1: "#EC4899", c2: "#A855F7", img: "https://yg-life.com/wp-content/uploads/2024/08/a5c320a1f3b6420195e71bf4d3370b10.jpg" },
+  "WINNER":    { ini: "WIN", c1: "#3B82F6", c2: "#93C5FD", img: "https://ygfamily.com/contents/images/2023/04/winner-main-image.jpg" },
+  "AKMU":      { ini: "AKM", c1: "#F59E0B", c2: "#FDE68A", img: "https://yg-life.com/wp-content/uploads/2023/08/8f8b203d95b1ece44d5bdb0c328d4b5c-e1692696056352.jpg" },
   "&TEAM":     { ini: "TM",  c1: "#6366F1", c2: "#A5B4FC" },
   "I.O.I":     { ini: "IOI", c1: "#F472B6", c2: "#FBCFE8" },
   "Taeyeon":   { ini: "TY",  c1: "#C4B5FD", c2: "#818CF8" },
@@ -441,7 +549,7 @@ function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").r
 /* Avatar gradient global (tracker) — initEvents punya salinan lokal bernama sama */
 function avatarHTML(name, cls){
   var t = THUMB[name] || { ini: name.slice(0, 2).toUpperCase(), c1: "#7C3AED", c2: "#EC4899" };
-  return '<i class="' + cls + '" style="background:linear-gradient(135deg,' + t.c1 + ',' + t.c2 + ')">' + t.ini + '</i>';
+  return '<i class="' + cls + '" style="background:linear-gradient(135deg,' + t.c1 + ',' + t.c2 + ')">' + pwAvatarInner(t.img, t.ini, name) + '</i>';
 }
 /* Helper acara global (tracker Live Stage) — initEvents punya salinan lokal bernama sama */
 function bigEventOf(key){
@@ -893,8 +1001,12 @@ window.pwApplyArtistLiveDoc = function(name, doc){
       if(!po || po.artist !== name) return;
       var hit = bySong[po.song];
       if(hit && hit.d > 0){
-        row.total = fmtBig(hit.d * 7);
-        row.gain = "+" + fmtBig(hit.d * 7);
+        var wkGain = hit.d * 7;
+        row.total = fmtBig(wkGain);
+        row.gain = "+" + fmtBig(wkGain);
+        if(hit.v > wkGain){
+          PW_TREND_PCT["yt|" + row.id] = Math.round((wkGain / (hit.v - wkGain)) * 1000) / 10;
+        }
       }
     });
   }
@@ -1106,7 +1218,8 @@ function genSeries(n, start, end, vol, exp){
     t = n === 1 ? 1 : i / (n - 1);
     v = start + (end - start) * Math.pow(t, exp || 1);
     v += Math.sin(i / 2.4) * v * .045 + Math.sin(i / 6.3) * v * .05;
-    arr.push(Math.max(Math.round(start * .55), Math.round(v + (Math.random() - .5) * v * vol)));
+    var jitter = ((hash32("gs|" + n + "|" + i) % 1000) / 1000 - 0.5);
+    arr.push(Math.max(Math.round(start * .55), Math.round(v + jitter * v * vol)));
   }
   return arr;
 }
@@ -1315,13 +1428,16 @@ function renderRange(key){
   elAvgLbl.textContent = cfg.m1;
   elTotal.textContent = (liveAgg && key === "all") ? fmtBig(liveAgg.totalViews) : fmtBig(sum);
   elTotLbl.textContent = (liveAgg && key === "all") ? "Total Views YouTube (YG)" : cfg.m2;
-  elGrowth.textContent = cfg.growthFn ? cfg.growthFn() : cfg.growth;
+  var gTxt = cfg.growthFn ? cfg.growthFn() : cfg.growth;
+  elGrowth.textContent = gTxt;
+  elGrowth.classList.remove("up", "down");
+  elGrowth.classList.add(String(gTxt).trim().charAt(0) === "-" ? "down" : "up");
   elGrtLbl.textContent = cfg.m3;
   elSub.textContent = liveAgg
     ? ("📊 Data YouTube Live aktif (" + fmtBig(liveAgg.totalViews) + " views) · " + cfg.sub)
     : pwSeasonOn() ? cfg.sub
     : (liveAgg ? "📊 Data YouTube Live aktif (" + fmtBig(liveAgg.totalViews) + " views) · Grand Launch Musim 2027: 1 Januari 2027" : "Menunggu Grand Launch Musim 2027 · data otomatis aktif 1 Januari 2027");
-  pwSetPeriod("livePeriodBadge", currentRange, 2016);
+  pwSetPeriod("livePeriodBadge", currentRange, new Date().getFullYear() - 4);
   if(chart){
     chart.data.labels = labels;
     chart.data.datasets[0].data = data;
@@ -1486,9 +1602,13 @@ function renderTrend(plat){
     row.querySelector(".tartist").textContent = info.artist;
     var pctVal = trendPct(plat, r.id);
     var dEl = row.querySelector(".tdelta");
-    if(pctVal < 0){ dEl.classList.remove("up"); dEl.classList.add("down"); }
+    var gainStr = String(r.gain || "");
+    if(pctVal < 0){
+      dEl.classList.remove("up"); dEl.classList.add("down");
+      if(gainStr.charAt(0) === "+") gainStr = "-" + gainStr.slice(1);
+    }
     dEl.innerHTML =
-      r.gain + " <i>(" + (pctVal > 0 ? "+" : "") + fmtPct(pctVal) + ")</i> <i>/ minggu</i>";
+      gainStr + " <i>(" + (pctVal > 0 ? "+" : "") + fmtPct(pctVal) + ")</i> <i>/ minggu</i>";
     row.querySelector(".tval b").textContent = r.total;
     row.querySelector(".tval span").textContent = cfg.cap;
     trendList.appendChild(row);
@@ -1576,7 +1696,7 @@ function buildCards(){
     card.style.animationDelay = (i * 55) + "ms";
     card.innerHTML =
       '<div class="ac-head">' +
-        '<span class="ac-avatar">' + a.ini + '</span>' +
+        '<span class="ac-avatar">' + pwAvatarInner(a.img || (THUMB[a.name] && THUMB[a.name].img), a.ini, a.name) + '</span>' +
         '<div class="ac-id"><h3 class="ac-name"></h3>' +
           '<span class="ac-gen">Gen ' + a.gen + '</span></div>' +
       '</div>' +
@@ -3674,7 +3794,7 @@ function pad2(n){ return String(n).padStart(2, "0"); }
 function fmtID(n){ return n.toLocaleString("id-ID"); }
 function avatarHTML(name, cls){
   var t = THUMB[name] || { ini: name.slice(0, 2).toUpperCase(), c1: "#7C3AED", c2: "#EC4899" };
-  return '<i class="' + cls + '" style="background:linear-gradient(135deg,' + t.c1 + ',' + t.c2 + ')">' + t.ini + '</i>';
+  return '<i class="' + cls + '" style="background:linear-gradient(135deg,' + t.c1 + ',' + t.c2 + ')">' + pwAvatarInner(t.img, t.ini, name) + '</i>';
 }
 function bigEventOf(key){
   for(var i = 0; i < BIG_EVENTS.length; i++){
@@ -8083,7 +8203,7 @@ function pwPeriodText(key, startYear){
   function fd(d){ return d.getDate() + " " + MONTHS[d.getMonth()]; }
   function fm(d){ return MONTHS[d.getMonth()] + " " + d.getFullYear(); }
   if(key === "all"){
-    var y0 = startYear || (end.getFullYear() - 2);
+    var y0 = startYear || (end.getFullYear() - 4);
     return "📅 Periode: " + y0 + " – " + fm(end);
   }
   var st = new Date(Date.now() - (D[key] || 1) * 86400000);

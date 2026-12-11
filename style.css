@@ -113,12 +113,12 @@ body{
   color:var(--text-color);
   line-height:1.6;
   -webkit-font-smoothing:antialiased;
-  transition:background-color .35s ease,color .35s ease;
+  transition:background-color .15s ease,color .15s ease;
   overflow-x:clip;
 }
 .container{max-width:1180px;margin:0 auto;padding:0 22px}
 .card,.navbar,.footer,.search-box,.search-box input,.theme-toggle,.theme-btn,.btn,.btn-support,.poll-option,.ad-banner,.metric,.badge,.chip-live,.nav-menu,.artist-chip,.trend-card,.trow,.tab-btn,.rank,.tdelta,.hstat,.combo-card,.gen-btn,.artist-card,.ac-btn,.ac-stat,.combo-icon,.combo-state{
-  transition:background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease;
+  transition:background-color .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease;
 }
 ::selection{background:var(--accent);color:#fff}
 
@@ -537,7 +537,7 @@ body{
   background:var(--card-bg);border:1px solid var(--border-color);
   border-radius:18px;box-shadow:var(--shadow);
   padding:22px 22px 20px;cursor:pointer;
-  animation:cardIn .45s cubic-bezier(.22,1,.36,1) backwards;
+  animation:cardIn .22s ease-out both;
   transition:border-color .25s,transform .15s,box-shadow .25s,background-color .35s;
 }
 .artist-card::before{
@@ -3455,3 +3455,88 @@ td.pwm-total .pwm-cell b{color:var(--accent);font-size:13px}
 [data-theme="light"] .alb-live{background:#fef3c7;color:#d97706;border-color:#fde68a}
 .rk-summary-row td{background:rgba(236,72,153,.07);border-top:2px solid var(--border);font-weight:800;padding-top:14px;padding-bottom:14px}
 .rk-summary-label{font-size:.78rem;letter-spacing:.04em;color:#ec4899;text-transform:uppercase}
+
+
+/* ============ PERBAIKAN & PENAMBAHAN PULSEWAVE ============ */
+/* 1) Dark Mode kontras tegas pada Top 10 Lonjakan & metrik turun */
+:root[data-theme="dark"] .trend-card{background:#11141F;color:#F1F4FA;border-color:#232939}
+:root[data-theme="dark"] .trow{background:#171B28;color:#F1F4FA;border-color:#232939}
+:root[data-theme="dark"] .trow .tsong{color:#F1F4FA}
+:root[data-theme="dark"] .trow .tartist{color:#949DB1}
+:root[data-theme="dark"] .trow .tval b{color:#F1F4FA}
+:root[data-theme="dark"] .trow .rank:not(.top1):not(.top2):not(.top3){background:#11141F;color:#949DB1;border-color:#232939}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .trend-card{background:#11141F;color:#F1F4FA;border-color:#232939}
+  :root:not([data-theme="light"]) .trow{background:#171B28;color:#F1F4FA;border-color:#232939}
+  :root:not([data-theme="light"]) .trow .tsong{color:#F1F4FA}
+  :root:not([data-theme="light"]) .trow .tartist{color:#949DB1}
+  :root:not([data-theme="light"]) .trow .tval b{color:#F1F4FA}
+}
+.metric b.down{color:var(--red)}
+
+/* 2) Navbar tetap proporsional saat tombol Kembali (.nav-back) muncul */
+@media (min-width:981px){
+  .nav-menu{gap:12px}
+  .search-box{flex:0 0 185px;min-width:170px}
+  .nav-back{white-space:nowrap;flex-shrink:0;padding:6px 11px;font-size:12.5px}
+}
+
+/* 3) Sembunyikan placeholder Ruang Iklan sampai sponsor aktif */
+/* Hapus atau komentari aturan di bawah jika slot iklan sudah terpasang */
+.ad-banner{display:none!important}
+
+/* 4) Foto Profil Artis Asli pada Avatar & Cover */
+.ac-avatar,.ap-cover,.ev-ava,.av,.trk-cover,.rk-thumb{position:relative;overflow:hidden}
+.pw-ava-img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;border-radius:inherit}
+.pw-ava-fallback{display:grid;place-items:center;width:100%;height:100%}
+
+/* 5) Global Search Dropdown */
+.search-box{position:relative}
+.pw-search-dd{
+  position:absolute;top:calc(100% + 8px);left:0;right:0;min-width:270px;
+  background:var(--card-bg);border:1px solid var(--border-color);border-radius:14px;
+  box-shadow:var(--shadow);padding:6px;z-index:120;max-height:360px;overflow-y:auto;
+}
+.pw-search-dd[hidden]{display:none}
+.pw-sd-item{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  padding:8px 10px;border-radius:10px;border:none;background:transparent;
+  color:var(--text-color);cursor:pointer;font-family:inherit;
+}
+.pw-sd-item:hover,.pw-sd-item:focus{background:var(--accent-soft);outline:none}
+.pw-sd-badge{
+  font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);flex:none;text-transform:uppercase;
+}
+.pw-sd-info{min-width:0;flex:1}
+.pw-sd-title{display:block;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pw-sd-sub{display:block;font-size:11px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pw-sd-empty{padding:12px;text-align:center;font-size:12.5px;color:var(--text-muted)}
+
+/* 6) Modal Dukungan (tombol ☕ Dukung) */
+.pw-modal-backdrop{
+  position:fixed;inset:0;background:rgba(10,13,20,.65);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  display:grid;place-items:center;padding:20px;z-index:200;
+}
+.pw-modal-backdrop[hidden]{display:none}
+.pw-modal{
+  width:100%;max-width:440px;background:var(--card-bg);color:var(--text-color);
+  border:1px solid var(--border-color);border-radius:20px;box-shadow:var(--shadow);
+  padding:24px;position:relative;
+}
+.pw-modal-close{
+  position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:999px;
+  border:1px solid var(--border-color);background:var(--card-bg-soft);color:var(--text-muted);
+  cursor:pointer;font-weight:800;display:grid;place-items:center;
+}
+.pw-modal-close:hover{color:var(--text-color);border-color:var(--accent)}
+.pw-modal h3{font-size:18px;font-weight:800;margin-bottom:6px}
+.pw-modal p{font-size:13.5px;color:var(--text-muted);line-height:1.55;margin-bottom:14px}
+.pw-sup-list{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
+.pw-sup-card{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 14px;border-radius:12px;border:1px solid var(--border-color);
+  background:var(--card-bg-soft);font-size:13px;font-weight:700;
+}
+.pw-sup-tag{font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px}
