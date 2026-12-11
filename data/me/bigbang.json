@@ -4,9 +4,30 @@
   "melonId": "",
   "fans": 0,
   "totalStreams": 0,
-  "totalLikes": 0,
+  "totalLikes": 90994,
   "dayDelta": 0,
-  "updatedAt": null,
-  "releases": [],
+  "updatedAt": "2026-12-11T09:29:58.521Z",
+  "releases": [
+    {
+      "songId": "604028779",
+      "title": "기립 (GiiiRIP)",
+      "top100Peak": 12,
+      "hot100Peak": 6,
+      "dailyRank": 14,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 30824
+    },
+    {
+      "songId": "602839323",
+      "title": "BiiiG",
+      "top100Peak": 44,
+      "hot100Peak": 0,
+      "dailyRank": 50,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 60170
+    }
+  ],
   "history": []
 }

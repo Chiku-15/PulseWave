@@ -4,9 +4,50 @@
   "melonId": "",
   "fans": 0,
   "totalStreams": 0,
-  "totalLikes": 0,
+  "totalLikes": 695074,
   "dayDelta": 0,
-  "updatedAt": null,
-  "releases": [],
+  "updatedAt": "2026-12-11T09:29:58.521Z",
+  "releases": [
+    {
+      "songId": "32061975",
+      "title": "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",
+      "top100Peak": 22,
+      "hot100Peak": 0,
+      "dailyRank": 20,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 497658
+    },
+    {
+      "songId": "601719416",
+      "title": "기쁨, 슬픔, 아름다운 마음",
+      "top100Peak": 28,
+      "hot100Peak": 0,
+      "dailyRank": 27,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 99786
+    },
+    {
+      "songId": "601719413",
+      "title": "소문의 낙원",
+      "top100Peak": 48,
+      "hot100Peak": 0,
+      "dailyRank": 48,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 94138
+    },
+    {
+      "songId": "604129581",
+      "title": "손님",
+      "top100Peak": 0,
+      "hot100Peak": 60,
+      "dailyRank": 0,
+      "dailyDelta": 0,
+      "streams": 0,
+      "likes": 3492
+    }
+  ],
   "history": []
 }
