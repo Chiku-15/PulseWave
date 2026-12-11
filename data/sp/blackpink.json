@@ -1,13 +1,111 @@
 {
   "artist": "BLACKPINK",
   "slug": "blackpink",
-  "spotifyId": "",
-  "followers": 0,
-  "monthlyListeners": 0,
+  "spotifyId": "41MozSoPIsD1dJM0CLPjZF",
+  "followers": 61815347,
+  "monthlyListeners": 17926582,
   "popularity": 0,
-  "totalStreams": 0,
+  "totalStreams": 8502553416,
   "dayDelta": 0,
-  "updatedAt": null,
-  "releases": [],
-  "history": []
+  "updatedAt": "2026-12-11T03:40:05.313Z",
+  "releases": [
+    {
+      "trackId": "5H1sKFMzDeMtXwND3V6hRY",
+      "title": "JUMP",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 736351176,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "4ZxOuNHhpyOj4gv52MtQpT",
+      "title": "As If It's Your Last",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 837109207,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "5zwwW9Oq7ubSxoCGyW1nbY",
+      "title": "Pink Venom",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1054142828,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "4SFknyjLcyTLJFPKD2m96o",
+      "title": "How You Like That",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1311045740,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "7gRFDGEzF9UkBV233yv2dc",
+      "title": "Shut Down",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 927971306,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "13MF2TYuyfITClL1R2ei6e",
+      "title": "BOOMBAYAH",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 744085546,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "4lQsB3ERTWSNaAN1IkuNRl",
+      "title": "DDU-DU DDU-DU",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 906016425,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "1GrGs8HBvOHHdeho4w1ZkH",
+      "title": "Kill This Love - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1091453544,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "4Ws314Ylb27BVsvlZOy30C",
+      "title": "Lovesick Girls",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 778658063,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "3FZPp9lBUvhsxFxKJi3VkB",
+      "title": "GO",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 115719581,
+      "dayDelta": 0
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-11",
+      "followers": 61815347,
+      "monthlyListeners": 17926582,
+      "streams": 8502553416
+    }
+  ]
 }

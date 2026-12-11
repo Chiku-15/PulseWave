@@ -1,13 +1,111 @@
 {
   "artist": "BABYMONSTER",
   "slug": "babymonster",
-  "spotifyId": "",
-  "followers": 0,
-  "monthlyListeners": 0,
+  "spotifyId": "1SIocsqdEefUTE6XKGUiVS",
+  "followers": 9695085,
+  "monthlyListeners": 7481705,
   "popularity": 0,
-  "totalStreams": 0,
+  "totalStreams": 1730714776,
   "dayDelta": 0,
-  "updatedAt": null,
-  "releases": [],
-  "history": []
+  "updatedAt": "2026-12-11T03:40:05.313Z",
+  "releases": [
+    {
+      "trackId": "7It5Iy4mnJWMhESt7qfipt",
+      "title": "DESERVE",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 24601727,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "4cox7ONwuCwUvfZ9fsGDVu",
+      "title": "CHOOM",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 106893777,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "198zDKzyktXRG1PGpidY9h",
+      "title": "DRIP",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 334331480,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "1njlnn8ZKHI77Pe9szIONR",
+      "title": "SHEESH",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 443464507,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "16ck09A3j0tqvV6t3fW1DD",
+      "title": "SUGAR HONEY ICE TEA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 55326234,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "49DTiFx70EuJLV7hDsCo6z",
+      "title": "WE GO UP",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 130679935,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "7jp2VW62Yt2bDOaRas3hR6",
+      "title": "PSYCHO",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 120241630,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "6b6KXDbDn0s0Jepxm8a3nr",
+      "title": "FOREVER",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 245845531,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "4ni36cZOQZldZGpHyLHFqX",
+      "title": "MOON",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 36204894,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "7GDgpad2BQVuDUzaxHFakc",
+      "title": "LIKE THAT",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 233125061,
+      "dayDelta": 0
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-11",
+      "followers": 9695085,
+      "monthlyListeners": 7481705,
+      "streams": 1730714776
+    }
+  ]
 }

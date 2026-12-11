@@ -1,13 +1,111 @@
 {
   "artist": "AKMU",
   "slug": "akmu",
-  "spotifyId": "",
-  "followers": 0,
-  "monthlyListeners": 0,
+  "spotifyId": "6OwKE9Ez6ALxpTaKcT5ayv",
+  "followers": 2461748,
+  "monthlyListeners": 2535850,
   "popularity": 0,
-  "totalStreams": 0,
+  "totalStreams": 594954481,
   "dayDelta": 0,
-  "updatedAt": null,
-  "releases": [],
-  "history": []
+  "updatedAt": "2026-12-11T03:40:05.313Z",
+  "releases": [
+    {
+      "trackId": "0hqj5JBnFt1BHEz2UCFwrl",
+      "title": "How can I love the heartbreak, you're the one I love",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 129323863,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "2A3ShNautqXezP1lFDePwa",
+      "title": "Give Love",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 92087054,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "3yKUJbZjAWlteUSjnNv3UK",
+      "title": "Joy, Sorrow, A Beautiful Heart",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 10406884,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "1qosh64U6CR5ki1g1Rf2dZ",
+      "title": "Love Lee",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 115549286,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "49KDK2ccYnOCYPeXfDO3YT",
+      "title": "DINOSAUR",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 83624437,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "5dxiriLgC9mu2FbSNqudld",
+      "title": "Paradise of Rumors",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 11687966,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "0x50cQ1pZeV4xl737GhKBk",
+      "title": "Last Goodbye",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 31997655,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "6qkx0tenDglbF21CU4wa1k",
+      "title": "200%",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 59137151,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "7IRZ9aTBu35je2AHT2LxvL",
+      "title": "Be With You",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 43784055,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "6f4CAdAmrOfGH3FOfwHMSV",
+      "title": "Fry’s Dream",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 17356130,
+      "dayDelta": 0
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-11",
+      "followers": 2461748,
+      "monthlyListeners": 2535850,
+      "streams": 594954481
+    }
+  ]
 }

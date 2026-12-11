@@ -1,13 +1,111 @@
 {
   "artist": "BIGBANG",
   "slug": "bigbang",
-  "spotifyId": "",
-  "followers": 0,
-  "monthlyListeners": 0,
+  "spotifyId": "4Kxlr1PRlDKEB0ekOCyHgX",
+  "followers": 6941917,
+  "monthlyListeners": 7569891,
   "popularity": 0,
-  "totalStreams": 0,
+  "totalStreams": 1412019420,
   "dayDelta": 0,
-  "updatedAt": null,
-  "releases": [],
-  "history": []
+  "updatedAt": "2026-12-11T03:40:05.313Z",
+  "releases": [
+    {
+      "trackId": "4i115Ijs5MbfNBYpNsM0Sq",
+      "title": "GiiiRIP",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 11465238,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "3dI59jLoFMjMAyUAyRZnkE",
+      "title": "BANG BANG BANG",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 446613848,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "1L4d2lafz1odpIMe8va21X",
+      "title": "Haru Haru",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 169630822,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "4pZi0VxU2C8zuxCYfEtFuL",
+      "title": "BiiiG",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 23795109,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "26eV0R7nbqtlzh316ncU99",
+      "title": "Fantastic Baby",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 154845942,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "6z9QmF22YIe05yvG18awfE",
+      "title": "IF YOU",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 157344799,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "4LOLvDtzykDC7y9WehFoOi",
+      "title": "Blue",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 114066341,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "2vzn8usBcuNL93DnTjEK0z",
+      "title": "LOSER",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 156504255,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "3gUSmSBeeYsSMWECJcQW8w",
+      "title": "SOBER",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 107779949,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "54SpjxPioot7g7hVfbrXHh",
+      "title": "Lies",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 69973117,
+      "dayDelta": 0
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-11",
+      "followers": 6941917,
+      "monthlyListeners": 7569891,
+      "streams": 1412019420
+    }
+  ]
 }
