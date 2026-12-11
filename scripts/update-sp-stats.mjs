@@ -6,8 +6,8 @@ const CLIENT_SECRET = process.env.SPOTIFY_CLIENT_SECRET || "";
 const RAPIDAPI_KEY = process.env.RAPIDAPI_KEY || "";
 const RAPIDAPI_HOST = process.env.RAPIDAPI_SPOTIFY_HOST || "spotify-statistics-and-stream-count.p.rapidapi.com";
 
-if (!CLIENT_ID || !CLIENT_SECRET) {
-  console.log("Info: SPOTIFY_CLIENT_ID / SPOTIFY_CLIENT_SECRET belum disetel di GitHub Secrets. Melewati update Spotify.");
+if (!RAPIDAPI_KEY && (!CLIENT_ID || !CLIENT_SECRET)) {
+  console.log("Info: RAPIDAPI_KEY maupun SPOTIFY_CLIENT_ID belum disetel. Melewati update Spotify.");
   process.exit(0);
 }
 
@@ -15,6 +15,7 @@ const INDEX_PATH = path.resolve("data/sp/index.json");
 const indexData = JSON.parse(fs.readFileSync(INDEX_PATH, "utf8"));
 
 async function getSpotifyToken() {
+  if (!CLIENT_ID || !CLIENT_SECRET) return null;
   const creds = Buffer.from(`${CLIENT_ID}:${CLIENT_SECRET}`).toString("base64");
   const res = await fetch("https://accounts.spotify.com/api/token", {
     method: "POST",
@@ -24,21 +25,25 @@ async function getSpotifyToken() {
     },
     body: "grant_type=client_credentials"
   });
-  if (!res.ok) throw new Error(`Spotify auth failed ${res.status}: ${await res.text()}`);
+  if (!res.ok) return null;
   const json = await res.json();
-  return json.access_token;
+  return json.access_token || null;
 }
 
 async function spGet(endpoint, token) {
+  if (!token) return null;
   const res = await fetch(`https://api.spotify.com/v1/${endpoint}`, {
     headers: { Authorization: `Bearer ${token}` }
   });
-  if (!res.ok) throw new Error(`Spotify API ${res.status}: ${await res.text()}`);
+  if (res.status === 403) {
+    throw new Error("SPOTIFY_403_PREMIUM");
+  }
+  if (!res.ok) return null;
   return res.json();
 }
 
-let workingAlbumPattern = null;
 async function rapidGet(url) {
+  if (!RAPIDAPI_KEY) return null;
   const res = await fetch(url, {
     headers: {
       "x-rapidapi-key": RAPIDAPI_KEY,
@@ -49,6 +54,48 @@ async function rapidGet(url) {
   return res.json();
 }
 
+let workingSearchFn = null;
+async function rapidSearchArtist(name) {
+  const fns = workingSearchFn ? [workingSearchFn] : [
+    (q) => `https://${RAPIDAPI_HOST}/search?q=${encodeURIComponent(q)}`,
+    (q) => `https://${RAPIDAPI_HOST}/search?query=${encodeURIComponent(q)}`,
+    (q) => `https://${RAPIDAPI_HOST}/search/${encodeURIComponent(q)}`
+  ];
+  for (const fn of fns) {
+    try {
+      const data = await rapidGet(fn(name));
+      const items = data?.artists?.items || data?.artists || [];
+      if (Array.isArray(items) && items.length) {
+        workingSearchFn = fn;
+        const exact = items.find((a) => String(a.name || "").toLowerCase() === name.toLowerCase());
+        return exact || items[0];
+      }
+    } catch {}
+  }
+  return null;
+}
+
+let workingArtistFn = null;
+async function rapidArtistStats(artistId) {
+  const fns = workingArtistFn ? [workingArtistFn] : [
+    (id) => `https://${RAPIDAPI_HOST}/artist/${encodeURIComponent(id)}`,
+    (id) => `https://${RAPIDAPI_HOST}/artists/${encodeURIComponent(id)}`,
+    (id) => `https://${RAPIDAPI_HOST}/artist/${encodeURIComponent(id)}/stats`,
+    (id) => `https://${RAPIDAPI_HOST}/artists/${encodeURIComponent(id)}/stats`
+  ];
+  for (const fn of fns) {
+    try {
+      const data = await rapidGet(fn(artistId));
+      if (data && (data.id || data.name || data.monthlyListeners || data.followers || data.topTracks)) {
+        workingArtistFn = fn;
+        return data;
+      }
+    } catch {}
+  }
+  return null;
+}
+
+let workingAlbumFn = null;
 function extractTrackStreamMap(data) {
   const map = new Map();
   const items = data?.tracks?.items || data?.tracks || data?.items || data?.data?.albumUnion?.tracks?.items || [];
@@ -64,20 +111,20 @@ function extractTrackStreamMap(data) {
 
 async function fetchAlbumPlaycounts(albumId) {
   if (!RAPIDAPI_KEY || !albumId) return null;
-  const patterns = workingAlbumPattern ? [workingAlbumPattern] : [
+  const fns = workingAlbumFn ? [workingAlbumFn] : [
     (id) => `https://${RAPIDAPI_HOST}/album/${encodeURIComponent(id)}`,
     (id) => `https://${RAPIDAPI_HOST}/albums/${encodeURIComponent(id)}`,
     (id) => `https://${RAPIDAPI_HOST}/album/${encodeURIComponent(id)}/stats`,
     (id) => `https://${RAPIDAPI_HOST}/albums/${encodeURIComponent(id)}/stats`,
-    (id) => `https://${RAPIDAPI_HOST}/album/?id=${encodeURIComponent(id)}`
+    (id) => `https://${RAPIDAPI_HOST}/album/?id=${encodeURIComponent(albumId)}`
   ];
-  for (const makeUrl of patterns) {
+  for (const fn of fns) {
     try {
-      const data = await rapidGet(makeUrl(albumId));
+      const data = await rapidGet(fn(albumId));
       if (!data) continue;
       const map = extractTrackStreamMap(data);
       if (map.size > 0) {
-        workingAlbumPattern = makeUrl;
+        workingAlbumFn = fn;
         return map;
       }
     } catch {}
@@ -85,78 +132,103 @@ async function fetchAlbumPlaycounts(albumId) {
   return null;
 }
 
-let workingTrackPattern = null;
-async function fetchTrackStreamCount(trackId) {
-  if (!RAPIDAPI_KEY || !trackId) return 0;
-  const patterns = workingTrackPattern ? [workingTrackPattern] : [
-    (id) => `https://${RAPIDAPI_HOST}/track/${encodeURIComponent(id)}`,
-    (id) => `https://${RAPIDAPI_HOST}/tracks/${encodeURIComponent(id)}`,
-    (id) => `https://${RAPIDAPI_HOST}/track/${encodeURIComponent(id)}/stream-count`,
-    (id) => `https://${RAPIDAPI_HOST}/tracks/${encodeURIComponent(id)}/streams`
-  ];
-  for (const makeUrl of patterns) {
-    try {
-      const data = await rapidGet(makeUrl(trackId));
-      if (!data) continue;
-      const pc = Number(data?.streamCount || data?.playcount || data?.streams || 0);
-      if (pc > 0) {
-        workingTrackPattern = makeUrl;
-        return pc;
-      }
-    } catch {}
-  }
-  return 0;
-}
-
 async function main() {
-  const token = await getSpotifyToken();
+  let token = await getSpotifyToken();
+  let useOfficial = Boolean(token);
   const nowIso = new Date().toISOString();
   const todayStr = nowIso.slice(0, 10);
 
   for (const [name, meta] of Object.entries(indexData.artists || {})) {
     const filePath = path.resolve(meta.file);
     const doc = JSON.parse(fs.readFileSync(filePath, "utf8"));
-
-    if (!doc.spotifyId) {
-      const search = await spGet(`search?q=${encodeURIComponent(name)}&type=artist&limit=5`, token);
-      const match = (search.artists?.items || []).find(
-        (a) => a.name.toLowerCase() === name.toLowerCase()
-      ) || search.artists?.items?.[0];
-      if (match) doc.spotifyId = match.id;
-    }
-    if (!doc.spotifyId) continue;
-
-    const artist = await spGet(`artists/${doc.spotifyId}`, token);
-    doc.followers = Number(artist.followers?.total || 0);
-    doc.popularity = Number(artist.popularity || 0);
-
-    const albumsRes = await spGet(`artists/${doc.spotifyId}/albums?include_groups=album,single&market=US&limit=50`, token);
     const seenTrack = new Map((doc.releases || []).map((r) => [r.trackId, r]));
     const seenTitle = new Set();
 
-    for (const alb of albumsRes.items || []) {
-      const tracksRes = await spGet(`albums/${alb.id}/tracks?market=US&limit=50`, token);
-      const playMap = await fetchAlbumPlaycounts(alb.id);
-      for (const tr of tracksRes.items || []) {
-        const norm = tr.name.toLowerCase().replace(/[^a-z0-9]/g, "");
-        if (seenTitle.has(norm)) continue;
-        seenTitle.add(norm);
+    // Try Official Spotify Web API first (if token exists and account has Premium)
+    if (useOfficial) {
+      try {
+        if (!doc.spotifyId) {
+          const search = await spGet(`search?q=${encodeURIComponent(name)}&type=artist&limit=5`, token);
+          const match = (search?.artists?.items || []).find(
+            (a) => a.name.toLowerCase() === name.toLowerCase()
+          ) || search?.artists?.items?.[0];
+          if (match) doc.spotifyId = match.id;
+        }
+        if (doc.spotifyId) {
+          const artist = await spGet(`artists/${doc.spotifyId}`, token);
+          if (artist) {
+            doc.followers = Number(artist.followers?.total || doc.followers || 0);
+            doc.popularity = Number(artist.popularity || doc.popularity || 0);
+          }
+          const albumsRes = await spGet(`artists/${doc.spotifyId}/albums?include_groups=album,single&market=US&limit=50`, token);
+          for (const alb of albumsRes?.items || []) {
+            const tracksRes = await spGet(`albums/${alb.id}/tracks?market=US&limit=50`, token);
+            const playMap = await fetchAlbumPlaycounts(alb.id);
+            for (const tr of tracksRes?.items || []) {
+              const norm = tr.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+              if (seenTitle.has(norm)) continue;
+              seenTitle.add(norm);
+              const prev = seenTrack.get(tr.id);
+              const realStreams = playMap?.get(tr.id) || 0;
+              const prevStreams = Number(prev?.streams || 0);
+              const streams = realStreams > 0 ? realStreams : prevStreams;
+              const dayDelta = (realStreams > 0 && prevStreams > 0) ? Math.max(0, realStreams - prevStreams) : Number(prev?.dayDelta || 0);
+              seenTrack.set(tr.id, {
+                trackId: tr.id,
+                title: tr.name,
+                album: alb.name,
+                type: alb.album_type === "album" ? "album" : "single",
+                releasedAt: (alb.release_date || "").slice(0, 10),
+                streams,
+                dayDelta
+              });
+            }
+          }
+        }
+      } catch (err) {
+        if (err.message === "SPOTIFY_403_PREMIUM") {
+          console.log("Info: Spotify Web API resmi butuh akun Premium. Beralih otomatis ke RapidAPI...");
+          useOfficial = false;
+        } else {
+          console.warn(`Warning Official API for ${name}: ${err.message}`);
+        }
+      }
+    }
 
-        const prev = seenTrack.get(tr.id);
-        const realStreams = playMap?.get(tr.id) || (playMap ? 0 : await fetchTrackStreamCount(tr.id));
-        const prevStreams = Number(prev?.streams || 0);
-        const streams = realStreams > 0 ? realStreams : prevStreams;
-        const dayDelta = (realStreams > 0 && prevStreams > 0) ? Math.max(0, realStreams - prevStreams) : Number(prev?.dayDelta || 0);
-
-        seenTrack.set(tr.id, {
-          trackId: tr.id,
-          title: tr.name,
-          album: alb.name,
-          type: alb.album_type === "album" ? "album" : "single",
-          releasedAt: (alb.release_date || "").slice(0, 10),
-          streams,
-          dayDelta
-        });
+    // Fallback or primary mode via RapidAPI (works WITHOUT Spotify Premium!)
+    if (!useOfficial && RAPIDAPI_KEY) {
+      if (!doc.spotifyId) {
+        const found = await rapidSearchArtist(name);
+        if (found?.id) doc.spotifyId = found.id;
+      }
+      if (doc.spotifyId) {
+        const aStats = await rapidArtistStats(doc.spotifyId);
+        if (aStats) {
+          if (aStats.followers || aStats.followerCount) {
+            doc.followers = Number(aStats.followers?.total || aStats.followers || aStats.followerCount || doc.followers || 0);
+          }
+          if (aStats.monthlyListeners) {
+            doc.monthlyListeners = Number(aStats.monthlyListeners);
+          }
+          const topTracks = aStats.topTracks || aStats.top_tracks || [];
+          for (const tr of Array.isArray(topTracks) ? topTracks : []) {
+            const tid = tr.id || tr.trackId || tr.name;
+            const prev = seenTrack.get(tid);
+            const realStreams = Number(tr.streamCount || tr.playcount || tr.streams || 0);
+            const prevStreams = Number(prev?.streams || 0);
+            const streams = realStreams > 0 ? realStreams : prevStreams;
+            const dayDelta = (realStreams > 0 && prevStreams > 0) ? Math.max(0, realStreams - prevStreams) : Number(prev?.dayDelta || 0);
+            seenTrack.set(tid, {
+              trackId: tid,
+              title: tr.name || tr.title || "",
+              album: tr.album?.name || prev?.album || "",
+              type: tr.album?.type || prev?.type || "single",
+              releasedAt: (tr.album?.releaseDate || prev?.releasedAt || "").slice(0, 10),
+              streams,
+              dayDelta
+            });
+          }
+        }
       }
     }
 
@@ -166,7 +238,7 @@ async function main() {
     doc.updatedAt = nowIso;
 
     if (!Array.isArray(doc.history)) doc.history = [];
-    const snap = { date: todayStr, followers: doc.followers, streams: doc.totalStreams, popularity: doc.popularity };
+    const snap = { date: todayStr, followers: doc.followers || 0, monthlyListeners: doc.monthlyListeners || 0, streams: doc.totalStreams };
     const last = doc.history[doc.history.length - 1];
     if (last && last.date === todayStr) doc.history[doc.history.length - 1] = snap;
     else {
@@ -177,7 +249,8 @@ async function main() {
     fs.writeFileSync(filePath, JSON.stringify(doc, null, 2) + "\n", "utf8");
 
     meta.spotifyId = doc.spotifyId;
-    meta.followers = doc.followers;
+    meta.followers = doc.followers || 0;
+    meta.monthlyListeners = doc.monthlyListeners || 0;
     meta.totalStreams = doc.totalStreams;
     meta.dayDelta = doc.dayDelta;
     meta.trackCount = doc.releases.length;
@@ -189,6 +262,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error(err);
-  process.exit(1);
+  console.warn("Spotify update warning:", err.message);
+  process.exit(0);
 });
