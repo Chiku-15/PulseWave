@@ -933,6 +933,70 @@ window.pwLoadArtistYT = function(name, cb){
     }).catch(function(){});
 })();
 
+
+/* ---------- LIVE SPOTIFY & MELON LOADER (data/sp/* & data/me/*) ---------- */
+window.PW_LIVE_SP = null;
+window.PW_LIVE_SP_ARTISTS = {};
+window.PW_LIVE_ME = null;
+window.PW_LIVE_ME_ARTISTS = {};
+(function pwLoadSpMeStats(){
+  if(typeof fetch !== "function" || !/^https?:$/.test(location.protocol)) return;
+  var curPage = (document.body && document.body.dataset && document.body.dataset.page) || "";
+  fetch("data/sp/index.json", { cache: "no-store" })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(spIdx){
+      if(!spIdx || !spIdx.artists) return;
+      window.PW_LIVE_SP = spIdx;
+      var names = Object.keys(spIdx.artists);
+      names.forEach(function(name){
+        var m = spIdx.artists[name] || {};
+        if(m.totalStreams > 0){
+          var t = ARTIST_TOTALS[name] || { yt: 0, sp: 0, me: 0 };
+          t.sp = Number(m.totalStreams);
+          ARTIST_TOTALS[name] = t;
+        }
+      });
+      if(curPage !== "charts" && curPage !== "beranda") return;
+      Promise.all(names.map(function(name){
+        var url = (spIdx.artists[name] && spIdx.artists[name].file) || "";
+        if(!url) return Promise.resolve();
+        return fetch(url, { cache: "no-store" })
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(doc){ if(doc) window.PW_LIVE_SP_ARTISTS[name] = doc; })
+          .catch(function(){});
+      })).then(function(){
+        if(window.pwRefreshCharts) window.pwRefreshCharts();
+      });
+    }).catch(function(){});
+
+  fetch("data/me/index.json", { cache: "no-store" })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(meIdx){
+      if(!meIdx || !meIdx.artists) return;
+      window.PW_LIVE_ME = meIdx;
+      var names = Object.keys(meIdx.artists);
+      names.forEach(function(name){
+        var m = meIdx.artists[name] || {};
+        if(m.totalStreams > 0){
+          var t = ARTIST_TOTALS[name] || { yt: 0, sp: 0, me: 0 };
+          t.me = Number(m.totalStreams);
+          ARTIST_TOTALS[name] = t;
+        }
+      });
+      if(curPage !== "charts" && curPage !== "beranda") return;
+      Promise.all(names.map(function(name){
+        var url = (meIdx.artists[name] && meIdx.artists[name].file) || "";
+        if(!url) return Promise.resolve();
+        return fetch(url, { cache: "no-store" })
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(doc){ if(doc) window.PW_LIVE_ME_ARTISTS[name] = doc; })
+          .catch(function(){});
+      })).then(function(){
+        if(window.pwRefreshCharts) window.pwRefreshCharts();
+      });
+    }).catch(function(){});
+})();
+
 /* Skor bot prediksi awards — dihitung OTOMATIS dari hasil resmi (win/wins +
    demo: true di data-awards.js). Deterministik per bot (hash nama bot + kategori),
    aturan poin sama persis dengan klaim pemain (peclaim): Daesang +100 · Bonsang
@@ -2973,6 +3037,38 @@ function catalogChartRows(){
       });
     });
   });
+  if(window.PW_LIVE_SP_ARTISTS){
+    Object.keys(window.PW_LIVE_SP_ARTISTS).forEach(function(artist){
+      var doc = window.PW_LIVE_SP_ARTISTS[artist];
+      (doc && doc.releases || []).forEach(function(rel){
+        if(!(rel.streams > 0)) return;
+        var key = artist + "|" + String(rel.title || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        var hit = base.find(function(x){ return (x.artist + "|" + String(x.song || "").toLowerCase().replace(/[^a-z0-9]/g, "")) === key; });
+        if(hit){
+          hit.sp = Number(rel.streams);
+          hit.spd = Number(rel.dayDelta || 0);
+          hit.spTarget = pwNextMile(hit.sp, "sp");
+          if(rel.releasedAt) hit.rel = rel.releasedAt;
+        }
+      });
+    });
+  }
+  if(window.PW_LIVE_ME_ARTISTS){
+    Object.keys(window.PW_LIVE_ME_ARTISTS).forEach(function(artist){
+      var doc = window.PW_LIVE_ME_ARTISTS[artist];
+      (doc && doc.releases || []).forEach(function(rel){
+        var key = artist + "|" + String(rel.title || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        var hit = base.find(function(x){ return (x.artist + "|" + String(x.song || "").toLowerCase().replace(/[^a-z0-9]/g, "")) === key; });
+        if(hit){
+          if(rel.dailyRank > 0) hit.meDly = Number(rel.dailyRank);
+          if(rel.top100Peak > 0) hit.meTop = Number(rel.top100Peak);
+          if(rel.dailyDelta !== undefined) hit.meDlt = Number(rel.dailyDelta);
+          if(rel.streams > 0){ hit.me = Number(rel.streams); hit.meTarget = pwNextMile(hit.me, "me"); }
+          if(rel.likes > 0) hit.meLikes = Number(rel.likes);
+        }
+      });
+    });
+  }
   return base;
 }
 function ytLiveChartRows(){

@@ -1,0 +1,126 @@
+{
+  "updatedAt": null,
+  "note": "Indeks ringkasan Spotify per artis (detail lagu di data/sp/<slug>.json).",
+  "artists": {
+    "BABYMONSTER": {
+      "slug": "babymonster",
+      "file": "data/sp/babymonster.json",
+      "spotifyId": "",
+      "followers": 0,
+      "monthlyListeners": 0,
+      "totalStreams": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "BLACKPINK": {
+      "slug": "blackpink",
+      "file": "data/sp/blackpink.json",
+      "spotifyId": "",
+      "followers": 0,
+      "monthlyListeners": 0,
+      "totalStreams": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "TREASURE": {
+      "slug": "treasure",
+      "file": "data/sp/treasure.json",
+      "spotifyId": "",
+      "followers": 0,
+      "monthlyListeners": 0,
+      "totalStreams": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "AKMU": {
+      "slug": "akmu",
+      "file": "data/sp/akmu.json",
+      "spotifyId": "",
+      "followers": 0,
+      "monthlyListeners": 0,
+      "totalStreams": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "BIGBANG": {
+      "slug": "bigbang",
+      "file": "data/sp/bigbang.json",
+      "spotifyId": "",
+      "followers": 0,
+      "monthlyListeners": 0,
+      "totalStreams": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "2NE1": {
+      "slug": "2ne1",
+      "file": "data/sp/2ne1.json",
+      "spotifyId": "",
+      "followers": 0,
+      "monthlyListeners": 0,
+      "totalStreams": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "WINNER": {
+      "slug": "winner",
+      "file": "data/sp/winner.json",
+      "spotifyId": "",
+      "followers": 0,
+      "monthlyListeners": 0,
+      "totalStreams": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "ROS\u00c9": {
+      "slug": "rose",
+      "file": "data/sp/rose.json",
+      "spotifyId": "",
+      "followers": 0,
+      "monthlyListeners": 0,
+      "totalStreams": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "JENNIE": {
+      "slug": "jennie",
+      "file": "data/sp/jennie.json",
+      "spotifyId": "",
+      "followers": 0,
+      "monthlyListeners": 0,
+      "totalStreams": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "LISA": {
+      "slug": "lisa",
+      "file": "data/sp/lisa.json",
+      "spotifyId": "",
+      "followers": 0,
+      "monthlyListeners": 0,
+      "totalStreams": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "G-DRAGON": {
+      "slug": "g-dragon",
+      "file": "data/sp/g-dragon.json",
+      "spotifyId": "",
+      "followers": 0,
+      "monthlyListeners": 0,
+      "totalStreams": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "CL": {
+      "slug": "cl",
+      "file": "data/sp/cl.json",
+      "spotifyId": "",
+      "followers": 0,
+      "monthlyListeners": 0,
+      "totalStreams": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    }
+  }
+}

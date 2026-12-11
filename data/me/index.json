@@ -1,0 +1,126 @@
+{
+  "updatedAt": null,
+  "note": "Indeks ringkasan MelOn per artis (detail lagu di data/me/<slug>.json).",
+  "artists": {
+    "BABYMONSTER": {
+      "slug": "babymonster",
+      "file": "data/me/babymonster.json",
+      "melonId": "",
+      "fans": 0,
+      "totalStreams": 0,
+      "totalLikes": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "BLACKPINK": {
+      "slug": "blackpink",
+      "file": "data/me/blackpink.json",
+      "melonId": "",
+      "fans": 0,
+      "totalStreams": 0,
+      "totalLikes": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "TREASURE": {
+      "slug": "treasure",
+      "file": "data/me/treasure.json",
+      "melonId": "",
+      "fans": 0,
+      "totalStreams": 0,
+      "totalLikes": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "AKMU": {
+      "slug": "akmu",
+      "file": "data/me/akmu.json",
+      "melonId": "",
+      "fans": 0,
+      "totalStreams": 0,
+      "totalLikes": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "BIGBANG": {
+      "slug": "bigbang",
+      "file": "data/me/bigbang.json",
+      "melonId": "",
+      "fans": 0,
+      "totalStreams": 0,
+      "totalLikes": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "2NE1": {
+      "slug": "2ne1",
+      "file": "data/me/2ne1.json",
+      "melonId": "",
+      "fans": 0,
+      "totalStreams": 0,
+      "totalLikes": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "WINNER": {
+      "slug": "winner",
+      "file": "data/me/winner.json",
+      "melonId": "",
+      "fans": 0,
+      "totalStreams": 0,
+      "totalLikes": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "ROS\u00c9": {
+      "slug": "rose",
+      "file": "data/me/rose.json",
+      "melonId": "",
+      "fans": 0,
+      "totalStreams": 0,
+      "totalLikes": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "JENNIE": {
+      "slug": "jennie",
+      "file": "data/me/jennie.json",
+      "melonId": "",
+      "fans": 0,
+      "totalStreams": 0,
+      "totalLikes": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "LISA": {
+      "slug": "lisa",
+      "file": "data/me/lisa.json",
+      "melonId": "",
+      "fans": 0,
+      "totalStreams": 0,
+      "totalLikes": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "G-DRAGON": {
+      "slug": "g-dragon",
+      "file": "data/me/g-dragon.json",
+      "melonId": "",
+      "fans": 0,
+      "totalStreams": 0,
+      "totalLikes": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    },
+    "CL": {
+      "slug": "cl",
+      "file": "data/me/cl.json",
+      "melonId": "",
+      "fans": 0,
+      "totalStreams": 0,
+      "totalLikes": 0,
+      "dayDelta": 0,
+      "trackCount": 0
+    }
+  }
+}
