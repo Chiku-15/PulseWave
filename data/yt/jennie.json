@@ -3,12 +3,19 @@
   "slug": "jennie",
   "channelId": "UCNYi_zGmR519r5gYdOKLTjQ",
   "autoDiscover": true,
-  "updatedAt": null,
-  "subscribers": 0,
-  "totalViews": 0,
-  "totalLikes": 0,
+  "updatedAt": "2026-12-11T03:35:29.784Z",
+  "subscribers": 18700000,
+  "totalViews": 2572123441,
+  "totalLikes": 42499588,
   "dayDelta": 0,
-  "history": [],
+  "history": [
+    {
+      "date": "2026-12-11",
+      "views": 2572123441,
+      "likes": 42499588,
+      "subscribers": 18700000
+    }
+  ],
   "releases": [
     {
       "videoId": "bB3-CUMERIU",
@@ -16,10 +23,12 @@
       "title": "JENNIE - Mantra (Official Video)",
       "tag": "MV",
       "channel": "JennieRubyJaneVEVO",
-      "publishedAt": "",
-      "views": 0,
+      "publishedAt": "2024-10-11",
+      "views": 263220050,
       "dayDelta": 0,
-      "likes": 0
+      "likes": 4134025,
+      "duration": "2:28",
+      "durationSec": 148
     },
     {
       "videoId": "V5bVtAej1hs",
@@ -27,21 +36,25 @@
       "title": "JENNIE - Mantra (Official Performance Video)",
       "tag": "PF",
       "channel": "JennieRubyJaneVEVO",
-      "publishedAt": "",
-      "views": 0,
+      "publishedAt": "2024-10-25",
+      "views": 65461624,
       "dayDelta": 0,
-      "likes": 0
+      "likes": 784315,
+      "duration": "2:19",
+      "durationSec": 139
     },
     {
       "videoId": "6vOm3gWQinQ",
       "song": "MANTRA",
       "title": "JENNIE - Mantra MV Rehearsal",
-      "tag": "DP",
+      "tag": "MV",
       "channel": "JENNIE",
-      "publishedAt": "",
-      "views": 0,
+      "publishedAt": "2024-10-15",
+      "views": 31930173,
       "dayDelta": 0,
-      "likes": 0
+      "likes": 773232,
+      "duration": "2:34",
+      "durationSec": 154
     },
     {
       "videoId": "JSFG-IE8n_c",
@@ -49,10 +62,12 @@
       "title": "JENNIE - like JENNIE (Official Video)",
       "tag": "MV",
       "channel": "JennieRubyJaneVEVO",
-      "publishedAt": "",
-      "views": 0,
+      "publishedAt": "2025-03-07",
+      "views": 311039503,
       "dayDelta": 0,
-      "likes": 0
+      "likes": 4599909,
+      "duration": "3:03",
+      "durationSec": 183
     },
     {
       "videoId": "b73BI9eUkjM",
@@ -60,10 +75,12 @@
       "title": "JENNIE - 'SOLO' M/V",
       "tag": "MV",
       "channel": "BLACKPINK",
-      "publishedAt": "",
-      "views": 0,
+      "publishedAt": "2018-11-12",
+      "views": 1094234910,
       "dayDelta": 0,
-      "likes": 0
+      "likes": 15330459,
+      "duration": "2:57",
+      "durationSec": 177
     },
     {
       "videoId": "vdDuCvCrcKg",
@@ -71,10 +88,106 @@
       "title": "JENNIE - 'SOLO' CHOREOGRAPHY UNEDITED VERSION",
       "tag": "DP",
       "channel": "BLACKPINK",
-      "publishedAt": "",
-      "views": 0,
+      "publishedAt": "2018-11-16",
+      "views": 318026719,
       "dayDelta": 0,
-      "likes": 0
+      "likes": 4574866,
+      "duration": "2:58",
+      "durationSec": 178
+    },
+    {
+      "videoId": "s466YCiHfKw",
+      "song": null,
+      "title": "JENNIE - FALLEN ANGEL (Official Video)",
+      "tag": "MV",
+      "channel": "JENNIE",
+      "publishedAt": "2026-08-28",
+      "views": 35536049,
+      "dayDelta": 0,
+      "likes": 1437598,
+      "duration": "5:43",
+      "durationSec": 343
+    },
+    {
+      "videoId": "_IT83Y_HcAw",
+      "song": null,
+      "title": "JENNIE - Less than a Lover (Official Video)",
+      "tag": "MV",
+      "channel": "JENNIE",
+      "publishedAt": "2026-07-24",
+      "views": 34050378,
+      "dayDelta": 0,
+      "likes": 1299695,
+      "duration": "3:39",
+      "durationSec": 219
+    },
+    {
+      "videoId": "Ao2GsXHMD_4",
+      "song": null,
+      "title": "JENNIE - Seoul City (Official Video)",
+      "tag": "MV",
+      "channel": "JENNIE",
+      "publishedAt": "2025-04-26",
+      "views": 62398206,
+      "dayDelta": 0,
+      "likes": 1221010,
+      "duration": "2:46",
+      "durationSec": 166
+    },
+    {
+      "videoId": "seARsMwjbEU",
+      "song": null,
+      "title": "JENNIE & Dua Lipa - Handlebars (Official Video)",
+      "tag": "MV",
+      "channel": "JENNIE",
+      "publishedAt": "2025-03-10",
+      "views": 49798137,
+      "dayDelta": 0,
+      "likes": 1215913,
+      "duration": "3:31",
+      "durationSec": 211
+    },
+    {
+      "videoId": "eWAdpUyzCkI",
+      "song": null,
+      "title": "JENNIE, Doechii - ExtraL (Official Video)",
+      "tag": "MV",
+      "channel": "JENNIE",
+      "publishedAt": "2025-02-21",
+      "views": 142453806,
+      "dayDelta": 0,
+      "likes": 2621338,
+      "duration": "3:41",
+      "durationSec": 221
+    },
+    {
+      "videoId": "23urWKmHS6o",
+      "song": null,
+      "title": "JENNIE & Dominic Fike - Love Hangover (Official Video)",
+      "tag": "MV",
+      "channel": "JENNIE",
+      "publishedAt": "2025-01-31",
+      "views": 66713923,
+      "dayDelta": 0,
+      "likes": 2050711,
+      "duration": "3:37",
+      "durationSec": 217
+    },
+    {
+      "videoId": "cXmYNmQ4BuM",
+      "song": null,
+      "title": "JENNIE - ZEN (Official Video)",
+      "tag": "MV",
+      "channel": "JENNIE",
+      "publishedAt": "2025-01-25",
+      "views": 97259963,
+      "dayDelta": 0,
+      "likes": 2456517,
+      "duration": "3:31",
+      "durationSec": 211
     }
-  ]
+  ],
+  "totalViews2026": 69586427,
+  "totalLikes2026": 2737293,
+  "videoCount2026": 2
 }
