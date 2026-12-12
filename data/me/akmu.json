@@ -4,9 +4,9 @@
   "melonId": "",
   "fans": 0,
   "totalStreams": 0,
-  "totalLikes": 695163,
+  "totalLikes": 695392,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T16:01:52.573Z",
+  "updatedAt": "2026-12-12T15:38:03.825Z",
   "releases": [
     {
       "songId": "hist-ak-nakka",
@@ -53,30 +53,30 @@
       "title": "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지",
       "top100Peak": 8,
       "hot100Peak": 0,
-      "dailyRank": 20,
-      "dailyDelta": 0,
+      "dailyRank": 21,
+      "dailyDelta": -1,
       "streams": 0,
-      "likes": 497681
+      "likes": 497695
     },
     {
       "songId": "601719416",
       "title": "기쁨, 슬픔, 아름다운 마음",
       "top100Peak": 1,
       "hot100Peak": 1,
-      "dailyRank": 27,
-      "dailyDelta": 0,
+      "dailyRank": 28,
+      "dailyDelta": -1,
       "streams": 0,
-      "likes": 99805
+      "likes": 99865
     },
     {
       "songId": "601719413",
       "title": "소문의 낙원",
       "top100Peak": 1,
       "hot100Peak": 1,
-      "dailyRank": 48,
-      "dailyDelta": 0,
+      "dailyRank": 47,
+      "dailyDelta": 1,
       "streams": 0,
-      "likes": 94152
+      "likes": 94199
     },
     {
       "songId": "604129581",
@@ -86,7 +86,7 @@
       "dailyRank": 0,
       "dailyDelta": 0,
       "streams": 0,
-      "likes": 3525
+      "likes": 3633
     }
   ],
   "history": []

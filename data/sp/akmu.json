@@ -1,20 +1,639 @@
 {
   "artist": "AKMU",
   "slug": "akmu",
-  "spotifyId": "",
-  "followers": 0,
-  "monthlyListeners": 0,
+  "spotifyId": "6OwKE9Ez6ALxpTaKcT5ayv",
+  "followers": 2463635,
+  "monthlyListeners": 2531729,
   "popularity": 0,
-  "totalStreams": 0,
-  "dayDelta": 0,
-  "updatedAt": "2026-12-11T16:01:38.329Z",
-  "releases": [],
+  "totalStreams": 831204162,
+  "dayDelta": 233453499,
+  "updatedAt": "2026-12-12T15:37:42.244Z",
+  "releases": [
+    {
+      "trackId": "0hqj5JBnFt1BHEz2UCFwrl",
+      "title": "How can I love the heartbreak, you're the one I love",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 129382805,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "1qosh64U6CR5ki1g1Rf2dZ",
+      "title": "Love Lee",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 115578268,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "2A3ShNautqXezP1lFDePwa",
+      "title": "Give Love",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 92129764,
+      "dayDelta": 91493104
+    },
+    {
+      "trackId": "49KDK2ccYnOCYPeXfDO3YT",
+      "title": "DINOSAUR",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 83653730,
+      "dayDelta": 83045703
+    },
+    {
+      "trackId": "6qkx0tenDglbF21CU4wa1k",
+      "title": "200%",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 59156664,
+      "dayDelta": 58845766
+    },
+    {
+      "trackId": "7IRZ9aTBu35je2AHT2LxvL",
+      "title": "Be With You",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 43801438,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "4t2FIqZJORKZGSKg30SShr",
+      "title": "NAKKA (with IU)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 36044450,
+      "dayDelta": 7263
+    },
+    {
+      "trackId": "0x50cQ1pZeV4xl737GhKBk",
+      "title": "Last Goodbye",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 32019040,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "5BLH0517T5RoEFs1Mljo4H",
+      "title": "Will Last Forever",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 21040688,
+      "dayDelta": 3629
+    },
+    {
+      "trackId": "6f4CAdAmrOfGH3FOfwHMSV",
+      "title": "Fry’s Dream",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 17365324,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "5dpQn0AXTRnJV0Ik1FcU47",
+      "title": "HAPPENING",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 16431889,
+      "dayDelta": 1816
+    },
+    {
+      "trackId": "2tYPFWrbGbsGKafe5pP64z",
+      "title": "Melted",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 391395,
+      "dayDelta": 52
+    },
+    {
+      "trackId": "5Qy4FxZ6FtNwWmRaLi6Fcu",
+      "title": "Time And Fallen Leaves",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 13215001,
+      "dayDelta": 5370
+    },
+    {
+      "trackId": "5dxiriLgC9mu2FbSNqudld",
+      "title": "Paradise of Rumors",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 11713657,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "1Tn3BfNkoQio5yL0ZbO2z8",
+      "title": "Endless dream, good night",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 10944877,
+      "dayDelta": 4849
+    },
+    {
+      "trackId": "4Cgct9Vlype9cYZFW2wSnk",
+      "title": "Hey kid, Close your eyes (with Lee Sun Hee)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 10851036,
+      "dayDelta": 1760
+    },
+    {
+      "trackId": "3yKUJbZjAWlteUSjnNv3UK",
+      "title": "Joy, Sorrow, A Beautiful Heart",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 10438634,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "40gpYDVw7q3e6gblrvek6E",
+      "title": "Chantey",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 8505426,
+      "dayDelta": 1254
+    },
+    {
+      "trackId": "0qsv5I5fEnRoX2Enb3mBNr",
+      "title": "V (Peace) (feat. AKMU)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 8102209,
+      "dayDelta": 3221
+    },
+    {
+      "trackId": "69XHRP8AyobIbFELKSdOHp",
+      "title": "Tictoc Tictoc Tictoc (with Beenzino)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 7302882,
+      "dayDelta": 2048
+    },
+    {
+      "trackId": "4fkmgDgXHfSi0VFz1wQqRb",
+      "title": "Moon",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 7108754,
+      "dayDelta": 2245
+    },
+    {
+      "trackId": "66NRKCEurE3Oq12BViuqAQ",
+      "title": "Stupid love song (with Crush)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5514523,
+      "dayDelta": 1378
+    },
+    {
+      "trackId": "1c3WMOE7Q0dCFN6bjT8KWo",
+      "title": "EVEREST (with Sam Kim)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5211175,
+      "dayDelta": 1140
+    },
+    {
+      "trackId": "3vu2YlsxVFIb8xz8ZBAwiX",
+      "title": "FREEDOM",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 321462,
+      "dayDelta": 59
+    },
+    {
+      "trackId": "16TVy2HvVAHfi2Dt8fXip3",
+      "title": "Little Star",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4898336,
+      "dayDelta": 1478
+    },
+    {
+      "trackId": "323uxZXgbXG4RRlhZKyqH1",
+      "title": "MY DARLING",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4872564,
+      "dayDelta": 1142
+    },
+    {
+      "trackId": "63qhb9Fa4A4aF5P30s0PhH",
+      "title": "Fish in the water",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 512507,
+      "dayDelta": 70
+    },
+    {
+      "trackId": "0EBGo7HJ32ptq1593YHnZ3",
+      "title": "On The Subway",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4313329,
+      "dayDelta": 978
+    },
+    {
+      "trackId": "1GQnsBrIvXjHtaVFuWtcS9",
+      "title": "Artificial Grass",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4145235,
+      "dayDelta": 1192
+    },
+    {
+      "trackId": "2y1yfOtnqquHDEmrLe6xPW",
+      "title": "Way Back Home",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3783216,
+      "dayDelta": 1099
+    },
+    {
+      "trackId": "5FmYMoVlJjJEsjAKCcZxEC",
+      "title": "Don't Hate Me",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3774130,
+      "dayDelta": 398
+    },
+    {
+      "trackId": "5WMX5SLYq6IVJN7DGZXdii",
+      "title": "Galaxy",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3543360,
+      "dayDelta": 573
+    },
+    {
+      "trackId": "2SqR88Mc5EFhz0vw0g3047",
+      "title": "Play Ugly",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3396651,
+      "dayDelta": 462
+    },
+    {
+      "trackId": "0cu7xlVBw5WuaLUcGg3KIC",
+      "title": "Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3369960,
+      "dayDelta": 359
+    },
+    {
+      "trackId": "6D5GDkYe91fuoSTQo7QKb9",
+      "title": "Hair Part",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3318944,
+      "dayDelta": 372
+    },
+    {
+      "trackId": "52nOiyRgQ7B7N7FjXhCCgz",
+      "title": "BENCH (with Zion.T)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3270809,
+      "dayDelta": 870
+    },
+    {
+      "trackId": "5OJ275pPDWTd2qWX4kbhXj",
+      "title": "Whale",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3078147,
+      "dayDelta": 1005
+    },
+    {
+      "trackId": "63RwLjV2JEl15DPDiNIOPr",
+      "title": "Reality",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2998790,
+      "dayDelta": 767
+    },
+    {
+      "trackId": "3ZuMqSSaMJmJh9Q0gn5ye8",
+      "title": "Farewell",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2979133,
+      "dayDelta": 643
+    },
+    {
+      "trackId": "2rf0EdYKcqyuPKpta18ghM",
+      "title": "CHOCOLADY",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2909187,
+      "dayDelta": 368
+    },
+    {
+      "trackId": "6iNVnXtPZ2hcLDpqa1TMhE",
+      "title": "Anyway",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2697250,
+      "dayDelta": 442
+    },
+    {
+      "trackId": "6XmVgdJ8NUIB5CAkhQZ9pW",
+      "title": "Let's take time",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 240100,
+      "dayDelta": 38
+    },
+    {
+      "trackId": "5uPAU2XvEgXv9ijBBYmEQF",
+      "title": "Idea",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2244709,
+      "dayDelta": 341
+    },
+    {
+      "trackId": "3wb5jrT6ecd0cY55V83jyS",
+      "title": "Should've loved you more",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2107850,
+      "dayDelta": 453
+    },
+    {
+      "trackId": "5XQw9UwZuHeXs5tO83nhYy",
+      "title": "Paid with Bugs",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2051438,
+      "dayDelta": 3254
+    },
+    {
+      "trackId": "4h4Ibc1LSJmpLpVm0PBaPV",
+      "title": "Next episode (with Choi Jung Hoon of JANNABI)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1930308,
+      "dayDelta": 305
+    },
+    {
+      "trackId": "1p8jrcf4HP5RtXS9h0yVuU",
+      "title": "Spring Colors",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1837811,
+      "dayDelta": 2707
+    },
+    {
+      "trackId": "3KQ3fLAkMYyCWQLCi60zeE",
+      "title": "Sunshine Bless You",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1568798,
+      "dayDelta": 2537
+    },
+    {
+      "trackId": "7uuBClYwXQspm0aQWBVNF0",
+      "title": "YOU KNOW ME",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1381186,
+      "dayDelta": 184
+    },
+    {
+      "trackId": "5WjJaeBazkvHgPZ2njL4Tv",
+      "title": "콩떡빙수 - Cool Summer By Junjaman - Radio Edit Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1239874,
+      "dayDelta": 22
+    },
+    {
+      "trackId": "63GPWNfgEiXxzmZ64sPUpj",
+      "title": "Love Loss",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1098483,
+      "dayDelta": 75
+    },
+    {
+      "trackId": "1WJCmhRP27WfHstNpQiGpf",
+      "title": "Young and Married",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1023913,
+      "dayDelta": 1609
+    },
+    {
+      "trackId": "0z9hdX8QVspQcdvkapPlMz",
+      "title": "Tent",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1006682,
+      "dayDelta": 1671
+    },
+    {
+      "trackId": "2mKgr5gYTYFDq82uXIc5cC",
+      "title": "The Tree",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 984667,
+      "dayDelta": 84
+    },
+    {
+      "trackId": "4eFIIZQwWO0gtuDRykQKRh",
+      "title": "Reality & Crescendo",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 963359,
+      "dayDelta": 69
+    },
+    {
+      "trackId": "4hdBjIm54fOHSanZh1s2P9",
+      "title": "콩떡빙수 - Extreme Summer By East4A - Radio Edit Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 935518,
+      "dayDelta": 17
+    },
+    {
+      "trackId": "2D6E5InmmRZLBslq3MyiXr",
+      "title": "RE-BYE & Don’t Cross Your Legs & Every Little Thing",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 895779,
+      "dayDelta": 59
+    },
+    {
+      "trackId": "1j6NDbt2XRLvtnYT1lnVxD",
+      "title": "Stains",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 869410,
+      "dayDelta": 1234
+    },
+    {
+      "trackId": "2LnSvnfsdfEvmhXpAkLhB8",
+      "title": "The Right Person",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 746916,
+      "dayDelta": 978
+    },
+    {
+      "trackId": "5uNzp17ZlxLKnfuzG5GVDD",
+      "title": "Graceful Breakfast",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 745283,
+      "dayDelta": 1004
+    },
+    {
+      "trackId": "10osoHseqlMcDwvYxVbYRe",
+      "title": "Is It Ramen",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 686839,
+      "dayDelta": 1459
+    },
+    {
+      "trackId": "13qUwqvjHcq7IAd5Cg0RmS",
+      "title": "Festival of Refugees",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 628690,
+      "dayDelta": 738
+    },
+    {
+      "trackId": "1xAhCGnzQoofNSBjOftcFz",
+      "title": "Love in the Milky Way Café",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 495951,
+      "dayDelta": 1323
+    },
+    {
+      "trackId": "0ng8rPqQpWCre3OiVdDwIX",
+      "title": "Be With You (Inst.)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 425108,
+      "dayDelta": 128
+    },
+    {
+      "trackId": "5FDjrVU4JO7dZvUowYJkJo",
+      "title": "DADA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 361396,
+      "dayDelta": 126
+    },
+    {
+      "trackId": "0AVEUQuJwATgwAInCdZy6W",
+      "title": "How People Move",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 284473,
+      "dayDelta": 46
+    },
+    {
+      "trackId": "3FDBQeCVHoHqRIN7nbeWDV",
+      "title": "콩떡빙수",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 228081,
+      "dayDelta": 159
+    },
+    {
+      "trackId": "3OmCtGKZ5d80WYpoFD9jDd",
+      "title": "The Tree - Instrumental",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 134901,
+      "dayDelta": 4
+    }
+  ],
   "history": [
     {
       "date": "2026-12-11",
       "followers": 0,
       "monthlyListeners": 0,
       "streams": 0
+    },
+    {
+      "date": "2026-12-12",
+      "followers": 2463635,
+      "monthlyListeners": 2531729,
+      "streams": 831204162
     }
   ]
 }

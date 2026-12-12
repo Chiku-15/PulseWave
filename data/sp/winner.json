@@ -1,20 +1,783 @@
 {
   "artist": "WINNER",
   "slug": "winner",
-  "spotifyId": "",
-  "followers": 0,
-  "monthlyListeners": 0,
+  "spotifyId": "5DuzBeOgFwViFcv00Q5PFb",
+  "followers": 2486504,
+  "monthlyListeners": 860911,
   "popularity": 0,
-  "totalStreams": 0,
-  "dayDelta": 0,
-  "updatedAt": "2026-12-11T16:01:38.329Z",
-  "releases": [],
+  "totalStreams": 707205151,
+  "dayDelta": 48197825,
+  "updatedAt": "2026-12-12T15:37:42.244Z",
+  "releases": [
+    {
+      "trackId": "3QwxneurkO1dhrLIdIXcMp",
+      "title": "REALLY REALLY",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 160427594,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "7A08B4jd8Hzaywn0Uwg8XA",
+      "title": "EVERYDAY",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 51106084,
+      "dayDelta": 658108
+    },
+    {
+      "trackId": "7cYIWzZWUwb1qI4ff1Qrkt",
+      "title": "EMPTY",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 170306,
+      "dayDelta": 30
+    },
+    {
+      "trackId": "1mTlfqaoh3piVp3Uhdv7jB",
+      "title": "FOOL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 35647246,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "7w9wEu1tcu6yBgAnjY0ez2",
+      "title": "ISLAND",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 31040417,
+      "dayDelta": 29210840
+    },
+    {
+      "trackId": "2cPKTWGPCoWXpLHGcEOmFN",
+      "title": "MILLIONS",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 30920258,
+      "dayDelta": 258879
+    },
+    {
+      "trackId": "7jn3Ix3g4kqkb0JVG6wfzC",
+      "title": "AH YEAH - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 30382088,
+      "dayDelta": 4185
+    },
+    {
+      "trackId": "0qB7sP5P7QFtoOgou968cG",
+      "title": "SENTIMENTAL - KR ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 23218437,
+      "dayDelta": 4231
+    },
+    {
+      "trackId": "3JfiLS4Sr1FIoyck0QvhBC",
+      "title": "LOVE ME LOVE ME",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 22075254,
+      "dayDelta": 18041582
+    },
+    {
+      "trackId": "3olU0zYnqx0iyjL2SyrSCq",
+      "title": "HOLD - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 20306553,
+      "dayDelta": 1339
+    },
+    {
+      "trackId": "1PxdS6y1OOmzao3mfSsyqu",
+      "title": "DON'T FLIRT",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4160980,
+      "dayDelta": 1955
+    },
+    {
+      "trackId": "5C4LYdOg6MoaRcuPFnu7CC",
+      "title": "I LOVE U",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 15715552,
+      "dayDelta": 2070
+    },
+    {
+      "trackId": "0xvlDs1nNE76PxAQAYpu0v",
+      "title": "SOSO - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 12402311,
+      "dayDelta": 885
+    },
+    {
+      "trackId": "6nidwOuUK9EjdvnFl8M0Md",
+      "title": "I'M HIM - MIN HO Solo",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 11921831,
+      "dayDelta": 892
+    },
+    {
+      "trackId": "09DkE8oTUCtJKX2qCTKjlE",
+      "title": "BABY BABY - KR ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 11861739,
+      "dayDelta": 873
+    },
+    {
+      "trackId": "2Rs2Mc4yGtG5wK5DGKDP1x",
+      "title": "REMEMBER - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 10828937,
+      "dayDelta": 699
+    },
+    {
+      "trackId": "1zFAOmLW7WGnUKO4vA4VQ7",
+      "title": "AIR",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 8492419,
+      "dayDelta": 722
+    },
+    {
+      "trackId": "65tvwcHf4V5yKLHMrAwKje",
+      "title": "PRICKED (MINO&TAEHYUN)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 7632748,
+      "dayDelta": 346
+    },
+    {
+      "trackId": "6bH7AP1PigtTqRoKeV5KAE",
+      "title": "COLOR RING",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 118564,
+      "dayDelta": 18
+    },
+    {
+      "trackId": "26t8QQ0oibWO00k25hEGSN",
+      "title": "I'M YOUNG",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5955877,
+      "dayDelta": 338
+    },
+    {
+      "trackId": "474aN5N8aMEhQKV119EmBp",
+      "title": "DIFFERENT",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5280224,
+      "dayDelta": 833
+    },
+    {
+      "trackId": "4he1cF9kMtCZ3zXoBnpVty",
+      "title": "TURN OFF THE LIGHT (MINO SOLO)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4397719,
+      "dayDelta": 522
+    },
+    {
+      "trackId": "2VQE3mjlr9s2rNtkmAdTdm",
+      "title": "HAVE A GOOD DAY",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4357982,
+      "dayDelta": 460
+    },
+    {
+      "trackId": "0vnuToVffsQ29Ge51sr5qy",
+      "title": "MOLA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3974005,
+      "dayDelta": 275
+    },
+    {
+      "trackId": "3eYInWgPPrvDvjgaQlNCB6",
+      "title": "MOVIE STAR",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3467827,
+      "dayDelta": 520
+    },
+    {
+      "trackId": "6c1KHiGrbQrDR0NPjo43uY",
+      "title": "SMILE AGAIN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3384382,
+      "dayDelta": 252
+    },
+    {
+      "trackId": "2uLSGRjk0hT9wfiTmg45JF",
+      "title": "LOVE IS A LIE",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3381932,
+      "dayDelta": 224
+    },
+    {
+      "trackId": "3zJyhIoXQIXO0hnCxELy9S",
+      "title": "HELLO",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3137310,
+      "dayDelta": 149
+    },
+    {
+      "trackId": "2yVDz18oUGBE2Et8il4UnZ",
+      "title": "CONFESSION - TAE HYUN Solo",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2925427,
+      "dayDelta": 168
+    },
+    {
+      "trackId": "5G9MH5eWghDCTJ3eFhvyG0",
+      "title": "BUT",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2907021,
+      "dayDelta": 390
+    },
+    {
+      "trackId": "4Nbb8MnK4nvZ1sSOO4DNg5",
+      "title": "TONIGHT",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2885882,
+      "dayDelta": 191
+    },
+    {
+      "trackId": "0fwFLbvCltqY7bKi03i0Ch",
+      "title": "LA LA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2705908,
+      "dayDelta": 365
+    },
+    {
+      "trackId": "4jWTTw2LzYqB6LHckXVAfg",
+      "title": "DON'T FLIRT - 4 ver. KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2450728,
+      "dayDelta": 469
+    },
+    {
+      "trackId": "20qBbwsO49vWQZPv2O6aWL",
+      "title": "ZOO",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2431474,
+      "dayDelta": 138
+    },
+    {
+      "trackId": "62OHHOzoTfxpkPtQMhYRHu",
+      "title": "WE WERE",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2368670,
+      "dayDelta": 188
+    },
+    {
+      "trackId": "7dIv7pqc4QowcNjwXPGJa3",
+      "title": "EMPTY - 4 ver. KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2342504,
+      "dayDelta": 338
+    },
+    {
+      "trackId": "492sLZEj8TnbSDiYazxzcF",
+      "title": "FOR",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2246634,
+      "dayDelta": 121
+    },
+    {
+      "trackId": "6PiaO92uPOPDWg6RlSQxcg",
+      "title": "FIRST LOVE (2019)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2230452,
+      "dayDelta": 222
+    },
+    {
+      "trackId": "7t3pwGJjc4FNbgRzbVLWlJ",
+      "title": "RAINING",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2172316,
+      "dayDelta": 174
+    },
+    {
+      "trackId": "5rKnDimt5TbSJAHhy8a6bn",
+      "title": "SPECIAL NIGHT",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2058262,
+      "dayDelta": 122
+    },
+    {
+      "trackId": "1agTMaFdLA0hCWkk0mnbAM",
+      "title": "MY BAD - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2044312,
+      "dayDelta": 181
+    },
+    {
+      "trackId": "4vSoSxMXMeZw3NEZjFZakN",
+      "title": "BOOM",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2041120,
+      "dayDelta": 117
+    },
+    {
+      "trackId": "49CSPJjvok3QYUgGXd5REV",
+      "title": "LUXURY",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2015416,
+      "dayDelta": 108
+    },
+    {
+      "trackId": "5OZHUBvdPat10mbdw72rvj",
+      "title": "IMMATURE - KR ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1987013,
+      "dayDelta": 149
+    },
+    {
+      "trackId": "6ycYgFQcmT1i1BM3CoqKMN",
+      "title": "DDUK - JINU SOLO KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1897566,
+      "dayDelta": 108
+    },
+    {
+      "trackId": "3JcofdB5XcXFnfzZ4n4jzV",
+      "title": "JUST DANCE - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1877479,
+      "dayDelta": 112
+    },
+    {
+      "trackId": "6Au0CsV5ellJU7JSHwPpQM",
+      "title": "EVERYDAY (REMIX)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1797339,
+      "dayDelta": 94
+    },
+    {
+      "trackId": "6w026Ih1sUg0AD41Jq55jd",
+      "title": "WELL - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1694333,
+      "dayDelta": 163
+    },
+    {
+      "trackId": "3jU10xLD8ujyBpWearatD4",
+      "title": "FAMILY",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1639855,
+      "dayDelta": 279
+    },
+    {
+      "trackId": "6kVT0bPU1dQpb2NhtygUL8",
+      "title": "HOLIDAY",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1619073,
+      "dayDelta": 237
+    },
+    {
+      "trackId": "2yNZvkGoNAej7iTkHqe2RV",
+      "title": "10 MIN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1617522,
+      "dayDelta": 179
+    },
+    {
+      "trackId": "5jMDbzEzaazfAUUs4KUwfg",
+      "title": "DIFFERENT - 4 ver. KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1580371,
+      "dayDelta": 157
+    },
+    {
+      "trackId": "0tAQBaPbechdNLN7IrDF4o",
+      "title": "DRESS UP - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1545566,
+      "dayDelta": 97
+    },
+    {
+      "trackId": "00Cd20Nzaqy1cT6Zsq5FsL",
+      "title": "HAVE A GOOD DAY - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1507335,
+      "dayDelta": 102
+    },
+    {
+      "trackId": "59zd68ltS6COmNkxnaroGV",
+      "title": "TEASER - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1492282,
+      "dayDelta": 103
+    },
+    {
+      "trackId": "1wSQqruz3e6r23x6IPYoJV",
+      "title": "SWEET HOME",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1459152,
+      "dayDelta": 220
+    },
+    {
+      "trackId": "6ptwiTMGLXKmWLM0Dt3ACQ",
+      "title": "COLOR RING - 4 ver. KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1360555,
+      "dayDelta": 158
+    },
+    {
+      "trackId": "2p4urnNecgkxwskGdXglmk",
+      "title": "SERENADE - HOONY SOLO KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1338878,
+      "dayDelta": 71
+    },
+    {
+      "trackId": "3lpnR3sVXHO831Z4R2PTff",
+      "title": "LITTLE FINGER",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1145866,
+      "dayDelta": 137
+    },
+    {
+      "trackId": "6jw7fVMmHrs9YAx7iw0Ttx",
+      "title": "RAINING - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 895491,
+      "dayDelta": 51
+    },
+    {
+      "trackId": "3ult7iSI4dC1sU8kDUuNbs",
+      "title": "Okey Dokey - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 856106,
+      "dayDelta": 34
+    },
+    {
+      "trackId": "6WEvBqXNHr5y63UGnSnwTp",
+      "title": "HaruHaru - WINNER Ver. WINNER JAPAN TOUR 2018 〜We’ll always be young〜",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 774227,
+      "dayDelta": 90
+    },
+    {
+      "trackId": "5QEfRvogLg2J4jEcDAdB99",
+      "title": "LA LA - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 707123,
+      "dayDelta": 56
+    },
+    {
+      "trackId": "3jNwEpwpDI9AhnuWnkAOhL",
+      "title": "SONG 4 U - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 530438,
+      "dayDelta": 84
+    },
+    {
+      "trackId": "42dlAlDfowwB2eosGwCMxi",
+      "title": "MOLA - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 381073,
+      "dayDelta": 45
+    },
+    {
+      "trackId": "4R7XELQm4gYaNYasj6Xyts",
+      "title": "HELLO - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 357099,
+      "dayDelta": 23
+    },
+    {
+      "trackId": "7iaIB2Zkez5QG1GyeKfXYY",
+      "title": "MOVIE STAR - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 342450,
+      "dayDelta": 37
+    },
+    {
+      "trackId": "4uazi9Q7UnRiQXcgCHD8y4",
+      "title": "DON'T FLIRT - JPN (WINNER JAPAN TOUR 2015)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 297820,
+      "dayDelta": 205
+    },
+    {
+      "trackId": "6exDEAm3nXzo7e1VMl6NlZ",
+      "title": "FOR - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 268752,
+      "dayDelta": 18
+    },
+    {
+      "trackId": "5Z0p5n9RlgGoba6R4yJnGn",
+      "title": "LUXURY - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 268717,
+      "dayDelta": 24
+    },
+    {
+      "trackId": "0GS8axaIAaIqLjLLBLNaQ3",
+      "title": "ZOO - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 256716,
+      "dayDelta": 19
+    },
+    {
+      "trackId": "571uhkydbfyRV68KCYtPlp",
+      "title": "PRICKED - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 255033,
+      "dayDelta": 7
+    },
+    {
+      "trackId": "4i3xlsaNc9u3jDUO9XPXWH",
+      "title": "WE WERE - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 254985,
+      "dayDelta": 21
+    },
+    {
+      "trackId": "3UdrJcltdsqDzOlkS3qSt1",
+      "title": "BOOM - JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 225554,
+      "dayDelta": 18
+    },
+    {
+      "trackId": "5pyMB3vLjvNSJ3s0utS0ar",
+      "title": "DON'T FLIRT - WINNER JAPAN TOUR 2018 〜We’ll always be young〜",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 202857,
+      "dayDelta": 86
+    },
+    {
+      "trackId": "3tlvbWA15wr8bHRVQMQ06c",
+      "title": "EVERYDAY - REMIX JP Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 175764,
+      "dayDelta": 14
+    },
+    {
+      "trackId": "27nCxjwGDWvBG692Fgwl6f",
+      "title": "うれしい!たのしい!大好き! - WINNER Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 157456,
+      "dayDelta": 63
+    },
+    {
+      "trackId": "4A1CNWQoicGvxe1RpnfUfJ",
+      "title": "GO UP",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 125399,
+      "dayDelta": 24
+    },
+    {
+      "trackId": "4WihAZvGuBJJSWnF0SR2Vt",
+      "title": "EMPTY - WINNER JAPAN TOUR 2018 〜We’ll always be young〜",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 118373,
+      "dayDelta": 2
+    },
+    {
+      "trackId": "2erjGlYHLkuYl7cFaUTMze",
+      "title": "JUST ANOTHER BOY",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 103754,
+      "dayDelta": 19
+    },
+    {
+      "trackId": "2ENZ9lWpoLAGFDJsDb2Cbt",
+      "title": "공허해 empty",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 40764197,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "1PoqPHvqIIZY9QOCFXWjre",
+      "title": "끼부리지마 Don't flirt",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 17383370,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "3tD44Gskm6tddukKisodcI",
+      "title": "AH YEAH",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 30712206,
+      "dayDelta": 0
+    },
+    {
+      "trackId": "7000FosyVc1UpvN2Sckidx",
+      "title": "SENTIMENTAL",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 23637304,
+      "dayDelta": 0
+    }
+  ],
   "history": [
     {
       "date": "2026-12-11",
       "followers": 0,
       "monthlyListeners": 0,
       "streams": 0
+    },
+    {
+      "date": "2026-12-12",
+      "followers": 2486504,
+      "monthlyListeners": 860911,
+      "streams": 707205151
     }
   ]
 }

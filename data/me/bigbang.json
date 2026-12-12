@@ -4,9 +4,9 @@
   "melonId": "",
   "fans": 0,
   "totalStreams": 0,
-  "totalLikes": 91068,
+  "totalLikes": 91295,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T16:01:52.573Z",
+  "updatedAt": "2026-12-12T15:38:03.825Z",
   "releases": [
     {
       "songId": "hist-bb-still-life",
@@ -26,17 +26,17 @@
       "dailyRank": 14,
       "dailyDelta": 0,
       "streams": 0,
-      "likes": 30896
+      "likes": 31105
     },
     {
       "songId": "602839323",
       "title": "BiiiG",
       "top100Peak": 1,
       "hot100Peak": 1,
-      "dailyRank": 50,
-      "dailyDelta": 0,
+      "dailyRank": 48,
+      "dailyDelta": 2,
       "streams": 0,
-      "likes": 60172
+      "likes": 60190
     }
   ],
   "history": []

@@ -2,12 +2,12 @@
   "artist": "BABYMONSTER",
   "slug": "babymonster",
   "spotifyId": "1SIocsqdEefUTE6XKGUiVS",
-  "followers": 9704982,
-  "monthlyListeners": 7481705,
+  "followers": 9715308,
+  "monthlyListeners": 7518206,
   "popularity": 0,
-  "totalStreams": 2672574257,
-  "dayDelta": 1085533,
-  "updatedAt": "2026-12-11T16:01:38.329Z",
+  "totalStreams": 2674803874,
+  "dayDelta": 3315150,
+  "updatedAt": "2026-12-12T15:37:42.244Z",
   "releases": [
     {
       "trackId": "1njlnn8ZKHI77Pe9szIONR",
@@ -15,8 +15,8 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 443464507,
-      "dayDelta": 0
+      "streams": 443696399,
+      "dayDelta": 231892
     },
     {
       "trackId": "198zDKzyktXRG1PGpidY9h",
@@ -24,8 +24,8 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 334331480,
-      "dayDelta": 0
+      "streams": 334678245,
+      "dayDelta": 346765
     },
     {
       "trackId": "6b6KXDbDn0s0Jepxm8a3nr",
@@ -33,8 +33,8 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 245845531,
-      "dayDelta": 0
+      "streams": 245987828,
+      "dayDelta": 142297
     },
     {
       "trackId": "7GDgpad2BQVuDUzaxHFakc",
@@ -42,8 +42,8 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 233125061,
-      "dayDelta": 0
+      "streams": 233257759,
+      "dayDelta": 132698
     },
     {
       "trackId": "49DTiFx70EuJLV7hDsCo6z",
@@ -51,8 +51,8 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 130679935,
-      "dayDelta": 0
+      "streams": 130886886,
+      "dayDelta": 206951
     },
     {
       "trackId": "7jp2VW62Yt2bDOaRas3hR6",
@@ -60,8 +60,8 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 120241630,
-      "dayDelta": 0
+      "streams": 120431750,
+      "dayDelta": 190120
     },
     {
       "trackId": "4cox7ONwuCwUvfZ9fsGDVu",
@@ -69,8 +69,8 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 106893777,
-      "dayDelta": 0
+      "streams": 107236342,
+      "dayDelta": 342565
     },
     {
       "trackId": "0QICKhP44TRnb4EurQ3tN9",
@@ -141,8 +141,8 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 55326234,
-      "dayDelta": 0
+      "streams": 55529592,
+      "dayDelta": 203358
     },
     {
       "trackId": "5S0QxfYABBoLI4sMk2aCa2",
@@ -168,8 +168,8 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 36204894,
-      "dayDelta": 0
+      "streams": 36335667,
+      "dayDelta": 130773
     },
     {
       "trackId": "2prYdDrdqzyZgk2PyXps1F",
@@ -231,8 +231,8 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 24601727,
-      "dayDelta": 0
+      "streams": 24903925,
+      "dayDelta": 302198
     },
     {
       "trackId": "4s31m7ZtBWsK3BfndIGP4E",
@@ -403,6 +403,12 @@
       "followers": 9704982,
       "monthlyListeners": 7481705,
       "streams": 2672574257
+    },
+    {
+      "date": "2026-12-12",
+      "followers": 9715308,
+      "monthlyListeners": 7518206,
+      "streams": 2674803874
     }
   ]
 }

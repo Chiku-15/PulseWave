@@ -2,12 +2,12 @@
   "artist": "ROSÉ",
   "slug": "rose",
   "spotifyId": "3eVa5w3URK5duf6eyVDbu9",
-  "followers": 16697475,
-  "monthlyListeners": 23218844,
+  "followers": 16703669,
+  "monthlyListeners": 23240102,
   "popularity": 0,
-  "totalStreams": 6069420851,
-  "dayDelta": 422888,
-  "updatedAt": "2026-12-11T16:01:38.329Z",
+  "totalStreams": 6072271925,
+  "dayDelta": 408323,
+  "updatedAt": "2026-12-12T15:37:42.244Z",
   "releases": [
     {
       "trackId": "4wJ5Qq0jBN4ajy7ouZIV1c",
@@ -15,7 +15,7 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 2738009287,
+      "streams": 2739123997,
       "dayDelta": 0
     },
     {
@@ -24,7 +24,7 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 603130955,
+      "streams": 603229098,
       "dayDelta": 0
     },
     {
@@ -33,7 +33,7 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 507228617,
+      "streams": 507553658,
       "dayDelta": 0
     },
     {
@@ -42,7 +42,7 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 484453123,
+      "streams": 484561890,
       "dayDelta": 0
     },
     {
@@ -51,7 +51,7 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 386169590,
+      "streams": 386437618,
       "dayDelta": 0
     },
     {
@@ -60,7 +60,7 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 213058796,
+      "streams": 213233694,
       "dayDelta": 0
     },
     {
@@ -69,7 +69,7 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 158287396,
+      "streams": 158373383,
       "dayDelta": 0
     },
     {
@@ -78,7 +78,7 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 151108224,
+      "streams": 151180765,
       "dayDelta": 0
     },
     {
@@ -87,7 +87,7 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 123090289,
+      "streams": 123188094,
       "dayDelta": 0
     },
     {
@@ -105,8 +105,8 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 106605384,
-      "dayDelta": 74149
+      "streams": 106684108,
+      "dayDelta": 78724
     },
     {
       "trackId": "4HxGH28DitgAuuKpEVrLzN",
@@ -114,8 +114,8 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 103390817,
-      "dayDelta": 86913
+      "streams": 103471506,
+      "dayDelta": 80689
     },
     {
       "trackId": "77n3jFGqPPxYrEGwrWylNv",
@@ -123,8 +123,8 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 98665988,
-      "dayDelta": 50961
+      "streams": 98713528,
+      "dayDelta": 47540
     },
     {
       "trackId": "3tDF6qjNrabjnb23RB2rpa",
@@ -132,8 +132,8 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 63455276,
-      "dayDelta": 46215
+      "streams": 63497081,
+      "dayDelta": 41805
     },
     {
       "trackId": "50aQbgfdydBXABx2gATQHn",
@@ -141,8 +141,8 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 62861081,
-      "dayDelta": 38854
+      "streams": 62901637,
+      "dayDelta": 40556
     },
     {
       "trackId": "5a3tLTGA0HIDtrvnszXXBN",
@@ -150,8 +150,8 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 51854618,
-      "dayDelta": 41100
+      "streams": 51888961,
+      "dayDelta": 34343
     },
     {
       "trackId": "67siqMtQTGPpJZI4Dz8OpM",
@@ -159,8 +159,8 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 50056252,
-      "dayDelta": 31392
+      "streams": 50086850,
+      "dayDelta": 30598
     },
     {
       "trackId": "5lnmMdUf1ifC0Oa8wsKuyW",
@@ -168,8 +168,8 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 31315795,
-      "dayDelta": 5278
+      "streams": 31321837,
+      "dayDelta": 6042
     },
     {
       "trackId": "5GKBPdWbW4RQtx9VkQ6xKO",
@@ -177,7 +177,7 @@
       "album": "",
       "type": "single",
       "releasedAt": "",
-      "streams": 28347684,
+      "streams": 28492541,
       "dayDelta": 0
     }
   ],
@@ -187,6 +187,12 @@
       "followers": 16697475,
       "monthlyListeners": 23218844,
       "streams": 6069420851
+    },
+    {
+      "date": "2026-12-12",
+      "followers": 16703669,
+      "monthlyListeners": 23240102,
+      "streams": 6072271925
     }
   ]
 }

@@ -4,9 +4,9 @@
   "melonId": "",
   "fans": 0,
   "totalStreams": 0,
-  "totalLikes": 101223,
+  "totalLikes": 101228,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T16:01:52.573Z",
+  "updatedAt": "2026-12-12T15:38:03.825Z",
   "releases": [
     {
       "songId": "hist-bp-pink-venom",
@@ -56,7 +56,7 @@
       "dailyRank": 70,
       "dailyDelta": 0,
       "streams": 0,
-      "likes": 101223
+      "likes": 101228
     }
   ],
   "history": []

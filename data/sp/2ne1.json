@@ -1,20 +1,963 @@
 {
   "artist": "2NE1",
   "slug": "2ne1",
-  "spotifyId": "",
-  "followers": 0,
-  "monthlyListeners": 0,
+  "spotifyId": "1l0mKo96Jh9HVYONcRl3Yp",
+  "followers": 2975053,
+  "monthlyListeners": 2506967,
   "popularity": 0,
-  "totalStreams": 0,
-  "dayDelta": 0,
-  "updatedAt": "2026-12-11T16:01:38.329Z",
-  "releases": [],
+  "totalStreams": 842235034,
+  "dayDelta": 361996081,
+  "updatedAt": "2026-12-12T15:37:42.244Z",
+  "releases": [
+    {
+      "trackId": "6aRr7IN6X7D7KbpWrafNtf",
+      "title": "I AM THE BEST",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 211526685,
+      "dayDelta": 207992600
+    },
+    {
+      "trackId": "63J1RStsmoVKXNTCHRNxii",
+      "title": "COME BACK HOME",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 69340606,
+      "dayDelta": 68942041
+    },
+    {
+      "trackId": "5BzfRtVjyC4wbISHdbCvWL",
+      "title": "LONELY",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 52808891,
+      "dayDelta": 44086
+    },
+    {
+      "trackId": "616ZM39dWv2G4l1G6qP09Q",
+      "title": "멘붕 - CL SOLO",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 35410426,
+      "dayDelta": 6873
+    },
+    {
+      "trackId": "14Pn9Vd2GKwQrVYADgCZ5l",
+      "title": "You and I (Park Bom)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 35293474,
+      "dayDelta": 56892
+    },
+    {
+      "trackId": "7pe9Hdv1umuYBRgiHIokVl",
+      "title": "Fire",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 23830502,
+      "dayDelta": 146523
+    },
+    {
+      "trackId": "5FahFQNnmxqiWzJbDNmeIY",
+      "title": "Ugly",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 29579187,
+      "dayDelta": 28007716
+    },
+    {
+      "trackId": "29yVLesUDgcKvnTdipu3rw",
+      "title": "GOTTA BE YOU",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 27690803,
+      "dayDelta": 5619
+    },
+    {
+      "trackId": "4ebNVkfNL5kHuxr3o5K93R",
+      "title": "Go Away",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 27293349,
+      "dayDelta": 24999055
+    },
+    {
+      "trackId": "4e2GUvAz5aWwqdZGKNoYRw",
+      "title": "Goodbye",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 26529156,
+      "dayDelta": 1916
+    },
+    {
+      "trackId": "1ErdaM9N7EJ7trhXFnDECg",
+      "title": "I Don't Care",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 25863619,
+      "dayDelta": 18391629
+    },
+    {
+      "trackId": "0duGEEnNcvRgkeoZVx6qFu",
+      "title": "I Am the Best (내가 제일 잘 나가)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 23484766,
+      "dayDelta": 38843
+    },
+    {
+      "trackId": "6XllsOW9Y2d7Tij68UG1Sr",
+      "title": "FALLING IN LOVE - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 18848652,
+      "dayDelta": 3715
+    },
+    {
+      "trackId": "4EuSkY73gZ2e8QrsRV2zis",
+      "title": "I LOVE YOU - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 16448395,
+      "dayDelta": 6984
+    },
+    {
+      "trackId": "7FLHZtNqn4PfSs6DwtWdY3",
+      "title": "CRUSH",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 15332340,
+      "dayDelta": 2619
+    },
+    {
+      "trackId": "6F7VomWyHc1aaYAjF73NTF",
+      "title": "MISSING YOU - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 14991485,
+      "dayDelta": 4266
+    },
+    {
+      "trackId": "2eDGx6nbrznlTmf6YMjrRi",
+      "title": "Lollipop",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 14077723,
+      "dayDelta": 13302350
+    },
+    {
+      "trackId": "6bdrK3DnKZWfAsvO21oj1q",
+      "title": "Can't Nobody",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 12875905,
+      "dayDelta": 5454
+    },
+    {
+      "trackId": "1h5o1bj7HccZOYZWY5OXEE",
+      "title": "Clap Your Hands (박수쳐)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 11565167,
+      "dayDelta": 3153
+    },
+    {
+      "trackId": "0D6eZTVINEHW2Idxe8XnRY",
+      "title": "It Hurts (아파) [Slow]",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 11480968,
+      "dayDelta": 2285
+    },
+    {
+      "trackId": "75gfxN38PUOF2r22yTKCA5",
+      "title": "Hate You",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 11397401,
+      "dayDelta": 3320
+    },
+    {
+      "trackId": "4kay2XPHGRBS1VaKIEL39K",
+      "title": "Kiss (Dara)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 10590175,
+      "dayDelta": 7016
+    },
+    {
+      "trackId": "5UteR9bUlDg8I70brft1Vh",
+      "title": "HAPPY",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 190610,
+      "dayDelta": 51
+    },
+    {
+      "trackId": "3w0IoJb39EAAVY8ELVr8Vl",
+      "title": "IF I WERE YOU",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 8546460,
+      "dayDelta": 1434
+    },
+    {
+      "trackId": "6QTi1YdDCbVcu1OkpF1G70",
+      "title": "COME BACK HOME - UNPLUGGED VER.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 122414,
+      "dayDelta": 32
+    },
+    {
+      "trackId": "6dqPQmjmujiSrPrAUdIKXC",
+      "title": "Don't Cry",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 8288439,
+      "dayDelta": 1971
+    },
+    {
+      "trackId": "1fAOphVtKUbmTk3u5e9w4P",
+      "title": "Gettin' Dumb",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 7516040,
+      "dayDelta": 551
+    },
+    {
+      "trackId": "4ov0sdwLyotn0NGclrIw02",
+      "title": "I LOVE YOU",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 6828083,
+      "dayDelta": 826
+    },
+    {
+      "trackId": "39jcHJpE1lT1iYGxaCofEM",
+      "title": "Can't Nobody - English Version",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 6187219,
+      "dayDelta": 623
+    },
+    {
+      "trackId": "6gjyqBua3EQWqYT6GPJG9y",
+      "title": "Don't Stop The Music",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5617150,
+      "dayDelta": 1034
+    },
+    {
+      "trackId": "3jwfL6mxyMIvw0VDIvH8Ey",
+      "title": "DO YOU LOVE ME - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5527676,
+      "dayDelta": 1400
+    },
+    {
+      "trackId": "4TzuzcQ1ZyHEPWIG0s0XvZ",
+      "title": "SCREAM",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1194543,
+      "dayDelta": 364
+    },
+    {
+      "trackId": "6COTL1zc1bHO8qdNa6Lceg",
+      "title": "FOLLOW ME - KR Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4596311,
+      "dayDelta": 856
+    },
+    {
+      "trackId": "4whO7cYDxc9neQYHvhRx06",
+      "title": "GOOD TO YOU",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4289873,
+      "dayDelta": 410
+    },
+    {
+      "trackId": "0x4slAQuuQzTam9rPjMFBH",
+      "title": "MISSING YOU",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3756116,
+      "dayDelta": 262
+    },
+    {
+      "trackId": "46z31nvDi94Xk9enbpe8XR",
+      "title": "Please Don't Go (CL&Minzy)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3573905,
+      "dayDelta": 637
+    },
+    {
+      "trackId": "0HfsCAv2Bh9bJNxjD8Sm7S",
+      "title": "In The Club",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3547725,
+      "dayDelta": 1827
+    },
+    {
+      "trackId": "3uV3Zzp7gLRsbM0Wj9mTR4",
+      "title": "I Don't Care - Reggae Mix",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3537077,
+      "dayDelta": 272
+    },
+    {
+      "trackId": "0FI033zyupbuwUIZSXvfq8",
+      "title": "BABY I MISS YOU",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3447979,
+      "dayDelta": 441
+    },
+    {
+      "trackId": "0UAn9o1GFHsI0f2gzWlS5C",
+      "title": "I'm Busy (난 바빠)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2925841,
+      "dayDelta": 465
+    },
+    {
+      "trackId": "3LcqmxG7aKGijDF5e7XvUR",
+      "title": "Ah-Yah-Yah (사랑은 아야야)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2839419,
+      "dayDelta": 444
+    },
+    {
+      "trackId": "0tfSZHuscf970voflvUcXT",
+      "title": "Let's Go Party",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2746177,
+      "dayDelta": 1576
+    },
+    {
+      "trackId": "1L7tSiNeSOV5Xml3jfuu5J",
+      "title": "The Baddest Female / MTBD - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2061622,
+      "dayDelta": 488
+    },
+    {
+      "trackId": "5au4sqlDJhQQmzFIgJ12tu",
+      "title": "FOLLOW ME",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1903223,
+      "dayDelta": 243
+    },
+    {
+      "trackId": "0HKiJczSt6YMtlNq87P0HT",
+      "title": "Pretty Boy",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1865030,
+      "dayDelta": 954
+    },
+    {
+      "trackId": "1Ct4WMHjkaoIRDMBGHYOOh",
+      "title": "DO YOU LOVE ME",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1836624,
+      "dayDelta": 238
+    },
+    {
+      "trackId": "083G9aYcOlpA6MZoiYyDRl",
+      "title": "THE BADDEST FEMALE & MTBD - (CL Solo)2014 WORLD TOUR 〜ALL OR NOTHING〜 in JAPAN Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1769804,
+      "dayDelta": 316
+    },
+    {
+      "trackId": "7svW1dxjfObNtZFQNNpFlh",
+      "title": "LOVE IS OUCH",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1598360,
+      "dayDelta": 410
+    },
+    {
+      "trackId": "3dbDqyQQz5MUhcrQEJOHFP",
+      "title": "Stay Together",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1406985,
+      "dayDelta": 485
+    },
+    {
+      "trackId": "36rsxJAqcs4USlhBiRQhVn",
+      "title": "LIKE A VIRGIN",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 1129582,
+      "dayDelta": 297
+    },
+    {
+      "trackId": "0gwnVcN6nUBxeU7mlphmWD",
+      "title": "FIRE - 2014 WORLD TOUR 〜ALL OR NOTHING〜 in JAPAN Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 923767,
+      "dayDelta": 66
+    },
+    {
+      "trackId": "6B46cSk5emJNle0sjEa7Iy",
+      "title": "PRETTY BOY - 2014 WORLD TOUR 〜ALL OR NOTHING〜 in JAPAN Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 856499,
+      "dayDelta": 24
+    },
+    {
+      "trackId": "6TWdaZ1oW6CyR8xOm5H2Vh",
+      "title": "IT HURTS",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 812590,
+      "dayDelta": 208
+    },
+    {
+      "trackId": "3lXDgZ66OoHDHmgWKN7Dkp",
+      "title": "Fire - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 514282,
+      "dayDelta": 90
+    },
+    {
+      "trackId": "3bDRdA3iRfwTGQTe5qvWKZ",
+      "title": "FALLING IN LOVE",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 699054,
+      "dayDelta": 214
+    },
+    {
+      "trackId": "4aJOALpamSLJlWrMpKRWTl",
+      "title": "Crush - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 655798,
+      "dayDelta": 83
+    },
+    {
+      "trackId": "792CG70jpz4WD3eV4PZ6Lz",
+      "title": "I Don't Care - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 585676,
+      "dayDelta": 55
+    },
+    {
+      "trackId": "3PlBe3LCjqHljzBs4O7EVA",
+      "title": "CRUSH - 2014 WORLD TOUR 〜ALL OR NOTHING〜 in JAPAN Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 538257,
+      "dayDelta": 34
+    },
+    {
+      "trackId": "23Mqqi9tkbXT62Z7oND0Vz",
+      "title": "I AM THE BEST - 2014 WORLD TOUR 〜ALL OR NOTHING〜 in JAPAN Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 532349,
+      "dayDelta": 84
+    },
+    {
+      "trackId": "74NsfEf64YsXHzuROt88dd",
+      "title": "Go Away - Rock Version, Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 528527,
+      "dayDelta": 101
+    },
+    {
+      "trackId": "1ocgsBx7MVpyItHn5b8ILs",
+      "title": "LET'S GO PARTY - 2012 NEW EVOLUTION in Japan ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 508234,
+      "dayDelta": 15
+    },
+    {
+      "trackId": "6ZkNt6fWIMoqznNe5RRwRT",
+      "title": "IN THE CLUB - 2012 NEW EVOLUTION in Japan ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 478416,
+      "dayDelta": 10
+    },
+    {
+      "trackId": "5o11fZ3u0OFLccTRM4JlrZ",
+      "title": "I Don't Care - Rock Version, Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 460285,
+      "dayDelta": 45
+    },
+    {
+      "trackId": "3s4X6FF6uAMP5Yn1P0EwxP",
+      "title": "Ugly - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 110619,
+      "dayDelta": 23
+    },
+    {
+      "trackId": "4OXtbVsXKVCoqYpqTNUIXp",
+      "title": "STAY TOGETHER - 2012 NEW EVOLUTION in Japan ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 411515,
+      "dayDelta": 9
+    },
+    {
+      "trackId": "3M9sNpyqMSXNGpa8cpEwxJ",
+      "title": "CLAP YOUR HANDS - 2014 WORLD TOUR 〜ALL OR NOTHING〜 in JAPAN Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 356201,
+      "dayDelta": 19
+    },
+    {
+      "trackId": "0Qeb108a7al6jdqDiYQ3oj",
+      "title": "Let's Go Party - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 344470,
+      "dayDelta": 31
+    },
+    {
+      "trackId": "7unI7DPDAQDjIDACgkRG4h",
+      "title": "Gotta Be You - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 333919,
+      "dayDelta": 58
+    },
+    {
+      "trackId": "6f4Q6teE9KfBI6ULtJZDuD",
+      "title": "Pretty Boy - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 107040,
+      "dayDelta": 15
+    },
+    {
+      "trackId": "0ywDGU2cKsFTiNoSTtDFP6",
+      "title": "Clap Your Hands - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 306398,
+      "dayDelta": 43
+    },
+    {
+      "trackId": "55ERLoQNWednCKGCdnv4Sb",
+      "title": "Come Back Home - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 305847,
+      "dayDelta": 46
+    },
+    {
+      "trackId": "1j3ngEN1eKmiVPitGc2RL7",
+      "title": "I Love You - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 288062,
+      "dayDelta": 34
+    },
+    {
+      "trackId": "4rzYLV17vxB7kaNGw7BSWN",
+      "title": "DON'T STOP THE MUSIC - 2014 WORLD TOUR 〜ALL OR NOTHING〜 in JAPAN Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 275747,
+      "dayDelta": 15
+    },
+    {
+      "trackId": "1dshvKV5RZvV14yikFzMLQ",
+      "title": "Missing You - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 274573,
+      "dayDelta": 34
+    },
+    {
+      "trackId": "3B6qTD1YadybQS18xPOolW",
+      "title": "COME BACK HOME - (UNPLUGGED VER.) 2014 WORLD TOUR 〜ALL OR NOTHING〜 in JAPAN Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 269694,
+      "dayDelta": 28
+    },
+    {
+      "trackId": "0RwrafmZ1hDHxPhfEZM10i",
+      "title": "UGLY - 2014 WORLD TOUR 〜ALL OR NOTHING〜 in JAPAN Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 254607,
+      "dayDelta": 14
+    },
+    {
+      "trackId": "27NZy2ofKFelDcNqQjcm0x",
+      "title": "MISSING YOU - 2014 WORLD TOUR 〜ALL OR NOTHING〜 in JAPAN Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 251132,
+      "dayDelta": 11
+    },
+    {
+      "trackId": "7wGG7jWlLscHk0q23l7xAO",
+      "title": "Come Back Home - Unplugged Version, Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 249696,
+      "dayDelta": 31
+    },
+    {
+      "trackId": "1xv3piXUSac7S1wI5uiX6T",
+      "title": "I LOVE YOU - 2014 WORLD TOUR 〜ALL OR NOTHING〜 in JAPAN Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 249563,
+      "dayDelta": 12
+    },
+    {
+      "trackId": "0MeJKsPWTp2jhP6sYAIJBg",
+      "title": "If I Were You - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 249166,
+      "dayDelta": 32
+    },
+    {
+      "trackId": "3CansmFsd3SKMMKXRMiLQo",
+      "title": "Do You Love Me? - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 245703,
+      "dayDelta": 28
+    },
+    {
+      "trackId": "113qUALBr067xwJ5cMaeFa",
+      "title": "Don't Stop the Music - Short Version, Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 241577,
+      "dayDelta": 30
+    },
+    {
+      "trackId": "1y8jjDQAhqtHXoeDPjQ7zc",
+      "title": "GO AWAY - 2014 WORLD TOUR 〜ALL OR NOTHING〜 in JAPAN Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 239294,
+      "dayDelta": 27
+    },
+    {
+      "trackId": "13p7RAJMusNnGzHVgBXjwC",
+      "title": "I DON'T CARE - 2014 WORLD TOUR 〜ALL OR NOTHING〜 in JAPAN Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 237350,
+      "dayDelta": 18
+    },
+    {
+      "trackId": "6eyn4Hzp1qF4OiV8FMPwUW",
+      "title": "HATE YOU - original",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 233647,
+      "dayDelta": 94
+    },
+    {
+      "trackId": "43YfAo1F4kQlYrBTnpzGRt",
+      "title": "CAN'T NOBODY - 2014 WORLD TOUR 〜ALL OR NOTHING〜 in JAPAN Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 226852,
+      "dayDelta": 19
+    },
+    {
+      "trackId": "16gcLv2xPCFq5t75FjQU5N",
+      "title": "COME BACK HOME - 2014 WORLD TOUR 〜ALL OR NOTHING〜 in JAPAN Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 224608,
+      "dayDelta": 11
+    },
+    {
+      "trackId": "7Jpa9hNtbKOhQAHpHlvZdS",
+      "title": "IF I WERE YOU - 2014 WORLD TOUR 〜ALL OR NOTHING〜 in JAPAN Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 207745,
+      "dayDelta": 10
+    },
+    {
+      "trackId": "49o8J9qCD0zZeXLfpPBgqG",
+      "title": "DO YOU LOVE ME - 2014 WORLD TOUR 〜ALL OR NOTHING〜 in JAPAN Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 206065,
+      "dayDelta": 11
+    },
+    {
+      "trackId": "1x7vsBj0600zzs15A5pz7o",
+      "title": "SCREAM - 2014 WORLD TOUR 〜ALL OR NOTHING〜 in JAPAN Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 205951,
+      "dayDelta": 16
+    },
+    {
+      "trackId": "1HdkKuY3IF4uGVZbhknfmm",
+      "title": "Scream - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 204039,
+      "dayDelta": 28
+    },
+    {
+      "trackId": "5mjwKhtyajgeko0DVguURt",
+      "title": "I AM THE BEST - 2012 NEW EVOLUTION in Japan ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 200199,
+      "dayDelta": 29
+    },
+    {
+      "trackId": "3NeIkCJ3SHyBnHspUrDN4y",
+      "title": "GOTTA BE YOU - 2014 WORLD TOUR 〜ALL OR NOTHING〜 in JAPAN Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 136694,
+      "dayDelta": 9
+    },
+    {
+      "trackId": "40HoHuffz6TOQgcuCmvWK3",
+      "title": "Stay Together - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 197205,
+      "dayDelta": 14
+    },
+    {
+      "trackId": "2gIZ5ALmIgMlSnXiQ6QSXt",
+      "title": "Can't Nobody - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 131193,
+      "dayDelta": 33
+    },
+    {
+      "trackId": "5bsrrHDHK78R4AfkdBv5kQ",
+      "title": "Kiss - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 171233,
+      "dayDelta": 116
+    },
+    {
+      "trackId": "2JyC4GKBu4A9sqAkvMrc1R",
+      "title": "Lonely - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 154276,
+      "dayDelta": 37
+    },
+    {
+      "trackId": "45t1Ak50EAYqeVsJuchyFY",
+      "title": "You and I - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 149937,
+      "dayDelta": 43
+    },
+    {
+      "trackId": "2yiC10TS65IL6t4b7Phrhf",
+      "title": "CLAP YOUR HANDS",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 148176,
+      "dayDelta": 76
+    },
+    {
+      "trackId": "5vgmPNwTH8DUBKvTHMvsxN",
+      "title": "LONELY - 2014 WORLD TOUR 〜ALL OR NOTHING〜 in JAPAN Ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 139982,
+      "dayDelta": 8
+    },
+    {
+      "trackId": "5ll2n30xUIEl2EwtBSpoFQ",
+      "title": "In the Club - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 130270,
+      "dayDelta": 12
+    },
+    {
+      "trackId": "4Rg4oj4RIIpvhEG061Xz00",
+      "title": "Don't Cry - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 125787,
+      "dayDelta": 17
+    },
+    {
+      "trackId": "4T3TPRuaxdPTg40twBW14O",
+      "title": "FIRE - 2012 NEW EVOLUTION in Japan ver.",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 119101,
+      "dayDelta": 9
+    },
+    {
+      "trackId": "6EYd1PIM48x8sFHYYhgxU8",
+      "title": "Go Away - Live",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 116205,
+      "dayDelta": 40
+    }
+  ],
   "history": [
     {
       "date": "2026-12-11",
       "followers": 0,
       "monthlyListeners": 0,
       "streams": 0
+    },
+    {
+      "date": "2026-12-12",
+      "followers": 2975053,
+      "monthlyListeners": 2506967,
+      "streams": 842235034
     }
   ]
 }

@@ -1,20 +1,576 @@
 {
   "artist": "CL",
   "slug": "cl",
-  "spotifyId": "",
-  "followers": 0,
-  "monthlyListeners": 0,
+  "spotifyId": "78F6Xkd46aMHkr4AP60TXY",
+  "followers": 1129983,
+  "monthlyListeners": 12438126,
   "popularity": 0,
-  "totalStreams": 0,
-  "dayDelta": 0,
-  "updatedAt": "2026-12-11T16:01:38.329Z",
-  "releases": [],
+  "totalStreams": 1912989166,
+  "dayDelta": 8145434,
+  "updatedAt": "2026-12-12T15:37:42.244Z",
+  "releases": [
+    {
+      "trackId": "5J2g1tI0XCARLcfbb1gD9C",
+      "title": "IA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 194692451,
+      "dayDelta": 356214
+    },
+    {
+      "trackId": "7MNGE2R8drq3d04vH5Ahlm",
+      "title": "WOAHH (feat. Clarent)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 141540490,
+      "dayDelta": 161986
+    },
+    {
+      "trackId": "21syhl9aagHDATZqFHkfjD",
+      "title": "LOVE",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 136873631,
+      "dayDelta": 807827
+    },
+    {
+      "trackId": "43cjtebODc9uKZbhAhD2J2",
+      "title": "Scat Pack",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 116229751,
+      "dayDelta": 445337
+    },
+    {
+      "trackId": "6iWg7wVBXWwQYlVqp4UKPh",
+      "title": "BnB",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 99877058,
+      "dayDelta": 863384
+    },
+    {
+      "trackId": "6a6KQIRuv9X3qK9IG65QTe",
+      "title": "Enzaciao",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 91711637,
+      "dayDelta": 131828
+    },
+    {
+      "trackId": "7zwgHkTKv86nMOREN5k1hx",
+      "title": "BIENVENIDA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 79988613,
+      "dayDelta": 126675
+    },
+    {
+      "trackId": "01xWRzLhSgANX9CGgBzssk",
+      "title": "$UELTA GATITA $UELTA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 80244531,
+      "dayDelta": 454525
+    },
+    {
+      "trackId": "52IODvPwFf6LEzNOGKMSrZ",
+      "title": "Sport+ RMX",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 75790926,
+      "dayDelta": 58167
+    },
+    {
+      "trackId": "6jfp0rIQSdBoijRTR7TC9l",
+      "title": "TRAQUETO",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 73651282,
+      "dayDelta": 47245
+    },
+    {
+      "trackId": "0osiZhf6IeCHkx56wnftxU",
+      "title": "SRT",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 55854115,
+      "dayDelta": 43413
+    },
+    {
+      "trackId": "76GPCCO2Qy5d68vSpAcliC",
+      "title": "Killa",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 53380908,
+      "dayDelta": 31783
+    },
+    {
+      "trackId": "4tAwuKIsQeflnb51Er77cU",
+      "title": "Ojos Brujos",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 44015295,
+      "dayDelta": 766244
+    },
+    {
+      "trackId": "4Du97m5kFIyMZ1nTekYlnh",
+      "title": "Dime Baby",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 43345172,
+      "dayDelta": 552064
+    },
+    {
+      "trackId": "1GbbkGu8E2DSHakXffSV45",
+      "title": "Casamigos",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 41307256,
+      "dayDelta": 45748
+    },
+    {
+      "trackId": "1nnh1lotoDxDMcIgiyB1zi",
+      "title": "Jukiar",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 31699759,
+      "dayDelta": 1167879
+    },
+    {
+      "trackId": "5gQETwG8CDF63RZx91nO2Z",
+      "title": "Forni",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 28838427,
+      "dayDelta": 21257
+    },
+    {
+      "trackId": "4wBMyE9c1m77FlOJxoARR2",
+      "title": "BABAYAGA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 27429121,
+      "dayDelta": 26036
+    },
+    {
+      "trackId": "2NwIaSJ97tDv8rovS4f3Ua",
+      "title": "EXTASIS",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 27166612,
+      "dayDelta": 111151
+    },
+    {
+      "trackId": "1FmJbkz8Sij2C0mIpw612c",
+      "title": "ESTA VIDA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 26915821,
+      "dayDelta": 62124
+    },
+    {
+      "trackId": "5wu2O9uFF3tG6nM8CE6Glz",
+      "title": "REINAA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 26728196,
+      "dayDelta": 38879
+    },
+    {
+      "trackId": "4B18y89IGhU1XbTzDK8Q4k",
+      "title": "Lolly (with Clarent)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 22781795,
+      "dayDelta": 14057
+    },
+    {
+      "trackId": "09djeJtz8wrtQFs5YtwgD4",
+      "title": "Falsas Promesas - Remix",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 22530813,
+      "dayDelta": 42253
+    },
+    {
+      "trackId": "2CVQ3jo9g4SfLv1jXburFL",
+      "title": "OH WOW",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 22261840,
+      "dayDelta": 25795
+    },
+    {
+      "trackId": "3EG3p1FMGWTPvVsBFRmOpN",
+      "title": "GANAS REMIXXX (feat. De La Rose, Blessd)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 21316553,
+      "dayDelta": 428047
+    },
+    {
+      "trackId": "4ALg35FPzzWgUQ6fi8CvRi",
+      "title": "McLaren",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 20698449,
+      "dayDelta": 36701
+    },
+    {
+      "trackId": "7EgGejnsnlfQgZtoYiFUc7",
+      "title": "Gra Gra Boom",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 18978383,
+      "dayDelta": 21041
+    },
+    {
+      "trackId": "2mWIB62xSe33hkYLUGtEI7",
+      "title": "La de Bassy",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 18809638,
+      "dayDelta": 22416
+    },
+    {
+      "trackId": "4QdF9zn5U0QML5xgOqh5c7",
+      "title": "TOY",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 17465189,
+      "dayDelta": 27335
+    },
+    {
+      "trackId": "3lDudOXkxqByT6RrZG5eKl",
+      "title": "Sport+",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 17461572,
+      "dayDelta": 8640
+    },
+    {
+      "trackId": "30wnBRkySFzX2WIhyTylSW",
+      "title": "NCAA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 17187786,
+      "dayDelta": 17852
+    },
+    {
+      "trackId": "6Xpf9YdLw4WJmUu4Vpmche",
+      "title": "OTRO MOMENTO",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 14453589,
+      "dayDelta": 26346
+    },
+    {
+      "trackId": "7593WcDMQvX9WlSHWK936U",
+      "title": "BURROS",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 14023097,
+      "dayDelta": 16223
+    },
+    {
+      "trackId": "4OX6VWwow4Ta12RvUMwlVT",
+      "title": "ALCOBA",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 13115417,
+      "dayDelta": 42580
+    },
+    {
+      "trackId": "1vFp4eGIWtHRNFLJX9Cfnv",
+      "title": "JOVEN OG (feat. Clarent, Miky Woodz)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 13109511,
+      "dayDelta": 9883
+    },
+    {
+      "trackId": "2BNwqtQsywoCJQX3Jk6m5V",
+      "title": "Trópico (feat. Pressure 9X19)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 13097554,
+      "dayDelta": 8475
+    },
+    {
+      "trackId": "6VtWxaizJQMpcgm00sQZcC",
+      "title": "BALLER FREESTYLE",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 12683310,
+      "dayDelta": 18338
+    },
+    {
+      "trackId": "6ai6WtMsF5S271pghQ91gp",
+      "title": "PRIVITY",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 12590182,
+      "dayDelta": 9573
+    },
+    {
+      "trackId": "5Y9bK6BO9x95ZmTo5f9mwx",
+      "title": "1A (feat. Panda Black)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 12452207,
+      "dayDelta": 18067
+    },
+    {
+      "trackId": "7yTv8oxqVyog5VFosot2KS",
+      "title": "Buenas",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 10710911,
+      "dayDelta": 34652
+    },
+    {
+      "trackId": "3nhB5nz4O63ohFO000UAvm",
+      "title": "Lágrimas De Alegría",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 10155348,
+      "dayDelta": 511377
+    },
+    {
+      "trackId": "4gqj2SjyYNBBsaNbTy3nL2",
+      "title": "MALDAD",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 8812037,
+      "dayDelta": 11895
+    },
+    {
+      "trackId": "3ojxQRvQyGlRV87dllHk6b",
+      "title": "ANTIOQUIA (feat. Clarent)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 8403989,
+      "dayDelta": 20939
+    },
+    {
+      "trackId": "2ksu88xjRb7TI5RkvTXxAx",
+      "title": "Polos Opuestos",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 7276470,
+      "dayDelta": 12746
+    },
+    {
+      "trackId": "5O2WntBaJqbdBESSHvaviT",
+      "title": "Oh My",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 7230327,
+      "dayDelta": 10897
+    },
+    {
+      "trackId": "09sdCifv3lfeeGQpIUxpqm",
+      "title": "Escrito En Piedra",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5947865,
+      "dayDelta": 60363
+    },
+    {
+      "trackId": "3yeXPXxBOtksaJssgHqToz",
+      "title": "Piso 30",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 5230402,
+      "dayDelta": 49582
+    },
+    {
+      "trackId": "54Ye4ae1hlRfAfwpFXgYiF",
+      "title": "Úsame",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4665575,
+      "dayDelta": 51687
+    },
+    {
+      "trackId": "6UeSWRD4VrkebRjcZG6WLj",
+      "title": "Big Bag (feat. Midnvght)",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4321190,
+      "dayDelta": 2890
+    },
+    {
+      "trackId": "2lMvCDoZGtNENrenYWSntP",
+      "title": "Granada",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 4188738,
+      "dayDelta": 44860
+    },
+    {
+      "trackId": "6FDQLbDsFcbqQn57P6koX1",
+      "title": "Revuelto - Remix",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3899266,
+      "dayDelta": 8846
+    },
+    {
+      "trackId": "0OHcgZ1ehs0YfXmRhroTdd",
+      "title": "Gra Gra Boom II",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3747628,
+      "dayDelta": 27900
+    },
+    {
+      "trackId": "6sVbKaeErUTfb17UbAJloG",
+      "title": "Get Back",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3681495,
+      "dayDelta": 36495
+    },
+    {
+      "trackId": "1XT4Mx6qpQEgKDWiVttMvT",
+      "title": "paz mental",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3432477,
+      "dayDelta": 3302
+    },
+    {
+      "trackId": "1wtX2VxBQYyriY3jSSgRiK",
+      "title": "Mi Mamá Me Lo Advirtió",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3343412,
+      "dayDelta": 40186
+    },
+    {
+      "trackId": "1WgUTnY6JFqa8fIGBAEuC7",
+      "title": "No Pasa Nada Hombre",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3186551,
+      "dayDelta": 21621
+    },
+    {
+      "trackId": "61daMcnsoUB5Yp4kCLydIv",
+      "title": "Yo Sin Ti",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 3121284,
+      "dayDelta": 21206
+    },
+    {
+      "trackId": "3o7D5IGCHkUHdUarqgrEiP",
+      "title": "Como El Primero",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2891405,
+      "dayDelta": 17102
+    },
+    {
+      "trackId": "2dRgnTtj4Hh8stwqVek4hv",
+      "title": "No Me Apagues La Luz",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2822482,
+      "dayDelta": 24028
+    },
+    {
+      "trackId": "2t7ZgGzv0WUmSEXbcju2Qj",
+      "title": "Baller Intro",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 2703905,
+      "dayDelta": 18389
+    },
+    {
+      "trackId": "7CONC92WPK30T2xhVfJAwj",
+      "title": "COMUNICADO",
+      "album": "",
+      "type": "single",
+      "releasedAt": "",
+      "streams": 918472,
+      "dayDelta": 1083
+    }
+  ],
   "history": [
     {
       "date": "2026-12-11",
       "followers": 0,
       "monthlyListeners": 0,
       "streams": 0
+    },
+    {
+      "date": "2026-12-12",
+      "followers": 1129983,
+      "monthlyListeners": 12438126,
+      "streams": 1912989166
     }
   ]
 }

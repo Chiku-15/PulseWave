@@ -4,9 +4,9 @@
   "melonId": "",
   "fans": 0,
   "totalStreams": 0,
-  "totalLikes": 203302,
+  "totalLikes": 203333,
   "dayDelta": 0,
-  "updatedAt": "2026-12-11T16:01:52.573Z",
+  "updatedAt": "2026-12-12T15:38:03.825Z",
   "releases": [
     {
       "songId": "hist-cl-good-day-2025",
@@ -33,10 +33,10 @@
       "title": "소나기",
       "top100Peak": 46,
       "hot100Peak": 0,
-      "dailyRank": 42,
-      "dailyDelta": 0,
+      "dailyRank": 46,
+      "dailyDelta": -4,
       "streams": 0,
-      "likes": 203302
+      "likes": 203333
     }
   ],
   "history": []
