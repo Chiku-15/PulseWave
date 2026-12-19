@@ -467,7 +467,7 @@
             dropEmoji.innerHTML = `<img src="${escHtml(yt.avatarUrl)}" alt="TREASURE" class="w-4 h-4 rounded-full object-cover inline-block" />`;
           }
         }
-        populateThumbMap(yt.recentVideos);
+        if (yt.videoThumbMap && typeof yt.videoThumbMap === 'object') { window.PULSEWAVE_YT_THUMB_MAP = Object.assign({}, window.PULSEWAVE_YT_THUMB_MAP || {}, yt.videoThumbMap); } populateThumbMap(yt.recentVideos);
         renderRecentVideos(yt.recentVideos, data.updatedAtKst || data.updatedAtWib || '');
       } else {
         renderRecentVideos([], '');
