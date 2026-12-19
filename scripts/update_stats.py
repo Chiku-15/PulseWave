@@ -2,7 +2,10 @@
 """
 PulseWave — Auto-Update Stats (YouTube Data API v3 + Delta Kenaikan + Spotify Ready)
 Jadwal GitHub Actions: 2x sehari (12:00 KST / 10:00 WIB & 00:00 KST / 22:00 WIB).
-Menggunakan Python standard library saja (tanpa perlu pip install).
+Hanya menyimpan 3 kategori video resmi:
+  - MV (Music Video)
+  - PV (Dance Performance / Performance Video)
+  - DP (Dance Practice)
 Output disimpan ke: data/live-stats.json
 """
 
@@ -12,6 +15,7 @@ import base64
 import datetime as dt
 import json
 import os
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -19,6 +23,27 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_FILE = ROOT / "data" / "live-stats.json"
+
+EXCLUDE_RE = re.compile(
+    r"\b(teaser|making|behind|reaction|shorts?|trailer|highlight|countdown|preview|spoiler|"
+    r"challenge|vlog|episode|ep\.|t-log|treasure map|commentary|recording|unboxing|interview|"
+    r"live clip|special clip|stage cam|fancam|focus|relay|lyric|audio|ver\.?\s*eng|jp\s*ver)\b|#shorts",
+    re.IGNORECASE,
+)
+
+
+def classify_video(title: str) -> str | None:
+    """Klasifikasikan judul video YouTube ke salah satu dari 3 kategori resmi, atau None jika di luar kategori."""
+    if not title or EXCLUDE_RE.search(title):
+        return None
+    t = title.lower()
+    if re.search(r"dance\s*practice|practice\s*video|choreography\s*video", t):
+        return "DP"
+    if re.search(r"dance\s*performance|performance\s*video|p/v\b|\bpv\b|performance\b", t):
+        return "PV"
+    if re.search(r"m/v\b|\bmv\b|music\s*video", t):
+        return "MV"
+    return None
 
 
 def http_get_json(url: str, headers: dict[str, str] | None = None) -> dict:
@@ -64,7 +89,6 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
     subscribers = int(stats.get("subscriberCount", 0))
     video_count = int(stats.get("videoCount", 0))
 
-    # Hitung kenaikan nyata (delta) dari snapshot sebelumnya
     prev_views = int((prev_yt or {}).get("totalViews") or 0)
     prev_subs = int((prev_yt or {}).get("subscribers") or 0)
     delta_views = None
@@ -78,7 +102,6 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
         if prev_dt:
             delta_hours = round(max(0.1, (now_utc - prev_dt).total_seconds() / 3600.0), 1)
     else:
-        # Pertahankan delta terakhir jika angka API belum bergeser
         delta_views = (prev_yt or {}).get("deltaViews")
         delta_subs = (prev_yt or {}).get("deltaSubscribers")
         delta_hours = (prev_yt or {}).get("deltaHours")
@@ -88,12 +111,13 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
     uploads_id = (ch.get("contentDetails") or {}).get("relatedPlaylists", {}).get("uploads", "")
     recent_videos = []
     if uploads_id:
+        # Ambil 50 upload terbaru agar tetap dapat MV / PV / DP di antara vlog/teaser
         pl_url = (
             "https://www.googleapis.com/youtube/v3/playlistItems?"
             + urllib.parse.urlencode({
                 "part": "contentDetails",
                 "playlistId": uploads_id,
-                "maxResults": 12,
+                "maxResults": 50,
                 "key": api_key,
             })
         )
@@ -114,16 +138,23 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
             )
             v_data = http_get_json(v_url)
             for v in v_data.get("items") or []:
-                vs = v.get("statistics", {})
                 sn = v.get("snippet", {})
+                title = sn.get("title", "")
+                cat = classify_video(title)
+                if not cat:
+                    continue
+                vs = v.get("statistics", {})
                 recent_videos.append({
                     "id": v.get("id"),
-                    "title": sn.get("title"),
+                    "title": title,
+                    "category": cat,
                     "publishedAt": sn.get("publishedAt"),
                     "views": int(vs.get("viewCount", 0)),
                     "likes": int(vs.get("likeCount", 0)),
                     "comments": int(vs.get("commentCount", 0)),
                 })
+            recent_videos.sort(key=lambda x: x.get("publishedAt") or "", reverse=True)
+            recent_videos = recent_videos[:12]
 
     return {
         "enabled": True,
@@ -204,7 +235,8 @@ def main() -> int:
         try:
             payload["youtube"] = fetch_youtube(yt_key, yt_handle, payload.get("youtube"), prev_updated_utc, now_utc)
             dv = payload["youtube"].get("deltaViews")
-            print(f"[YouTube] OK: {payload['youtube']['totalViews']:,} views (delta: {dv})")
+            n_vid = len(payload["youtube"].get("recentVideos") or [])
+            print(f"[YouTube] OK: {payload['youtube']['totalViews']:,} views (delta: {dv}, filtered MV/PV/DP: {n_vid})")
         except Exception as exc:
             print(f"[YouTube] ERROR: {exc}", file=sys.stderr)
             return 1
