@@ -279,11 +279,11 @@
                 <span>Sorotan Pembuka Live &amp; Terkurasi</span>
               </div>
               <h2 class="text-lg sm:text-xl font-extrabold">41st Golden Disc Awards GDA 2027</h2>
-              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">Malam penganugerahan 9–10 Januari 2027. Susun prediksi pemenang piala resmi, kumpulkan poin, dan buktikan insting fandom kamu sejak awal musim!</p>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">Malam penganugerahan 9–10 Januari 2027. Pantau jadwal acara, arsip penampilan panggung, dan catatan trofi resmi TREASURE di halaman Events.</p>
             </div>
           </div>
-          <button id="openGdaBtn" type="button" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white pw-gradient shadow-md hover:opacity-95 transition shrink-0">
-            🔮 Mulai Prediksi GDA 2027 →
+          <button type="button" data-go="events" class="go-page-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white pw-gradient shadow-md hover:opacity-95 transition shrink-0">
+            📅 Lihat Jadwal &amp; Stage →
           </button>
         </div>
       </section>
@@ -518,7 +518,7 @@
 
         <div class="lg:col-span-5 rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h2 class="text-base sm:text-lg font-extrabold">🏆 Trofi &amp; Penghargaan 2026</h2>
+            <h2 class="text-base sm:text-lg font-extrabold">🏆 Arsip Trofi &amp; Penghargaan</h2>
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-500">Rekap Resmi</span>
           </div>
           <div id="awardsCombinedList" class="space-y-2.5"></div>
@@ -630,11 +630,11 @@
               <div class="w-10 h-10 rounded-xl pw-gradient text-white flex items-center justify-center text-lg shrink-0">📈</div>
               <div class="space-y-1">
                 <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="font-extrabold text-base">Road to PWMA 2027 — Data Sementara</h3>
-                  <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-400">Statistik Murni</span>
+                  <h3 class="font-extrabold text-base">Road to PWMA 2027 — Skor Otomatis</h3>
+                  <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">100% Otomatis</span>
                 </div>
                 <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-2xl">
-                  Rincian skor Digital, Album Fisik, Stage, dan TikTok yang diperbarui berkala sebagai referensi performa objektif sepanjang 2027.
+                  Skor Digital, Album Fisik, Stage, TikTok, dan Popularitas Data dihitung 100% otomatis tanpa Fan Voting manual.
                 </p>
               </div>
             </div>
@@ -750,7 +750,7 @@
             <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-amber-300">PulseWave Hub • TREASURE</span>
             <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">🧭 Eksplorasi &amp; Arsip TREASURE</h1>
             <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">
-              Katalog pencarian EN + Hangul, rak diskografi, arsip variety, timeline era, line distribution, papan fanchant, PC binder, hingga turnamen lagu.
+              Katalog pencarian EN + Hangul, rak diskografi, arsip variety, timeline era, line distribution, papan fanchant, dan PC binder.
             </p>
           </div>
           <button type="button" id="openChangelogFromExplore" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold transition">
@@ -820,7 +820,7 @@
       <section class="space-y-4">
         <div>
           <h2 class="text-lg sm:text-xl font-extrabold">💎 Analisis Lagu, Konser &amp; Koleksi Teume</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Cek pembagian part member, latih fanchant konser, kelola photocard virtual, dan ikut turnamen lagu.</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Cek pembagian part member, latih fanchant konser, dan kelola koleksi photocard virtual.</p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div data-fandom-modal="lineDistribution" class="fandom-feature-card h-full cursor-pointer rounded-3xl p-5 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-4 hover:border-purple-500/60 hover:-translate-y-0.5 transition">
@@ -939,7 +939,7 @@
   <div id="gdaModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="max-w-md w-full rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-lg">🔮 Prediksi GDA 2027 — TREASURE</h3>
+        <h3 class="font-extrabold text-lg">🏆 41st Golden Disc Awards GDA 2027</h3>
         <button id="closeGdaBtn" type="button" class="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>

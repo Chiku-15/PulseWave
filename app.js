@@ -387,7 +387,7 @@ function getDetailedRangeData(rangeKey, calendarYear = '2026') {
     '1m': { days: 30, period: 'Periode: 13 Nov – 12 Des 2026 (30 Hari)', gran: 'Per Hari (30 Hari)', title: 'Total 1 Bulan Terakhir', note: 'Detail harian penuh selama 30 hari terakhir.' },
     '6m': { days: 180, period: 'Periode: 16 Jun – 12 Des 2026 (180 Hari)', gran: 'Per Hari (180 Hari)', title: 'Total 6 Bulan Terakhir', note: 'Detail harian penuh selama 180 hari terakhir.' },
     '1y': { days: 365, period: 'Periode: 13 Des 2025 – 12 Des 2026 (365 Hari)', gran: 'Per Hari (365 Hari)', title: 'Total 1 Tahun Terakhir', note: 'Detail harian penuh 365 hari terakhir (termasuk rilis IF I & SHOCK).' },
-    'all': { days: DAILY_MASTER.labels.length, period: 'Periode: 7 Agu 2020 – 12 Des 2026', gran: 'Per Hari (Sejak Debut)', title: 'Total Sejak Debut (2020–2026)', note: 'Detail harian lengkap dari debut 7 Agustus 2020 hingga 12 Desember 2026.' },
+    'all': { days: DAILY_MASTER.labels.length, period: 'Periode: 7 Agu 2020 – 12 Des 2026', gran: 'Sejak Debut', title: 'Total Sejak Debut (2020–2026)', note: 'Detail harian lengkap dari debut 7 Agustus 2020 hingga 12 Desember 2026.' },
   };
 
   let cfg = sliceMap[rangeKey] || sliceMap.all;
@@ -435,7 +435,7 @@ function getDetailedRangeData(rangeKey, calendarYear = '2026') {
   return {
     period: cfg.period,
     granularity: cfg.gran,
-    legend: `YouTube (Tayangan per Hari · ${cfg.gran})`,
+    legend: `YouTube (${cfg.gran} · Tayangan per Hari)`,
     heroSubtitle: `Total akumulasi views YouTube @treasure · ${cfg.gran}`,
     labels,
     heroValues,
@@ -1736,7 +1736,7 @@ const buildPwmaDataset = () => {
     visual: { code: 'F3 · Stage & Visual', dig: 0.35, phys: 0.05, stage: 0.40, fan: 0.10, tiktok: 0.10 },
     tren: { code: 'F4 · Tren & TikTok', dig: 0.25, phys: 0.05, stage: 0.10, fan: 0.10, tiktok: 0.50 },
     member: { code: 'F5 · Member & Subjektif', dig: 0.10, phys: 0.05, stage: 0.35, fan: 0.30, tiktok: 0.20 },
-    fanchoice: { code: 'F6 · 100% Fan Voting', dig: 0.00, phys: 0.00, stage: 0.00, fan: 1.00, tiktok: 0.00 },
+    fanchoice: { code: 'F6 · Popularitas Data (Otomatis)', dig: 0.00, phys: 0.00, stage: 0.00, fan: 1.00, tiktok: 0.00 },
   };
 
   const padTo = (baseList, targetCount, extraPool) => {
@@ -2002,7 +2002,7 @@ function openMemberDetailModal(memberIdx) {
 
   const metrics = [
     { label: 'Stage Presence', val: pwmaProfile.stage, color: 'bg-purple-500' },
-    { label: 'Fan Voting Power', val: pwmaProfile.fan, color: 'bg-amber-400' },
+    { label: 'Popularitas Data (Otomatis)', val: pwmaProfile.fan, color: 'bg-amber-400' },
     { label: 'Digital Impact', val: pwmaProfile.dig, color: 'bg-sky-500' },
     { label: 'TikTok & Viral', val: pwmaProfile.tiktok, color: 'bg-pink-500' },
     { label: 'Kontribusi Album', val: pwmaProfile.phys, color: 'bg-emerald-500' },
@@ -2057,7 +2057,7 @@ function openFandomCardPage(key) {
     monthly: '📅 Polling Fandom Bulanan (100% Suara Fans)',
     yearly: '🏆 Polling Fandom Tahunan 2027 (40 Kategori)',
     fanvote: '🗳️ Fan Voting PWMA 2027 (Fan Daesang & Fan Bonsang)',
-    predict: '📈 Road to PWMA 2027 (Penilaian Sementara)',
+    predict: '📈 Road to PWMA 2027 (Skor Otomatis)',
     standings: '📊 Klasemen PWMA 2027 (Peringkat User)',
     pwma: '👑 PulseWave Music Awards 2027 (Prediksi Murni)',
     albumReview: '📝 Ulasan & Rating Album Komunitas',
@@ -2387,24 +2387,21 @@ function openFandomCardPage(key) {
         const list = data[grp] || [];
         const cat = list[catIdx] || list[0];
         const f = formulas[cat.fKey] || formulas.lagu;
-        const ended = window.__pwmaFanVotes.votingEnded;
-        const fanCatKey = 'fan' + grp + '_' + catIdx;
-
         const scored = cat.rows.map(r => {
-          const liveFan = getPwmaLiveFanScore(fanCatKey, cat.rows, r.name);
+          const autoPop = Number(((r.dig * 0.40) + (r.tiktok * 0.25) + (r.stage * 0.20) + (r.phys * 0.15)).toFixed(1));
           const knownScore = r.dig * f.dig + r.phys * f.phys + r.stage * f.stage + r.tiktok * f.tiktok;
-          const totalScore = knownScore + (ended ? liveFan * f.fan : 0);
-          return { ...r, liveFan, knownScore, totalScore };
+          const totalScore = knownScore + (autoPop * f.fan);
+          return { ...r, autoPop, knownScore, totalScore };
         }).sort((a, b) => b.totalScore - a.totalScore);
 
         container.innerHTML = `
           <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-purple-500/40 shadow-sm space-y-5">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-400">Update Mingguan · Formula ${f.code}</span>
-                <h1 class="text-xl sm:text-2xl font-extrabold mt-2">📈 Road to PWMA 2027 — Penilaian Sementara</h1>
+                <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">100% Otomatis · Formula ${f.code}</span>
+                <h1 class="text-xl sm:text-2xl font-extrabold mt-2">📈 Road to PWMA 2027 — Skor Otomatis</h1>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  Bobot kategori ini: Digital ${Math.round(f.dig * 100)}% • Fisik ${Math.round(f.phys * 100)}% • Stage ${Math.round(f.stage * 100)}% • TikTok ${Math.round(f.tiktok * 100)}% • Fan Voting ${Math.round(f.fan * 100)}% (${ended ? 'Terbuka' : 'Terkunci ?'}).
+                  Bobot otomatis: Digital ${Math.round(f.dig * 100)}% • Fisik ${Math.round(f.phys * 100)}% • Stage ${Math.round(f.stage * 100)}% • TikTok ${Math.round(f.tiktok * 100)}% • Pop. Data ${Math.round(f.fan * 100)}% (dihitung otomatis tanpa voting).
                 </p>
               </div>
               <div class="flex gap-2">
@@ -2427,7 +2424,7 @@ function openFandomCardPage(key) {
                     <th class="py-2.5 px-2 text-right">Fisik</th>
                     <th class="py-2.5 px-2 text-right">Stage</th>
                     <th class="py-2.5 px-2 text-right">TikTok</th>
-                    <th class="py-2.5 px-2 text-right">Fan (${Math.round(f.fan * 100)}%)</th>
+                    <th class="py-2.5 px-2 text-right">Pop. Auto (${Math.round(f.fan * 100)}%)</th>
                     <th class="py-2.5 px-2 text-right">Skor</th>
                   </tr>
                 </thead>
@@ -2440,7 +2437,7 @@ function openFandomCardPage(key) {
                       <td class="py-2.5 px-2 text-right font-mono">${r.phys}</td>
                       <td class="py-2.5 px-2 text-right font-mono">${r.stage}</td>
                       <td class="py-2.5 px-2 text-right font-mono">${r.tiktok}</td>
-                      <td class="py-2.5 px-2 text-right font-mono font-bold ${ended ? 'text-emerald-400' : 'text-amber-400'}">${ended ? r.liveFan.toFixed(1) : '?'}</td>
+                      <td class="py-2.5 px-2 text-right font-mono font-bold text-emerald-400">${r.autoPop.toFixed(1)}</td>
                       <td class="py-2.5 px-2 text-right font-mono font-extrabold text-purple-400">${r.totalScore.toFixed(2)}</td>
                     </tr>
                   `).join('')}
@@ -9868,7 +9865,7 @@ function init() {
   }
 
   const gdaModal = document.getElementById('gdaModal');
-  document.getElementById('openGdaBtn').addEventListener('click', () => gdaModal.classList.remove('hidden'));
+  document.getElementById('openGdaBtn')?.addEventListener('click', () => gdaModal.classList.remove('hidden'));
   document.getElementById('closeGdaBtn').addEventListener('click', () => gdaModal.classList.add('hidden'));
   document.querySelectorAll('.gda-pick').forEach(btn => {
     btn.addEventListener('click', () => {
