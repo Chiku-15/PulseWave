@@ -375,20 +375,36 @@
       renderDailyDiffSummary(sorted);
 
       const latest = sorted.slice(0, 14);
-      tbody.innerHTML = latest.map(r => `
+      tbody.innerHTML = latest.map((r, idx) => {
+        const prevRow = sorted[idx + 1] || null;
+        const dailyGain = (typeof r.dailyGainViews === 'number' && r.dailyGainViews > 0)
+          ? r.dailyGainViews
+          : (prevRow && r.totalViews && prevRow.totalViews ? Math.max(0, Number(r.totalViews) - Number(prevRow.totalViews)) : null);
+        const prevGain = (prevRow && typeof prevRow.dailyGainViews === 'number' && prevRow.dailyGainViews > 0)
+          ? prevRow.dailyGainViews
+          : null;
+        const deltaMomentum = (dailyGain !== null && prevGain !== null) ? (dailyGain - prevGain) : null;
+        const deltaHtml = deltaMomentum === null
+          ? '<span class="text-slate-400">—</span>'
+          : (deltaMomentum >= 0
+              ? `<span class="text-emerald-500 font-bold">↑ +${fmtId(deltaMomentum)}</span>`
+              : `<span class="text-rose-400 font-bold">↓ ${fmtId(deltaMomentum)}</span>`);
+
+        return `
         <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/40 transition">
-          <td class="py-2.5 px-2 font-mono font-bold">${escHtml(r.date || '')}</td>
-          <td class="py-2.5 px-2 text-right font-mono ${r.dailyGainViews > 0 ? 'text-emerald-500 font-extrabold' : 'text-slate-400'}">
-            ${typeof r.dailyGainViews === 'number' && r.dailyGainViews > 0 ? '↑ +' + fmtId(r.dailyGainViews) + ' views' : 'Hari dasar'}
+          <td class="py-2.5 px-2 font-mono font-bold whitespace-nowrap">${escHtml(r.date || '')}</td>
+          <td class="py-2.5 px-2 text-right font-mono text-slate-700 dark:text-slate-200 whitespace-nowrap">${fmtId(r.totalViews)}</td>
+          <td class="py-2.5 px-2 text-right font-mono whitespace-nowrap ${dailyGain !== null ? 'text-emerald-500 font-extrabold' : 'text-slate-400'}">
+            ${dailyGain !== null ? '+' + fmtId(dailyGain) : 'Hari dasar'}
           </td>
-          <td class="py-2.5 px-2 text-right font-mono text-slate-500 dark:text-slate-300">${fmtId(r.totalViews)}</td>
-          <td class="py-2.5 px-2 text-right font-mono">${fmtShort(r.subscribers)}</td>
-          <td class="py-2.5 px-2 text-right font-mono">${fmtId(r.videoCount)}</td>
-          <td class="py-2.5 px-2 text-right font-mono text-slate-400">
+          <td class="py-2.5 px-2 text-right font-mono whitespace-nowrap">${deltaHtml}</td>
+          <td class="py-2.5 px-2 text-right font-mono whitespace-nowrap">${fmtShort(r.subscribers)}</td>
+          <td class="py-2.5 px-2 text-right font-mono whitespace-nowrap">${fmtId(r.videoCount)}</td>
+          <td class="py-2.5 px-2 text-right font-mono text-slate-400 whitespace-nowrap">
             ${typeof r.spotifyFollowers === 'number' ? fmtShort(r.spotifyFollowers) : 'Segera'}
           </td>
-        </tr>
-      `).join('');
+        </tr>`;
+      }).join('');
     } catch (e) {}
   }
 
