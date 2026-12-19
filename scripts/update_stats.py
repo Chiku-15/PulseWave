@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-PulseWave — Auto-Update Stats (YouTube Data API v3 + Spotify Web API Ready)
+PulseWave — Auto-Update Stats (YouTube Data API v3 + Delta Kenaikan + Spotify Ready)
+Jadwal GitHub Actions: 2x sehari (12:00 KST / 10:00 WIB & 00:00 KST / 22:00 WIB).
 Menggunakan Python standard library saja (tanpa perlu pip install).
 Output disimpan ke: data/live-stats.json
 """
@@ -12,7 +13,6 @@ import datetime as dt
 import json
 import os
 import sys
-import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -34,7 +34,16 @@ def http_post_json(url: str, data: dict[str, str], headers: dict[str, str]) -> d
         return json.loads(resp.read().decode("utf-8"))
 
 
-def fetch_youtube(api_key: str, handle: str) -> dict:
+def parse_utc(ts: str | None) -> dt.datetime | None:
+    if not ts:
+        return None
+    try:
+        return dt.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+    except Exception:
+        return None
+
+
+def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_utc: str | None, now_utc: dt.datetime) -> dict:
     clean_handle = handle.lstrip("@")
     ch_url = (
         "https://www.googleapis.com/youtube/v3/channels?"
@@ -51,8 +60,32 @@ def fetch_youtube(api_key: str, handle: str) -> dict:
 
     ch = items[0]
     stats = ch.get("statistics", {})
-    uploads_id = (ch.get("contentDetails") or {}).get("relatedPlaylists", {}).get("uploads", "")
+    total_views = int(stats.get("viewCount", 0))
+    subscribers = int(stats.get("subscriberCount", 0))
+    video_count = int(stats.get("videoCount", 0))
 
+    # Hitung kenaikan nyata (delta) dari snapshot sebelumnya
+    prev_views = int((prev_yt or {}).get("totalViews") or 0)
+    prev_subs = int((prev_yt or {}).get("subscribers") or 0)
+    delta_views = None
+    delta_subs = None
+    delta_hours = None
+
+    if prev_views > 0 and total_views != prev_views:
+        delta_views = max(0, total_views - prev_views)
+        delta_subs = subscribers - prev_subs
+        prev_dt = parse_utc(prev_updated_utc)
+        if prev_dt:
+            delta_hours = round(max(0.1, (now_utc - prev_dt).total_seconds() / 3600.0), 1)
+    else:
+        # Pertahankan delta terakhir jika angka API belum bergeser
+        delta_views = (prev_yt or {}).get("deltaViews")
+        delta_subs = (prev_yt or {}).get("deltaSubscribers")
+        delta_hours = (prev_yt or {}).get("deltaHours")
+        prev_views = (prev_yt or {}).get("prevTotalViews", prev_views)
+        prev_subs = (prev_yt or {}).get("prevSubscribers", prev_subs)
+
+    uploads_id = (ch.get("contentDetails") or {}).get("relatedPlaylists", {}).get("uploads", "")
     recent_videos = []
     if uploads_id:
         pl_url = (
@@ -60,7 +93,7 @@ def fetch_youtube(api_key: str, handle: str) -> dict:
             + urllib.parse.urlencode({
                 "part": "contentDetails",
                 "playlistId": uploads_id,
-                "maxResults": 15,
+                "maxResults": 12,
                 "key": api_key,
             })
         )
@@ -97,9 +130,14 @@ def fetch_youtube(api_key: str, handle: str) -> dict:
         "handle": f"@{clean_handle}",
         "channelId": ch.get("id"),
         "title": ch.get("snippet", {}).get("title"),
-        "totalViews": int(stats.get("viewCount", 0)),
-        "subscribers": int(stats.get("subscriberCount", 0)),
-        "videoCount": int(stats.get("videoCount", 0)),
+        "totalViews": total_views,
+        "subscribers": subscribers,
+        "videoCount": video_count,
+        "prevTotalViews": prev_views if prev_views > 0 else None,
+        "prevSubscribers": prev_subs if prev_subs > 0 else None,
+        "deltaViews": delta_views,
+        "deltaSubscribers": delta_subs,
+        "deltaHours": delta_hours,
         "recentVideos": recent_videos,
     }
 
@@ -155,15 +193,18 @@ def load_existing() -> dict:
 
 def main() -> int:
     payload = load_existing()
+    prev_updated_utc = payload.get("updatedAtUtc")
     now_utc = dt.datetime.now(dt.timezone.utc)
     now_wib = now_utc + dt.timedelta(hours=7)
+    now_kst = now_utc + dt.timedelta(hours=9)
 
     yt_key = os.getenv("YOUTUBE_API_KEY", "").strip()
     yt_handle = os.getenv("YOUTUBE_CHANNEL_HANDLE", "@treasure").strip()
     if yt_key:
         try:
-            payload["youtube"] = fetch_youtube(yt_key, yt_handle)
-            print(f"[YouTube] OK: {payload['youtube']['totalViews']:,} views")
+            payload["youtube"] = fetch_youtube(yt_key, yt_handle, payload.get("youtube"), prev_updated_utc, now_utc)
+            dv = payload["youtube"].get("deltaViews")
+            print(f"[YouTube] OK: {payload['youtube']['totalViews']:,} views (delta: {dv})")
         except Exception as exc:
             print(f"[YouTube] ERROR: {exc}", file=sys.stderr)
             return 1
@@ -188,6 +229,7 @@ def main() -> int:
 
     payload["updatedAtUtc"] = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
     payload["updatedAtWib"] = now_wib.strftime("%d %b %Y, %H:%M WIB")
+    payload["updatedAtKst"] = now_kst.strftime("%d %b %Y, %H:%M KST")
 
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
