@@ -1,13 +1,136 @@
 {
-  "updatedAtUtc": null,
-  "updatedAtWib": null,
+  "updatedAtUtc": "2026-12-19T09:16:26Z",
+  "updatedAtWib": "19 Dec 2026, 16:16 WIB",
   "youtube": {
     "enabled": true,
     "handle": "@treasure",
-    "totalViews": 4351851291,
-    "subscribers": 8090000,
-    "videoCount": 2005,
-    "recentVideos": []
+    "channelId": "UCx9hXYOCvUYwrprEqe4ZQHA",
+    "title": "TREASURE (트레저)",
+    "totalViews": 4364437972,
+    "subscribers": 8100000,
+    "videoCount": 2009,
+    "recentVideos": [
+      {
+        "id": "pS92xG6LXhY",
+        "title": "흥  😤",
+        "publishedAt": "2026-12-19T09:00:16Z",
+        "views": 2915,
+        "likes": 970,
+        "comments": 77
+      },
+      {
+        "id": "l5fffsvXYUs",
+        "title": "[BEHIND THE SCENES] 🏆 오늘 밤 트로피 54,000개를 들어 올릴 거야 💎 | 2026 KGMA BEHIND",
+        "publishedAt": "2026-12-18T09:00:02Z",
+        "views": 110091,
+        "likes": 12266,
+        "comments": 543
+      },
+      {
+        "id": "Fm0ufmJ2Vvw",
+        "title": "어떻게 너가 다른 남자를 만나",
+        "publishedAt": "2026-12-15T09:00:26Z",
+        "views": 60929,
+        "likes": 9975,
+        "comments": 185
+      },
+      {
+        "id": "LH0ZFNohASE",
+        "title": "[BEHIND THE SCENES] 🏡 이 마마에서는 트레저가 이장님임 그래서 다 같이 기세를 외침 📢 | 2026 MAMA AWARDS BEHIND",
+        "publishedAt": "2026-12-11T09:00:06Z",
+        "views": 405349,
+        "likes": 30065,
+        "comments": 1077
+      },
+      {
+        "id": "Nx9p6UhnN5Q",
+        "title": "Who that #JOHNNY ⚡",
+        "publishedAt": "2026-12-10T11:00:03Z",
+        "views": 118390,
+        "likes": 13955,
+        "comments": 127
+      },
+      {
+        "id": "nOG1tGnCzd0",
+        "title": "TREASURE MAP EP.92 | 무서워도 일단 웃어본다😬",
+        "publishedAt": "2026-12-03T14:36:40Z",
+        "views": 28722,
+        "likes": 3173,
+        "comments": 44
+      },
+      {
+        "id": "hqHxCOOABwo",
+        "title": "TREASURE MAP EP.92 | 윤재혁 겁쟁이 모먼트👻",
+        "publishedAt": "2026-12-03T14:36:25Z",
+        "views": 20519,
+        "likes": 3353,
+        "comments": 35
+      },
+      {
+        "id": "UWnFpYrQZ9s",
+        "title": "TREASURE MAP EP.92 | 나고야 호텔 전화벨 귀신☎️",
+        "publishedAt": "2026-12-03T14:36:08Z",
+        "views": 16806,
+        "likes": 3036,
+        "comments": 36
+      },
+      {
+        "id": "loz9ndSGWTw",
+        "title": "[TREASURE MAP] EP.92 🙀 암어 쫄보 애니멀! 기세! (제발) 기세! (살려주세요) 🪓 저승전",
+        "publishedAt": "2026-12-02T10:00:07Z",
+        "views": 1128928,
+        "likes": 53659,
+        "comments": 2890
+      },
+      {
+        "id": "y4Po5uDwXGI",
+        "title": "고3 트메를 위한 기세충전소 recap✨ 트레저가 주는 음료 마시고 기세 있게 합격하자👏",
+        "publishedAt": "2026-12-01T09:00:19Z",
+        "views": 42556,
+        "likes": 8222,
+        "comments": 116
+      },
+      {
+        "id": "0Aj2N8hLnlw",
+        "title": "[BEHIND THE SCENES] ❓ 혹시 대기실에서 미니 막방 파티(??)를 열어도 될까요? 🎉 | 'M COUNTDOWN' MC 2026 FINALE BEHIND",
+        "publishedAt": "2026-11-27T09:00:02Z",
+        "views": 187065,
+        "likes": 14347,
+        "comments": 662
+      },
+      {
+        "id": "-9UCA417_zc",
+        "title": "[BEHIND THE SCENES] 🐆 무대만 올라가면 맹수로 돌변하는 과정 이 기세 어쩔 건데 ⚡️ | ‘SHOCK’ MUSIC BROADCASTING BEHIND",
+        "publishedAt": "2026-11-25T12:00:18Z",
+        "views": 218980,
+        "likes": 15773,
+        "comments": 511
+      },
+      {
+        "id": "wzZpHAS8sGg",
+        "title": "who that 🦔🦋",
+        "publishedAt": "2026-11-25T03:00:29Z",
+        "views": 96385,
+        "likes": 11102,
+        "comments": 212
+      },
+      {
+        "id": "TxCmA6AAVO8",
+        "title": "🤖 S2 🐰",
+        "publishedAt": "2026-11-23T08:00:16Z",
+        "views": 114533,
+        "likes": 11778,
+        "comments": 147
+      },
+      {
+        "id": "spcfffeYY6E",
+        "title": "Who that #JAEMIN ⚡️",
+        "publishedAt": "2026-11-22T08:30:37Z",
+        "views": 129313,
+        "likes": 15672,
+        "comments": 210
+      }
+    ]
   },
   "spotify": {
     "enabled": false,
