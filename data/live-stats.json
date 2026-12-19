@@ -1,16 +1,56 @@
 {
-  "updatedAtUtc": null,
-  "updatedAtWib": null,
+  "updatedAtUtc": "2026-12-19T16:33:43Z",
+  "updatedAtWib": "19 Dec 2026, 23:33 WIB",
   "youtube": {
     "enabled": true,
     "handle": "@treasure",
-    "totalViews": 4351851291,
-    "subscribers": 8090000,
-    "videoCount": 2005,
-    "recentVideos": []
+    "channelId": "UCx9hXYOCvUYwrprEqe4ZQHA",
+    "title": "TREASURE (트레저)",
+    "avatarUrl": "https://yt3.ggpht.com/aUvewrJGTcI4ANkUkWnnwkDr0esbtIrWntgvCb1GWGnRAEKHePNCirzbC2YdoIdKSA0_c63XBQ=s800-c-k-c0x00ffffff-no-rj",
+    "totalViews": 4364437972,
+    "subscribers": 8100000,
+    "videoCount": 2009,
+    "prevTotalViews": 4351851291,
+    "prevSubscribers": 8090000,
+    "deltaViews": 12586681,
+    "deltaSubscribers": 10000,
+    "deltaHours": null,
+    "recentVideos": [
+      {
+        "id": "u_hpZueWI9g",
+        "title": "TREASURE - ‘SHOCK’ M/V",
+        "category": "MV",
+        "durationSec": 173,
+        "publishedAt": "2026-11-02T09:10:03Z",
+        "views": 113894958,
+        "likes": 275036,
+        "comments": 60431
+      },
+      {
+        "id": "DIxRlfHq9Fo",
+        "title": "TREASURE – ‘DANGER’ DANCE PERFORMANCE VIDEO",
+        "category": "PV",
+        "durationSec": 169,
+        "publishedAt": "2026-08-23T15:00:04Z",
+        "views": 30993670,
+        "likes": 114254,
+        "comments": 6180
+      },
+      {
+        "id": "vW-FVdrv_8Q",
+        "title": "TREASURE – ‘난리나 (NALLY-NA) (HYUNHAYO)’ DANCE PERFORMANCE VIDEO",
+        "category": "PV",
+        "durationSec": 176,
+        "publishedAt": "2026-06-24T09:00:02Z",
+        "views": 29144645,
+        "likes": 64224,
+        "comments": 2403
+      }
+    ]
   },
   "spotify": {
     "enabled": false,
     "note": "Siap diaktifkan: tambahkan SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, dan SPOTIFY_ARTIST_ID di GitHub Secrets."
-  }
+  },
+  "updatedAtKst": "20 Dec 2026, 01:33 KST"
 }
