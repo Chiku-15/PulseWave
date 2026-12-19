@@ -282,6 +282,84 @@
         <div id="liveRecentVideosList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </section>
 
+      <!-- Perbandingan Total Tahunan (YouTube & Siap Spotify) -->
+      <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold">📊 Perbandingan Total YouTube &amp; Spotify</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Pantau total rilis per tahun dan bandingkan antar agensi (data Spotify otomatis aktif saat API tersambung).
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <select id="compareScopeSelect" aria-label="Filter Agensi" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none">
+              <option value="active">Artis Aktif (TREASURE)</option>
+              <option value="yg">Khusus YG Entertainment</option>
+              <option value="all">Semua Artis</option>
+              <option value="hybe">Khusus HYBE</option>
+              <option value="sm">Khusus SM Entertainment</option>
+              <option value="jyp">Khusus JYP Entertainment</option>
+            </select>
+            <select id="compareYearSelect" aria-label="Filter Tahun" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none">
+              <option value="all">Semua Tahun (2020–2026)</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+              <option value="2022">2022</option>
+              <option value="2021">2021</option>
+              <option value="2020">2020</option>
+            </select>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
+                <th class="py-2.5 px-2">#</th>
+                <th class="py-2.5 px-2">Artis &amp; Agensi</th>
+                <th class="py-2.5 px-2">Status</th>
+                <th class="py-2.5 px-2 text-right">Total Views YT</th>
+                <th class="py-2.5 px-2 text-right">Subscribers YT</th>
+                <th class="py-2.5 px-2 text-right">Spotify</th>
+                <th class="py-2.5 px-2 text-right">Rilis</th>
+              </tr>
+            </thead>
+            <tbody id="compareTableBody" class="divide-y divide-slate-200/60 dark:divide-slate-800/60"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Riwayat Harian Otomatis (data/daily-history.json) -->
+      <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold">📈 Riwayat Harian Otomatis</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              1 baris angka tersimpan otomatis setiap hari (patokan tanggal KST) ke <code>data/daily-history.json</code>.
+            </p>
+          </div>
+          <span id="liveHistoryCountBadge" class="px-3 py-1 rounded-full bg-purple-500/10 text-purple-500 dark:text-purple-300 border border-purple-500/25 text-[11px] font-bold shrink-0">
+            1 hari tercatat
+          </span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
+                <th class="py-2.5 px-2">Tanggal (KST)</th>
+                <th class="py-2.5 px-2 text-right">Total Views YT</th>
+                <th class="py-2.5 px-2 text-right">Kenaikan Harian</th>
+                <th class="py-2.5 px-2 text-right">Subscribers YT</th>
+                <th class="py-2.5 px-2 text-right">Total Video</th>
+                <th class="py-2.5 px-2 text-right">Spotify</th>
+              </tr>
+            </thead>
+            <tbody id="liveDailyHistoryBody" class="divide-y divide-slate-200/60 dark:divide-slate-800/60"></tbody>
+          </table>
+        </div>
+      </section>
+
       <!-- Sorotan Event / GDA 2027 Banner (Akhir Beranda) -->
       <section class="rounded-3xl p-5 sm:p-7 bg-gradient-to-r from-purple-100/90 via-pink-50/90 to-amber-50/90 dark:from-purple-950/60 dark:via-[#15182B] dark:to-pink-950/50 border border-purple-200/80 dark:border-purple-500/30 shadow-sm">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">

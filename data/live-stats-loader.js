@@ -1,7 +1,7 @@
 // =========================================================
-// PULSEWAVE — AUTO LIVE STATS LOADER (YouTube MV / PV / DP + Delta)
+// PULSEWAVE — AUTO LIVE STATS LOADER (YouTube MV / PV / DP + Delta + Compare Table)
 // Membaca ./data/live-stats.json (update otomatis 00:00 & 12:00 KST)
-// Hanya menampilkan 3 kategori video: MV, Performance Video (PV), & Dance Practice (DP).
+// Fallback otomatis ke data/treasure.js agar kartu video terbaru tidak pernah kosong.
 // =========================================================
 (function () {
   function fmtId(n) {
@@ -41,9 +41,18 @@
   }
 
   function catMeta(cat) {
-    if (cat === 'MV') return { label: 'MV', cls: 'bg-rose-500/15 text-rose-500 border-rose-500/30' };
-    if (cat === 'PV') return { label: 'Performance', cls: 'bg-purple-500/15 text-purple-400 border-purple-500/30' };
-    return { label: 'Dance Practice', cls: 'bg-sky-500/15 text-sky-400 border-sky-500/30' };
+    if (cat === 'MV') return { label: 'MV', cls: 'bg-rose-500/15 text-rose-400 border-rose-500/30', icon: '🎬' };
+    if (cat === 'PV') return { label: 'Performance', cls: 'bg-purple-500/15 text-purple-300 border-purple-500/30', icon: '💃' };
+    return { label: 'Dance Practice', cls: 'bg-sky-500/15 text-sky-300 border-sky-500/30', icon: '🕺' };
+  }
+
+  function getTreasureSongs() {
+    const pw = window.PULSEWAVE_DATA || {};
+    if (pw.artists && pw.artists.treasure && Array.isArray(pw.artists.treasure.songs)) {
+      return pw.artists.treasure.songs;
+    }
+    if (Array.isArray(pw.TREASURE_SONGS)) return pw.TREASURE_SONGS;
+    return [];
   }
 
   function renderRecentVideos(videos, updatedLabel) {
@@ -51,47 +60,220 @@
     const sub = document.getElementById('liveRecentVideosSub');
     if (!wrap) return;
 
-    const filtered = (Array.isArray(videos) ? videos : [])
+    const liveFiltered = (Array.isArray(videos) ? videos : [])
       .filter(v => !v.durationSec || v.durationSec >= 120)
       .map(v => ({ ...v, _cat: classifyCategory(v) }))
       .filter(v => v._cat);
 
-    if (!filtered.length) {
+    if (liveFiltered.length > 0) {
+      if (sub && updatedLabel) {
+        sub.textContent = 'Hanya MV, Performance Video & Dance Practice · Update otomatis ' + updatedLabel;
+      }
+      wrap.innerHTML = liveFiltered.slice(0, 6).map(v => {
+        const id = escHtml(v.id);
+        const title = escHtml(v.title || 'Video YouTube');
+        const thumb = `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+        const href = `https://www.youtube.com/watch?v=${id}`;
+        const meta = catMeta(v._cat);
+        return `
+          <a href="${href}" target="_blank" rel="noopener noreferrer" class="group rounded-2xl overflow-hidden bg-[#F5F6FA] dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 hover:border-purple-500/60 transition flex flex-col">
+            <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
+              <img src="${thumb}" alt="${title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold border backdrop-blur-sm bg-slate-950/75 ${meta.cls}">${meta.label}</span>
+            </div>
+            <div class="p-3 space-y-1.5 flex-1 flex flex-col justify-between">
+              <div class="text-xs font-bold leading-snug line-clamp-2 group-hover:text-purple-500 transition">${title}</div>
+              <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 pt-1">
+                <span>${fmtDateId(v.publishedAt)}</span>
+                <span class="font-mono font-bold text-slate-700 dark:text-slate-200">${fmtShort(v.views)} views</span>
+              </div>
+            </div>
+          </a>`;
+      }).join('');
+      return;
+    }
+
+    // Fallback aman: tampilkan 6 rilis MV / PV / DP terbaru dari katalog resmi data/treasure.js agar tidak pernah kosong
+    const fallbackSongs = getTreasureSongs()
+      .filter(s => s && (s.type === 'MV' || s.type === 'PV' || s.type === 'DP'))
+      .slice()
+      .sort((a, b) => String(b.releaseIso || '').localeCompare(String(a.releaseIso || '')))
+      .slice(0, 6);
+
+    if (!fallbackSongs.length) {
       wrap.innerHTML = `
         <div class="col-span-full rounded-2xl p-4 bg-[#F5F6FA] dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
-          Daftar video terbaru (<strong>MV, Performance Video, &amp; Dance Practice</strong>) akan terisi otomatis saat jadwal GitHub Actions berikutnya berjalan (<strong>00:00 &amp; 12:00 KST</strong>).
+          Daftar video terbaru (<strong>MV, Performance Video, &amp; Dance Practice</strong>) sedang dimuat.
         </div>`;
       return;
     }
 
-    if (sub && updatedLabel) {
-      sub.textContent = 'Hanya MV, Performance Video & Dance Practice · Update otomatis ' + updatedLabel;
+    if (sub) {
+      sub.textContent = 'Menampilkan rilis MV, Performance Video & Dance Practice terbaru dari katalog resmi TREASURE';
     }
 
-    wrap.innerHTML = filtered.slice(0, 6).map(v => {
-      const id = escHtml(v.id);
-      const title = escHtml(v.title || 'Video YouTube');
-      const thumb = `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
-      const href = `https://www.youtube.com/watch?v=${id}`;
-      const meta = catMeta(v._cat);
+    wrap.innerHTML = fallbackSongs.map(s => {
+      const title = escHtml(s.title || s.shortTitle || 'TREASURE Video');
+      const meta = catMeta(s.type);
+      const grad = escHtml(s.thumbGrad || 'from-purple-500 to-pink-500');
+      const searchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(s.title || ('TREASURE ' + s.shortTitle))}`;
       return `
-        <a href="${href}" target="_blank" rel="noopener noreferrer" class="group rounded-2xl overflow-hidden bg-[#F5F6FA] dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 hover:border-purple-500/60 transition flex flex-col">
-          <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
-            <img src="${thumb}" alt="${title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold border backdrop-blur-sm bg-slate-950/75 ${meta.cls}">${meta.label}</span>
+        <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="group rounded-2xl overflow-hidden bg-[#F5F6FA] dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 hover:border-purple-500/60 transition flex flex-col">
+          <div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br ${grad} flex flex-col items-center justify-center p-3 text-center">
+            <span class="text-2xl mb-1 drop-shadow">${meta.icon}</span>
+            <span class="text-sm font-black text-white drop-shadow line-clamp-1">${escHtml(s.shortTitle || s.title)}</span>
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold border backdrop-blur-sm bg-slate-950/65 ${meta.cls}">${meta.label}</span>
           </div>
           <div class="p-3 space-y-1.5 flex-1 flex flex-col justify-between">
             <div class="text-xs font-bold leading-snug line-clamp-2 group-hover:text-purple-500 transition">${title}</div>
             <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 pt-1">
-              <span>${fmtDateId(v.publishedAt)}</span>
-              <span class="font-mono font-bold text-slate-700 dark:text-slate-200">${fmtShort(v.views)} views</span>
+              <span>${escHtml(s.releaseDate || String(s.year || ''))}</span>
+              <span class="font-mono font-bold text-slate-700 dark:text-slate-200">${fmtShort(s.ytViews)} views</span>
             </div>
           </div>
         </a>`;
     }).join('');
   }
 
+  function matchScope(agency, scope, isActive) {
+    const a = String(agency || '').toLowerCase();
+    if (scope === 'active') return isActive;
+    if (scope === 'all') return true;
+    if (scope === 'yg') return a.includes('yg');
+    if (scope === 'hybe') return a.includes('hybe');
+    if (scope === 'sm') return a.includes('sm');
+    if (scope === 'jyp') return a.includes('jyp');
+    return true;
+  }
+
+  function renderCompareTable(liveData) {
+    const tbody = document.getElementById('compareTableBody');
+    const scopeEl = document.getElementById('compareScopeSelect');
+    const yearEl = document.getElementById('compareYearSelect');
+    if (!tbody || !scopeEl || !yearEl) return;
+
+    const scope = scopeEl.value || 'active';
+    const year = yearEl.value || 'all';
+    const songs = getTreasureSongs();
+    const filteredSongs = year === 'all' ? songs : songs.filter(s => String(s.year) === year);
+    const songsViews = filteredSongs.reduce((sum, s) => sum + Number(s.ytViews || 0), 0);
+
+    const yt = (liveData && liveData.youtube) || {};
+    const sp = (liveData && liveData.spotify) || {};
+
+    const treasureRow = {
+      name: 'TREASURE',
+      agency: 'YG Entertainment',
+      active: true,
+      ytViews: year === 'all' && yt.totalViews ? yt.totalViews : songsViews,
+      ytViewsNote: year === 'all' && yt.totalViews ? 'Total Kanal @treasure' : `Rilis ${year}`,
+      subs: yt.subscribers || 8090000,
+      spotifyText: sp.enabled && sp.followers ? `${fmtShort(sp.followers)} followers` : 'Segera',
+      releaseCount: filteredSongs.length,
+    };
+
+    const pw = window.PULSEWAVE_DATA || {};
+    const pool = Array.isArray(pw.INITIAL_ARTIST_VOTE_POOL) ? pw.INITIAL_ARTIST_VOTE_POOL : [];
+    const others = pool.map(item => ({
+      name: item.name,
+      agency: item.agency || 'Agensi Lain',
+      active: false,
+      ytViews: null,
+      ytViewsNote: '',
+      subs: null,
+      spotifyText: 'Segera',
+      releaseCount: null,
+    }));
+
+    const rows = [treasureRow, ...others]
+      .filter(r => matchScope(r.agency, scope, r.active))
+      .sort((a, b) => (b.active - a.active) || ((b.ytViews || 0) - (a.ytViews || 0)) || a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+
+    tbody.innerHTML = rows.map((r, idx) => `
+      <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/40 transition ${r.active ? 'bg-purple-500/5' : ''}">
+        <td class="py-2.5 px-2 font-mono font-bold text-slate-400">${idx + 1}</td>
+        <td class="py-2.5 px-2">
+          <div class="font-extrabold flex items-center gap-1.5">
+            ${r.active ? '<span>💎</span>' : ''}${escHtml(r.name)}
+          </div>
+          <div class="text-[10px] text-slate-400">${escHtml(r.agency)}</div>
+        </td>
+        <td class="py-2.5 px-2">
+          ${r.active
+            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-500">Aktif · Live</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Segera Hadir</span>'}
+        </td>
+        <td class="py-2.5 px-2 text-right font-mono">
+          ${r.ytViews !== null
+            ? `<div class="font-extrabold text-slate-900 dark:text-white">${fmtId(r.ytViews)}</div><div class="text-[10px] text-slate-400">${escHtml(r.ytViewsNote)}</div>`
+            : '<span class="text-slate-400">—</span>'}
+        </td>
+        <td class="py-2.5 px-2 text-right font-mono font-semibold">
+          ${r.subs !== null ? fmtShort(r.subs) : '<span class="text-slate-400">—</span>'}
+        </td>
+        <td class="py-2.5 px-2 text-right font-mono">
+          ${r.active && sp.enabled
+            ? `<span class="font-bold text-emerald-500">${escHtml(r.spotifyText)}</span>`
+            : `<span class="text-[11px] text-slate-400">${escHtml(r.spotifyText)}</span>`}
+        </td>
+        <td class="py-2.5 px-2 text-right font-mono font-bold">
+          ${r.releaseCount !== null ? `${r.releaseCount} video` : '<span class="text-slate-400">—</span>'}
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function wireCompareControls() {
+    const scopeEl = document.getElementById('compareScopeSelect');
+    const yearEl = document.getElementById('compareYearSelect');
+    if (scopeEl && !scopeEl._pwBound) {
+      scopeEl._pwBound = true;
+      scopeEl.addEventListener('change', () => renderCompareTable(window.PULSEWAVE_LIVE_STATS || null));
+    }
+    if (yearEl && !yearEl._pwBound) {
+      yearEl._pwBound = true;
+      yearEl.addEventListener('change', () => renderCompareTable(window.PULSEWAVE_LIVE_STATS || null));
+    }
+  }
+
+
+  async function loadDailyHistory() {
+    const tbody = document.getElementById('liveDailyHistoryBody');
+    const badge = document.getElementById('liveHistoryCountBadge');
+    if (!tbody) return;
+    try {
+      const res = await fetch('./data/daily-history.json?ts=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
+      if (!res.ok) return;
+      const rows = await res.json();
+      if (!Array.isArray(rows) || !rows.length) return;
+      window.PULSEWAVE_DAILY_HISTORY = rows;
+      if (badge) badge.textContent = `${rows.length} hari tercatat`;
+
+      const latest = rows.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).slice(0, 14);
+      tbody.innerHTML = latest.map(r => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/40 transition">
+          <td class="py-2.5 px-2 font-mono font-bold">${escHtml(r.date || '')}</td>
+          <td class="py-2.5 px-2 text-right font-mono font-extrabold">${fmtId(r.totalViews)}</td>
+          <td class="py-2.5 px-2 text-right font-mono ${r.dailyGainViews > 0 ? 'text-emerald-500 font-bold' : 'text-slate-400'}">
+            ${typeof r.dailyGainViews === 'number' && r.dailyGainViews > 0 ? '↑ +' + fmtId(r.dailyGainViews) : '—'}
+          </td>
+          <td class="py-2.5 px-2 text-right font-mono">${fmtShort(r.subscribers)}</td>
+          <td class="py-2.5 px-2 text-right font-mono">${fmtId(r.videoCount)}</td>
+          <td class="py-2.5 px-2 text-right font-mono text-slate-400">
+            ${typeof r.spotifyFollowers === 'number' ? fmtShort(r.spotifyFollowers) : 'Segera'}
+          </td>
+        </tr>
+      `).join('');
+    } catch (e) {}
+  }
+
   async function applyLiveStats() {
+    wireCompareControls();
+    // Render fallback langsung agar tidak pernah kosong sambil menunggu fetch JSON
+    renderRecentVideos([], '');
+    renderCompareTable(null);
+    loadDailyHistory();
+
     try {
       const res = await fetch('./data/live-stats.json?ts=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
       if (!res.ok) return;
@@ -136,6 +318,8 @@
 
         renderRecentVideos(yt.recentVideos, data.updatedAtKst || data.updatedAtWib || '');
       }
+
+      renderCompareTable(data);
 
       const updBadge = document.getElementById('liveUpdatedBadge');
       if (updBadge && (data.updatedAtKst || data.updatedAtWib)) {

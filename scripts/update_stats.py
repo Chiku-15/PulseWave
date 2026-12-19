@@ -23,6 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_FILE = ROOT / "data" / "live-stats.json"
+HISTORY_FILE = ROOT / "data" / "daily-history.json"
 
 EXCLUDE_RE = re.compile(
     r"\b(clip|clips|teaser|making|behind|reaction|shorts?|trailer|highlight|countdown|preview|spoiler|"
@@ -124,10 +125,10 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
     uploads_id = (ch.get("contentDetails") or {}).get("relatedPlaylists", {}).get("uploads", "")
     recent_videos = []
     if uploads_id:
-        # Ambil hingga 2 halaman (100 upload terbaru) supaya tetap dapat video full di sela Shorts/clip
+        # Ambil hingga 4 halaman (200 upload terbaru) supaya tetap dapat video full di sela Shorts/clip
         video_ids = []
         page_token = ""
-        for _ in range(2):
+        for _ in range(4):
             params = {
                 "part": "contentDetails",
                 "playlistId": uploads_id,
@@ -247,6 +248,63 @@ def load_existing() -> dict:
     return {}
 
 
+
+
+def update_daily_history(payload: dict, now_kst: dt.datetime) -> int:
+    yt = payload.get("youtube") or {}
+    if not yt.get("totalViews"):
+        return 0
+    sp = payload.get("spotify") or {}
+
+    history = []
+    if HISTORY_FILE.exists():
+        try:
+            raw = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
+            if isinstance(raw, list):
+                history = raw
+        except Exception:
+            history = []
+
+    date_key = now_kst.strftime("%Y-%m-%d")
+    total_views = int(yt.get("totalViews", 0))
+    subs = int(yt.get("subscribers", 0))
+    vid_count = int(yt.get("videoCount", 0))
+    sp_followers = int(sp["followers"]) if sp.get("enabled") and sp.get("followers") is not None else None
+
+    # Cari hari sebelumnya untuk hitung dailyGainViews
+    prev_entry = None
+    for row in reversed(history):
+        if row.get("date") != date_key and row.get("totalViews"):
+            prev_entry = row
+            break
+    daily_gain = None
+    if prev_entry:
+        diff = total_views - int(prev_entry["totalViews"])
+        if diff >= 0:
+            daily_gain = diff
+
+    new_row = {
+        "date": date_key,
+        "updatedAtKst": payload.get("updatedAtKst"),
+        "totalViews": total_views,
+        "dailyGainViews": daily_gain,
+        "subscribers": subs,
+        "videoCount": vid_count,
+        "spotifyFollowers": sp_followers,
+    }
+
+    idx = next((i for i, r in enumerate(history) if r.get("date") == date_key), None)
+    if idx is not None:
+        history[idx] = new_row
+    else:
+        history.append(new_row)
+
+    history.sort(key=lambda r: r.get("date") or "")
+    history = history[-730:]  # simpan maksimal 2 tahun terakhir
+    HISTORY_FILE.write_text(json.dumps(history, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return len(history)
+
+
 def main() -> int:
     payload = load_existing()
     prev_updated_utc = payload.get("updatedAtUtc")
@@ -291,6 +349,8 @@ def main() -> int:
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Saved -> {OUT_FILE}")
+    n_hist = update_daily_history(payload, now_kst)
+    print(f"Saved -> {HISTORY_FILE} ({n_hist} days)")
     return 0
 
 
