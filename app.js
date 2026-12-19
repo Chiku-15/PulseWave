@@ -1047,7 +1047,16 @@ function renderSongTableAndMilestones() {
         <td class="py-3 px-2"><span class="w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs font-extrabold ${rankBadge}">${rank}</span></td>
         <td class="py-3 px-2">
           <div class="flex items-center gap-3">
-            <div class="w-12 h-8 rounded-lg bg-gradient-to-br ${s.thumbGrad} flex items-center justify-center text-[10px] font-extrabold text-white shrink-0 shadow-sm">${s.type}</div>
+            ${(() => {
+              const tMap = window.PULSEWAVE_YT_THUMB_MAP || {};
+              const key = String(s.shortTitle || s.title || '').toLowerCase();
+              const matchedId = s.ytId || tMap[key] || Object.keys(tMap).find(k => key && (k.includes(key) || key.includes(k)) && tMap[k]) && tMap[Object.keys(tMap).find(k => key && (k.includes(key) || key.includes(k)) && tMap[k])];
+              if (matchedId) {
+                return `<img src="https://i.ytimg.com/vi/${matchedId}/mqdefault.jpg" alt="${s.shortTitle}" class="w-14 h-8 rounded-lg object-cover shrink-0 shadow-sm" />`;
+              }
+              const icon = s.type === 'MV' ? '🎬' : (s.type === 'PV' ? '💃' : '🕺');
+              return `<div class="w-14 h-8 rounded-lg bg-gradient-to-br ${s.thumbGrad} flex items-center justify-center gap-0.5 text-[10px] font-extrabold text-white shrink-0 shadow-sm" title="${s.type}"><span>${icon}</span><span>${s.type}</span></div>`;
+            })()}
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="font-bold text-xs sm:text-sm">${s.title}</span>
@@ -1376,7 +1385,19 @@ function renderTourMap() {
   const detailWrap = document.getElementById('tourCityDetail');
   if (!mapWrap || !pillsWrap || !detailWrap) return;
 
-  const filtered = TREASURE_TOURS.filter(t => state.tourRegion === 'all' || t.region === state.tourRegion);
+  const yrSel = document.getElementById('tourYearSelect');
+  const nmSel = document.getElementById('tourNameSelect');
+  if (yrSel && !yrSel._pwBound) { yrSel._pwBound = true; yrSel.addEventListener('change', () => renderTourMap()); }
+  if (nmSel && !nmSel._pwBound) { nmSel._pwBound = true; nmSel.addEventListener('change', () => renderTourMap()); }
+  const selYear = yrSel ? yrSel.value : 'all';
+  const selTour = nmSel ? nmSel.value : 'all';
+  const filteredRaw = TREASURE_TOURS.filter(t => {
+    const okReg = state.tourRegion === 'all' || t.region === state.tourRegion;
+    const okYr = selYear === 'all' || String(t.year || t.date || '').includes(selYear);
+    const okNm = selTour === 'all' || (t.tourName || t.tour || '') === selTour;
+    return okReg && okYr && okNm;
+  });
+  const filtered = filteredRaw.length ? filteredRaw : TREASURE_TOURS;
   if (!filtered.some(t => t.id === state.tourCity)) {
     state.tourCity = (filtered[0] || TREASURE_TOURS[0]).id;
   }
@@ -9965,3 +9986,12 @@ window.addEventListener('DOMContentLoaded', () => {
     void 0;
   }
 });
+
+  const _cps = document.getElementById('chartsPlatformSelect');
+  if (_cps && !_cps._pwBound) {
+    _cps._pwBound = true;
+    _cps.addEventListener('change', () => {
+      const note = document.getElementById('chartsSpotifySoonNote');
+      if (note) note.classList.toggle('hidden', _cps.value !== 'spotify');
+    });
+  }

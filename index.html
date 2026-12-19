@@ -343,6 +343,7 @@
             1 hari tercatat
           </span>
         </div>
+        <div id="dailyDiffSummary" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs"></div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
             <thead>
@@ -360,25 +361,41 @@
         </div>
       </section>
 
-      <!-- Sorotan Event / GDA 2027 Banner (Akhir Beranda) -->
-      <section class="rounded-3xl p-5 sm:p-7 bg-gradient-to-r from-purple-100/90 via-pink-50/90 to-amber-50/90 dark:from-purple-950/60 dark:via-[#15182B] dark:to-pink-950/50 border border-purple-200/80 dark:border-purple-500/30 shadow-sm">
+      <!-- Sorotan Milestone Menuju 5 Miliar Views YouTube (Dinamis) -->
+      <section class="rounded-3xl p-5 sm:p-7 bg-gradient-to-r from-purple-100/90 via-pink-50/90 to-sky-50/90 dark:from-purple-950/65 dark:via-[#15182B] dark:to-sky-950/50 border border-purple-200/80 dark:border-purple-500/35 shadow-sm space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="flex items-start sm:items-center gap-4">
             <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl pw-gradient flex items-center justify-center text-2xl shadow-md shrink-0">
-              🏆
+              💎
             </div>
             <div>
-              <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mb-1">
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-purple-600 dark:text-purple-300 mb-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                <span>Sorotan Pembuka Live &amp; Terkurasi</span>
+                <span>Target Rekor Kanal Resmi @treasure</span>
               </div>
-              <h2 class="text-lg sm:text-xl font-extrabold">41st Golden Disc Awards GDA 2027</h2>
-              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">Malam penganugerahan 9–10 Januari 2027. Pantau jadwal acara, arsip penampilan panggung, dan catatan trofi resmi TREASURE di halaman Events.</p>
+              <h2 class="text-lg sm:text-xl font-extrabold">Road to 5 Miliar (5B) Total Views YouTube</h2>
+              <p id="milestoneViewsLeft" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+                Menghitung progres otomatis dari total tayangan kanal resmi @treasure...
+              </p>
             </div>
           </div>
-          <button type="button" data-go="events" class="go-page-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white pw-gradient shadow-md hover:opacity-95 transition shrink-0">
-            📅 Lihat Jadwal &amp; Stage →
-          </button>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" data-go="charts" class="go-page-btn px-4 py-2.5 rounded-full text-xs font-bold text-white pw-gradient shadow-md hover:opacity-95 transition">
+              📊 Buka Charts →
+            </button>
+            <button type="button" data-go="events" class="go-page-btn px-4 py-2.5 rounded-full text-xs font-bold bg-white/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700 hover:border-purple-400 transition">
+              📅 Agenda &amp; Tur →
+            </button>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-bold">
+            <span class="text-slate-500 dark:text-slate-400">Progres Otomatis (Live YouTube)</span>
+            <span id="milestoneViewsPct" class="font-mono text-purple-600 dark:text-purple-300">87,3%</span>
+          </div>
+          <div class="h-2.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div id="milestoneViewsProgressBar" class="h-full rounded-full pw-gradient transition-all duration-700" style="width: 87.3%;"></div>
+          </div>
         </div>
       </section>
     </div>
@@ -388,6 +405,20 @@
     <!--            ARSIP RILIS PER TAHUN & HALL OF RECORDS)       -->
     <!-- ========================================================= -->
     <div id="page-charts" class="page-section hidden space-y-8">
+      <!-- Master Platform Switcher untuk Seluruh Halaman Charts -->
+      <div class="rounded-2xl p-3.5 sm:px-5 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
+          <span>🎛️ Sumber Data Charts:</span>
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400">Berlaku untuk seluruh grafik &amp; tabel</span>
+        </div>
+        <select id="chartsPlatformSelect" aria-label="Pilih Platform Data Charts" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none">
+          <option value="youtube">▶ YouTube (Live Aktif)</option>
+          <option value="spotify">🎵 Spotify (Segera Aktif)</option>
+        </select>
+      </div>
+      <div id="chartsSpotifySoonNote" class="hidden rounded-2xl p-4 bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-700 dark:text-emerald-300">
+        <strong>Spotify</strong> siap dihubungkan ke seluruh halaman Charts. Begitu secret <code>SPOTIFY_CLIENT_ID</code>, <code>SPOTIFY_CLIENT_SECRET</code>, dan <code>SPOTIFY_ARTIST_ID</code> ditambahkan di GitHub, data otomatis mengalir ke sini. Sementara itu, tabel di bawah masih menampilkan data <strong>YouTube</strong>.
+      </div>
 
       <!-- 1. Grafik Tren Streaming — YouTube (Detail Per Hari s/d Per Jam) -->
       <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
@@ -647,11 +678,28 @@
               Klik pin kota pada peta dunia atau pilih kota di bawah untuk melihat venue, tanggal, kapasitas, dan arsip setlist konser.
             </p>
           </div>
-          <div class="flex flex-wrap gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold">
-            <button type="button" class="tour-region-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm" data-region="all">Semua</button>
-            <button type="button" class="tour-region-btn px-2.5 py-1 rounded-lg text-slate-500" data-region="asia">Asia</button>
-            <button type="button" class="tour-region-btn px-2.5 py-1 rounded-lg text-slate-500" data-region="japan">Jepang</button>
-            <button type="button" class="tour-region-btn px-2.5 py-1 rounded-lg text-slate-500" data-region="europe">Eropa 2027</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="tourYearSelect" aria-label="Filter Tahun Tur" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none">
+              <option value="all">Semua Tahun</option>
+              <option value="2022">2022</option>
+              <option value="2023">2023</option>
+              <option value="2024">2024</option>
+              <option value="2027">2027</option>
+            </select>
+            <select id="tourNameSelect" aria-label="Filter Nama Konser" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none">
+              <option value="all">Semua Tur</option>
+              <option value="HELLO Japan Arena Tour">HELLO Japan Arena Tour</option>
+              <option value="HELLO Asia Tour">HELLO Asia Tour</option>
+              <option value="REBOOT Tour">REBOOT Tour</option>
+              <option value="HELLO &amp; REBOOT Tour">HELLO &amp; REBOOT (Seoul)</option>
+              <option value="Tur Eropa 2027">Tur Eropa 2027</option>
+            </select>
+            <div class="flex flex-wrap gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold">
+              <button type="button" class="tour-region-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm" data-region="all">Semua</button>
+              <button type="button" class="tour-region-btn px-2.5 py-1 rounded-lg text-slate-500" data-region="asia">Asia</button>
+              <button type="button" class="tour-region-btn px-2.5 py-1 rounded-lg text-slate-500" data-region="japan">Jepang</button>
+              <button type="button" class="tour-region-btn px-2.5 py-1 rounded-lg text-slate-500" data-region="europe">Eropa 2027</button>
+            </div>
           </div>
         </div>
 

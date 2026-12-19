@@ -1,7 +1,7 @@
 // =========================================================
 // PULSEWAVE — AUTO LIVE STATS LOADER (YouTube MV / PV / DP + Delta + Compare Table)
 // Membaca ./data/live-stats.json (update otomatis 00:00 & 12:00 KST)
-// Fallback otomatis ke data/treasure.js agar kartu video terbaru tidak pernah kosong.
+// Menampilkan loading skeleton sebelum fetch selesai agar thumbnail resmi YT tidak kedip huruf.
 // =========================================================
 (function () {
   function fmtId(n) {
@@ -55,6 +55,74 @@
     return [];
   }
 
+  function renderRecentVideosSkeleton() {
+    const wrap = document.getElementById('liveRecentVideosList');
+    if (!wrap) return;
+    wrap.innerHTML = [1, 2, 3].map(() => `
+      <div class="rounded-2xl overflow-hidden bg-[#F5F6FA] dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 animate-pulse flex flex-col">
+        <div class="aspect-video w-full bg-slate-200 dark:bg-slate-800/80"></div>
+        <div class="p-3 space-y-2">
+          <div class="h-3.5 w-4/5 rounded bg-slate-200 dark:bg-slate-800"></div>
+          <div class="flex justify-between">
+            <div class="h-2.5 w-16 rounded bg-slate-200 dark:bg-slate-800"></div>
+            <div class="h-2.5 w-20 rounded bg-slate-200 dark:bg-slate-800"></div>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  function populateThumbMap(videos) {
+    const map = window.PULSEWAVE_YT_THUMB_MAP || {};
+    (Array.isArray(videos) ? videos : []).forEach(v => {
+      if (!v || !v.id) return;
+      const rawTitle = String(v.title || '');
+      const lower = rawTitle.toLowerCase();
+      map[lower] = v.id;
+      const quoted = rawTitle.match(/'([^']+)'/);
+      if (quoted && quoted[1]) {
+        const qClean = quoted[1].toLowerCase().trim();
+        map[qClean] = v.id;
+        const parenMatch = qClean.match(/\(([^)]+)\)/);
+        if (parenMatch && parenMatch[1]) map[parenMatch[1].trim()] = v.id;
+      }
+      const cleaned = lower
+        .replace(/treasure\s*-\s*/g, '')
+        .replace(/m\/v|music video|dance performance video|performance video|dance practice video/g, '')
+        .replace(/['"`]/g, '')
+        .trim();
+      if (cleaned) map[cleaned] = v.id;
+    });
+    window.PULSEWAVE_YT_THUMB_MAP = map;
+    if (typeof window.renderSongTableAndMilestones === 'function') {
+      try {
+        window.renderSongTableAndMilestones();
+      } catch (e) {}
+    }
+  }
+
+  function updateMilestoneBanner(totalViews) {
+    const target = 5000000000; // 5 Miliar views
+    const bar = document.getElementById('milestoneViewsProgressBar');
+    const pctEl = document.getElementById('milestoneViewsPct');
+    const leftEl = document.getElementById('milestoneViewsLeft');
+    if (!bar && !pctEl && !leftEl) return;
+
+    const current = Number(totalViews || 0);
+    if (current <= 0) return;
+    const pct = Math.min(100, (current / target) * 100);
+    const remain = Math.max(0, target - current);
+
+    if (bar) bar.style.width = pct.toFixed(1) + '%';
+    if (pctEl) pctEl.textContent = pct.toFixed(1).replace('.', ',') + '%';
+    if (leftEl) {
+      if (remain > 0) {
+        leftEl.innerHTML = `Saat ini <strong>${fmtId(current)}</strong> views · kurang <strong>${fmtId(remain)}</strong> tayangan lagi menuju rekor <strong>5.000.000.000 (5B)</strong> views kanal resmi @treasure.`;
+      } else {
+        leftEl.innerHTML = `Selamat! Kanal resmi @treasure telah menembus <strong>${fmtId(current)}</strong> tayangan (melampaui target 5 Miliar)!`;
+      }
+    }
+  }
+
   function renderRecentVideos(videos, updatedLabel) {
     const wrap = document.getElementById('liveRecentVideosList');
     const sub = document.getElementById('liveRecentVideosSub');
@@ -72,13 +140,14 @@
       wrap.innerHTML = liveFiltered.slice(0, 3).map(v => {
         const id = escHtml(v.id);
         const title = escHtml(v.title || 'Video YouTube');
-        const thumb = `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+        const thumbPrimary = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+        const thumbFallback = `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
         const href = `https://www.youtube.com/watch?v=${id}`;
         const meta = catMeta(v._cat);
         return `
           <a href="${href}" target="_blank" rel="noopener noreferrer" class="group rounded-2xl overflow-hidden bg-[#F5F6FA] dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 hover:border-purple-500/60 transition flex flex-col">
             <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
-              <img src="${thumb}" alt="${title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              <img src="${thumbPrimary}" onerror="this.onerror=null;this.src='${thumbFallback}';" alt="${title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
               <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold border backdrop-blur-sm bg-slate-950/75 ${meta.cls}">${meta.label}</span>
             </div>
             <div class="p-3 space-y-1.5 flex-1 flex flex-col justify-between">
@@ -93,7 +162,7 @@
       return;
     }
 
-    // Fallback aman: tampilkan 6 rilis MV / PV / DP terbaru dari katalog resmi data/treasure.js agar tidak pernah kosong
+    // Fallback aman hanya jika fetch live-stats.json gagal / kosong
     const fallbackSongs = getTreasureSongs()
       .filter(s => s && (s.type === 'MV' || s.type === 'PV' || s.type === 'DP'))
       .slice()
@@ -236,6 +305,59 @@
     }
   }
 
+  function renderDailyDiffSummary(sortedRows) {
+    const wrap = document.getElementById('dailyDiffSummary');
+    if (!wrap) return;
+    if (!sortedRows.length) {
+      wrap.innerHTML = '';
+      return;
+    }
+
+    const today = sortedRows[0];
+    const yesterday = sortedRows.length >= 2 ? sortedRows[1] : null;
+
+    if (!yesterday) {
+      wrap.innerHTML = `
+        <div class="rounded-2xl p-3 bg-[#F5F6FA] dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Hari Ini (${escHtml(today.date || '-')})</div>
+          <div class="font-mono font-extrabold text-sm mt-0.5">${fmtId(today.totalViews)} views</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">Snapshot hari dasar tersimpan</div>
+        </div>
+        <div class="rounded-2xl p-3 bg-[#F5F6FA] dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Kemarin</div>
+          <div class="font-mono font-bold text-sm text-slate-400 mt-0.5">Menunggu data besok</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">Otomatis 00:00 &amp; 12:00 KST</div>
+        </div>
+        <div class="rounded-2xl p-3 bg-purple-500/5 border border-purple-500/20">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-purple-400">Selisih Harian (Hari Ini − Kemarin)</div>
+          <div class="font-mono font-bold text-xs text-purple-300 mt-1">Aktif otomatis mulai hari ke-2</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">Kolom kenaikan akan terisi +views &amp; +subs</div>
+        </div>`;
+      return;
+    }
+
+    const diffViews = Number(today.totalViews || 0) - Number(yesterday.totalViews || 0);
+    const diffSubs = Number(today.subscribers || 0) - Number(yesterday.subscribers || 0);
+    const signV = diffViews >= 0 ? '+' : '';
+    const signS = diffSubs >= 0 ? '+' : '';
+
+    wrap.innerHTML = `
+      <div class="rounded-2xl p-3 bg-[#F5F6FA] dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Hari Ini (${escHtml(today.date || '-')})</div>
+        <div class="font-mono font-extrabold text-sm mt-0.5">${fmtId(today.totalViews)} views</div>
+        <div class="text-[10px] text-slate-400 mt-0.5">${fmtShort(today.subscribers)} subscribers</div>
+      </div>
+      <div class="rounded-2xl p-3 bg-[#F5F6FA] dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Kemarin (${escHtml(yesterday.date || '-')})</div>
+        <div class="font-mono font-bold text-sm text-slate-600 dark:text-slate-300 mt-0.5">${fmtId(yesterday.totalViews)} views</div>
+        <div class="text-[10px] text-slate-400 mt-0.5">${fmtShort(yesterday.subscribers)} subscribers</div>
+      </div>
+      <div class="rounded-2xl p-3 bg-emerald-500/10 border border-emerald-500/25">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-500">Selisih (Hari Ini − Kemarin)</div>
+        <div class="font-mono font-extrabold text-sm text-emerald-500 mt-0.5">${diffViews >= 0 ? '↑ ' : '↓ '}${signV}${fmtId(diffViews)} views</div>
+        <div class="text-[10px] text-emerald-600 dark:text-emerald-300 mt-0.5">${signS}${fmtId(diffSubs)} subscribers</div>
+      </div>`;
+  }
 
   async function loadDailyHistory() {
     const tbody = document.getElementById('liveDailyHistoryBody');
@@ -249,7 +371,10 @@
       window.PULSEWAVE_DAILY_HISTORY = rows;
       if (badge) badge.textContent = `${rows.length} hari tercatat`;
 
-      const latest = rows.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).slice(0, 14);
+      const sorted = rows.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      renderDailyDiffSummary(sorted);
+
+      const latest = sorted.slice(0, 14);
       tbody.innerHTML = latest.map(r => `
         <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/40 transition">
           <td class="py-2.5 px-2 font-mono font-bold">${escHtml(r.date || '')}</td>
@@ -269,14 +394,16 @@
 
   async function applyLiveStats() {
     wireCompareControls();
-    // Render fallback langsung agar tidak pernah kosong sambil menunggu fetch JSON
-    renderRecentVideos([], '');
+    renderRecentVideosSkeleton();
     renderCompareTable(null);
     loadDailyHistory();
 
     try {
       const res = await fetch('./data/live-stats.json?ts=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
-      if (!res.ok) return;
+      if (!res.ok) {
+        renderRecentVideos([], '');
+        return;
+      }
       const data = await res.json();
       window.PULSEWAVE_LIVE_STATS = data;
 
@@ -293,6 +420,8 @@
 
         const cardEl = document.getElementById('liveTotalViewsCard');
         if (cardEl) cardEl.textContent = fmtId(yt.totalViews);
+
+        updateMilestoneBanner(yt.totalViews);
 
         const subShort = document.getElementById('liveSubsShort');
         if (subShort && yt.subscribers > 0) subShort.textContent = fmtShort(yt.subscribers, 'B', ' jt');
@@ -322,7 +451,10 @@
             dropEmoji.innerHTML = `<img src="${escHtml(yt.avatarUrl)}" alt="TREASURE" class="w-4 h-4 rounded-full object-cover inline-block" />`;
           }
         }
+        populateThumbMap(yt.recentVideos);
         renderRecentVideos(yt.recentVideos, data.updatedAtKst || data.updatedAtWib || '');
+      } else {
+        renderRecentVideos([], '');
       }
 
       renderCompareTable(data);
@@ -333,7 +465,7 @@
         if (data.updatedAtKst) updBadge.title = 'Jadwal: 00:00 & 12:00 KST (22:00 & 10:00 WIB) • Terakhir: ' + data.updatedAtKst;
       }
     } catch (e) {
-      // Tetap gunakan fallback statis dari data/treasure.js
+      renderRecentVideos([], '');
     }
   }
 
