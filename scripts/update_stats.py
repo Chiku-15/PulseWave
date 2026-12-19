@@ -128,7 +128,7 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
         # Ambil hingga 4 halaman (200 upload terbaru) supaya tetap dapat video full di sela Shorts/clip
         video_ids = []
         page_token = ""
-        for _ in range(4):
+        for _ in range(10):
             params = {
                 "part": "contentDetails",
                 "playlistId": uploads_id,
@@ -180,6 +180,16 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
                     "comments": int(vs.get("commentCount", 0)),
                 })
         recent_videos.sort(key=lambda x: x.get("publishedAt") or "", reverse=True)
+        thumb_map = {}
+        for rv in recent_videos:
+            t_low = (rv.get("title") or "").lower()
+            vid = rv.get("id")
+            if not vid:
+                continue
+            thumb_map[t_low] = vid
+            m_q = re.search(r"'([^']+)'", rv.get("title") or "")
+            if m_q:
+                thumb_map[m_q.group(1).lower().strip()] = vid
         recent_videos = recent_videos[:12]
 
     return {
@@ -197,6 +207,7 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
         "deltaSubscribers": delta_subs,
         "deltaHours": delta_hours,
         "recentVideos": recent_videos,
+        "videoThumbMap": thumb_map if uploads_id else {},
     }
 
 
