@@ -1,6 +1,6 @@
 {
-  "updatedAtUtc": "2026-12-19T16:33:43Z",
-  "updatedAtWib": "19 Dec 2026, 23:33 WIB",
+  "updatedAtUtc": "2026-12-19T17:03:43Z",
+  "updatedAtWib": "20 Dec 2026, 00:03 WIB",
   "youtube": {
     "enabled": true,
     "handle": "@treasure",
@@ -22,8 +22,8 @@
         "category": "MV",
         "durationSec": 173,
         "publishedAt": "2026-11-02T09:10:03Z",
-        "views": 113894958,
-        "likes": 275036,
+        "views": 113895850,
+        "likes": 275042,
         "comments": 60431
       },
       {
@@ -32,8 +32,8 @@
         "category": "PV",
         "durationSec": 169,
         "publishedAt": "2026-08-23T15:00:04Z",
-        "views": 30993670,
-        "likes": 114254,
+        "views": 30993801,
+        "likes": 114256,
         "comments": 6180
       },
       {
@@ -42,15 +42,64 @@
         "category": "PV",
         "durationSec": 176,
         "publishedAt": "2026-06-24T09:00:02Z",
-        "views": 29144645,
+        "views": 29144675,
         "likes": 64224,
         "comments": 2403
+      },
+      {
+        "id": "GCedXwbwMfQ",
+        "title": "TREASURE - '난리나 (NALLY-NA) (HYUNHAYO)’ M/V",
+        "category": "MV",
+        "durationSec": 184,
+        "publishedAt": "2026-06-22T09:00:06Z",
+        "views": 58162316,
+        "likes": 190364,
+        "comments": 18408
+      },
+      {
+        "id": "nSKPJ2UmnqU",
+        "title": "TREASURE - ‘ZOOM ZOOM’ DANCE PRACTICE VIDEO",
+        "category": "DP",
+        "durationSec": 195,
+        "publishedAt": "2026-06-16T09:00:01Z",
+        "views": 31817412,
+        "likes": 160157,
+        "comments": 10485
+      },
+      {
+        "id": "WL5PnZkZ7oM",
+        "title": "TREASURE - ‘IF I’ DANCE PERFORMANCE VIDEO",
+        "category": "PV",
+        "durationSec": 195,
+        "publishedAt": "2026-06-02T15:00:04Z",
+        "views": 42740792,
+        "likes": 152175,
+        "comments": 6909
+      },
+      {
+        "id": "QERKD90hG98",
+        "title": "TREASURE - ‘IF I’ M/V",
+        "category": "MV",
+        "durationSec": 188,
+        "publishedAt": "2026-06-01T09:00:03Z",
+        "views": 127749447,
+        "likes": 538342,
+        "comments": 190009
       }
-    ]
+    ],
+    "videoThumbMap": {
+      "treasure - ‘shock’ m/v": "u_hpZueWI9g",
+      "treasure – ‘danger’ dance performance video": "DIxRlfHq9Fo",
+      "treasure – ‘난리나 (nally-na) (hyunhayo)’ dance performance video": "vW-FVdrv_8Q",
+      "treasure - '난리나 (nally-na) (hyunhayo)’ m/v": "GCedXwbwMfQ",
+      "treasure - ‘zoom zoom’ dance practice video": "nSKPJ2UmnqU",
+      "treasure - ‘if i’ dance performance video": "WL5PnZkZ7oM",
+      "treasure - ‘if i’ m/v": "QERKD90hG98"
+    }
   },
   "spotify": {
     "enabled": false,
     "note": "Siap diaktifkan: tambahkan SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, dan SPOTIFY_ARTIST_ID di GitHub Secrets."
   },
-  "updatedAtKst": "20 Dec 2026, 01:33 KST"
+  "updatedAtKst": "20 Dec 2026, 02:03 KST"
 }
