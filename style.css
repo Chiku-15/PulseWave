@@ -1,0 +1,32 @@
+html {
+  scroll-behavior: smooth;
+}
+
+.pw-gradient {
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+}
+
+.pw-gradient-text {
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+select option {
+  background-color: #ffffff;
+  color: #0f1222;
+}
+
+.dark select option {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
