@@ -33,7 +33,7 @@
   function classifyCategory(v) {
     if (v && (v.category === 'MV' || v.category === 'PV' || v.category === 'DP')) return v.category;
     const t = String((v && v.title) || '').toLowerCase();
-    if (/teaser|making|behind|reaction|shorts?|trailer|highlight|countdown|preview|vlog|episode|t-log|treasure map|#shorts/.test(t)) return null;
+    if (/\b(clip|clips|cut|teaser|making|behind|reaction|shorts?|trailer|highlight|countdown|preview|vlog|episode|t-log|treasure map|sampler|concept|visual film|mood film|moving poster|jacket|poster|self cam|coming soon)\b|#shorts/.test(t)) return null;
     if (/dance\s*practice|practice\s*video|choreography\s*video/.test(t)) return 'DP';
     if (/dance\s*performance|performance\s*video|\bp\/v\b|\bpv\b|\bperformance\b/.test(t)) return 'PV';
     if (/\bm\/v\b|\bmv\b|music\s*video/.test(t)) return 'MV';
@@ -52,6 +52,7 @@
     if (!wrap) return;
 
     const filtered = (Array.isArray(videos) ? videos : [])
+      .filter(v => !v.durationSec || v.durationSec >= 120)
       .map(v => ({ ...v, _cat: classifyCategory(v) }))
       .filter(v => v._cat);
 

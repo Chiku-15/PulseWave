@@ -25,11 +25,24 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_FILE = ROOT / "data" / "live-stats.json"
 
 EXCLUDE_RE = re.compile(
-    r"\b(teaser|making|behind|reaction|shorts?|trailer|highlight|countdown|preview|spoiler|"
+    r"\b(clip|clips|teaser|making|behind|reaction|shorts?|trailer|highlight|countdown|preview|spoiler|"
     r"challenge|vlog|episode|ep\.|t-log|treasure map|commentary|recording|unboxing|interview|"
-    r"live clip|special clip|stage cam|fancam|focus|relay|lyric|audio|ver\.?\s*eng|jp\s*ver)\b|#shorts",
+    r"stage cam|fancam|focus|relay|lyric|audio|cut|sampler|concept|visual film|mood film|"
+    r"moving poster|jacket|poster|self cam|live clip|special clip|coming soon|ver\.?\s*eng|jp\s*ver)\b|#shorts",
     re.IGNORECASE,
 )
+
+MIN_FULL_DURATION_SEC = 120  # Wajib >= 2 menit agar klip pendek / Shorts tidak pernah masuk
+
+
+def parse_iso_duration(iso: str | None) -> int:
+    if not iso:
+        return 0
+    m = re.match(r"^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$", iso)
+    if not m:
+        return 0
+    h, mi, s = (int(x or 0) for x in m.groups())
+    return h * 3600 + mi * 60 + s
 
 
 def classify_video(title: str) -> str | None:
@@ -111,28 +124,36 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
     uploads_id = (ch.get("contentDetails") or {}).get("relatedPlaylists", {}).get("uploads", "")
     recent_videos = []
     if uploads_id:
-        # Ambil 50 upload terbaru agar tetap dapat MV / PV / DP di antara vlog/teaser
-        pl_url = (
-            "https://www.googleapis.com/youtube/v3/playlistItems?"
-            + urllib.parse.urlencode({
+        # Ambil hingga 2 halaman (100 upload terbaru) supaya tetap dapat video full di sela Shorts/clip
+        video_ids = []
+        page_token = ""
+        for _ in range(2):
+            params = {
                 "part": "contentDetails",
                 "playlistId": uploads_id,
                 "maxResults": 50,
                 "key": api_key,
-            })
-        )
-        pl_data = http_get_json(pl_url)
-        video_ids = [
-            it["contentDetails"]["videoId"]
-            for it in (pl_data.get("items") or [])
-            if it.get("contentDetails", {}).get("videoId")
-        ]
-        if video_ids:
+            }
+            if page_token:
+                params["pageToken"] = page_token
+            pl_data = http_get_json("https://www.googleapis.com/youtube/v3/playlistItems?" + urllib.parse.urlencode(params))
+            for it in pl_data.get("items") or []:
+                vid = it.get("contentDetails", {}).get("videoId")
+                if vid:
+                    video_ids.append(vid)
+            page_token = pl_data.get("nextPageToken") or ""
+            if not page_token:
+                break
+
+        for i in range(0, len(video_ids), 50):
+            batch = video_ids[i:i + 50]
+            if not batch:
+                continue
             v_url = (
                 "https://www.googleapis.com/youtube/v3/videos?"
                 + urllib.parse.urlencode({
-                    "part": "snippet,statistics",
-                    "id": ",".join(video_ids),
+                    "part": "snippet,statistics,contentDetails",
+                    "id": ",".join(batch),
                     "key": api_key,
                 })
             )
@@ -143,18 +164,22 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
                 cat = classify_video(title)
                 if not cat:
                     continue
+                dur_sec = parse_iso_duration((v.get("contentDetails") or {}).get("duration"))
+                if dur_sec and dur_sec < MIN_FULL_DURATION_SEC:
+                    continue
                 vs = v.get("statistics", {})
                 recent_videos.append({
                     "id": v.get("id"),
                     "title": title,
                     "category": cat,
+                    "durationSec": dur_sec,
                     "publishedAt": sn.get("publishedAt"),
                     "views": int(vs.get("viewCount", 0)),
                     "likes": int(vs.get("likeCount", 0)),
                     "comments": int(vs.get("commentCount", 0)),
                 })
-            recent_videos.sort(key=lambda x: x.get("publishedAt") or "", reverse=True)
-            recent_videos = recent_videos[:12]
+        recent_videos.sort(key=lambda x: x.get("publishedAt") or "", reverse=True)
+        recent_videos = recent_videos[:12]
 
     return {
         "enabled": True,

@@ -1,52 +1,16 @@
 {
-  "updatedAtUtc": "2026-12-19T10:21:21Z",
-  "updatedAtWib": "19 Dec 2026, 17:21 WIB",
+  "updatedAtUtc": null,
+  "updatedAtWib": null,
   "youtube": {
     "enabled": true,
     "handle": "@treasure",
-    "channelId": "UCx9hXYOCvUYwrprEqe4ZQHA",
-    "title": "TREASURE (트레저)",
-    "totalViews": 4364437972,
-    "subscribers": 8100000,
-    "videoCount": 2009,
-    "prevTotalViews": 4351851291,
-    "prevSubscribers": 8090000,
-    "deltaViews": 12586681,
-    "deltaSubscribers": 10000,
-    "deltaHours": null,
-    "recentVideos": [
-      {
-        "id": "AOUl5O58zYM",
-        "title": "‘SHOCK’ M/V Performance Clip 3",
-        "category": "PV",
-        "publishedAt": "2026-11-14T05:00:21Z",
-        "views": 54113,
-        "likes": 10126,
-        "comments": 61
-      },
-      {
-        "id": "tvlqQ2VfHbE",
-        "title": "‘SHOCK’ M/V Performance Clip 2",
-        "category": "PV",
-        "publishedAt": "2026-11-14T04:30:04Z",
-        "views": 44337,
-        "likes": 10427,
-        "comments": 65
-      },
-      {
-        "id": "HxzlF7WRclo",
-        "title": "‘SHOCK’ M/V Performance Clip 1",
-        "category": "PV",
-        "publishedAt": "2026-11-14T04:00:37Z",
-        "views": 46823,
-        "likes": 10363,
-        "comments": 77
-      }
-    ]
+    "totalViews": 4351851291,
+    "subscribers": 8090000,
+    "videoCount": 2005,
+    "recentVideos": []
   },
   "spotify": {
     "enabled": false,
     "note": "Siap diaktifkan: tambahkan SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, dan SPOTIFY_ARTIST_ID di GitHub Secrets."
-  },
-  "updatedAtKst": "19 Dec 2026, 19:21 KST"
+  }
 }
