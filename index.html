@@ -654,7 +654,7 @@
             <h2 class="text-base sm:text-lg font-extrabold">🏆 Arsip Trofi &amp; Penghargaan</h2>
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-500">Rekap Resmi</span>
           </div>
-          <div id="awardsCombinedList" class="space-y-2.5"></div>
+          <div id="awardsCombinedList" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1.5"></div>
         </div>
       </div>
 
@@ -697,16 +697,18 @@
             </select>
             <select id="tourNameSelect" aria-label="Filter Nama Konser" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none">
               <option value="all">Semua Tur</option>
-              <option value="HELLO Japan Arena Tour">HELLO Japan Arena Tour</option>
-              <option value="HELLO Asia Tour">HELLO Asia Tour</option>
-              <option value="REBOOT Tour">REBOOT Tour</option>
-              <option value="HELLO &amp; REBOOT Tour">HELLO &amp; REBOOT (Seoul)</option>
+              <option value="THE STAGE 2026 [NEW WAV]">THE STAGE 2026 [NEW WAV]</option>
               <option value="PULSE ON Tour">PULSE ON Tour (2025–26)</option>
+              <option value="SPECIAL MOMENT (2025)">SPECIAL MOMENT (2025 US)</option>
+              <option value="REBOOT Tour">REBOOT Tour (2023–24)</option>
+              <option value="HELLO Asia Tour">HELLO Asia Tour (2023)</option>
+              <option value="HELLO Japan Arena Tour">HELLO Japan Arena Tour (2022–23)</option>
             </select>
             <div class="flex flex-wrap gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold">
               <button type="button" class="tour-region-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm" data-region="all">Semua</button>
               <button type="button" class="tour-region-btn px-2.5 py-1 rounded-lg text-slate-500" data-region="asia">Asia</button>
               <button type="button" class="tour-region-btn px-2.5 py-1 rounded-lg text-slate-500" data-region="japan">Jepang</button>
+              <button type="button" class="tour-region-btn px-2.5 py-1 rounded-lg text-slate-500" data-region="usa">Amerika (2025)</button>
             </div>
           </div>
         </div>

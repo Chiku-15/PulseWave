@@ -1428,6 +1428,11 @@ function renderTourMap() {
     bangkok:     { dx: -7,  dy: 1,  anchor: 'end' },
     kualalumpur: { dx: -7,  dy: 0,  anchor: 'end' },
     singapore:   { dx: 7,   dy: 4,  anchor: 'start' },
+    fukui:       { dx: -6,  dy: -6, anchor: 'end' },
+    nyc:         { dx: 6,   dy: -5, anchor: 'start' },
+    dc:          { dx: 6,   dy: 8,  anchor: 'start' },
+    oakland:     { dx: -6,  dy: -5, anchor: 'end' },
+    la:          { dx: 6,   dy: 7,  anchor: 'start' },
     jakarta:     { dx: 0,   dy: 11, anchor: 'middle' },
   };
 
@@ -1445,7 +1450,7 @@ function renderTourMap() {
   }).join('');
 
   mapWrap.innerHTML = `
-    <svg viewBox="655 88 188 158" class="w-full h-auto max-h-[520px] rounded-xl bg-gradient-to-b from-[#071326] via-[#0B1C38] to-[#071122] border border-sky-500/20">
+    <svg viewBox="${state.tourRegion === 'usa' || selTour === 'SPECIAL MOMENT (2025)' ? '45 45 270 155' : (filtered.some(t => t.region === 'usa') ? '25 40 865 250' : '655 88 188 158')}" class="w-full h-auto max-h-[520px] rounded-xl bg-gradient-to-b from-[#071326] via-[#0B1C38] to-[#071122] border border-sky-500/20">
       <defs>
         <pattern id="worldGrid" width="46" height="38" patternUnits="userSpaceOnUse">
           <path d="M 46 0 L 0 0 0 38" fill="none" stroke="rgba(56,189,248,0.08)" stroke-width="0.8" />
