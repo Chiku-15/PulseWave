@@ -1,0 +1,16 @@
+{
+  "updatedAtUtc": null,
+  "updatedAtWib": null,
+  "youtube": {
+    "enabled": true,
+    "handle": "@treasure",
+    "totalViews": 4351851291,
+    "subscribers": 8090000,
+    "videoCount": 2005,
+    "recentVideos": []
+  },
+  "spotify": {
+    "enabled": false,
+    "note": "Siap diaktifkan: tambahkan SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, dan SPOTIFY_ARTIST_ID di GitHub Secrets."
+  }
+}

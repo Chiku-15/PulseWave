@@ -159,7 +159,7 @@
             <div>
               <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tayangan Live — Total Views YouTube</div>
               <div class="flex items-baseline gap-2.5 mt-0.5">
-                <h2 class="text-2xl sm:text-3xl font-extrabold tabular-nums">4.351.851.291</h2>
+                <h2 id="liveTotalViewsHero" class="text-2xl sm:text-3xl font-extrabold tabular-nums">4.351.851.291</h2>
                 <span class="text-xs font-semibold text-emerald-500">↑ +64,95 jt / bulan</span>
               </div>
               <p id="liveRangeSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
@@ -205,21 +205,21 @@
                 <div>
                   <div class="flex justify-between text-[11px]">
                     <span class="text-pink-500 font-semibold">Total Views</span>
-                    <span class="font-mono font-bold">4,35B</span>
+                    <span id="liveTotalViewsShort" class="font-mono font-bold">4,35B</span>
                   </div>
-                  <div class="text-[10px] text-slate-400">4.351.851.291 tayangan</div>
+                  <div id="liveTotalViewsExact" class="text-[10px] text-slate-400">4.351.851.291 tayangan</div>
                 </div>
                 <div>
                   <div class="flex justify-between text-[11px]">
                     <span class="text-purple-400 font-semibold">Subscribers</span>
-                    <span class="font-mono font-bold">8,09 jt</span>
+                    <span id="liveSubsShort" class="font-mono font-bold">8,09 jt</span>
                   </div>
-                  <div class="text-[10px] text-slate-400">8.090.000 pelanggan</div>
+                  <div id="liveSubsExact" class="text-[10px] text-slate-400">8.090.000 pelanggan</div>
                 </div>
                 <div>
                   <div class="flex justify-between text-[11px]">
                     <span class="text-sky-400 font-semibold">Total Video</span>
-                    <span class="font-mono font-bold">2.005</span>
+                    <span id="liveVideoCount" class="font-mono font-bold">2.005</span>
                   </div>
                   <div class="text-[10px] text-slate-400">MV, PV, DP &amp; konten resmi</div>
                 </div>
@@ -234,7 +234,7 @@
               <div class="text-[11px] text-slate-500 dark:text-slate-400">Tayangan / Bulan</div>
             </div>
             <div class="p-3 rounded-2xl bg-[#F5F6FA] dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
-              <div class="text-sm sm:text-lg font-extrabold tabular-nums">4.351.851.291</div>
+              <div id="liveTotalViewsCard" class="text-sm sm:text-lg font-extrabold tabular-nums">4.351.851.291</div>
               <div class="text-[11px] text-slate-500 dark:text-slate-400">Total Views YouTube</div>
             </div>
             <div class="p-3 rounded-2xl bg-[#F5F6FA] dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
@@ -902,7 +902,7 @@
       </div>
       <div class="border-t border-slate-200/70 dark:border-slate-800/70 pt-4 flex flex-wrap items-center justify-between gap-2 text-[11px]">
         <span>© PulseWave · Live &amp; Terkurasi · Platform Statistik K-Pop Murni Indonesia</span>
-        <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold">● Edisi Statistik Murni</span>
+        <span id="liveUpdatedBadge" class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold">● Edisi Statistik Murni</span>
       </div>
     </div>
   </footer>
@@ -1008,5 +1008,7 @@
   <script src="data/artists-registry.js"></script>
   <script src="data/treasure.js"></script>
   <script src="app.js"></script>
+  <script src="data/live-stats-loader.js"></script>
+
 </body>
 </html>
