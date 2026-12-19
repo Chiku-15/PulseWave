@@ -187,6 +187,7 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
         "handle": f"@{clean_handle}",
         "channelId": ch.get("id"),
         "title": ch.get("snippet", {}).get("title"),
+        "avatarUrl": ((ch.get("snippet", {}).get("thumbnails") or {}).get("high") or (ch.get("snippet", {}).get("thumbnails") or {}).get("medium") or (ch.get("snippet", {}).get("thumbnails") or {}).get("default") or {}).get("url"),
         "totalViews": total_views,
         "subscribers": subscribers,
         "videoCount": video_count,

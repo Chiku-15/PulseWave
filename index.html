@@ -336,7 +336,7 @@
           <div>
             <h2 class="text-lg font-extrabold">📈 Riwayat Harian Otomatis</h2>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              1 baris angka tersimpan otomatis setiap hari (patokan tanggal KST) ke <code>data/daily-history.json</code>.
+              Menampilkan <strong>kenaikan khusus 1 hari itu</strong> (setelah ada data hari sebelumnya) + total kumulatif sejak debut. Disimpan maks. 730 hari (14 terbaru tampil di sini).
             </p>
           </div>
           <span id="liveHistoryCountBadge" class="px-3 py-1 rounded-full bg-purple-500/10 text-purple-500 dark:text-purple-300 border border-purple-500/25 text-[11px] font-bold shrink-0">
@@ -348,8 +348,8 @@
             <thead>
               <tr class="border-b border-slate-200 dark:border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
                 <th class="py-2.5 px-2">Tanggal (KST)</th>
-                <th class="py-2.5 px-2 text-right">Total Views YT</th>
-                <th class="py-2.5 px-2 text-right">Kenaikan Harian</th>
+                <th class="py-2.5 px-2 text-right">Kenaikan Hari Ini</th>
+                <th class="py-2.5 px-2 text-right">Total Kumulatif YT</th>
                 <th class="py-2.5 px-2 text-right">Subscribers YT</th>
                 <th class="py-2.5 px-2 text-right">Total Video</th>
                 <th class="py-2.5 px-2 text-right">Spotify</th>
@@ -790,23 +790,23 @@
           </div>
 
           <!-- 10. PulseWave Wrapped (Kartu PNG) -->
-          <div data-fandom-modal="wrapped" class="fandom-feature-card h-full cursor-pointer rounded-3xl p-5 bg-white dark:bg-[#121526] border border-purple-500/35 shadow-sm flex flex-col justify-between gap-4 hover:border-purple-400 hover:-translate-y-0.5 transition">
+          <div data-fandom-modal="wrapped" class="fandom-feature-card h-full cursor-pointer rounded-3xl p-5 bg-gradient-to-br from-purple-950/60 via-[#15182B] to-pink-950/50 border border-purple-500/50 shadow-lg flex flex-col justify-between gap-4 hover:border-pink-400 hover:-translate-y-0.5 transition">
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <div class="w-9 h-9 rounded-xl pw-gradient text-white flex items-center justify-center text-base shrink-0">✨</div>
-                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-400 border border-purple-500/30">Kartu PNG • Personal</span>
+                <div class="w-10 h-10 rounded-xl pw-gradient text-white flex items-center justify-center text-lg shadow-md shrink-0">✨</div>
+                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-gradient-to-r from-purple-500/30 to-pink-500/30 text-pink-200 border border-pink-400/40">Kartu PNG • Personal</span>
               </div>
-              <h3 class="font-extrabold text-base leading-snug">PulseWave Wrapped Teume</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                Buat kartu rangkuman bias, era favorit, lagu pilihan, &amp; skor PWMA 2027 untuk diunduh sebagai PNG.
+              <h3 class="font-extrabold text-base text-white leading-snug">PulseWave Wrapped Teume</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Buat kartu rangkuman bias, era favorit, lagu andalan, &amp; statistik YouTube 2026 siap unduh PNG untuk dibagikan.
               </p>
-              <div class="flex flex-wrap gap-1.5 text-[10px]">
-                <span class="px-2 py-1 rounded-lg bg-[#F5F6FA] dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800">💎 Bias &amp; Era Favorit</span>
-                <span class="px-2 py-1 rounded-lg bg-[#F5F6FA] dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800">🏆 Skor PWMA 2027</span>
-                <span class="px-2 py-1 rounded-lg bg-[#F5F6FA] dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800">📥 Unduh PNG</span>
+              <div class="flex flex-wrap gap-1.5 text-[10px] text-slate-200">
+                <span class="px-2 py-1 rounded-lg bg-white/10 border border-white/15">💎 Bias &amp; Era Favorit</span>
+                <span class="px-2 py-1 rounded-lg bg-white/10 border border-white/15">📊 Stats YouTube 2026</span>
+                <span class="px-2 py-1 rounded-lg bg-white/10 border border-white/15">📥 Unduh PNG</span>
               </div>
             </div>
-            <span class="text-xs font-extrabold text-purple-600 dark:text-purple-400">Buat Kartu Wrapped →</span>
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-300">Buat Kartu Wrapped →</span>
           </div>
         </div>
       </section>
@@ -844,7 +844,7 @@
             <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-amber-300">PulseWave Hub • TREASURE</span>
             <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">🧭 Eksplorasi &amp; Arsip TREASURE</h1>
             <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">
-              Katalog pencarian EN + Hangul, rak diskografi, arsip variety, timeline era, line distribution, papan fanchant, dan PC binder.
+              Katalog pencarian EN + Hangul, peta diskografi, line distribution visualizer, dan papan fanchant konser.
             </p>
           </div>
           <button type="button" id="openChangelogFromExplore" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold transition">
@@ -884,29 +884,6 @@
             <span class="text-xs font-extrabold text-purple-500">Buka Diskografi →</span>
           </div>
 
-          <div data-fandom-modal="varietyArchive" class="fandom-feature-card h-full cursor-pointer rounded-3xl p-5 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-4 hover:border-purple-500/60 hover:-translate-y-0.5 transition">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <div class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-base">🎬</div>
-                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-400">Semua Seri</span>
-              </div>
-              <h3 class="font-extrabold text-base">Arsip Variety &amp; Drama</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Panduan episode T-MAP, TMI, Shining SOLO, Web Drama &amp; konten resmi dengan tautan YouTube.</p>
-            </div>
-            <span class="text-xs font-extrabold text-purple-500">Jelajahi Konten →</span>
-          </div>
-
-          <div data-fandom-modal="eraTimeline" class="fandom-feature-card h-full cursor-pointer rounded-3xl p-5 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-4 hover:border-purple-500/60 hover:-translate-y-0.5 transition">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-base">🎨</div>
-                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">Era &amp; On This Day</span>
-              </div>
-              <h3 class="font-extrabold text-base">Timeline Era &amp; On This Day</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Momen bersejarah pada tanggal hari ini &amp; kronologi lengkap era comeback 2020–2026.</p>
-            </div>
-            <span class="text-xs font-extrabold text-purple-500">Jelajahi Sejarah →</span>
-          </div>
         </div>
       </section>
 
@@ -914,7 +891,7 @@
       <section class="space-y-4">
         <div>
           <h2 class="text-lg sm:text-xl font-extrabold">💎 Analisis Lagu, Konser &amp; Koleksi Teume</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Cek pembagian part member, latih fanchant konser, dan kelola koleksi photocard virtual.</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Cek pembagian part member dengan thumbnail lagu dan latih fanchant konser.</p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div data-fandom-modal="lineDistribution" class="fandom-feature-card h-full cursor-pointer rounded-3xl p-5 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-4 hover:border-purple-500/60 hover:-translate-y-0.5 transition">
@@ -939,18 +916,6 @@
               <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Lirik bergaya KpopChords lengkap dengan auto-scroll latihan fanchant dari Going Crazy hingga SHOCK.</p>
             </div>
             <span class="text-xs font-extrabold text-purple-500">Latih Fanchant →</span>
-          </div>
-
-          <div data-fandom-modal="pcBinder" class="fandom-feature-card h-full cursor-pointer rounded-3xl p-5 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-4 hover:border-purple-500/60 hover:-translate-y-0.5 transition">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <div class="w-9 h-9 rounded-xl bg-pink-500/15 text-pink-400 flex items-center justify-center text-base">🃏</div>
-                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-pink-500/15 text-pink-400">Wishlist &amp; Punya</span>
-              </div>
-              <h3 class="font-extrabold text-base">Koleksi Photocard Virtual</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">PC Binder per era &amp; tahun debut — tandai photocard yang sudah kamu punya atau masuk wishlist.</p>
-            </div>
-            <span class="text-xs font-extrabold text-purple-500">Buka PC Binder →</span>
           </div>
 
           

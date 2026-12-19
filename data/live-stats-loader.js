@@ -24,7 +24,7 @@
   function fmtDateId(iso) {
     if (!iso) return '';
     try {
-      return new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+      return new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Seoul' });
     } catch (e) {
       return String(iso).slice(0, 10);
     }
@@ -69,7 +69,7 @@
       if (sub && updatedLabel) {
         sub.textContent = 'Hanya MV, Performance Video & Dance Practice · Update otomatis ' + updatedLabel;
       }
-      wrap.innerHTML = liveFiltered.slice(0, 6).map(v => {
+      wrap.innerHTML = liveFiltered.slice(0, 3).map(v => {
         const id = escHtml(v.id);
         const title = escHtml(v.title || 'Video YouTube');
         const thumb = `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
@@ -98,7 +98,7 @@
       .filter(s => s && (s.type === 'MV' || s.type === 'PV' || s.type === 'DP'))
       .slice()
       .sort((a, b) => String(b.releaseIso || '').localeCompare(String(a.releaseIso || '')))
-      .slice(0, 6);
+      .slice(0, 3);
 
     if (!fallbackSongs.length) {
       wrap.innerHTML = `
@@ -253,10 +253,10 @@
       tbody.innerHTML = latest.map(r => `
         <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/40 transition">
           <td class="py-2.5 px-2 font-mono font-bold">${escHtml(r.date || '')}</td>
-          <td class="py-2.5 px-2 text-right font-mono font-extrabold">${fmtId(r.totalViews)}</td>
-          <td class="py-2.5 px-2 text-right font-mono ${r.dailyGainViews > 0 ? 'text-emerald-500 font-bold' : 'text-slate-400'}">
-            ${typeof r.dailyGainViews === 'number' && r.dailyGainViews > 0 ? '↑ +' + fmtId(r.dailyGainViews) : '—'}
+          <td class="py-2.5 px-2 text-right font-mono ${r.dailyGainViews > 0 ? 'text-emerald-500 font-extrabold' : 'text-slate-400'}">
+            ${typeof r.dailyGainViews === 'number' && r.dailyGainViews > 0 ? '↑ +' + fmtId(r.dailyGainViews) + ' views' : 'Hari dasar'}
           </td>
+          <td class="py-2.5 px-2 text-right font-mono text-slate-500 dark:text-slate-300">${fmtId(r.totalViews)}</td>
           <td class="py-2.5 px-2 text-right font-mono">${fmtShort(r.subscribers)}</td>
           <td class="py-2.5 px-2 text-right font-mono">${fmtId(r.videoCount)}</td>
           <td class="py-2.5 px-2 text-right font-mono text-slate-400">
@@ -316,6 +316,12 @@
           subsDeltaBadge.textContent = `${sign}${fmtId(yt.deltaSubscribers)} subs terakhir`;
         }
 
+        if (yt.avatarUrl) {
+          const dropEmoji = document.getElementById('artistDropEmoji');
+          if (dropEmoji && !dropEmoji.querySelector('img')) {
+            dropEmoji.innerHTML = `<img src="${escHtml(yt.avatarUrl)}" alt="TREASURE" class="w-4 h-4 rounded-full object-cover inline-block" />`;
+          }
+        }
         renderRecentVideos(yt.recentVideos, data.updatedAtKst || data.updatedAtWib || '');
       }
 

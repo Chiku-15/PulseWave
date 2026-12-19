@@ -9466,6 +9466,17 @@ function openFandomCardPage(key) {
               </div>
             </div>
 
+            <div class="rounded-2xl overflow-hidden bg-gradient-to-r from-purple-900/50 via-slate-900/80 to-pink-900/50 border border-slate-200/70 dark:border-slate-800 flex flex-col sm:flex-row items-center gap-4 p-3.5">
+              ${song.yt
+                ? `<img src="https://i.ytimg.com/vi/${song.yt}/mqdefault.jpg" alt="${song.title}" class="w-full sm:w-44 aspect-video rounded-xl object-cover shadow-md shrink-0" />`
+                : `<div class="w-full sm:w-44 aspect-video rounded-xl pw-gradient flex flex-col items-center justify-center text-white font-black text-center p-2 shrink-0"><span class="text-lg">🎵</span><span class="text-xs line-clamp-1">${song.title}</span></div>`}
+              <div class="space-y-1 text-center sm:text-left min-w-0">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-purple-300">${song.era || 'TREASURE'}</div>
+                <div class="text-base sm:text-lg font-black text-white truncate">${song.title}</div>
+                <div class="text-xs text-slate-300">${entries.length} member · Satuan: ${song.unit} · ${song.verified ? song.verified : 'Estimasi formasi resmi'}</div>
+              </div>
+            </div>
+
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               <div class="rounded-2xl p-3.5 bg-[#F5F6FA] dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800">
                 <div class="text-slate-400 font-semibold">Lineup Aktif</div>
@@ -9640,11 +9651,15 @@ function openFandomCardPage(key) {
 
       function renderCat() {
         const ql = q.trim().toLowerCase();
+        const extractYear = (it) => {
+          const m = `${it.era || ''} ${it.meta || ''} ${it.title || ''}`.match(/20(2[0-9]|1[8-9])/);
+          return m ? Number(m[0]) : 9999;
+        };
         const filtered = catItems.filter(it => {
           const okCat = catFilter === 'Semua' || it.cat === catFilter;
           const hay = `${it.title} ${it.kr} ${it.era} ${it.cat} ${it.meta}`.toLowerCase();
           return okCat && (!ql || hay.includes(ql));
-        });
+        }).sort((a, b) => (extractYear(a) - extractYear(b)) || a.title.localeCompare(b.title));
         container.innerHTML = `
           <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
             <div>
