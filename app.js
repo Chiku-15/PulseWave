@@ -1408,24 +1408,44 @@ function renderTourMap() {
     const mx = Math.round((seoul.x + t.x) / 2);
     const my = Math.min(seoul.y, t.y) - 38;
     const isSel = t.id === active.id;
-    return `<path d="M ${seoul.x} ${seoul.y} Q ${mx} ${my} ${t.x} ${t.y}" fill="none" stroke="${isSel ? '#A855F7' : 'rgba(148,163,184,0.28)'}" stroke-width="${isSel ? '2.4' : '1.3'}" stroke-dasharray="5 4" />`;
+    return `<path d="M ${seoul.x} ${seoul.y} Q ${mx} ${my} ${t.x} ${t.y}" fill="none" stroke="${isSel ? '#A855F7' : 'rgba(148,163,184,0.28)'}" stroke-width="${isSel ? '1.2' : '0.65'}" stroke-dasharray="2.5 2" />`;
   }).join('');
+
+  const labelOffsets = {
+    seoul:       { dx: -12, dy: -6, anchor: 'end' },
+    sapporo:     { dx: 0,   dy: -7, anchor: 'middle' },
+    saitama:     { dx: 6,   dy: -6, anchor: 'start' },
+    tokyo:       { dx: 7,   dy: 2,  anchor: 'start' },
+    yokohama:    { dx: 6,   dy: 9,  anchor: 'start' },
+    nagoya:      { dx: -6,  dy: -4, anchor: 'end' },
+    osaka:       { dx: -7,  dy: 3,  anchor: 'end' },
+    kobe:        { dx: 0,   dy: 11, anchor: 'middle' },
+    fukuoka:     { dx: -7,  dy: 3,  anchor: 'end' },
+    taipei:      { dx: 7,   dy: -1, anchor: 'start' },
+    macau:       { dx: -7,  dy: 0,  anchor: 'end' },
+    hongkong:    { dx: 7,   dy: 7,  anchor: 'start' },
+    manila:      { dx: 7,   dy: 2,  anchor: 'start' },
+    bangkok:     { dx: -7,  dy: 1,  anchor: 'end' },
+    kualalumpur: { dx: -7,  dy: 0,  anchor: 'end' },
+    singapore:   { dx: 7,   dy: 4,  anchor: 'start' },
+    jakarta:     { dx: 0,   dy: 11, anchor: 'middle' },
+  };
 
   const pins = filtered.map(t => {
     const isSel = t.id === active.id;
-    const isUp = t.status === 'Mendatang';
-    const fill = isUp ? '#FBBF24' : '#34D399';
+    const fill = isSel ? '#A855F7' : '#34D399';
+    const off = labelOffsets[t.id] || { dx: 0, dy: -6, anchor: 'middle' };
     return `
       <g class="tour-pin cursor-pointer" data-city="${t.id}">
-        ${isSel ? `<circle cx="${t.x}" cy="${t.y}" r="14" fill="${fill}" opacity="0.24" />` : ''}
-        <circle cx="${t.x}" cy="${t.y}" r="${isSel ? '7.5' : '5.5'}" fill="${fill}" stroke="#0B0E1A" stroke-width="2" />
-        <text x="${t.x}" y="${t.y - 11}" text-anchor="middle" fill="${isSel ? '#FFFFFF' : '#CBD5E1'}" font-size="${isSel ? '11.5' : '10'}" font-weight="${isSel ? '800' : '600'}" font-family="Plus Jakarta Sans, sans-serif">${t.city}</text>
+        ${isSel ? `<circle cx="${t.x}" cy="${t.y}" r="6.5" fill="${fill}" opacity="0.28" />` : ''}
+        <circle cx="${t.x}" cy="${t.y}" r="${isSel ? '3.4' : '2.4'}" fill="${fill}" stroke="#0B0E1A" stroke-width="0.9" />
+        <text x="${t.x + off.dx}" y="${t.y + off.dy}" text-anchor="${off.anchor}" fill="${isSel ? '#FFFFFF' : '#E2E8F0'}" font-size="${isSel ? '6.2' : '4.8'}" font-weight="${isSel ? '800' : '600'}" font-family="Plus Jakarta Sans, sans-serif" style="paint-order: stroke; stroke: #071326; stroke-width: 1.6px;">${t.city}</text>
       </g>
     `;
   }).join('');
 
   mapWrap.innerHTML = `
-    <svg viewBox="0 0 920 380" class="w-full h-auto rounded-xl bg-gradient-to-b from-[#071326] via-[#0B1C38] to-[#071122] border border-sky-500/20">
+    <svg viewBox="655 88 188 158" class="w-full h-auto max-h-[520px] rounded-xl bg-gradient-to-b from-[#071326] via-[#0B1C38] to-[#071122] border border-sky-500/20">
       <defs>
         <pattern id="worldGrid" width="46" height="38" patternUnits="userSpaceOnUse">
           <path d="M 46 0 L 0 0 0 38" fill="none" stroke="rgba(56,189,248,0.08)" stroke-width="0.8" />
@@ -9995,3 +10015,26 @@ window.addEventListener('DOMContentLoaded', () => {
       if (note) note.classList.toggle('hidden', _cps.value !== 'spotify');
     });
   }
+
+
+// Events compact sub-tabs (Agenda & Trofi | Stage & Festival | Peta Tur)
+document.querySelectorAll('.events-tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tab = btn.dataset.evtab;
+    document.querySelectorAll('.events-tab-btn').forEach(b => {
+      const active = b.dataset.evtab === tab;
+      b.classList.toggle('bg-white', active);
+      b.classList.toggle('dark:bg-purple-600', active);
+      b.classList.toggle('text-slate-900', active);
+      b.classList.toggle('dark:text-white', active);
+      b.classList.toggle('shadow-sm', active);
+      b.classList.toggle('text-slate-500', !active);
+    });
+    document.querySelectorAll('.events-tab-panel').forEach(p => {
+      p.classList.toggle('hidden', p.dataset.evpanel !== tab);
+    });
+    if (tab === 'tours' && typeof renderTourMap === 'function') {
+      renderTourMap();
+    }
+  });
+});

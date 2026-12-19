@@ -349,8 +349,9 @@
             <thead>
               <tr class="border-b border-slate-200 dark:border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
                 <th class="py-2.5 px-2">Tanggal (KST)</th>
-                <th class="py-2.5 px-2 text-right">Kenaikan Hari Ini</th>
                 <th class="py-2.5 px-2 text-right">Total Kumulatif YT</th>
+                <th class="py-2.5 px-2 text-right">Harian (Views)</th>
+                <th class="py-2.5 px-2 text-right">Selisih Harian (Δ)</th>
                 <th class="py-2.5 px-2 text-right">Subscribers YT</th>
                 <th class="py-2.5 px-2 text-right">Total Video</th>
                 <th class="py-2.5 px-2 text-right">Spotify</th>
@@ -617,13 +618,20 @@
     <!-- HALAMAN 3: EVENTS (PENGHARGAAN, STAGE ARCHIVE & JADWAL)   -->
     <!-- ========================================================= -->
     <div id="page-events" class="page-section hidden space-y-6">
-      <div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold">Events, Jadwal &amp; Penghargaan TREASURE</h1>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Agenda panggung &amp; tur dengan konversi WIB ↔ KST, rekap trofi resmi, stage chart festival, dan peta tur dunia.</p>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold">Events, Jadwal &amp; Penghargaan TREASURE</h1>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Pilih tab di bawah untuk berpindah cepat tanpa perlu scroll panjang.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1 rounded-2xl text-xs font-bold shrink-0">
+          <button type="button" class="events-tab-btn px-3 py-1.5 rounded-xl bg-white dark:bg-purple-600 text-slate-900 dark:text-white shadow-sm transition" data-evtab="agenda">📅 Agenda &amp; Trofi</button>
+          <button type="button" class="events-tab-btn px-3 py-1.5 rounded-xl text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition" data-evtab="stages">🎤 Stage &amp; Festival (15)</button>
+          <button type="button" class="events-tab-btn px-3 py-1.5 rounded-xl text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition" data-evtab="tours">🗺️ Peta Tur</button>
+        </div>
       </div>
 
       <!-- BARIS 1: AGENDA MENDATANG (WIB <-> KST) + TROFI & PENGHARGAAN -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div data-evpanel="agenda" class="events-tab-panel grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-7 rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -651,7 +659,7 @@
       </div>
 
       <!-- BARIS 2: STAGE CHART TERPADU — GRID ACARA AWARDS & FESTIVAL -->
-      <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+      <section data-evpanel="stages" class="events-tab-panel hidden rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="text-base sm:text-lg font-extrabold">🎤 Stage Chart &amp; Arsip Penampilan Festival</h2>
@@ -660,7 +668,7 @@
             </p>
           </div>
           <div class="flex flex-wrap gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold shrink-0 self-start sm:self-auto">
-            <button type="button" class="stage-filter-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm" data-event="all">Semua (6)</button>
+            <button type="button" class="stage-filter-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm" data-event="all">Semua (15)</button>
             <button type="button" class="stage-filter-btn px-2.5 py-1 rounded-lg text-slate-500" data-event="SELESAI">Selesai</button>
             <button type="button" class="stage-filter-btn px-2.5 py-1 rounded-lg text-slate-500" data-event="UPCOMING">Upcoming</button>
           </div>
@@ -670,7 +678,7 @@
       </section>
 
       <!-- BARIS 3: PETA & ARSIP TUR KONSER DUNIA -->
-      <section id="tourMapSection" class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+      <section id="tourMapSection" data-evpanel="tours" class="events-tab-panel hidden rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">🗺️ Peta &amp; Arsip Tur Konser TREASURE</h2>
@@ -684,7 +692,8 @@
               <option value="2022">2022</option>
               <option value="2023">2023</option>
               <option value="2024">2024</option>
-              <option value="2027">2027</option>
+              <option value="2025">2025</option>
+              <option value="2026">2026</option>
             </select>
             <select id="tourNameSelect" aria-label="Filter Nama Konser" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none">
               <option value="all">Semua Tur</option>
@@ -692,31 +701,30 @@
               <option value="HELLO Asia Tour">HELLO Asia Tour</option>
               <option value="REBOOT Tour">REBOOT Tour</option>
               <option value="HELLO &amp; REBOOT Tour">HELLO &amp; REBOOT (Seoul)</option>
-              <option value="Tur Eropa 2027">Tur Eropa 2027</option>
+              <option value="PULSE ON Tour">PULSE ON Tour (2025–26)</option>
             </select>
             <div class="flex flex-wrap gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold">
               <button type="button" class="tour-region-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm" data-region="all">Semua</button>
               <button type="button" class="tour-region-btn px-2.5 py-1 rounded-lg text-slate-500" data-region="asia">Asia</button>
               <button type="button" class="tour-region-btn px-2.5 py-1 rounded-lg text-slate-500" data-region="japan">Jepang</button>
-              <button type="button" class="tour-region-btn px-2.5 py-1 rounded-lg text-slate-500" data-region="europe">Eropa 2027</button>
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          <div class="lg:col-span-7 rounded-2xl bg-[#0B0E1A] border border-slate-800 p-3 sm:p-4 flex flex-col justify-between gap-3 relative overflow-hidden">
-            <div class="flex items-center justify-between text-[11px] text-slate-300">
-              <span class="font-bold">Rute Konser Asia • Jepang • Eropa</span>
+        <div class="space-y-4">
+          <div class="rounded-2xl bg-[#0B0E1A] border border-slate-800 p-3 sm:p-5 flex flex-col justify-between gap-3 relative overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+              <span class="font-bold">Peta Zoom Asia &amp; Jepang — Rute Konser Resmi TREASURE</span>
               <div class="flex items-center gap-3">
                 <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Selesai</span>
-                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Mendatang (2027)</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-purple-400"></span> Kota Dipilih</span>
               </div>
             </div>
             <div id="tourRouteMap" class="w-full"></div>
             <div id="tourCityPills" class="flex flex-wrap gap-1.5 pt-1"></div>
           </div>
 
-          <div id="tourCityDetail" class="lg:col-span-5 rounded-2xl bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 flex flex-col justify-between gap-4"></div>
+          <div id="tourCityDetail" class="rounded-2xl bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5"></div>
         </div>
       </section>
     </div>
