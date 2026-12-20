@@ -1328,10 +1328,8 @@ function openStageChartDetail(item) {
                 ${merged.map(v => `
                   <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer" class="group rounded-2xl overflow-hidden bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800 hover:border-purple-500/60 transition flex flex-col">
                     <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
-                      <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/mqdefault.jpg';" alt="${String(v.title).replace(/"/g, '&quot;')}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-                      <div class="absolute inset-0 bg-black/25 group-hover:bg-black/15 transition flex items-center justify-center">
-                        <span class="w-11 h-11 rounded-full bg-rose-600/90 text-white flex items-center justify-center text-base shadow-lg group-hover:scale-110 transition">▶</span>
-                      </div>
+                      <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${v.id}/mqdefault.jpg';" alt="${String(v.title).replace(/"/g, '&quot;')}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+
                       <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-extrabold backdrop-blur-sm ${v.official ? 'bg-emerald-600/85 text-white' : 'bg-amber-500/90 text-slate-950'}">${v.official ? 'Resmi' : 'Fancam / Non-Resmi'}</span>
                     </div>
                     <div class="p-3 space-y-1.5 flex-1 flex flex-col justify-between">
