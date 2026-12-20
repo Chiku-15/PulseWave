@@ -827,8 +827,7 @@ const STAGE_FESTIVAL_CARDS = [
     "countdown": "5 Hari Lagi",
     "lineupStatus": "TREASURE terkonfirmasi dalam lineup resmi Day 2 SBS Gayo Daejeon 2026 di KINTEX, Goyang.",
     "setlist": [
-      "SHOCK (Holiday Remix)",
-      "IF I"
+      "Setlist belum dirilis (Upcoming)"
     ]
   },
   {
@@ -881,10 +880,41 @@ const STAGE_FESTIVAL_CARDS = [
     "theme": "GRAND PRIZE MEDLEY",
     "duration": "8:15",
     "setlist": [
-      "IF I",
-      "KING KONG (Rock Ver.)",
-      "BONA BONA"
+      "Intro",
+      "SHOCK",
+      "IF I (Band Ver.)"
     ]
+  },
+  {
+    "id": "nol26",
+    "day": "18",
+    "month": "OKT",
+    "year": 2026,
+    "isoDate": "2026-10-18",
+    "status": "SELESAI",
+    "statusCls": "bg-emerald-500/15 text-emerald-500",
+    "title": "2026 NOL Festival",
+    "venue": "KINTEX Exhibition Center 2 (Hall 7), Goyang, Korea Selatan · 18 Okt 2026",
+    "artistsCount": "Lineup Festival",
+    "treasureNote": "Setlist 10 Lagu Penuh",
+    "accentBorder": "border-t-emerald-500",
+    "dateBg": "bg-emerald-500",
+    "btnCls": "bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20",
+    "theme": "NOL FESTIVAL 2026",
+    "duration": "45:00",
+    "setlist": [
+      "IF I",
+      "ZOOM ZOOM",
+      "MMM",
+      "JIKJIN",
+      "HELLO",
+      "PARADISE",
+      "RUN",
+      "I WANT YOUR LOVE",
+      "I LOVE YOU (Remix)",
+      "DARARI (Rock Ver.)"
+    ],
+    "tvArchive": true
   },
   {
     "id": "tma26",
@@ -904,8 +934,9 @@ const STAGE_FESTIVAL_CARDS = [
     "theme": "NEW WAV LIVE",
     "duration": "6:05",
     "setlist": [
+      "COMET",
       "IF I",
-      "YELLOW (Band Ver.)"
+      "ZOOM ZOOM"
     ]
   },
   {
@@ -999,9 +1030,11 @@ const STAGE_FESTIVAL_CARDS = [
     "theme": "BOF BUSAN 2026",
     "duration": "20:00",
     "setlist": [
-      "IF I",
       "KING KONG",
       "JIKJIN",
+      "HELLO",
+      "PARADISE",
+      "RUN",
       "DARARI"
     ],
     "tvArchive": true
@@ -1024,8 +1057,10 @@ const STAGE_FESTIVAL_CARDS = [
     "theme": "MYK FESTA 2026",
     "duration": "20:00",
     "setlist": [
-      "ZOOM ZOOM",
-      "DANGER"
+      "KING KONG",
+      "PARADISE",
+      "RUN",
+      "DARARI"
     ],
     "tvArchive": true
   },
@@ -1047,8 +1082,8 @@ const STAGE_FESTIVAL_CARDS = [
     "theme": "MBC COUNTDOWN 2025",
     "duration": "6:30",
     "setlist": [
-      "PARADISE",
-      "EVERYTHING"
+      "PARADISE (Remix)",
+      "EVERYTHING (Band Ver.)"
     ]
   },
   {
@@ -1070,8 +1105,7 @@ const STAGE_FESTIVAL_CARDS = [
     "duration": "7:00",
     "setlist": [
       "PARADISE (Remix)",
-      "RUN (Band Ver.)",
-      "Haruto Special Stage"
+      "RUN (Band Ver.)"
     ]
   },
   {
@@ -1083,7 +1117,7 @@ const STAGE_FESTIVAL_CARDS = [
     "status": "SELESAI",
     "statusCls": "bg-emerald-500/15 text-emerald-500",
     "title": "2025 FNS Music Festival Night 1",
-    "venue": "Fuji TV, Tokyo · 3 Des 2025",
+    "venue": "Fuji TV Studio Tokyo, Jepang · 3 Des 2025",
     "artistsCount": "Siaran TV Jepang",
     "treasureNote": "Arsip Siaran TV Jepang · Night 1",
     "accentBorder": "border-t-violet-500",
@@ -1164,9 +1198,11 @@ const STAGE_FESTIVAL_CARDS = [
     "duration": "12:00",
     "setlist": [
       "KING KONG",
-      "YELLOW",
       "JIKJIN",
-      "DARARI"
+      "HELLO",
+      "YELLOW",
+      "SARURU",
+      "DARARI (Rock Ver.)"
     ],
     "tvArchive": true
   },
@@ -1191,11 +1227,11 @@ const STAGE_FESTIVAL_CARDS = [
       "MMM (Rock Ver.)",
       "I WANT YOUR LOVE",
       "KING KONG",
-      "JIKJIN",
-      "HERE I STAND",
+      "JIKJIN (Japanese Ver.)",
+      "Here I Stand",
       "HELLO",
       "RUN",
-      "DARARI (Rock Remix)"
+      "DARARI (Rock Ver.)"
     ],
     "tvArchive": true
   },
@@ -1232,7 +1268,7 @@ const STAGE_FESTIVAL_CARDS = [
     "status": "SELESAI",
     "statusCls": "bg-emerald-500/15 text-emerald-500",
     "title": "2025 FNS Music Festival Summer",
-    "venue": "Fuji TV, Tokyo · 2 Jul 2025",
+    "venue": "Fuji TV Studio Tokyo, Jepang · 2 Jul 2025",
     "artistsCount": "Siaran TV Jepang",
     "treasureNote": "Arsip Siaran TV Jepang · FANTASTIC BABY",
     "accentBorder": "border-t-violet-500",
@@ -1265,13 +1301,11 @@ const STAGE_FESTIVAL_CARDS = [
     "setlist": [
       "KING KONG",
       "JIKJIN",
-      "LAST NIGHT",
+      "HELLO",
       "YELLOW",
       "SARURU",
-      "B.O.M.B",
       "RUN",
-      "DARARI (Rock Remix)",
-      "SARURU (Encore)"
+      "DARARI (Rock Ver.)"
     ],
     "tvArchive": true
   },
@@ -1320,25 +1354,26 @@ const STAGE_FESTIVAL_CARDS = [
     "theme": "MERRY MUSIC",
     "duration": "4:20",
     "setlist": [
+      "INTRO",
       "LAST NIGHT"
     ]
   },
   {
     "id": "fns24",
-    "day": "04",
+    "day": "11",
     "month": "DES",
     "year": 2024,
-    "isoDate": "2024-12-04",
+    "isoDate": "2024-12-11",
     "status": "SELESAI",
     "statusCls": "bg-emerald-500/15 text-emerald-500",
-    "title": "2024 FNS Music Festival",
-    "venue": "Fuji TV, Tokyo · 4 Des 2024",
+    "title": "2024 FNS Music Festival Night 2",
+    "venue": "Fuji TV Studio Tokyo, Jepang · 11 Des 2024",
     "artistsCount": "Siaran TV Jepang",
     "treasureNote": "Arsip Siaran TV Jepang · Collab T5 x Koda Kumi",
     "accentBorder": "border-t-violet-500",
     "dateBg": "bg-violet-500",
     "btnCls": "bg-violet-500/10 text-violet-400 hover:bg-violet-500/20",
-    "theme": "FUJI TV FNS SPECIAL",
+    "theme": "FNS NIGHT 2 2024",
     "duration": "6:00",
     "setlist": [
       "STUPID (JP Ver.)",
@@ -1364,7 +1399,7 @@ const STAGE_FESTIVAL_CARDS = [
     "theme": "BIG BLUR: WHAT IS REAL?",
     "duration": "7:10",
     "setlist": [
-      "INTRO",
+      "TREASURE.exe (Intro)",
       "KING KONG",
       "RUN"
     ]
@@ -1410,9 +1445,11 @@ const STAGE_FESTIVAL_CARDS = [
     "theme": "WATERBOMB BUSAN",
     "duration": "30:00",
     "setlist": [
-      "KING KONG",
       "BONA BONA",
       "JIKJIN",
+      "HELLO",
+      "I WANT YOUR LOVE",
+      "RUN",
       "DARARI (Rock Ver.)"
     ],
     "tvArchive": true
@@ -1507,8 +1544,8 @@ const STAGE_FESTIVAL_CARDS = [
     "duration": "12:00",
     "setlist": [
       "BONA BONA",
-      "JIKJIN",
-      "DARARI (Rock Ver.)"
+      "HELLO (Snippet)",
+      "JIKJIN"
     ]
   },
   {
@@ -1644,6 +1681,7 @@ const STAGE_FESTIVAL_CARDS = [
     "theme": "BEST MUSICIAN STAGE",
     "duration": "6:30",
     "setlist": [
+      "VOLKNO",
       "JIKJIN",
       "HELLO"
     ]
@@ -1692,7 +1730,7 @@ const STAGE_FESTIVAL_CARDS = [
     "theme": "MUSIC MAKES ONE",
     "duration": "7:50",
     "setlist": [
-      "VolKno",
+      "VOLKNO",
       "JIKJIN",
       "HELLO"
     ]
@@ -1715,9 +1753,8 @@ const STAGE_FESTIVAL_CARDS = [
     "theme": "GOLDEN ROOKIE STAGE",
     "duration": "5:20",
     "setlist": [
-      "BOY",
       "I LOVE YOU",
-      "MMM"
+      "GOING CRAZY"
     ]
   },
   {
@@ -1762,7 +1799,8 @@ const STAGE_FESTIVAL_CARDS = [
     "duration": "6:45",
     "setlist": [
       "BOY",
-      "I LOVE YOU"
+      "I LOVE YOU",
+      "MMM"
     ]
   },
   {
