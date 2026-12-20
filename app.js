@@ -1487,13 +1487,15 @@ function renderTourMap() {
     const isDark = document.documentElement.classList.contains('dark');
     if (!_pwLeafletMap) {
       mapWrap.innerHTML = '';
-      _pwLeafletMap = L.map(mapWrap, { scrollWheelZoom: true, zoomControl: true }).setView([20, 118], 4);
-      const tileUrl = isDark
-        ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-        : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
-      L.tileLayer(tileUrl, {
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
-        subdomains: 'abcd',
+      _pwLeafletMap = L.map(mapWrap, {
+        scrollWheelZoom: true,
+        zoomControl: true,
+        minZoom: 2,
+        maxZoom: 18,
+        worldCopyJump: true,
+      }).setView([20, 118], 4);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
         maxZoom: 18,
       }).addTo(_pwLeafletMap);
       _pwLeafletLayer = L.layerGroup().addTo(_pwLeafletMap);

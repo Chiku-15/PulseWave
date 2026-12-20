@@ -30,3 +30,15 @@ select option {
   background-color: #0f172a;
   color: #f1f5f9;
 }
+
+/* Dark Mode OpenStreetMap styling (tanpa API key) */
+html.dark #tourRouteMap .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(88%) contrast(92%) saturate(85%);
+}
+html.dark #tourRouteMap {
+  background: #0b1220;
+}
+#tourRouteMap .leaflet-control-attribution {
+  font-size: 9px;
+  opacity: 0.7;
+}

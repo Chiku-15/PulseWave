@@ -338,10 +338,19 @@ def update_daily_history(payload: dict, now_kst: dt.datetime) -> int:
 def fetch_official_stages(api_key: str) -> dict:
     """Ambil total views live penampilan resmi TREASURE dari Mnet K-POP, KGMA_OFFICIAL, dan SBSKPOP."""
     targets = {
-        "mama26": {"q": "#2026MAMA TREASURE", "channels": ("mnet k-pop", "mnet")},
-        "kgma26": {"q": "2026 KGMA TREASURE", "channels": ("kgma_official", "kgma")},
-        "gayo25": {"q": "TREASURE SBS GayoDaejeon 2025", "channels": ("sbskpop", "inkigayo", "sbs")},
-        "gayo24": {"q": "TREASURE GayoDaejeon 20241225", "channels": ("sbskpop", "inkigayo", "sbs")},
+        "mama26":        {"q": "#2026MAMA TREASURE", "channels": ("mnet k-pop", "mnet")},
+        "kgma26":        {"q": "2026 KGMA TREASURE", "channels": ("kgma_official", "kgma", "일간스포츠")},
+        "tma26":         {"q": "2026 TMA TREASURE", "channels": ("the fact", "tma", "fannstar", "kbs", "mnet")},
+        "kcon26":        {"q": "KCON LA 2026 TREASURE", "channels": ("kcon", "mnet")},
+        "gayo25":        {"q": "TREASURE SBS GayoDaejeon 2025", "channels": ("sbskpop", "inkigayo", "sbs")},
+        "summersonic25": {"q": "SUMMER SONIC 2025 TREASURE", "channels": ("treasure", "summer sonic", "avex", "yg")},
+        "mama24":        {"q": "2024 MAMA TREASURE", "channels": ("mnet k-pop", "mnet")},
+        "gayo24":        {"q": "TREASURE GayoDaejeon 20241225", "channels": ("sbskpop", "inkigayo", "sbs")},
+        "tma23":         {"q": "2023 TMA TREASURE", "channels": ("the fact", "tma", "fannstar", "idollive")},
+        "mama22":        {"q": "2022 MAMA TREASURE", "channels": ("mnet k-pop", "mnet")},
+        "gayo20":        {"q": "2020 SBS Gayo Daejeon TREASURE", "channels": ("sbskpop", "sbs", "kocowa")},
+        "mama20":        {"q": "2020 MAMA TREASURE", "channels": ("mnet k-pop", "mnet")},
+        "inki20":        {"q": "TREASURE BOY Inkigayo 20200809", "channels": ("sbskpop", "inkigayo", "sbs")},
     }
     found_map = {}
     all_ids = []
