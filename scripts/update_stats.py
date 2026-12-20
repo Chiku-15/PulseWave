@@ -180,28 +180,33 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
                     "comments": int(vs.get("commentCount", 0)),
                 })
         recent_videos.sort(key=lambda x: x.get("publishedAt") or "", reverse=True)
-        thumb_map = dict((prev_yt or {}).get("videoThumbMap") or {})
-        cat_prio = {"MV": 3, "PV": 2, "DP": 1}
-        ordered_for_map = sorted(recent_videos, key=lambda x: (cat_prio.get(x.get("category"), 0), x.get("views") or 0))
+        thumb_map = {}
+        GENERIC_PARENS = {"performance video", "dance practice", "dance performance", "mv", "pv", "dp", "pf", "m/v", "p/v", "live"}
+        # Urutkan views tertinggi dulu agar versi resmi utama diprioritaskan di tiap kategori
+        ordered_for_map = sorted(recent_videos, key=lambda x: (x.get("views") or 0), reverse=True)
         for rv in ordered_for_map:
-            t_low = (rv.get("title") or "").lower()
+            t_low = (rv.get("title") or "").lower().strip()
             vid = rv.get("id")
-            if not vid:
+            cat = rv.get("category") or ""
+            if not vid or not t_low:
                 continue
+            # Simpan judul lengkap persis
             thumb_map[t_low] = vid
+            if cat:
+                thumb_map[f"{cat}|{t_low}"] = vid
             m_q = re.search(r"'([^']+)'", rv.get("title") or "")
             if m_q:
                 q_low = m_q.group(1).lower().strip()
-                if q_low not in thumb_map or rv.get("category") == "MV":
-                    thumb_map[q_low] = vid
+                if cat:
+                    thumb_map.setdefault(f"{cat}|{q_low}", vid)
+                core_q = re.sub(r"\([^)]*\)", "", q_low).strip()
+                if core_q and cat:
+                    thumb_map.setdefault(f"{cat}|{core_q}", vid)
                 m_p = re.search(r"\(([^)]+)\)", q_low)
                 if m_p:
                     pk = m_p.group(1).strip()
-                    if pk not in thumb_map or rv.get("category") == "MV":
-                        thumb_map[pk] = vid
-                core_q = re.sub(r"\([^)]*\)", "", q_low).strip()
-                if core_q and (core_q not in thumb_map or rv.get("category") == "MV"):
-                    thumb_map[core_q] = vid
+                    if pk and pk not in GENERIC_PARENS and len(pk) >= 3 and cat:
+                        thumb_map.setdefault(f"{cat}|{pk}", vid)
         recent_videos = recent_videos[:12]
 
     return {

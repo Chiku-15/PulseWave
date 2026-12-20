@@ -93,24 +93,28 @@
 
   function populateThumbMap(videos) {
     const map = window.PULSEWAVE_YT_THUMB_MAP || {};
+    const GENERIC_PARENS = new Set(['performance video', 'dance practice', 'dance performance', 'mv', 'pv', 'dp', 'pf', 'm/v', 'p/v', 'live']);
     (Array.isArray(videos) ? videos : []).forEach(v => {
       if (!v || !v.id) return;
       const rawTitle = String(v.title || '');
-      const lower = rawTitle.toLowerCase();
-      map[lower] = v.id;
+      const lower = rawTitle.toLowerCase().trim();
+      const cat = classifyCategory(v) || '';
+      if (lower) map[lower] = v.id;
+      if (cat && lower) map[`${cat}|${lower}`] = v.id;
       const quoted = rawTitle.match(/'([^']+)'/);
-      if (quoted && quoted[1]) {
+      if (quoted && quoted[1] && cat) {
         const qClean = quoted[1].toLowerCase().trim();
-        map[qClean] = v.id;
+        if (!map[`${cat}|${qClean}`]) map[`${cat}|${qClean}`] = v.id;
+        const coreQ = qClean.replace(/\([^)]*\)/g, '').trim();
+        if (coreQ && !map[`${cat}|${coreQ}`]) map[`${cat}|${coreQ}`] = v.id;
         const parenMatch = qClean.match(/\(([^)]+)\)/);
-        if (parenMatch && parenMatch[1]) map[parenMatch[1].trim()] = v.id;
+        if (parenMatch && parenMatch[1]) {
+          const pk = parenMatch[1].trim();
+          if (pk && !GENERIC_PARENS.has(pk) && pk.length >= 3 && !map[`${cat}|${pk}`]) {
+            map[`${cat}|${pk}`] = v.id;
+          }
+        }
       }
-      const cleaned = lower
-        .replace(/treasure\s*-\s*/g, '')
-        .replace(/m\/v|music video|dance performance video|performance video|dance practice video/g, '')
-        .replace(/['"`]/g, '')
-        .trim();
-      if (cleaned) map[cleaned] = v.id;
     });
     window.PULSEWAVE_YT_THUMB_MAP = map;
     if (typeof window.renderSongTableAndMilestones === 'function') {

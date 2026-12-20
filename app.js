@@ -1050,23 +1050,33 @@ function renderSongTableAndMilestones() {
           <div class="flex items-center gap-3">
             ${(() => {
               const tMap = window.PULSEWAVE_YT_THUMB_MAP || {};
-              const rawKey = String(s.shortTitle || s.title || '').toLowerCase().trim();
-              const coreKey = rawKey.replace(/\([^)]*\)/g, '').trim();
-              const parenKey = (rawKey.match(/\(([^)]+)\)/) || [])[1] || '';
+              const cat = s.type || '';
+              const GENERIC_PARENS = new Set(['performance video', 'dance practice', 'dance performance', 'mv', 'pv', 'dp', 'pf', 'm/v', 'p/v', 'live']);
               const titleLower = String(s.title || '').toLowerCase().trim();
-              const candKeys = [rawKey, parenKey.toLowerCase().trim(), coreKey, titleLower].filter(k => k && k.length >= 2);
+              const rawKey = String(s.shortTitle || s.title || '').toLowerCase().trim();
+              const coreKey = rawKey.replace(/\([^)]*\)/g, '').replace(/dance\s*practice|performance\s*video|dance\s*performance/g, '').trim();
+              const rawParen = ((rawKey.match(/\(([^)]+)\)/) || [])[1] || '').toLowerCase().trim();
+              const safeParen = (rawParen && !GENERIC_PARENS.has(rawParen) && rawParen.length >= 3) ? rawParen : '';
+              const exactCands = [
+                titleLower,
+                cat && titleLower ? `${cat}|${titleLower}` : '',
+                cat && rawKey ? `${cat}|${rawKey}` : '',
+                cat && coreKey ? `${cat}|${coreKey}` : '',
+                cat && safeParen ? `${cat}|${safeParen}` : '',
+              ].filter(Boolean);
               let matchedId = s.ytId || '';
-              if (!matchedId) {
-                for (const ck of candKeys) {
-                  if (tMap[ck]) { matchedId = tMap[ck]; break; }
-                }
+              for (const ck of exactCands) {
+                if (tMap[ck]) { matchedId = tMap[ck]; break; }
               }
-              if (!matchedId) {
-                const mapKeys = Object.keys(tMap).filter(k => tMap[k] && k.length >= 3);
-                for (const ck of candKeys) {
-                  const found = mapKeys.find(mk => mk.includes(ck) || ck.includes(mk));
-                  if (found) { matchedId = tMap[found]; break; }
-                }
+              // Hanya fallback pencarian parsial dalam KATEGORI YANG SAMA (tidak pernah silang MV <-> PV/DP)
+              if (!matchedId && cat && coreKey && coreKey.length >= 3) {
+                const prefix = `${cat}|`;
+                const sameCatKeys = Object.keys(tMap).filter(k => k.startsWith(prefix) && tMap[k]);
+                const found = sameCatKeys.find(mk => {
+                  const sub = mk.slice(prefix.length);
+                  return sub.length >= 3 && (sub === coreKey || sub.includes(`'${coreKey}'`) || sub.includes(`(${coreKey})`) || sub.includes(coreKey));
+                });
+                if (found) matchedId = tMap[found];
               }
               if (matchedId) {
                 return `<img src="https://i.ytimg.com/vi/${matchedId}/mqdefault.jpg" alt="${s.shortTitle}" class="w-14 h-8 rounded-lg object-cover shrink-0 shadow-sm" />`;
