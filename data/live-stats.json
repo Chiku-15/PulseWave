@@ -1,6 +1,6 @@
 {
-  "updatedAtUtc": "2026-12-20T14:08:16Z",
-  "updatedAtWib": "20 Dec 2026, 21:08 WIB",
+  "updatedAtUtc": "2026-12-20T14:15:40Z",
+  "updatedAtWib": "20 Dec 2026, 21:15 WIB",
   "youtube": {
     "enabled": true,
     "handle": "@treasure",
@@ -22,9 +22,9 @@
         "category": "MV",
         "durationSec": 173,
         "publishedAt": "2026-11-02T09:10:03Z",
-        "views": 113922655,
-        "likes": 275318,
-        "comments": 60457
+        "views": 113923001,
+        "likes": 275323,
+        "comments": 60458
       },
       {
         "id": "DIxRlfHq9Fo",
@@ -32,8 +32,8 @@
         "category": "PV",
         "durationSec": 169,
         "publishedAt": "2026-08-23T15:00:04Z",
-        "views": 30998424,
-        "likes": 114283,
+        "views": 30998498,
+        "likes": 114284,
         "comments": 6180
       },
       {
@@ -42,7 +42,7 @@
         "category": "PV",
         "durationSec": 176,
         "publishedAt": "2026-06-24T09:00:02Z",
-        "views": 29146890,
+        "views": 29146923,
         "likes": 64242,
         "comments": 2403
       },
@@ -52,7 +52,7 @@
         "category": "MV",
         "durationSec": 184,
         "publishedAt": "2026-06-22T09:00:06Z",
-        "views": 58165568,
+        "views": 58165610,
         "likes": 190394,
         "comments": 18410
       },
@@ -62,8 +62,8 @@
         "category": "DP",
         "durationSec": 195,
         "publishedAt": "2026-06-16T09:00:01Z",
-        "views": 31824704,
-        "likes": 160193,
+        "views": 31824815,
+        "likes": 160194,
         "comments": 10491
       },
       {
@@ -72,7 +72,7 @@
         "category": "PV",
         "durationSec": 195,
         "publishedAt": "2026-06-02T15:00:04Z",
-        "views": 42745396,
+        "views": 42745454,
         "likes": 152212,
         "comments": 6914
       },
@@ -82,7 +82,7 @@
         "category": "MV",
         "durationSec": 188,
         "publishedAt": "2026-06-01T09:00:03Z",
-        "views": 127768699,
+        "views": 127768895,
         "likes": 538459,
         "comments": 190017
       },
@@ -92,7 +92,7 @@
         "category": "PV",
         "durationSec": 197,
         "publishedAt": "2025-09-25T15:00:03Z",
-        "views": 32551830,
+        "views": 32551866,
         "likes": 125383,
         "comments": 8083
       },
@@ -102,7 +102,7 @@
         "category": "MV",
         "durationSec": 232,
         "publishedAt": "2025-09-18T15:00:07Z",
-        "views": 33453231,
+        "views": 33453243,
         "likes": 199451,
         "comments": 19251
       },
@@ -112,7 +112,7 @@
         "category": "PV",
         "durationSec": 182,
         "publishedAt": "2025-09-03T09:00:02Z",
-        "views": 29570456,
+        "views": 29570473,
         "likes": 117324,
         "comments": 4763
       },
@@ -122,7 +122,7 @@
         "category": "MV",
         "durationSec": 184,
         "publishedAt": "2025-09-01T09:00:07Z",
-        "views": 78469025,
+        "views": 78469120,
         "likes": 375243,
         "comments": 195161
       },
@@ -132,7 +132,7 @@
         "category": "DP",
         "durationSec": 173,
         "publishedAt": "2025-08-18T15:00:26Z",
-        "views": 17503174,
+        "views": 17503193,
         "likes": 140945,
         "comments": 20178
       }
@@ -282,7 +282,7 @@
     "enabled": false,
     "note": "Siap diaktifkan: tambahkan SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, dan SPOTIFY_ARTIST_ID di GitHub Secrets."
   },
-  "updatedAtKst": "20 Dec 2026, 23:08 KST",
+  "updatedAtKst": "20 Dec 2026, 23:15 KST",
   "stages": {
     "mama26": {
       "totalViews": 0,
