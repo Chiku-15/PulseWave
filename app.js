@@ -296,7 +296,8 @@ const MONTHS_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep'
 
 function buildDailyDataset() {
   const start = new Date(2020, 7, 7); // 7 Agu 2020
-  const end = new Date(2026, 11, 12); // 12 Des 2026
+  const _now = new Date();
+  const end = new Date(_now.getFullYear(), _now.getMonth(), _now.getDate()); // Selalu mengikuti tanggal hari ini otomatis
   const labels = [];
   const dailyViews = [];
   const cumViews = [];
@@ -367,9 +368,9 @@ function getDetailedRangeData(rangeKey, calendarYear = '2026') {
     const hourlyCum = hourlyViews.map(v => { acc += v; return acc; });
 
     return {
-      period: 'Periode: 12 Des 2026 (24 Jam)',
+      period: `Periode: ${DAILY_MASTER.labels[DAILY_MASTER.labels.length - 1]} (24 Jam)`,
       granularity: 'Per Jam (24 Jam)',
-      legend: 'YouTube (Tayangan per Jam · 12 Des 2026)',
+      legend: `YouTube (Tayangan per Jam · ${DAILY_MASTER.labels[DAILY_MASTER.labels.length - 1]})`,
       heroSubtitle: 'Detail per jam YouTube @treasure selama 24 jam terakhir',
       labels: hourlyLabels,
       heroValues: hourlyCum,
@@ -383,11 +384,11 @@ function getDetailedRangeData(rangeKey, calendarYear = '2026') {
   }
 
   const sliceMap = {
-    '1w': { days: 7, period: 'Periode: 6 Des – 12 Des 2026 (7 Hari)', gran: 'Per Hari (7 Hari)', title: 'Total 1 Minggu Terakhir', note: 'Detail harian 7 hari terakhir.' },
-    '1m': { days: 30, period: 'Periode: 13 Nov – 12 Des 2026 (30 Hari)', gran: 'Per Hari (30 Hari)', title: 'Total 1 Bulan Terakhir', note: 'Detail harian penuh selama 30 hari terakhir.' },
-    '6m': { days: 180, period: 'Periode: 16 Jun – 12 Des 2026 (180 Hari)', gran: 'Per Hari (180 Hari)', title: 'Total 6 Bulan Terakhir', note: 'Detail harian penuh selama 180 hari terakhir.' },
-    '1y': { days: 365, period: 'Periode: 13 Des 2025 – 12 Des 2026 (365 Hari)', gran: 'Per Hari (365 Hari)', title: 'Total 1 Tahun Terakhir', note: 'Detail harian penuh 365 hari terakhir (termasuk rilis IF I & SHOCK).' },
-    'all': { days: DAILY_MASTER.labels.length, period: 'Periode: 7 Agu 2020 – 12 Des 2026', gran: 'Sejak Debut', title: 'Total Sejak Debut (2020–2026)', note: 'Detail harian lengkap dari debut 7 Agustus 2020 hingga 12 Desember 2026.' },
+    '1w': { days: 7, period: `Periode: ${DAILY_MASTER.labels[Math.max(0, DAILY_MASTER.labels.length - 7)]} – ${DAILY_MASTER.labels[DAILY_MASTER.labels.length - 1]} (7 Hari)`, gran: 'Per Hari (7 Hari)', title: 'Total 1 Minggu Terakhir', note: 'Detail harian 7 hari terakhir.' },
+    '1m': { days: 30, period: `Periode: ${DAILY_MASTER.labels[Math.max(0, DAILY_MASTER.labels.length - 30)]} – ${DAILY_MASTER.labels[DAILY_MASTER.labels.length - 1]} (30 Hari)`, gran: 'Per Hari (30 Hari)', title: 'Total 1 Bulan Terakhir', note: 'Detail harian penuh selama 30 hari terakhir.' },
+    '6m': { days: 180, period: `Periode: ${DAILY_MASTER.labels[Math.max(0, DAILY_MASTER.labels.length - 180)]} – ${DAILY_MASTER.labels[DAILY_MASTER.labels.length - 1]} (180 Hari)`, gran: 'Per Hari (180 Hari)', title: 'Total 6 Bulan Terakhir', note: 'Detail harian penuh selama 180 hari terakhir.' },
+    '1y': { days: 365, period: `Periode: ${DAILY_MASTER.labels[Math.max(0, DAILY_MASTER.labels.length - 365)]} – ${DAILY_MASTER.labels[DAILY_MASTER.labels.length - 1]} (365 Hari)`, gran: 'Per Hari (365 Hari)', title: 'Total 1 Tahun Terakhir', note: 'Detail harian penuh 365 hari terakhir (termasuk rilis IF I & SHOCK).' },
+    'all': { days: DAILY_MASTER.labels.length, period: `Periode: 7 Agu 2020 – ${DAILY_MASTER.labels[DAILY_MASTER.labels.length - 1]}`, gran: 'Sejak Debut', title: 'Total Sejak Debut (2020–2026)', note: 'Detail harian lengkap dari debut 7 Agustus 2020 hingga ${DAILY_MASTER.labels[DAILY_MASTER.labels.length - 1]}.' },
   };
 
   let cfg = sliceMap[rangeKey] || sliceMap.all;
@@ -407,7 +408,7 @@ function getDetailedRangeData(rangeKey, calendarYear = '2026') {
     const isDebutYr = yr === '2020';
     const isCurrYr = yr === '2026';
     cfg = {
-      period: isDebutYr ? 'Tahun 2020 (Debut · 7 Agu – 31 Des)' : (isCurrYr ? 'Tahun 2026 (1 Jan – 12 Des 2026)' : `Tahun ${yr} (1 Jan – 31 Des ${yr})`),
+      period: isDebutYr ? 'Tahun 2020 (Debut · 7 Agu – 31 Des)' : (isCurrYr ? `Tahun 2026 (1 Jan – ${DAILY_MASTER.labels[DAILY_MASTER.labels.length - 1]})` : `Tahun ${yr} (1 Jan – 31 Des ${yr})`),
       gran: `Per Hari (${labels.length} Hari)`,
       title: `Total Tahun ${yr}`,
       note: isDebutYr
@@ -1049,8 +1050,24 @@ function renderSongTableAndMilestones() {
           <div class="flex items-center gap-3">
             ${(() => {
               const tMap = window.PULSEWAVE_YT_THUMB_MAP || {};
-              const key = String(s.shortTitle || s.title || '').toLowerCase();
-              const matchedId = s.ytId || tMap[key] || Object.keys(tMap).find(k => key && (k.includes(key) || key.includes(k)) && tMap[k]) && tMap[Object.keys(tMap).find(k => key && (k.includes(key) || key.includes(k)) && tMap[k])];
+              const rawKey = String(s.shortTitle || s.title || '').toLowerCase().trim();
+              const coreKey = rawKey.replace(/\([^)]*\)/g, '').trim();
+              const parenKey = (rawKey.match(/\(([^)]+)\)/) || [])[1] || '';
+              const titleLower = String(s.title || '').toLowerCase().trim();
+              const candKeys = [rawKey, parenKey.toLowerCase().trim(), coreKey, titleLower].filter(k => k && k.length >= 2);
+              let matchedId = s.ytId || '';
+              if (!matchedId) {
+                for (const ck of candKeys) {
+                  if (tMap[ck]) { matchedId = tMap[ck]; break; }
+                }
+              }
+              if (!matchedId) {
+                const mapKeys = Object.keys(tMap).filter(k => tMap[k] && k.length >= 3);
+                for (const ck of candKeys) {
+                  const found = mapKeys.find(mk => mk.includes(ck) || ck.includes(mk));
+                  if (found) { matchedId = tMap[found]; break; }
+                }
+              }
               if (matchedId) {
                 return `<img src="https://i.ytimg.com/vi/${matchedId}/mqdefault.jpg" alt="${s.shortTitle}" class="w-14 h-8 rounded-lg object-cover shrink-0 shadow-sm" />`;
               }
