@@ -128,7 +128,7 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
         # Ambil hingga 4 halaman (200 upload terbaru) supaya tetap dapat video full di sela Shorts/clip
         video_ids = []
         page_token = ""
-        for _ in range(10):
+        for _ in range(50):
             params = {
                 "part": "contentDetails",
                 "playlistId": uploads_id,
@@ -180,7 +180,7 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
                     "comments": int(vs.get("commentCount", 0)),
                 })
         recent_videos.sort(key=lambda x: x.get("publishedAt") or "", reverse=True)
-        thumb_map = {}
+        thumb_map = dict((prev_yt or {}).get("videoThumbMap") or {})
         for rv in recent_videos:
             t_low = (rv.get("title") or "").lower()
             vid = rv.get("id")
@@ -189,7 +189,14 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
             thumb_map[t_low] = vid
             m_q = re.search(r"'([^']+)'", rv.get("title") or "")
             if m_q:
-                thumb_map[m_q.group(1).lower().strip()] = vid
+                q_low = m_q.group(1).lower().strip()
+                thumb_map[q_low] = vid
+                m_p = re.search(r"\(([^)]+)\)", q_low)
+                if m_p:
+                    thumb_map[m_p.group(1).strip()] = vid
+                core_q = re.sub(r"\([^)]*\)", "", q_low).strip()
+                if core_q:
+                    thumb_map[core_q] = vid
         recent_videos = recent_videos[:12]
 
     return {
