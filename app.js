@@ -1307,20 +1307,34 @@ function openStageChartDetail(item) {
                   channel: v.channel || 'YouTube',
                   views: Number(v.views || 0),
                   official: v.official !== false,
+                  typeLabel: v.typeLabel || '',
                 });
               }
             });
+            // Urutkan agar video terpopuler / Full Performance menjadi Video Utama (Hero)
+            merged.sort((a, b) => (b.views || 0) - (a.views || 0));
+
+            const detectClipType = (v, isHero) => {
+              if (v.typeLabel) return v.typeLabel;
+              const tl = String(v.title || '').toLowerCase();
+              if (tl.includes('full cam') || tl.includes('fullcam') || tl.includes('group cam')) return 'Full Cam';
+              if (tl.includes('fancam') || tl.includes('직캠')) return 'Fancam';
+              if (tl.includes('red carpet') || tl.includes('레드카펫')) return 'Red Carpet';
+              if (tl.includes('4k')) return '4K Stage';
+              if (isHero) return 'Full Performance';
+              return 'Song Clip';
+            };
+
             const yrStr = String(item.year || ((item.title || '') + ' ' + (item.venue || '')).match(/202\d/) || '');
             const titleHasYr = yrStr && String(item.title || '').includes(yrStr);
             const qRaw = `TREASURE ${item.title || ''}${titleHasYr ? '' : ' ' + yrStr} full performance`.replace(/\s+/g, ' ').trim();
-            const searchQueryPlus = encodeURIComponent(qRaw).replace(/%20/g, '+');
-            const searchUrl = 'https://www.youtube.com/results?search_query=' + searchQueryPlus;
+            const searchUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(qRaw).replace(/%20/g, '+');
 
             if (item.status === 'UPCOMING') {
               return `
-              <div class="rounded-2xl overflow-hidden border border-amber-500/35 bg-gradient-to-br from-[#181B2E] via-[#121526] to-[#231932] aspect-video sm:aspect-[21/9] flex flex-col items-center justify-center text-center p-6 space-y-2">
-                <span class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-500/20 text-amber-400 border border-amber-500/35">Upcoming — Belum Tayang</span>
-                <div class="text-base sm:text-xl font-extrabold text-white">${item.title}</div>
+              <div class="rounded-2xl overflow-hidden border border-amber-500/35 bg-gradient-to-br from-[#23193A] via-[#15182B] to-[#0D2137] aspect-video sm:aspect-[21/9] flex flex-col items-center justify-center text-center p-6 space-y-2.5 shadow-sm">
+                <span class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/35">Upcoming — Belum Tayang</span>
+                <div class="text-lg sm:text-2xl font-extrabold text-white">${item.title}</div>
                 <div class="text-xs text-slate-300">📍 ${item.venue || '-'}</div>
                 <div class="text-[11px] text-slate-400">Acara belum berlangsung — thumbnail &amp; tautan video ditambahkan setelah tayang.</div>
               </div>`;
@@ -1328,21 +1342,24 @@ function openStageChartDetail(item) {
 
             if (!merged.length) {
               return `
-              <div class="rounded-2xl overflow-hidden bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800">
-                <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="group block aspect-video sm:aspect-[21/9] w-full bg-gradient-to-br from-[#1A1333] via-[#121526] to-[#0E2238] relative overflow-hidden p-6 sm:p-8 flex flex-col justify-between hover:opacity-95 transition">
+              <div class="rounded-2xl overflow-hidden border border-purple-500/25 bg-[#F5F6FA] dark:bg-[#0B0E1A] shadow-sm">
+                <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="group block aspect-video sm:aspect-[21/9] w-full bg-gradient-to-br from-[#24163F] via-[#14172C] to-[#0B2A42] relative overflow-hidden p-6 sm:p-8 flex flex-col justify-between hover:opacity-95 transition">
                   <div class="flex items-center justify-between gap-2">
                     <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-purple-500/25 text-purple-200 border border-purple-400/30">${item.theme || 'STAGE ARCHIVE'}</span>
-                    <span class="text-[11px] font-mono font-bold text-slate-300">${item.day || ''} ${item.month || ''} ${yrStr}</span>
+                    <span class="text-[11px] font-mono font-bold text-slate-200">${item.day || ''} ${item.month || ''} ${yrStr}</span>
                   </div>
-                  <div class="space-y-1">
-                    <div class="text-lg sm:text-2xl font-extrabold text-white group-hover:text-purple-300 transition">${item.title}</div>
+                  <div class="space-y-1.5">
+                    <div class="text-lg sm:text-2xl font-extrabold text-white group-hover:text-purple-200 transition">${item.title}</div>
                     <div class="text-xs text-slate-300">📍 ${item.venue || '-'}</div>
                   </div>
-                  <div class="text-[11px] font-semibold text-slate-400">Klik banner ini untuk membuka pencarian penampilan di YouTube</div>
+                  <div class="flex items-center justify-between text-[11px] font-semibold text-purple-200/80">
+                    <span>Arsip Panggung Resmi TREASURE</span>
+                    <span>Buka pencarian YouTube →</span>
+                  </div>
                 </a>
                 <div class="p-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/70 dark:border-slate-800">
                   <div class="text-xs text-slate-500 dark:text-slate-400">
-                    Link video tunggal belum ditautkan — klik untuk mencari rekaman resmi / fancam.
+                    Klik tombol di samping untuk membuka rekaman resmi maupun fancam HD di YouTube.
                   </div>
                   <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition shrink-0">
                     🔍 Cari Penampilan di YouTube
@@ -1351,31 +1368,59 @@ function openStageChartDetail(item) {
               </div>`;
             }
 
+            const hero = merged[0];
+            const extras = merged.slice(1);
+            const heroLabel = detectClipType(hero, true);
+
             return `
-            <div class="space-y-3" id="stageThumbsSection">
-              <div class="text-xs font-extrabold">🎬 Thumbnail Video Penampilan (${merged.length} klip)</div>
-              <div class="grid grid-cols-1 ${merged.length === 1 ? 'sm:grid-cols-1 max-w-2xl' : 'sm:grid-cols-2 lg:grid-cols-3'} gap-3.5">
-                ${merged.map(v => `
-                  <div class="rounded-2xl overflow-hidden bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800 hover:border-purple-500/60 transition flex flex-col">
-                    <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer" class="block aspect-video w-full overflow-hidden bg-slate-900 relative group">
-                      <img src="https://img.youtube.com/vi/${v.id}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${v.id}/hqdefault.jpg';" alt="${String(v.title).replace(/"/g, '&quot;')}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-                      <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-extrabold backdrop-blur-sm ${v.official ? 'bg-emerald-600/85 text-white' : 'bg-amber-500/90 text-slate-950'}">${v.official ? 'Resmi' : '(Fancam / Alternatif)'}</span>
-                    </a>
-                    <div class="p-3.5 space-y-2.5 flex-1 flex flex-col justify-between">
-                      <div>
-                        <div class="text-xs font-bold leading-snug line-clamp-2 text-slate-900 dark:text-slate-100">${v.title}</div>
-                        <div class="flex items-center justify-between text-[11px] text-slate-400 mt-1">
-                          <span class="truncate max-w-[160px]">${v.channel}</span>
-                          ${v.views > 0 ? `<span class="font-mono font-bold text-emerald-400">${Number(v.views).toLocaleString('id-ID')} views</span>` : ''}
-                        </div>
-                      </div>
-                      <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold transition">
-                        ▶ Tonton di YouTube
-                      </a>
+            <div class="space-y-4" id="stageThumbsSection">
+              <!-- Video Utama (Hero Thumbnail Besar 16:9) -->
+              <div class="rounded-2xl overflow-hidden bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800 shadow-sm">
+                <a href="https://www.youtube.com/watch?v=${hero.id}" target="_blank" rel="noopener noreferrer" class="block aspect-video w-full overflow-hidden bg-slate-900 relative group">
+                  <img src="https://img.youtube.com/vi/${hero.id}/maxresdefault.jpg" onload="if(this.naturalWidth===120){this.src='https://img.youtube.com/vi/${hero.id}/hqdefault.jpg';}" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${hero.id}/hqdefault.jpg';" alt="${String(hero.title).replace(/"/g, '&quot;')}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />
+                  <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold backdrop-blur-sm bg-purple-600/90 text-white">${heroLabel}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold backdrop-blur-sm ${hero.official ? 'bg-emerald-600/90 text-white' : 'bg-amber-500/95 text-slate-950'}">${hero.official ? 'Resmi' : '(Fancam / Alternatif)'}</span>
+                  </div>
+                </a>
+                <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-200/70 dark:border-slate-800">
+                  <div class="min-w-0 space-y-1">
+                    <div class="text-sm sm:text-base font-extrabold leading-snug text-slate-900 dark:text-white">${hero.title}</div>
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-slate-400">
+                      <span>${hero.channel}</span>
+                      ${hero.views > 0 ? `<span class="font-mono font-bold text-emerald-400">${Number(hero.views).toLocaleString('id-ID')} views</span>` : ''}
                     </div>
                   </div>
-                `).join('')}
+                  <a href="https://www.youtube.com/watch?v=${hero.id}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-sm transition shrink-0">
+                    ▶ Tonton di YouTube
+                  </a>
+                </div>
               </div>
+
+              ${extras.length ? `
+              <!-- Daftar Video Lainnya di Acara Ini (Grid 2-3 Kolom) -->
+              <div class="space-y-2.5">
+                <div class="text-xs font-extrabold text-slate-700 dark:text-slate-200">🎬 Daftar Video Lainnya di Acara Ini (${extras.length} klip)</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  ${extras.map(v => {
+                    const clipLbl = detectClipType(v, false);
+                    return `
+                    <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer" class="group rounded-2xl overflow-hidden bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800 hover:border-purple-500/60 transition flex flex-col">
+                      <div class="aspect-video w-full overflow-hidden bg-slate-900 relative">
+                        <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${v.id}/mqdefault.jpg';" alt="${String(v.title).replace(/"/g, '&quot;')}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                        <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-extrabold backdrop-blur-sm ${v.official ? 'bg-slate-950/75 text-white border border-white/20' : 'bg-amber-500/95 text-slate-950'}">${v.official ? clipLbl : 'Fancam'}</span>
+                      </div>
+                      <div class="p-3 space-y-1 flex-1 flex flex-col justify-between">
+                        <div class="text-xs font-bold leading-snug line-clamp-2 text-slate-900 dark:text-slate-100 group-hover:text-purple-400 transition">${v.title}</div>
+                        <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+                          <span class="truncate max-w-[140px]">${v.channel}</span>
+                          ${v.views > 0 ? `<span class="font-mono font-bold text-emerald-400">${Number(v.views).toLocaleString('id-ID')}</span>` : '<span class="text-rose-400 font-bold">YouTube →</span>'}
+                        </div>
+                      </div>
+                    </a>`;
+                  }).join('')}
+                </div>
+              </div>` : ''}
             </div>`;
           })()}
 
