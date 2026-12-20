@@ -388,7 +388,7 @@ function getDetailedRangeData(rangeKey, calendarYear = '2026') {
     '1m': { days: 30, period: `Periode: ${DAILY_MASTER.labels[Math.max(0, DAILY_MASTER.labels.length - 30)]} – ${DAILY_MASTER.labels[DAILY_MASTER.labels.length - 1]} (30 Hari)`, gran: 'Per Hari (30 Hari)', title: 'Total 1 Bulan Terakhir', note: 'Detail harian penuh selama 30 hari terakhir.' },
     '6m': { days: 180, period: `Periode: ${DAILY_MASTER.labels[Math.max(0, DAILY_MASTER.labels.length - 180)]} – ${DAILY_MASTER.labels[DAILY_MASTER.labels.length - 1]} (180 Hari)`, gran: 'Per Hari (180 Hari)', title: 'Total 6 Bulan Terakhir', note: 'Detail harian penuh selama 180 hari terakhir.' },
     '1y': { days: 365, period: `Periode: ${DAILY_MASTER.labels[Math.max(0, DAILY_MASTER.labels.length - 365)]} – ${DAILY_MASTER.labels[DAILY_MASTER.labels.length - 1]} (365 Hari)`, gran: 'Per Hari (365 Hari)', title: 'Total 1 Tahun Terakhir', note: 'Detail harian penuh 365 hari terakhir (termasuk rilis IF I & SHOCK).' },
-    'all': { days: DAILY_MASTER.labels.length, period: `Periode: 7 Agu 2020 – ${DAILY_MASTER.labels[DAILY_MASTER.labels.length - 1]}`, gran: 'Sejak Debut', title: 'Total Sejak Debut (2020–2026)', note: 'Detail harian lengkap dari debut 7 Agustus 2020 hingga ${DAILY_MASTER.labels[DAILY_MASTER.labels.length - 1]}.' },
+    'all': { days: DAILY_MASTER.labels.length, period: `Periode: 7 Agu 2020 – ${DAILY_MASTER.labels[DAILY_MASTER.labels.length - 1]}`, gran: 'Sejak Debut', title: 'Total Sejak Debut (2020–2026)', note: `Detail harian lengkap dari debut 7 Agustus 2020 hingga ${DAILY_MASTER.labels[DAILY_MASTER.labels.length - 1]}.` },
   };
 
   let cfg = sliceMap[rangeKey] || sliceMap.all;
