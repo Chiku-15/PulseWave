@@ -1248,27 +1248,6 @@ const STAGE_FESTIVAL_CARDS = [
         "channel": "MBCkpop",
         "typeLabel": "Full Cam",
         "official": true
-      },
-      {
-        "id": "j7d_FGMJjKU",
-        "title": "Jihoon FanCam",
-        "channel": "MBCkpop",
-        "typeLabel": "Fancam",
-        "official": true
-      },
-      {
-        "id": "SC7JcprzwVo",
-        "title": "Junkyu FanCam",
-        "channel": "MBCkpop",
-        "typeLabel": "Fancam",
-        "official": true
-      },
-      {
-        "id": "8WgqNOBTx74",
-        "title": "Asahi FanCam",
-        "channel": "MBCkpop",
-        "typeLabel": "Fancam",
-        "official": true
       }
     ],
     "youtubeUrl": "https://www.youtube.com/watch?v=oqL2RqeuQnc"
@@ -1307,20 +1286,6 @@ const STAGE_FESTIVAL_CARDS = [
         "title": "[4K] Full Cam",
         "channel": "SBS KPOP",
         "typeLabel": "Full Cam",
-        "official": true
-      },
-      {
-        "id": "O2o_fVfsk6M",
-        "title": "Jihoon 4K FanCam",
-        "channel": "SBS KPOP",
-        "typeLabel": "Fancam",
-        "official": true
-      },
-      {
-        "id": "UBtbvFdBOGE",
-        "title": "Junkyu 4K FanCam",
-        "channel": "SBS KPOP",
-        "typeLabel": "Fancam",
         "official": true
       }
     ],
@@ -1680,13 +1645,6 @@ const STAGE_FESTIVAL_CARDS = [
         "title": "[4K] INTRO + LAST NIGHT Stage",
         "channel": "SBS KPOP",
         "typeLabel": "Full Performance",
-        "official": true
-      },
-      {
-        "id": "w75z7WSDWeY",
-        "title": "Jihoon 4K FanCam",
-        "channel": "SBS KPOP",
-        "typeLabel": "Fancam",
         "official": true
       }
     ],
