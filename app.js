@@ -1315,62 +1315,67 @@ function openStageChartDetail(item) {
             const qRaw = `TREASURE ${item.title || ''}${titleHasYr ? '' : ' ' + yrStr} full performance`.replace(/\s+/g, ' ').trim();
             const searchQueryPlus = encodeURIComponent(qRaw).replace(/%20/g, '+');
             const searchUrl = 'https://www.youtube.com/results?search_query=' + searchQueryPlus;
-            const searchEmbedUrl = 'https://www.youtube.com/embed?listType=search&list=' + searchQueryPlus;
 
             if (item.status === 'UPCOMING') {
               return `
-              <div class="rounded-2xl p-6 bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-dashed border-amber-500/40 text-center space-y-2">
-                <div class="text-2xl">⏳</div>
-                <div class="text-xs sm:text-sm font-bold text-amber-500">Acara belum berlangsung — video akan ditambahkan setelah penampilan selesai.</div>
+              <div class="rounded-2xl overflow-hidden border border-amber-500/35 bg-gradient-to-br from-[#181B2E] via-[#121526] to-[#231932] aspect-video sm:aspect-[21/9] flex flex-col items-center justify-center text-center p-6 space-y-2">
+                <span class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-500/20 text-amber-400 border border-amber-500/35">Upcoming — Belum Tayang</span>
+                <div class="text-base sm:text-xl font-extrabold text-white">${item.title}</div>
+                <div class="text-xs text-slate-300">📍 ${item.venue || '-'}</div>
+                <div class="text-[11px] text-slate-400">Acara belum berlangsung — thumbnail &amp; tautan video ditambahkan setelah tayang.</div>
               </div>`;
             }
 
             if (!merged.length) {
               return `
-              <div class="space-y-2.5" id="stagePlayerSection">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="text-xs font-extrabold flex items-center gap-2">
-                    <span>🎬 Pemutar Video YouTube (Auto-Search)</span>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-400">Otomatis</span>
+              <div class="rounded-2xl overflow-hidden bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800">
+                <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="group block aspect-video sm:aspect-[21/9] w-full bg-gradient-to-br from-[#1A1333] via-[#121526] to-[#0E2238] relative overflow-hidden p-6 sm:p-8 flex flex-col justify-between hover:opacity-95 transition">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-purple-500/25 text-purple-200 border border-purple-400/30">${item.theme || 'STAGE ARCHIVE'}</span>
+                    <span class="text-[11px] font-mono font-bold text-slate-300">${item.day || ''} ${item.month || ''} ${yrStr}</span>
                   </div>
-                  <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold transition">▶ Buka di YouTube</a>
+                  <div class="space-y-1">
+                    <div class="text-lg sm:text-2xl font-extrabold text-white group-hover:text-purple-300 transition">${item.title}</div>
+                    <div class="text-xs text-slate-300">📍 ${item.venue || '-'}</div>
+                  </div>
+                  <div class="text-[11px] font-semibold text-slate-400">Klik banner ini untuk membuka pencarian penampilan di YouTube</div>
+                </a>
+                <div class="p-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/70 dark:border-slate-800">
+                  <div class="text-xs text-slate-500 dark:text-slate-400">
+                    Link video tunggal belum ditautkan — klik untuk mencari rekaman resmi / fancam.
+                  </div>
+                  <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition shrink-0">
+                    🔍 Cari Penampilan di YouTube
+                  </a>
                 </div>
-                <div class="rounded-2xl overflow-hidden bg-black border border-slate-200/70 dark:border-slate-800 shadow-sm aspect-video w-full">
-                  <iframe class="w-full h-full" src="${searchEmbedUrl}" title="${String(item.title || '').replace(/"/g, '&quot;')}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </div>
-                <div class="text-[11px] text-slate-400">Query pencarian: <span class="font-semibold text-slate-600 dark:text-slate-300">${qRaw}</span> · Jika player diblokir di browser tertentu, klik <strong>Buka di YouTube</strong>.</div>
               </div>`;
             }
 
-            const first = merged[0];
             return `
-            <div class="space-y-3" id="stagePlayerSection">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="text-xs font-extrabold flex items-center gap-2">
-                  <span>🎬 Pemutar Video YouTube (${merged.length} klip)</span>
-                  <span id="stagePlayerSourceBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full ${first.official ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400'}">${first.official ? 'Resmi' : '(Fancam / Alternatif)'}</span>
-                </div>
-                <a id="stagePlayerYtBtn" href="https://www.youtube.com/watch?v=${first.id}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold transition">▶ Buka di YouTube</a>
-              </div>
-              <div class="rounded-2xl overflow-hidden bg-black border border-slate-200/70 dark:border-slate-800 shadow-sm aspect-video w-full">
-                <iframe id="stageYtIframe" class="w-full h-full" src="https://www.youtube.com/embed/${first.id}?rel=0" title="${String(first.title || '').replace(/"/g, '&quot;')}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-              </div>
-              <div id="stagePlayerNowPlaying" class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">Sedang diputar: ${first.title}</div>
-              ${merged.length > 1 ? `
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                ${merged.map((v, i) => `
-                  <button type="button" data-stage-vid-id="${v.id}" data-stage-vid-title="${String(v.title).replace(/"/g, '&quot;')}" data-stage-vid-official="${v.official ? '1' : '0'}" class="stage-vid-switch-btn text-left p-2.5 rounded-xl border transition flex items-center gap-2.5 ${i === 0 ? 'border-purple-500 bg-purple-500/10' : 'border-slate-200/70 dark:border-slate-800 bg-[#F5F6FA] dark:bg-[#0B0E1A] hover:border-purple-500/50'}">
-                    <img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="${String(v.title).replace(/"/g, '&quot;')}" loading="lazy" class="w-16 h-10 rounded-lg object-cover shrink-0 bg-slate-900" />
-                    <div class="min-w-0 flex-1">
-                      <div class="text-[11px] font-bold leading-snug line-clamp-2">${v.title}</div>
-                      <div class="text-[10px] text-slate-400 flex items-center gap-1.5 mt-0.5">
-                        <span class="truncate">${v.channel}</span>
-                        ${v.official ? '' : '<span class="text-amber-400 font-bold shrink-0">(Fancam / Alternatif)</span>'}
+            <div class="space-y-3" id="stageThumbsSection">
+              <div class="text-xs font-extrabold">🎬 Thumbnail Video Penampilan (${merged.length} klip)</div>
+              <div class="grid grid-cols-1 ${merged.length === 1 ? 'sm:grid-cols-1 max-w-2xl' : 'sm:grid-cols-2 lg:grid-cols-3'} gap-3.5">
+                ${merged.map(v => `
+                  <div class="rounded-2xl overflow-hidden bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800 hover:border-purple-500/60 transition flex flex-col">
+                    <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer" class="block aspect-video w-full overflow-hidden bg-slate-900 relative group">
+                      <img src="https://img.youtube.com/vi/${v.id}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${v.id}/hqdefault.jpg';" alt="${String(v.title).replace(/"/g, '&quot;')}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                      <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-extrabold backdrop-blur-sm ${v.official ? 'bg-emerald-600/85 text-white' : 'bg-amber-500/90 text-slate-950'}">${v.official ? 'Resmi' : '(Fancam / Alternatif)'}</span>
+                    </a>
+                    <div class="p-3.5 space-y-2.5 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div class="text-xs font-bold leading-snug line-clamp-2 text-slate-900 dark:text-slate-100">${v.title}</div>
+                        <div class="flex items-center justify-between text-[11px] text-slate-400 mt-1">
+                          <span class="truncate max-w-[160px]">${v.channel}</span>
+                          ${v.views > 0 ? `<span class="font-mono font-bold text-emerald-400">${Number(v.views).toLocaleString('id-ID')} views</span>` : ''}
+                        </div>
                       </div>
+                      <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold transition">
+                        ▶ Tonton di YouTube
+                      </a>
                     </div>
-                  </button>
+                  </div>
                 `).join('')}
-              </div>` : ''}
+              </div>
             </div>`;
           })()}
 
@@ -1391,28 +1396,6 @@ function openStageChartDetail(item) {
           </div>
         </section>
       `;
-      container.querySelectorAll('.stage-vid-switch-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const vidId = btn.dataset.stageVidId;
-          const vidTitle = btn.dataset.stageVidTitle || '';
-          const isOfficial = btn.dataset.stageVidOfficial === '1';
-          const iframe = document.getElementById('stageYtIframe');
-          const nowPlaying = document.getElementById('stagePlayerNowPlaying');
-          const ytBtn = document.getElementById('stagePlayerYtBtn');
-          const badge = document.getElementById('stagePlayerSourceBadge');
-          if (iframe && vidId) iframe.src = `https://www.youtube.com/embed/${vidId}?rel=0&autoplay=1`;
-          if (nowPlaying) nowPlaying.textContent = 'Sedang diputar: ' + vidTitle;
-          if (ytBtn && vidId) ytBtn.href = `https://www.youtube.com/watch?v=${vidId}`;
-          if (badge) {
-            badge.textContent = isOfficial ? 'Resmi' : '(Fancam / Alternatif)';
-            badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' + (isOfficial ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400');
-          }
-          container.querySelectorAll('.stage-vid-switch-btn').forEach(b => {
-            const active = b === btn;
-            b.className = 'stage-vid-switch-btn text-left p-2.5 rounded-xl border transition flex items-center gap-2.5 ' + (active ? 'border-purple-500 bg-purple-500/10' : 'border-slate-200/70 dark:border-slate-800 bg-[#F5F6FA] dark:bg-[#0B0E1A] hover:border-purple-500/50');
-          });
-        });
-      });
       const canvas = document.getElementById('stageDetailChart');
       if (canvas) {
         const liveVids = Array.isArray(item.liveStageVideos) ? item.liveStageVideos : [];
