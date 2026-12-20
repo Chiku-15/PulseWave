@@ -1311,14 +1311,23 @@ function openStageChartDetail(item) {
               }
             });
             const yrStr = String(item.year || ((item.title || '') + ' ' + (item.venue || '')).match(/202\d/) || '');
-            const searchUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(`TREASURE ${item.title || ''} ${yrStr}`.trim());
+            const titleHasYr = yrStr && String(item.title || '').includes(yrStr);
+            const qRaw = `TREASURE ${item.title || ''}${titleHasYr ? '' : ' ' + yrStr} full performance`.replace(/\s+/g, ' ').trim();
+            const searchUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(qRaw);
             if (!merged.length) {
+              if (item.status === 'UPCOMING') {
+                return `
+                <div class="rounded-2xl p-6 bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-dashed border-amber-500/40 text-center space-y-2">
+                  <div class="text-2xl">⏳</div>
+                  <div class="text-xs sm:text-sm font-bold text-amber-500">Acara belum berlangsung — video akan ditambahkan setelah penampilan selesai.</div>
+                </div>`;
+              }
               return `
               <div class="rounded-2xl p-6 bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2.5">
                 <div class="text-2xl">📺</div>
-                <div class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">Video penampilan belum tersedia untuk panggung ini.</div>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 max-w-md mx-auto">Belum ada klip embed YouTube terverifikasi yang tersambung. Kamu tetap bisa mencari versi resmi maupun fancam HD lewat tombol di bawah.</p>
-                <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition">🔍 Cari Penampilan di YouTube →</a>
+                <div class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">Video embed dibatasi hak siar / belum ditautkan.</div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 max-w-md mx-auto">Klik tombol di bawah untuk menonton langsung di YouTube (pencarian otomatis: <span class="font-semibold text-slate-700 dark:text-slate-200">${qRaw}</span>).</p>
+                <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">🔍 Cari &amp; Tonton di YouTube →</a>
               </div>`;
             }
             return `
@@ -1330,7 +1339,7 @@ function openStageChartDetail(item) {
                     <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
                       <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${v.id}/mqdefault.jpg';" alt="${String(v.title).replace(/"/g, '&quot;')}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
 
-                      <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-extrabold backdrop-blur-sm ${v.official ? 'bg-emerald-600/85 text-white' : 'bg-amber-500/90 text-slate-950'}">${v.official ? 'Resmi' : 'Fancam / Non-Resmi'}</span>
+                      <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-extrabold backdrop-blur-sm ${v.official ? 'bg-emerald-600/85 text-white' : 'bg-amber-500/90 text-slate-950'}">${v.official ? 'Resmi' : '(Fancam / Alternatif)'}</span>
                     </div>
                     <div class="p-3 space-y-1.5 flex-1 flex flex-col justify-between">
                       <div class="text-xs font-bold leading-snug line-clamp-2 group-hover:text-purple-400">${v.title}</div>
