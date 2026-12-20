@@ -852,12 +852,41 @@ const STAGE_FESTIVAL_CARDS = [
       "FREE YØUR MIND",
       "SHOCK (Band Ver.)"
     ],
-    "youtubeUrl": "https://www.youtube.com/watch?v=ixu96J7PNg0",
+    "youtubeUrl": "https://www.youtube.com/watch?v=3D8IjUemw1c",
     "videos": [
       {
-        "id": "ixu96J7PNg0",
-        "title": "2026 MAMA Awards — TREASURE All Moments (Official)",
+        "id": "3D8IjUemw1c",
+        "title": "Full Broadcast: IF I + FREE YØUR MIND + SHOCK",
         "channel": "Mnet K-POP",
+        "typeLabel": "Full Performance",
+        "official": true
+      },
+      {
+        "id": "mYjA50Wy-Nc",
+        "title": "[4K] Full Performance: IF I + FREE YØUR MIND + SHOCK",
+        "channel": "Mnet K-POP",
+        "typeLabel": "4K Stage",
+        "official": true
+      },
+      {
+        "id": "ixu96J7PNg0",
+        "title": "TREASURE All Moments & Trophy Speech",
+        "channel": "Mnet K-POP",
+        "typeLabel": "All Moments",
+        "official": true
+      },
+      {
+        "id": "5jnLmnb7dZk",
+        "title": "IF I (MAMA Ver.)",
+        "channel": "Mnet K-POP",
+        "typeLabel": "Song Clip",
+        "official": true
+      },
+      {
+        "id": "G0jizVgFNIM",
+        "title": "FREE YØUR MIND + SHOCK (Band Ver.)",
+        "channel": "Mnet K-POP",
+        "typeLabel": "Song Clip",
         "official": true
       }
     ]
@@ -883,7 +912,31 @@ const STAGE_FESTIVAL_CARDS = [
       "Intro",
       "SHOCK",
       "IF I (Band Ver.)"
-    ]
+    ],
+    "videos": [
+      {
+        "id": "GBZyclrNlQM",
+        "title": "Intro + SHOCK + IF I (Band Ver.) — ARTIST DAY",
+        "channel": "KGMA Official",
+        "typeLabel": "Full Performance",
+        "official": true
+      },
+      {
+        "id": "Am0f2qcqOZA",
+        "title": "Backstage Full Interview",
+        "channel": "KGMA Official",
+        "typeLabel": "Interview",
+        "official": true
+      },
+      {
+        "id": "l5fffsvXYUs",
+        "title": "2026 KGMA Behind The Scenes",
+        "channel": "@TREASURE",
+        "typeLabel": "Behind",
+        "official": true
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=GBZyclrNlQM"
   },
   {
     "id": "nol26",
@@ -937,7 +990,31 @@ const STAGE_FESTIVAL_CARDS = [
       "COMET",
       "IF I",
       "ZOOM ZOOM"
-    ]
+    ],
+    "videos": [
+      {
+        "id": "vcklwzLxzgg",
+        "title": "INTRO + IF I + ZOOM ZOOM @ TMA",
+        "channel": "TMA Official",
+        "typeLabel": "Full Performance",
+        "official": true
+      },
+      {
+        "id": "fugAeQmI56k",
+        "title": "IF I + ZOOM ZOOM 4K Fancam",
+        "channel": "Fancam",
+        "typeLabel": "Fancam",
+        "official": false
+      },
+      {
+        "id": "9xeyCA7nMyE",
+        "title": "World Best Performer Award 4K Fancam",
+        "channel": "Fancam",
+        "typeLabel": "Fancam",
+        "official": false
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=vcklwzLxzgg"
   },
   {
     "id": "kcon26",
@@ -963,7 +1040,45 @@ const STAGE_FESTIVAL_CARDS = [
       "I WANT YOUR LOVE",
       "RUN",
       "DARARI (Rock Ver.)"
-    ]
+    ],
+    "videos": [
+      {
+        "id": "tbdRmGh1uVY",
+        "title": "TREASURE ALL MOMENTS | KCON LA 2026",
+        "channel": "Mnet K-POP",
+        "typeLabel": "Full Performance",
+        "official": true
+      },
+      {
+        "id": "YwgcSpWYD_8",
+        "title": "IF I | Mnet Broadcast",
+        "channel": "Mnet K-POP",
+        "typeLabel": "Song Clip",
+        "official": true
+      },
+      {
+        "id": "NqHwcYXWPWs",
+        "title": "RUN | Artist Stage",
+        "channel": "KCON Official",
+        "typeLabel": "Song Clip",
+        "official": true
+      },
+      {
+        "id": "L5hhmHkvjDM",
+        "title": "[4K] IF I Full Cam",
+        "channel": "M2",
+        "typeLabel": "Full Cam",
+        "official": true
+      },
+      {
+        "id": "NlOO7XJgrzM",
+        "title": "[4K] ZOOM ZOOM Full Cam",
+        "channel": "M2",
+        "typeLabel": "Full Cam",
+        "official": true
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=tbdRmGh1uVY"
   },
   {
     "id": "kcon26_mcdc",
@@ -1037,7 +1152,24 @@ const STAGE_FESTIVAL_CARDS = [
       "RUN",
       "DARARI"
     ],
-    "tvArchive": true
+    "tvArchive": true,
+    "videos": [
+      {
+        "id": "Iz_-ATyHamc",
+        "title": "2026 BOF with NOL BIG CONCERT - TREASURE",
+        "channel": "BOF Official",
+        "typeLabel": "Full Performance",
+        "official": true
+      },
+      {
+        "id": "lANtuY4Vdos",
+        "title": "2026 10th Busan One Asia Festival Highlight",
+        "channel": "BOF Official",
+        "typeLabel": "Highlight",
+        "official": true
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=Iz_-ATyHamc"
   },
   {
     "id": "myk26",
@@ -1062,7 +1194,31 @@ const STAGE_FESTIVAL_CARDS = [
       "RUN",
       "DARARI"
     ],
-    "tvArchive": true
+    "tvArchive": true,
+    "videos": [
+      {
+        "id": "Axazp7DboBI",
+        "title": "TREASURE - IF I | 2026 MyK FESTA Official",
+        "channel": "MyK FESTA",
+        "typeLabel": "Full Performance",
+        "official": true
+      },
+      {
+        "id": "RXSmTwJSusg",
+        "title": "TREASURE - Zoom Zoom | 2026 MyK FESTA Official",
+        "channel": "MyK FESTA",
+        "typeLabel": "Song Clip",
+        "official": true
+      },
+      {
+        "id": "yjS4nqukB8Y",
+        "title": "2026 MyK FESTA Greeting Video",
+        "channel": "MyK FESTA",
+        "typeLabel": "Greeting",
+        "official": true
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=Axazp7DboBI"
   },
   {
     "id": "mbcgayo25",
@@ -1084,7 +1240,38 @@ const STAGE_FESTIVAL_CARDS = [
     "setlist": [
       "PARADISE (Remix)",
       "EVERYTHING (Band Ver.)"
-    ]
+    ],
+    "videos": [
+      {
+        "id": "oqL2RqeuQnc",
+        "title": "PARADISE + EVERYTHING Full Cam",
+        "channel": "MBCkpop",
+        "typeLabel": "Full Cam",
+        "official": true
+      },
+      {
+        "id": "j7d_FGMJjKU",
+        "title": "Jihoon FanCam",
+        "channel": "MBCkpop",
+        "typeLabel": "Fancam",
+        "official": true
+      },
+      {
+        "id": "SC7JcprzwVo",
+        "title": "Junkyu FanCam",
+        "channel": "MBCkpop",
+        "typeLabel": "Fancam",
+        "official": true
+      },
+      {
+        "id": "8WgqNOBTx74",
+        "title": "Asahi FanCam",
+        "channel": "MBCkpop",
+        "typeLabel": "Fancam",
+        "official": true
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=oqL2RqeuQnc"
   },
   {
     "id": "gayo25",
@@ -1106,7 +1293,38 @@ const STAGE_FESTIVAL_CARDS = [
     "setlist": [
       "PARADISE (Remix)",
       "RUN (Band Ver.)"
-    ]
+    ],
+    "videos": [
+      {
+        "id": "gXODpHH5Hb8",
+        "title": "PARADISE REMIX + RUN (Band Ver.)",
+        "channel": "SBS KPOP",
+        "typeLabel": "Full Performance",
+        "official": true
+      },
+      {
+        "id": "Osrn7zJ6hxE",
+        "title": "[4K] Full Cam",
+        "channel": "SBS KPOP",
+        "typeLabel": "Full Cam",
+        "official": true
+      },
+      {
+        "id": "O2o_fVfsk6M",
+        "title": "Jihoon 4K FanCam",
+        "channel": "SBS KPOP",
+        "typeLabel": "Fancam",
+        "official": true
+      },
+      {
+        "id": "UBtbvFdBOGE",
+        "title": "Junkyu 4K FanCam",
+        "channel": "SBS KPOP",
+        "typeLabel": "Fancam",
+        "official": true
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=gXODpHH5Hb8"
   },
   {
     "id": "fns25_n1",
@@ -1151,7 +1369,17 @@ const STAGE_FESTIVAL_CARDS = [
       "2025 FREE",
       "PARADISE (Remix)",
       "I WANT YOUR LOVE (Band Ver.)"
-    ]
+    ],
+    "videos": [
+      {
+        "id": "73f3z-1t52g",
+        "title": "[#2025MAMA] Free + PARADISE REMIX + I WANT YOUR LOVE",
+        "channel": "Mnet K-POP",
+        "typeLabel": "Full Performance",
+        "official": true
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=73f3z-1t52g"
   },
   {
     "id": "anation25",
@@ -1204,7 +1432,31 @@ const STAGE_FESTIVAL_CARDS = [
       "SARURU",
       "DARARI (Rock Ver.)"
     ],
-    "tvArchive": true
+    "tvArchive": true,
+    "videos": [
+      {
+        "id": "rqCrYfsZ_xg",
+        "title": "TREASURE TIMA 2025 FULL PERFORMANCE",
+        "channel": "TIMA",
+        "typeLabel": "Full Performance",
+        "official": true
+      },
+      {
+        "id": "O6u7NU2kMfI",
+        "title": "[4K] HELLO @ 2025 TIMA Day 2",
+        "channel": "Fancam",
+        "typeLabel": "Fancam",
+        "official": false
+      },
+      {
+        "id": "rKrHaPw-5o4",
+        "title": "[4K] RUN @ 2025 TIMA Day 2",
+        "channel": "Fancam",
+        "typeLabel": "Fancam",
+        "official": false
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=rqCrYfsZ_xg"
   },
   {
     "id": "summersonic25",
@@ -1233,7 +1485,24 @@ const STAGE_FESTIVAL_CARDS = [
       "RUN",
       "DARARI (Rock Ver.)"
     ],
-    "tvArchive": true
+    "tvArchive": true,
+    "videos": [
+      {
+        "id": "_Tu2Bm7nuZg",
+        "title": "[LOVELY DAYS] EP.5 SUMMER SONIC 2025 BEHIND",
+        "channel": "@TREASURE",
+        "typeLabel": "Behind",
+        "official": true
+      },
+      {
+        "id": "5V2gpqYpTyI",
+        "title": "[4K FANCAM] SUMMER SONIC 2025 - JIKJIN",
+        "channel": "Fancam",
+        "typeLabel": "Fancam",
+        "official": false
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=_Tu2Bm7nuZg"
   },
   {
     "id": "musiccorejp25",
@@ -1307,7 +1576,31 @@ const STAGE_FESTIVAL_CARDS = [
       "RUN",
       "DARARI (Rock Ver.)"
     ],
-    "tvArchive": true
+    "tvArchive": true,
+    "videos": [
+      {
+        "id": "6_wrRQ4l4xM",
+        "title": "TREASURE - RUN @ Allo Bank Festival 2025 Jakarta",
+        "channel": "Allo Bank",
+        "typeLabel": "Full Performance",
+        "official": true
+      },
+      {
+        "id": "nrlID7Bwffc",
+        "title": "TREASURE - HELLO @ Allo Bank Festival 2025 Jakarta",
+        "channel": "Allo Bank",
+        "typeLabel": "Song Clip",
+        "official": true
+      },
+      {
+        "id": "a7vtj0SrUQ0",
+        "title": "TREASURE - SARURU Live at Istora Senayan Jakarta",
+        "channel": "Allo Bank",
+        "typeLabel": "Song Clip",
+        "official": true
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=6_wrRQ4l4xM"
   },
   {
     "id": "weversecon25",
@@ -1334,7 +1627,24 @@ const STAGE_FESTIVAL_CARDS = [
       "RUN",
       "DARARI"
     ],
-    "tvArchive": true
+    "tvArchive": true,
+    "videos": [
+      {
+        "id": "IVT7O4jOnZM",
+        "title": "I WANT YOUR LOVE @ 2025 Weverse Con Festival",
+        "channel": "Weverse",
+        "typeLabel": "Full Performance",
+        "official": true
+      },
+      {
+        "id": "h7_mE24P3MA",
+        "title": "Weverse x iHeartRadio Interview",
+        "channel": "iHeartRadio",
+        "typeLabel": "Interview",
+        "official": true
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=IVT7O4jOnZM"
   },
   {
     "id": "gayo24",
@@ -1356,7 +1666,31 @@ const STAGE_FESTIVAL_CARDS = [
     "setlist": [
       "INTRO",
       "LAST NIGHT"
-    ]
+    ],
+    "videos": [
+      {
+        "id": "jbbCXSuRvoE",
+        "title": "[4K] INTRO + LAST NIGHT Full Cam",
+        "channel": "SBS KPOP",
+        "typeLabel": "Full Cam",
+        "official": true
+      },
+      {
+        "id": "D6gWjURDVHY",
+        "title": "[4K] INTRO + LAST NIGHT Stage",
+        "channel": "SBS KPOP",
+        "typeLabel": "Full Performance",
+        "official": true
+      },
+      {
+        "id": "w75z7WSDWeY",
+        "title": "Jihoon 4K FanCam",
+        "channel": "SBS KPOP",
+        "typeLabel": "Fancam",
+        "official": true
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=jbbCXSuRvoE"
   },
   {
     "id": "fns24",
@@ -1402,7 +1736,38 @@ const STAGE_FESTIVAL_CARDS = [
       "TREASURE.exe (Intro)",
       "KING KONG",
       "RUN"
-    ]
+    ],
+    "videos": [
+      {
+        "id": "62q9vtyvbRg",
+        "title": "INTRO + KING KONG + RUN",
+        "channel": "Mnet K-POP",
+        "typeLabel": "Full Performance",
+        "official": true
+      },
+      {
+        "id": "7_9srcVOAZU",
+        "title": "INTRO + KING KONG",
+        "channel": "Mnet K-POP",
+        "typeLabel": "Song Clip",
+        "official": true
+      },
+      {
+        "id": "CsCFooqlLS4",
+        "title": "RUN | Mnet Broadcast",
+        "channel": "Mnet K-POP",
+        "typeLabel": "Song Clip",
+        "official": true
+      },
+      {
+        "id": "suH3omfZv6Q",
+        "title": "Re:all TREASURE EP.15 MAMA Behind",
+        "channel": "@TREASURE",
+        "typeLabel": "Behind",
+        "official": true
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=62q9vtyvbRg"
   },
   {
     "id": "kgma24",
@@ -1452,7 +1817,31 @@ const STAGE_FESTIVAL_CARDS = [
       "RUN",
       "DARARI (Rock Ver.)"
     ],
-    "tvArchive": true
+    "tvArchive": true,
+    "videos": [
+      {
+        "id": "OCBMDbGAS3o",
+        "title": "[Re:all TREASURE] EP.7 in WATERBOMB BUSAN 2024",
+        "channel": "@TREASURE",
+        "typeLabel": "Behind",
+        "official": true
+      },
+      {
+        "id": "tFidjs-oNw0",
+        "title": "WATERBOMB BUSAN 2024 TREASURE Stage",
+        "channel": "Waterbomb",
+        "typeLabel": "Full Performance",
+        "official": true
+      },
+      {
+        "id": "JdocmL6hJsI",
+        "title": "[4K] WATERBOMB BUSAN 2024 - RUN Fancam",
+        "channel": "Fancam",
+        "typeLabel": "Fancam",
+        "official": false
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=OCBMDbGAS3o"
   },
   {
     "id": "tonemusic24",
@@ -1546,7 +1935,31 @@ const STAGE_FESTIVAL_CARDS = [
       "BONA BONA",
       "HELLO (Snippet)",
       "JIKJIN"
-    ]
+    ],
+    "videos": [
+      {
+        "id": "r_sz4kbeAQg",
+        "title": "TREASURE ALL MOMENTS | MCOUNTDOWN IN FRANCE",
+        "channel": "Mnet K-POP",
+        "typeLabel": "Full Performance",
+        "official": true
+      },
+      {
+        "id": "CDRPI8XK1v4",
+        "title": "FULL CAM | MCOUNTDOWN IN FRANCE",
+        "channel": "M2",
+        "typeLabel": "Full Cam",
+        "official": true
+      },
+      {
+        "id": "LxqhJo6hdUw",
+        "title": "[T.M.I] EP.44 Behind The Scenes",
+        "channel": "@TREASURE",
+        "typeLabel": "Behind",
+        "official": true
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=r_sz4kbeAQg"
   },
   {
     "id": "tma23",
@@ -1567,7 +1980,24 @@ const STAGE_FESTIVAL_CARDS = [
     "duration": "6:10",
     "setlist": [
       "BONA BONA"
-    ]
+    ],
+    "videos": [
+      {
+        "id": "4a6q2P3leGQ",
+        "title": "INTRO + BONA BONA @ TMA",
+        "channel": "TMA Official",
+        "typeLabel": "Full Performance",
+        "official": true
+      },
+      {
+        "id": "K61ql3b7qsE",
+        "title": "[T.M.I] EP.43 2023 TMA Behind The Scenes",
+        "channel": "@TREASURE",
+        "typeLabel": "Behind",
+        "official": true
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=4a6q2P3leGQ"
   },
   {
     "id": "summersonic23",
@@ -1661,7 +2091,17 @@ const STAGE_FESTIVAL_CARDS = [
       "BOY",
       "JIKJIN",
       "DARARI (Rock Ver.)"
-    ]
+    ],
+    "videos": [
+      {
+        "id": "KolJT_qy05s",
+        "title": "TREASURE at Golden Disc 2023: BOY + JIKJIN + DARARI",
+        "channel": "Golden Disc",
+        "typeLabel": "Full Performance",
+        "official": true
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=KolJT_qy05s"
   },
   {
     "id": "aaa22",
@@ -1684,7 +2124,24 @@ const STAGE_FESTIVAL_CARDS = [
       "VOLKNO",
       "JIKJIN",
       "HELLO"
-    ]
+    ],
+    "videos": [
+      {
+        "id": "PTpN9koJXRQ",
+        "title": "Good Boy x Volkno + Jikjin + Hello @ 2022 AAA",
+        "channel": "AAA Official",
+        "typeLabel": "Full Performance",
+        "official": true
+      },
+      {
+        "id": "20u6f5NeKcc",
+        "title": "Good Boy + Volkno @ AAA 2022",
+        "channel": "AAA Official",
+        "typeLabel": "Song Clip",
+        "official": true
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=PTpN9koJXRQ"
   },
   {
     "id": "shi22",
@@ -1733,7 +2190,31 @@ const STAGE_FESTIVAL_CARDS = [
       "VOLKNO",
       "JIKJIN",
       "HELLO"
-    ]
+    ],
+    "videos": [
+      {
+        "id": "kR98d_VHG-M",
+        "title": "VolKno + JIKJIN + HELLO",
+        "channel": "Mnet K-POP",
+        "typeLabel": "Full Performance",
+        "official": true
+      },
+      {
+        "id": "2WcyVmsaFOw",
+        "title": "TREASURE All Moments",
+        "channel": "Mnet K-POP",
+        "typeLabel": "All Moments",
+        "official": true
+      },
+      {
+        "id": "mhH70HPeUP8",
+        "title": "Red Carpet with TREASURE",
+        "channel": "Mnet K-POP",
+        "typeLabel": "Red Carpet",
+        "official": true
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=kR98d_VHG-M"
   },
   {
     "id": "gda21",
@@ -1755,7 +2236,17 @@ const STAGE_FESTIVAL_CARDS = [
     "setlist": [
       "I LOVE YOU",
       "GOING CRAZY"
-    ]
+    ],
+    "videos": [
+      {
+        "id": "MbQg1yp9odI",
+        "title": "TREASURE at Golden Disc 2021: I LOVE YOU + BOY + Going Crazy",
+        "channel": "Golden Disc",
+        "typeLabel": "Full Performance",
+        "official": true
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=MbQg1yp9odI"
   },
   {
     "id": "gayo20",
@@ -1778,7 +2269,24 @@ const STAGE_FESTIVAL_CARDS = [
       "BOY",
       "I LOVE YOU",
       "MMM"
-    ]
+    ],
+    "videos": [
+      {
+        "id": "MPQlvmgfLkA",
+        "title": "I Love You + Boy + MMM",
+        "channel": "SBS KPOP",
+        "typeLabel": "Full Performance",
+        "official": true
+      },
+      {
+        "id": "xU9ZA4apPaU",
+        "title": "Stage Practice Video",
+        "channel": "@TREASURE",
+        "typeLabel": "Practice",
+        "official": true
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=MPQlvmgfLkA"
   },
   {
     "id": "mama20",
@@ -1801,7 +2309,38 @@ const STAGE_FESTIVAL_CARDS = [
       "BOY",
       "I LOVE YOU",
       "MMM"
-    ]
+    ],
+    "videos": [
+      {
+        "id": "a1JF0COMcP0",
+        "title": "TREASURE at 2020 MAMA All Moments",
+        "channel": "Mnet K-POP",
+        "typeLabel": "All Moments",
+        "official": true
+      },
+      {
+        "id": "5UkQFqqSbXI",
+        "title": "BOY + I LOVE YOU",
+        "channel": "Mnet K-POP",
+        "typeLabel": "Full Performance",
+        "official": true
+      },
+      {
+        "id": "OhHuNI8lX7A",
+        "title": "MMM",
+        "channel": "Mnet K-POP",
+        "typeLabel": "Song Clip",
+        "official": true
+      },
+      {
+        "id": "Kp7Uhfng5t8",
+        "title": "Thank You Stage x M2",
+        "channel": "M2",
+        "typeLabel": "Special Stage",
+        "official": true
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=a1JF0COMcP0"
   },
   {
     "id": "aaa20",
@@ -1823,7 +2362,24 @@ const STAGE_FESTIVAL_CARDS = [
     "setlist": [
       "BOY",
       "MMM"
-    ]
+    ],
+    "videos": [
+      {
+        "id": "SPHuMx84IJ0",
+        "title": "[AAA2020 HD] TREASURE - BOY + MMM @ 2020 AAA",
+        "channel": "AAA Official",
+        "typeLabel": "Full Performance",
+        "official": true
+      },
+      {
+        "id": "o48Ar3VhiH0",
+        "title": "TREASURE - MMM Performance @ AAA 2020",
+        "channel": "AAA Official",
+        "typeLabel": "Song Clip",
+        "official": true
+      }
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=SPHuMx84IJ0"
   },
   {
     "id": "kmdf20",
