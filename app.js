@@ -1327,9 +1327,59 @@ function openStageChartDetail(item) {
             const totalStageViews = merged.reduce((acc, v) => acc + Number(v.views || 0), 0);
             const yrStr = String(item.year || ((item.title || '') + ' ' + (item.venue || '')).match(/202\d/) || '');
             const titleHasYr = yrStr && String(item.title || '').includes(yrStr);
-            const qRaw = `TREASURE ${item.title || ''}${titleHasYr ? '' : ' ' + yrStr} full performance`.replace(/\s+/g, ' ').trim();
-            const searchUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(qRaw).replace(/%20/g, '+');
+            const eventBase = `${item.title || ''}${titleHasYr ? '' : ' ' + yrStr}`.replace(/\s+/g, ' ').trim();
+            const qRaw = `TREASURE ${eventBase} full performance`;
+            const makeYtSearch = (q) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q).replace(/%20/g, '+');
+            const searchUrl = makeYtSearch(qRaw);
             const catLabel = getStageCardCategory(item) === 'award' ? 'Award Show' : 'Festival / Gayo / Konser';
+
+            // Bangun kartu pencarian per lagu dari setlist resmi agar grid kanan selalu terisi penuh tanpa ID palsu
+            const setlistArr = Array.isArray(item.setlist) ? item.setlist.filter(s => s && !String(s).toLowerCase().includes('belum dirilis')) : [];
+            const extraCards = [];
+            merged.slice(1).forEach(v => {
+              const clipLbl = detectClipType(v, false);
+              extraCards.push(`
+                <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer" class="group rounded-2xl overflow-hidden bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800 hover:border-purple-500/60 transition flex flex-col">
+                  <div class="aspect-video w-full overflow-hidden bg-slate-900 relative">
+                    <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${v.id}/mqdefault.jpg';" alt="${String(v.title).replace(/"/g, '&quot;')}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                    <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-full text-[8px] font-extrabold backdrop-blur-sm ${v.official ? 'bg-slate-950/80 text-white border border-white/15' : 'bg-amber-500/95 text-slate-950'}">${v.official ? clipLbl : 'Fancam'}</span>
+                  </div>
+                  <div class="p-2.5 space-y-1 flex-1 flex flex-col justify-between">
+                    <div class="text-[11px] font-bold leading-snug line-clamp-2 text-slate-900 dark:text-slate-100 group-hover:text-purple-400 transition">${v.title}</div>
+                    <div class="flex items-center justify-between text-[10px] text-slate-400">
+                      <span class="truncate max-w-[90px]">${v.channel}</span>
+                      ${v.views > 0 ? `<span class="font-mono font-bold text-emerald-400">${Number(v.views).toLocaleString('id-ID')}</span>` : '<span class="text-rose-400 font-bold">YT →</span>'}
+                    </div>
+                  </div>
+                </a>`);
+            });
+
+            // Jika total klip terverifikasi masih < 5 (misal hanya 1–2 klip live), isi grid kanan dengan kartu pencarian spesifik Full Cam & lagu setlist
+            const needMore = Math.max(0, 4 - extraCards.length);
+            if (item.status !== 'UPCOMING' && needMore > 0) {
+              const fallbackTargets = [
+                { label: 'Full Cam', title: `${item.title} — Full Cam / Group Fancam`, q: `TREASURE ${eventBase} full cam`, grad: 'from-[#2A1747] to-[#111936]' },
+                ...setlistArr.slice(0, 4).map((song, idx) => ({
+                  label: idx === 0 ? 'Song Clip' : 'Fancam',
+                  title: `TREASURE — ${song}`,
+                  q: `TREASURE ${song} ${eventBase}`,
+                  grad: idx % 2 === 0 ? 'from-[#3B1740] to-[#15182B]' : 'from-[#0E2B44] to-[#15182B]',
+                })),
+              ];
+              fallbackTargets.slice(0, needMore).forEach(fc => {
+                extraCards.push(`
+                  <a href="${makeYtSearch(fc.q)}" target="_blank" rel="noopener noreferrer" class="group rounded-2xl overflow-hidden bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800 hover:border-purple-500/60 transition flex flex-col">
+                    <div class="aspect-video w-full bg-gradient-to-br ${fc.grad} p-3 flex flex-col justify-between relative overflow-hidden">
+                      <span class="w-fit px-1.5 py-0.5 rounded-full text-[8px] font-extrabold bg-white/15 text-purple-100 border border-white/20">${fc.label}</span>
+                      <div class="text-[11px] font-extrabold text-white line-clamp-2 leading-tight">${fc.title}</div>
+                    </div>
+                    <div class="p-2.5 flex items-center justify-between text-[10px] text-slate-400">
+                      <span class="truncate">Cari di YouTube</span>
+                      <span class="text-rose-400 font-bold shrink-0">Buka →</span>
+                    </div>
+                  </a>`);
+              });
+            }
 
             let galleryHtml = '';
             if (item.status === 'UPCOMING') {
@@ -1340,28 +1390,14 @@ function openStageChartDetail(item) {
                 <div class="text-xs text-slate-300">📍 ${item.venue || '-'}</div>
                 <div class="text-[11px] text-slate-400">Acara belum berlangsung — tautan &amp; grafik video otomatis terisi setelah tayang.</div>
               </div>`;
-            } else if (!merged.length) {
-              galleryHtml = `
-              <div class="rounded-2xl overflow-hidden border border-purple-500/25 bg-[#F5F6FA] dark:bg-[#0B0E1A] shadow-sm">
-                <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="group block w-full bg-gradient-to-br from-[#24163F] via-[#14172C] to-[#0B2A42] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:opacity-95 transition">
-                  <div class="space-y-1">
-                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-purple-500/25 text-purple-200 border border-purple-400/30">${item.theme || 'STAGE ARCHIVE'}</span>
-                    <div class="text-base sm:text-xl font-extrabold text-white group-hover:text-purple-200 transition">${item.title}</div>
-                    <div class="text-xs text-slate-300">📍 ${item.venue || '-'}</div>
-                  </div>
-                  <span class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition shrink-0">🔍 Cari Penampilan di YouTube</span>
-                </a>
-              </div>`;
             } else {
-              const hero = merged[0];
-              const extras = merged.slice(1);
-              const heroLabel = detectClipType(hero, true);
-              const heroCard = `
+              const hero = merged[0] || null;
+              const heroCard = hero ? `
               <div class="rounded-2xl overflow-hidden bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800 hover:border-purple-500/60 transition flex flex-col h-full">
                 <a href="https://www.youtube.com/watch?v=${hero.id}" target="_blank" rel="noopener noreferrer" class="block aspect-video w-full overflow-hidden bg-slate-900 relative group">
                   <img src="https://img.youtube.com/vi/${hero.id}/hqdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${hero.id}/mqdefault.jpg';" alt="${String(hero.title).replace(/"/g, '&quot;')}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
                   <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-                    <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold backdrop-blur-sm bg-purple-600/90 text-white">${heroLabel}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold backdrop-blur-sm bg-purple-600/90 text-white">${detectClipType(hero, true)}</span>
                     <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold backdrop-blur-sm ${hero.official ? 'bg-emerald-600/90 text-white' : 'bg-amber-500/95 text-slate-950'}">${hero.official ? 'Resmi' : 'Fancam'}</span>
                   </div>
                 </a>
@@ -1375,35 +1411,28 @@ function openStageChartDetail(item) {
                   </div>
                   <a href="https://www.youtube.com/watch?v=${hero.id}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold transition">▶ Tonton di YouTube</a>
                 </div>
+              </div>` : `
+              <div class="rounded-2xl overflow-hidden bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-purple-500/25 flex flex-col h-full">
+                <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="group block aspect-video w-full bg-gradient-to-br from-[#24163F] via-[#14172C] to-[#0B2A42] p-5 flex flex-col justify-between hover:opacity-95 transition">
+                  <span class="w-fit px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-purple-500/25 text-purple-200 border border-purple-400/30">${item.theme || 'Full Performance'}</span>
+                  <div class="space-y-1">
+                    <div class="text-base sm:text-lg font-extrabold text-white group-hover:text-purple-200 transition line-clamp-2">${item.title}</div>
+                    <div class="text-[11px] text-slate-300">📍 ${item.venue || '-'}</div>
+                  </div>
+                </a>
+                <div class="p-3.5 space-y-2.5 flex-1 flex flex-col justify-between">
+                  <div class="text-xs text-slate-500 dark:text-slate-400">Link video tunggal belum ditautkan — klik untuk mencari Full Performance resmi / fancam di YouTube.</div>
+                  <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold transition">🔍 Cari Full Performance di YouTube</a>
+                </div>
               </div>`;
 
-              if (!extras.length) {
-                galleryHtml = `<div class="max-w-xl">${heroCard}</div>`;
-              } else {
-                galleryHtml = `
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
-                  <div class="lg:col-span-6">${heroCard}</div>
-                  <div class="lg:col-span-6 grid grid-cols-2 gap-2.5 content-start">
-                    ${extras.map(v => {
-                      const clipLbl = detectClipType(v, false);
-                      return `
-                      <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer" class="group rounded-2xl overflow-hidden bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800 hover:border-purple-500/60 transition flex flex-col">
-                        <div class="aspect-video w-full overflow-hidden bg-slate-900 relative">
-                          <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${v.id}/mqdefault.jpg';" alt="${String(v.title).replace(/"/g, '&quot;')}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-                          <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-full text-[8px] font-extrabold backdrop-blur-sm ${v.official ? 'bg-slate-950/80 text-white border border-white/15' : 'bg-amber-500/95 text-slate-950'}">${v.official ? clipLbl : 'Fancam'}</span>
-                        </div>
-                        <div class="p-2.5 space-y-1 flex-1 flex flex-col justify-between">
-                          <div class="text-[11px] font-bold leading-snug line-clamp-2 text-slate-900 dark:text-slate-100 group-hover:text-purple-400 transition">${v.title}</div>
-                          <div class="flex items-center justify-between text-[10px] text-slate-400">
-                            <span class="truncate max-w-[90px]">${v.channel}</span>
-                            ${v.views > 0 ? `<span class="font-mono font-bold text-emerald-400">${Number(v.views).toLocaleString('id-ID')}</span>` : '<span class="text-rose-400 font-bold">YT →</span>'}
-                          </div>
-                        </div>
-                      </a>`;
-                    }).join('')}
-                  </div>
-                </div>`;
-              }
+              galleryHtml = `
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+                <div class="lg:col-span-6">${heroCard}</div>
+                <div class="lg:col-span-6 grid grid-cols-2 gap-2.5 content-start">
+                  ${extraCards.join('')}
+                </div>
+              </div>`;
             }
 
             const chartHtml = totalStageViews > 0 ? `
@@ -1411,7 +1440,7 @@ function openStageChartDetail(item) {
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div class="text-xs sm:text-sm font-extrabold">📊 Statistik &amp; Grafik Views Klip Panggung</div>
-                  <div class="text-[11px] text-slate-400">Perbandingan views antar klip pada acara ${item.title}</div>
+                  <div class="text-[11px] text-slate-400">Perbandingan views antar klip terverifikasi pada acara ${item.title}</div>
                 </div>
                 <div class="px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-[11px] font-mono font-extrabold text-purple-400">
                   Total: ${totalStageViews.toLocaleString('id-ID')} views
@@ -10243,7 +10272,10 @@ function init() {
           const active = state.currentPage === it.id;
           return `<button type="button" data-mobile-page="${it.id}" class="px-3 py-1.5 rounded-full transition ${active ? 'bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">${it.label}</button>`;
         }).join('')}
-        <button type="button" id="mobileSupportTrigger" class="ml-auto px-3 py-1.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950">☕ Dukung</button>
+        <div class="ml-auto flex items-center gap-1.5">
+          <button type="button" id="mobileFeedbackTrigger" class="px-3 py-1.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">💡 Saran</button>
+          <button type="button" id="mobileSupportTrigger" class="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950">☕ Dukung</button>
+        </div>
       </div>`;
       mobileNavMount.classList.remove('hidden');
       mobileMenuBtn.setAttribute('aria-expanded', 'true');
@@ -10253,6 +10285,14 @@ function init() {
           closeMobileMenu();
         });
       });
+      const mobFb = document.getElementById('mobileFeedbackTrigger');
+      if (mobFb) {
+        mobFb.addEventListener('click', () => {
+          closeMobileMenu();
+          const fbModal = document.getElementById('feedbackModal');
+          if (fbModal) fbModal.classList.remove('hidden');
+        });
+      }
       const mobSup = document.getElementById('mobileSupportTrigger');
       if (mobSup) {
         mobSup.addEventListener('click', () => {
@@ -10287,6 +10327,222 @@ function init() {
   renderMemberCards();
   initFandomSixFeatures();
   renderArtistUnlockVote();
+
+  // =========================================================================
+  // KOTAK SARAN & REQUEST FITUR PULSEWAVE (DUAL MODE: WEB3FORMS + FALLBACK)
+  // Ganti `web3formsKey` dengan Access Key gratis dari https://web3forms.com/
+  // dan `contactEmail` dengan email tujuanmu untuk tombol Kirim via Email.
+  // =========================================================================
+  window.PULSEWAVE_FEEDBACK_CONFIG = window.PULSEWAVE_FEEDBACK_CONFIG || {
+    web3formsKey: '', // <-- GANTI DENGAN ACCESS_KEY WEB3FORMS KAMU
+    contactEmail: '', // <-- Opsional: contoh 'emailkamu@gmail.com'
+    cooldownSec: 30,
+  };
+
+  (function initFeedbackModal() {
+    const modal = document.getElementById('feedbackModal');
+    const openHdr = document.getElementById('feedbackBtn');
+    const openFtr = document.getElementById('feedbackFooterBtn');
+    const closeBtn = document.getElementById('closeFeedbackModal');
+    const form = document.getElementById('feedbackForm');
+    const nameInput = document.getElementById('fbNameInput');
+    const msgInput = document.getElementById('fbMessageInput');
+    const charCount = document.getElementById('fbCharCount');
+    const notice = document.getElementById('fbStatusNotice');
+    const submitBtn = document.getElementById('fbSubmitBtn');
+    const copyBtn = document.getElementById('fbCopyBtn');
+    const mailBtn = document.getElementById('fbMailBtn');
+    const starLabel = document.getElementById('fbStarLabel');
+    if (!modal || !form) return;
+
+    let selectedCat = '✨ Request Fitur Baru';
+    let selectedRating = 0;
+
+    const showNotice = (text, tone) => {
+      if (!notice) return;
+      notice.textContent = text;
+      notice.className = 'p-3 rounded-xl text-[11px] font-semibold ' + (
+        tone === 'ok'
+          ? 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30'
+          : tone === 'warn'
+            ? 'bg-amber-500/15 text-amber-500 border border-amber-500/30'
+            : 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
+      );
+    };
+
+    const openModal = () => modal.classList.remove('hidden');
+    const closeModal = () => modal.classList.add('hidden');
+    if (openHdr) openHdr.addEventListener('click', openModal);
+    if (openFtr) openFtr.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    modal.querySelectorAll('.fb-cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedCat = btn.dataset.fbCat || selectedCat;
+        modal.querySelectorAll('.fb-cat-pill').forEach(b => {
+          const active = b === btn;
+          b.className = 'fb-cat-pill px-3 py-1.5 rounded-full font-semibold border transition ' + (
+            active
+              ? 'border-purple-500 bg-purple-500/15 text-purple-600 dark:text-purple-300'
+              : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-purple-400'
+          );
+        });
+      });
+    });
+
+    modal.querySelectorAll('.fb-star-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedRating = Number(btn.dataset.star || 0);
+        modal.querySelectorAll('.fb-star-btn').forEach(b => {
+          const active = Number(b.dataset.star || 0) <= selectedRating;
+          b.classList.toggle('opacity-100', active);
+          b.classList.toggle('opacity-35', !active);
+        });
+        if (starLabel) starLabel.textContent = selectedRating ? `${selectedRating} / 5 Bintang` : 'Belum dinilai';
+      });
+    });
+
+    if (msgInput && charCount) {
+      msgInput.addEventListener('input', () => {
+        const len = msgInput.value.trim().length;
+        charCount.textContent = `${len} karakter (min. 10)`;
+        charCount.className = 'text-[10px] font-mono ' + (len >= 10 ? 'text-emerald-500' : 'text-slate-400');
+      });
+    }
+
+    const buildFormattedText = () => {
+      const sender = (nameInput && nameInput.value.trim()) || 'Anonim (Pengunjung PulseWave)';
+      const msg = (msgInput && msgInput.value.trim()) || '';
+      const ratingTxt = selectedRating ? `${'⭐'.repeat(selectedRating)} (${selectedRating}/5)` : 'Tidak dinilai';
+      return [
+        `[Kotak Saran PulseWave]`,
+        `Kategori: ${selectedCat}`,
+        `Pengirim: ${sender}`,
+        `Rating: ${ratingTxt}`,
+        `Pesan:`,
+        msg,
+      ].join('\n');
+    };
+
+    const checkCooldown = () => {
+      const cfg = window.PULSEWAVE_FEEDBACK_CONFIG || {};
+      const cd = Number(cfg.cooldownSec || 30) * 1000;
+      const lastTs = Number(localStorage.getItem('pw_fb_last_ts') || 0);
+      const waitMs = cd - (Date.now() - lastTs);
+      if (waitMs > 0) {
+        const sec = Math.ceil(waitMs / 1000);
+        showNotice(`Tunggu ${sec} detik lagi sebelum mengirim saran berikutnya (anti-spam).`, 'warn');
+        return false;
+      }
+      return true;
+    };
+
+    const validateMsg = () => {
+      const msg = (msgInput && msgInput.value.trim()) || '';
+      if (msg.length < 10) {
+        showNotice('Pesan minimal 10 karakter agar saranmu bisa dipahami dengan jelas.', 'err');
+        if (msgInput) msgInput.focus();
+        return false;
+      }
+      return true;
+    };
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        if (!validateMsg()) return;
+        const text = buildFormattedText();
+        const done = () => {
+          showNotice('Format saran berhasil disalin! Tempel ke DM/X/Email developer.', 'ok');
+          if (typeof showToast === 'function') showToast('Format saran berhasil disalin!');
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+    }
+
+    if (mailBtn) {
+      mailBtn.addEventListener('click', () => {
+        if (!validateMsg()) return;
+        const cfg = window.PULSEWAVE_FEEDBACK_CONFIG || {};
+        const to = String(cfg.contactEmail || '').trim();
+        const subj = encodeURIComponent(`[PulseWave] ${selectedCat}`);
+        const body = encodeURIComponent(buildFormattedText());
+        window.location.href = `mailto:${to}?subject=${subj}&body=${body}`;
+      });
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validateMsg()) return;
+      if (!checkCooldown()) return;
+
+      const cfg = window.PULSEWAVE_FEEDBACK_CONFIG || {};
+      const key = String(cfg.web3formsKey || '').trim();
+      if (!key || key === 'ACCESS_KEY') {
+        showNotice('Pengiriman otomatis belum diaktifkan (Access Key Web3Forms belum diisi). Silakan gunakan tombol "Salin Format Saran" atau "Kirim via Email" di bawah!', 'warn');
+        return;
+      }
+
+      const origTxt = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = '⏳ Mengirim saran...';
+      }
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: key,
+            subject: `[PulseWave Feedback] ${selectedCat}`,
+            from_name: (nameInput && nameInput.value.trim()) || 'Pengunjung PulseWave',
+            kategori: selectedCat,
+            rating: selectedRating ? `${selectedRating}/5` : 'Tidak dinilai',
+            message: msgInput.value.trim(),
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.success) {
+          localStorage.setItem('pw_fb_last_ts', String(Date.now()));
+          showNotice('Terima kasih! Saranmu sudah terkirim ke tim PulseWave 💎', 'ok');
+          if (typeof showToast === 'function') showToast('Terima kasih! Saranmu sudah terkirim ke tim PulseWave 💎');
+          form.reset();
+          selectedRating = 0;
+          if (starLabel) starLabel.textContent = 'Belum dinilai';
+          if (charCount) { charCount.textContent = '0 karakter (min. 10)'; charCount.className = 'text-[10px] font-mono text-slate-400'; }
+          modal.querySelectorAll('.fb-star-btn').forEach(b => { b.classList.remove('opacity-100'); b.classList.add('opacity-35'); });
+        } else {
+          showNotice('Gagal mengirim otomatis. Gunakan tombol "Salin Format Saran" atau "Kirim via Email" sebagai cadangan.', 'err');
+        }
+      } catch (err) {
+        showNotice('Koneksi terputus. Gunakan tombol "Salin Format Saran" atau "Kirim via Email" sebagai cadangan.', 'err');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origTxt || '🚀 Kirim Saran Sekarang';
+        }
+      }
+    });
+  })();
+
   const openVoteHome = document.getElementById('openVoteArtistFromHome');
   if (openVoteHome) openVoteHome.addEventListener('click', openRoadmapModal);
   document.addEventListener('click', (e) => {

@@ -94,6 +94,9 @@
           </button>
         </div>
 
+        <button id="feedbackBtn" type="button" class="hidden sm:inline-flex px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-sky-500/15 text-sky-600 dark:text-sky-300 border border-sky-500/30 hover:bg-sky-500/25 transition whitespace-nowrap" title="Kotak Saran & Request Fitur">
+          💡 Saran
+        </button>
         <button id="changelogBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-purple-500/15 text-purple-600 dark:text-purple-300 border border-purple-500/30 hover:bg-purple-500/25 transition whitespace-nowrap relative" title="Pusat Berita & Pembaruan Aplikasi">
           🔔 Rilis
           <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -1044,6 +1047,7 @@
           <button type="button" data-go="events" class="go-page-btn hover:text-purple-500 transition">Events</button>
           <button type="button" data-go="fandom" class="go-page-btn hover:text-purple-500 transition">Arsip</button>
           <button type="button" data-go="eksplorasi" class="go-page-btn hover:text-purple-500 transition">Eksplorasi</button>
+          <button type="button" id="feedbackFooterBtn" class="text-sky-500 dark:text-sky-400 hover:underline transition">Kirim Saran / Lapor Data</button>
         </div>
       </div>
       <div class="border-t border-slate-200/70 dark:border-slate-800/70 pt-4 flex flex-wrap items-center justify-between gap-2 text-[11px]">
@@ -1128,6 +1132,75 @@
           <p class="text-slate-600 dark:text-slate-300">Peta katalog diskografi, line distribution, papan fanchant, variety &amp; drama, kamus K-Pop, dan peta tur konser.</p>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL KOTAK SARAN & REQUEST FITUR PULSEWAVE -->
+  <div id="feedbackModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-lg w-full max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#15182B] border border-slate-200 dark:border-slate-700 p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-500 border border-sky-500/30">Feedback Fandom</span>
+          <h3 class="font-extrabold text-lg sm:text-xl mt-1.5">💡 Kotak Saran &amp; Request Fitur PulseWave</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Kirim ide fitur baru, laporan data kurang tepat, atau masukan tampilan langsung tanpa login.</p>
+        </div>
+        <button id="closeFeedbackModal" type="button" class="text-slate-400 hover:text-slate-600 dark:hover:text-white text-sm font-bold px-2.5 py-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+
+      <form id="feedbackForm" class="space-y-4 text-xs">
+        <div class="space-y-2">
+          <label class="block font-bold text-slate-700 dark:text-slate-200">Kategori Masukan</label>
+          <div id="fbCategoryPills" class="flex flex-wrap gap-1.5">
+            <button type="button" data-fb-cat="✨ Request Fitur Baru" class="fb-cat-pill px-3 py-1.5 rounded-full font-semibold border border-purple-500 bg-purple-500/15 text-purple-600 dark:text-purple-300 transition">✨ Request Fitur Baru</button>
+            <button type="button" data-fb-cat="📊 Lapor Data / Statistik Kurang Tepat" class="fb-cat-pill px-3 py-1.5 rounded-full font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-purple-400 transition">📊 Lapor Data / Statistik Kurang Tepat</button>
+            <button type="button" data-fb-cat="🎤 Tambah Jadwal / Stage & Festival" class="fb-cat-pill px-3 py-1.5 rounded-full font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-purple-400 transition">🎤 Tambah Jadwal / Stage &amp; Festival</button>
+            <button type="button" data-fb-cat="🐞 Lapor Bug / Tampilan Error" class="fb-cat-pill px-3 py-1.5 rounded-full font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-purple-400 transition">🐞 Lapor Bug / Tampilan Error</button>
+            <button type="button" data-fb-cat="💬 Masukan Umum untuk Developer" class="fb-cat-pill px-3 py-1.5 rounded-full font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-purple-400 transition">💬 Masukan Umum untuk Developer</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1.5">
+            <label for="fbNameInput" class="block font-bold text-slate-700 dark:text-slate-200">Nama / Username <span class="text-slate-400 font-normal">(Opsional)</span></label>
+            <input id="fbNameInput" type="text" placeholder="Nama kamu atau @username X/IG (opsional)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-500 text-xs" />
+          </div>
+          <div class="space-y-1.5">
+            <label class="block font-bold text-slate-700 dark:text-slate-200">Rating Pengalaman Web <span class="text-slate-400 font-normal">(Opsional)</span></label>
+            <div id="fbStarWrap" class="flex items-center gap-1 pt-1">
+              <button type="button" data-star="1" class="fb-star-btn text-xl leading-none opacity-35 hover:opacity-100 transition" aria-label="1 bintang">⭐</button>
+              <button type="button" data-star="2" class="fb-star-btn text-xl leading-none opacity-35 hover:opacity-100 transition" aria-label="2 bintang">⭐</button>
+              <button type="button" data-star="3" class="fb-star-btn text-xl leading-none opacity-35 hover:opacity-100 transition" aria-label="3 bintang">⭐</button>
+              <button type="button" data-star="4" class="fb-star-btn text-xl leading-none opacity-35 hover:opacity-100 transition" aria-label="4 bintang">⭐</button>
+              <button type="button" data-star="5" class="fb-star-btn text-xl leading-none opacity-35 hover:opacity-100 transition" aria-label="5 bintang">⭐</button>
+              <span id="fbStarLabel" class="ml-2 text-[11px] text-slate-400 font-semibold">Belum dinilai</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="fbMessageInput" class="block font-bold text-slate-700 dark:text-slate-200">Detail Saran / Pesan <span class="text-rose-400">*</span></label>
+            <span id="fbCharCount" class="text-[10px] text-slate-400 font-mono">0 karakter (min. 10)</span>
+          </div>
+          <textarea id="fbMessageInput" rows="4" required minlength="10" placeholder="Tulis ide fitur baru, data panggung yang kurang, atau saran perbaikan untuk PulseWave..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-500 text-xs resize-y"></textarea>
+        </div>
+
+        <div id="fbStatusNotice" class="hidden p-3 rounded-xl text-[11px] font-semibold"></div>
+
+        <div class="space-y-2 pt-1">
+          <button id="fbSubmitBtn" type="submit" class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold text-white pw-gradient shadow-md hover:opacity-95 transition">
+            🚀 Kirim Saran Sekarang
+          </button>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button id="fbCopyBtn" type="button" class="py-2 px-3 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-purple-400 transition">
+              📋 Salin Format Saran
+            </button>
+            <button id="fbMailBtn" type="button" class="py-2 px-3 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-400 transition">
+              ✉️ Kirim via Email
+            </button>
+          </div>
+        </div>
+      </form>
     </div>
   </div>
 
