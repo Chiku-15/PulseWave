@@ -1,6 +1,6 @@
 {
-  "updatedAtUtc": "2026-12-20T04:50:57Z",
-  "updatedAtWib": "20 Dec 2026, 11:50 WIB",
+  "updatedAtUtc": "2026-12-20T07:01:27Z",
+  "updatedAtWib": "20 Dec 2026, 14:01 WIB",
   "youtube": {
     "enabled": true,
     "handle": "@treasure",
@@ -22,9 +22,9 @@
         "category": "MV",
         "durationSec": 173,
         "publishedAt": "2026-11-02T09:10:03Z",
-        "views": 113904253,
-        "likes": 275172,
-        "comments": 60441
+        "views": 113908443,
+        "likes": 275212,
+        "comments": 60448
       },
       {
         "id": "DIxRlfHq9Fo",
@@ -32,8 +32,8 @@
         "category": "PV",
         "durationSec": 169,
         "publishedAt": "2026-08-23T15:00:04Z",
-        "views": 30995267,
-        "likes": 114271,
+        "views": 30995976,
+        "likes": 114273,
         "comments": 6180
       },
       {
@@ -42,7 +42,7 @@
         "category": "PV",
         "durationSec": 176,
         "publishedAt": "2026-06-24T09:00:02Z",
-        "views": 29145351,
+        "views": 29145722,
         "likes": 64236,
         "comments": 2403
       },
@@ -52,8 +52,8 @@
         "category": "MV",
         "durationSec": 184,
         "publishedAt": "2026-06-22T09:00:06Z",
-        "views": 58163411,
-        "likes": 190383,
+        "views": 58163895,
+        "likes": 190387,
         "comments": 18410
       },
       {
@@ -62,9 +62,9 @@
         "category": "DP",
         "durationSec": 195,
         "publishedAt": "2026-06-16T09:00:01Z",
-        "views": 31819487,
-        "likes": 160174,
-        "comments": 10489
+        "views": 31820730,
+        "likes": 160179,
+        "comments": 10491
       },
       {
         "id": "WL5PnZkZ7oM",
@@ -72,8 +72,8 @@
         "category": "PV",
         "durationSec": 195,
         "publishedAt": "2026-06-02T15:00:04Z",
-        "views": 42742266,
-        "likes": 152192,
+        "views": 42742992,
+        "likes": 152198,
         "comments": 6914
       },
       {
@@ -82,9 +82,9 @@
         "category": "MV",
         "durationSec": 188,
         "publishedAt": "2026-06-01T09:00:03Z",
-        "views": 127755717,
-        "likes": 538402,
-        "comments": 190014
+        "views": 127758695,
+        "likes": 538413,
+        "comments": 190013
       },
       {
         "id": "-3NRu9GB8zs",
@@ -92,8 +92,8 @@
         "category": "PV",
         "durationSec": 197,
         "publishedAt": "2025-09-25T15:00:03Z",
-        "views": 32548708,
-        "likes": 125377,
+        "views": 32549478,
+        "likes": 125378,
         "comments": 8083
       },
       {
@@ -102,8 +102,8 @@
         "category": "MV",
         "durationSec": 232,
         "publishedAt": "2025-09-18T15:00:07Z",
-        "views": 33451609,
-        "likes": 199443,
+        "views": 33451980,
+        "likes": 199446,
         "comments": 19251
       },
       {
@@ -112,8 +112,8 @@
         "category": "PV",
         "durationSec": 182,
         "publishedAt": "2025-09-03T09:00:02Z",
-        "views": 29567853,
-        "likes": 117325,
+        "views": 29568448,
+        "likes": 117323,
         "comments": 4760
       },
       {
@@ -122,8 +122,8 @@
         "category": "MV",
         "durationSec": 184,
         "publishedAt": "2025-09-01T09:00:07Z",
-        "views": 78465313,
-        "likes": 375233,
+        "views": 78466158,
+        "likes": 375236,
         "comments": 195161
       },
       {
@@ -132,8 +132,8 @@
         "category": "DP",
         "durationSec": 173,
         "publishedAt": "2025-08-18T15:00:26Z",
-        "views": 17501044,
-        "likes": 140950,
+        "views": 17501577,
+        "likes": 140948,
         "comments": 20178
       }
     ],
@@ -282,53 +282,59 @@
     "enabled": false,
     "note": "Siap diaktifkan: tambahkan SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, dan SPOTIFY_ARTIST_ID di GitHub Secrets."
   },
-  "updatedAtKst": "20 Dec 2026, 13:50 KST",
+  "updatedAtKst": "20 Dec 2026, 16:01 KST",
   "stages": {
     "mama26": {
-      "totalViews": 3802564,
-      "videoCount": 2,
+      "totalViews": 4932527,
+      "videoCount": 3,
       "videos": [
         {
           "id": "3D8IjUemw1c",
           "title": "[#2026MAMA] TREASURE (트레저) - IF I (MAMA Ver.) + FREE YØUR MIND + SHOCK (Band Ver.) | Mnet 261120 방송",
           "channel": "Mnet K-POP",
-          "views": 2535757
+          "views": 2537199
         },
         {
           "id": "mYjA50Wy-Nc",
           "title": "[4K] [#2026MAMA] TREASURE (트레저) - IF I (MAMA Ver.) + FREE YØUR MIND + SHOCK (Band Ver.)",
           "channel": "Mnet K-POP",
-          "views": 1266807
+          "views": 1267078
+        },
+        {
+          "id": "5jnLmnb7dZk",
+          "title": "[#2026MAMA] TREASURE (트레저) - IF I (MAMA Ver.) | Mnet 261120 방송",
+          "channel": "Mnet K-POP",
+          "views": 1128250
         }
       ]
     },
     "kgma26": {
-      "totalViews": 95818,
+      "totalViews": 95901,
       "videoCount": 1,
       "videos": [
         {
           "id": "GBZyclrNlQM",
           "title": "[2026 KGMA] TREASURE (트레저) - Intro + SHOCK + IF I (Band Ver.) | ARTIST DAY",
           "channel": "KGMA_OFFICIAL",
-          "views": 95818
+          "views": 95901
         }
       ]
     },
     "gayo25": {
-      "totalViews": 766688,
+      "totalViews": 766724,
       "videoCount": 3,
       "videos": [
         {
           "id": "gXODpHH5Hb8",
           "title": "TREASURE(트레저) - PARADISE (REMIX) + RUN (Band Ver.) @SBS GayoDaejeon",
           "channel": "SBSKPOP X INKIGAYO",
-          "views": 475705
+          "views": 475728
         },
         {
           "id": "BSgRPBnyCcg",
           "title": "'BABYMONSTER' &  ' TREASURE'...무대 씹어먹는 YG 모음 #2025SBS가요대전",
           "channel": "SBS Entertainment",
-          "views": 269071
+          "views": 269084
         },
         {
           "id": "Osrn7zJ6hxE",
@@ -339,20 +345,20 @@
       ]
     },
     "gayo24": {
-      "totalViews": 669806,
+      "totalViews": 669841,
       "videoCount": 2,
       "videos": [
         {
           "id": "gXODpHH5Hb8",
           "title": "TREASURE(트레저) - PARADISE (REMIX) + RUN (Band Ver.) @SBS GayoDaejeon",
           "channel": "SBSKPOP X INKIGAYO",
-          "views": 475705
+          "views": 475728
         },
         {
           "id": "1e8UPSJdaH0",
           "title": "TREASURE (트레저) - INTRO + LAST NIGHT @가요대전 GayoDaejeon 20241225",
           "channel": "SBSKPOP X INKIGAYO",
-          "views": 194101
+          "views": 194113
         }
       ]
     }
