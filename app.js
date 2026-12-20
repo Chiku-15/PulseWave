@@ -1372,10 +1372,24 @@ function openStageChartDetail(item) {
             },
           });
         } else {
+          const yrMatch = String(item.year || ((item.title || '') + ' ' + (item.venue || '')).match(/202\d/) || '');
+          const qText = encodeURIComponent(`TREASURE ${item.title || ''} ${yrMatch}`.trim());
+          const searchUrl = `https://www.youtube.com/results?search_query=${qText}`;
+          const directUrl = item.youtubeUrl && /^https:\/\/www\.youtube\.com\//.test(item.youtubeUrl) ? item.youtubeUrl : '';
+          const badgeHtml = item.tvArchive
+            ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-violet-500/15 text-violet-400 border border-violet-500/30 mb-2">📺 Arsip Siaran TV / Offline</span>'
+            : '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-500/15 text-slate-400 border border-slate-500/25 mb-2">🎤 Arsip Panggung Resmi</span>';
+          const btnHtml = directUrl
+            ? `<div class="flex flex-wrap justify-center gap-2 mt-3">
+                 <a href="${directUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold transition">▶ Tonton di YouTube Resmi →</a>
+                 <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-[11px] font-bold transition">🔍 Cari Klip Lain</a>
+               </div>`
+            : `<a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-bold transition">🔍 Cari di YouTube →</a>`;
           canvas.parentElement.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center p-4 rounded-xl bg-slate-100/70 dark:bg-slate-900/60 border border-dashed border-slate-300 dark:border-slate-700">
-            <div class="text-2xl mb-1.5">🎤</div>
-            <div class="text-xs font-bold text-slate-600 dark:text-slate-300">Data klip live belum tersambung untuk acara ini</div>
-            <div class="text-[11px] text-slate-400 mt-1">Lihat setlist resmi di panel kanan atau cek kanal resmi penyelenggara.</div>
+            ${badgeHtml}
+            <div class="text-xs font-bold text-slate-600 dark:text-slate-300">${item.tvArchive ? 'Acara ini tidak merilis embed video resmi di YouTube' : 'Klip live otomatis belum tersedia untuk acara ini'}</div>
+            <div class="text-[11px] text-slate-400 mt-1">Lihat setlist resmi di panel kanan atau gunakan tombol pencarian di bawah.</div>
+            ${btnHtml}
           </div>`;
         }
       }
