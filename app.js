@@ -1325,29 +1325,51 @@ function openStageChartDetail(item) {
       `;
       const canvas = document.getElementById('stageDetailChart');
       if (canvas) {
-        const isDark = document.documentElement.classList.contains('dark');
-        detailChartInstance = new Chart(canvas, {
-          type: 'bar',
-          data: {
-            labels: ['TREASURE — BACK TO THE REAL', 'Grup B — Finale', 'Grup C — Medley', 'Grup D — Opening'],
-            datasets: [{
-              label: 'Views YouTube',
-              data: [5622124, 4180000, 3490000, 2750000],
-              backgroundColor: ['#ec4899', 'rgba(148,163,184,0.35)', 'rgba(148,163,184,0.28)', 'rgba(148,163,184,0.22)'],
-              borderRadius: 8,
-            }],
-          },
-          options: {
-            indexAxis: 'y',
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: {
-              x: { grid: { color: isDark ? 'rgba(148,163,184,0.1)' : 'rgba(15,23,42,0.06)' }, ticks: { color: isDark ? '#94a3b8' : '#64748b', callback: v => fmtAxisTick(v) } },
-              y: { grid: { display: false }, ticks: { color: isDark ? '#e2e8f0' : '#0f172a', font: { size: 11, weight: '600' } } },
+        const liveVids = Array.isArray(item.liveStageVideos) ? item.liveStageVideos : [];
+        if (liveVids.length) {
+          const isDark = document.documentElement.classList.contains('dark');
+          const chartLabels = liveVids.map(v => {
+            const clean = String(v.title || '').replace(/\[#?202\dMAMA\]|\[4K\]|\|.*$/gi, '').replace(/\s+/g, ' ').trim();
+            return clean.length > 34 ? clean.slice(0, 33) + '…' : clean;
+          });
+          const chartValues = liveVids.map(v => Number(v.views || 0));
+          const palette = ['#ec4899', '#a855f7', '#38bdf8', '#34d399'];
+          detailChartInstance = new Chart(canvas, {
+            type: 'bar',
+            data: {
+              labels: chartLabels,
+              datasets: [{
+                label: 'Views YouTube (Live)',
+                data: chartValues,
+                backgroundColor: chartValues.map((_, i) => palette[i % palette.length]),
+                borderRadius: 8,
+              }],
             },
-          },
-        });
+            options: {
+              indexAxis: 'y',
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  callbacks: {
+                    label: ctx => Number(ctx.parsed.x || 0).toLocaleString('id-ID') + ' views',
+                  },
+                },
+              },
+              scales: {
+                x: { grid: { color: isDark ? 'rgba(148,163,184,0.1)' : 'rgba(15,23,42,0.06)' }, ticks: { color: isDark ? '#94a3b8' : '#64748b', callback: v => fmtAxisTick(v) } },
+                y: { grid: { display: false }, ticks: { color: isDark ? '#e2e8f0' : '#0f172a', font: { size: 11, weight: '600' } } },
+              },
+            },
+          });
+        } else {
+          canvas.parentElement.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center p-4 rounded-xl bg-slate-100/70 dark:bg-slate-900/60 border border-dashed border-slate-300 dark:border-slate-700">
+            <div class="text-2xl mb-1.5">🎤</div>
+            <div class="text-xs font-bold text-slate-600 dark:text-slate-300">Data klip live belum tersambung untuk acara ini</div>
+            <div class="text-[11px] text-slate-400 mt-1">Lihat setlist resmi di panel kanan atau cek kanal resmi penyelenggara.</div>
+          </div>`;
+        }
       }
     } else {
       container.innerHTML = `
@@ -1434,6 +1456,9 @@ function renderAwardsAndStages() {
 
 
 
+let _pwLeafletMap = null;
+let _pwLeafletLayer = null;
+
 function renderTourMap() {
   const mapWrap = document.getElementById('tourRouteMap');
   const pillsWrap = document.getElementById('tourCityPills');
@@ -1458,113 +1483,74 @@ function renderTourMap() {
   }
   const active = filtered.find(t => t.id === state.tourCity) || filtered[0];
 
-  const seoul = TREASURE_TOURS[0];
-  const arcs = filtered.filter(t => t.id !== 'seoul').map(t => {
-    const mx = Math.round((seoul.x + t.x) / 2);
-    const my = Math.min(seoul.y, t.y) - 38;
-    const isSel = t.id === active.id;
-    return `<path d="M ${seoul.x} ${seoul.y} Q ${mx} ${my} ${t.x} ${t.y}" fill="none" stroke="${isSel ? '#A855F7' : 'rgba(148,163,184,0.28)'}" stroke-width="${isSel ? '1.2' : '0.65'}" stroke-dasharray="2.5 2" />`;
-  }).join('');
+  if (typeof L !== 'undefined') {
+    const isDark = document.documentElement.classList.contains('dark');
+    if (!_pwLeafletMap) {
+      mapWrap.innerHTML = '';
+      _pwLeafletMap = L.map(mapWrap, { scrollWheelZoom: true, zoomControl: true }).setView([20, 118], 4);
+      const tileUrl = isDark
+        ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+        : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
+      L.tileLayer(tileUrl, {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        subdomains: 'abcd',
+        maxZoom: 18,
+      }).addTo(_pwLeafletMap);
+      _pwLeafletLayer = L.layerGroup().addTo(_pwLeafletMap);
+    }
 
-  const labelOffsets = {
-    seoul:       { dx: -12, dy: -6, anchor: 'end' },
-    sapporo:     { dx: 0,   dy: -7, anchor: 'middle' },
-    saitama:     { dx: 6,   dy: -6, anchor: 'start' },
-    tokyo:       { dx: 7,   dy: 2,  anchor: 'start' },
-    yokohama:    { dx: 6,   dy: 9,  anchor: 'start' },
-    nagoya:      { dx: -6,  dy: -4, anchor: 'end' },
-    osaka:       { dx: -7,  dy: 3,  anchor: 'end' },
-    kobe:        { dx: 0,   dy: 11, anchor: 'middle' },
-    fukuoka:     { dx: -7,  dy: 3,  anchor: 'end' },
-    taipei:      { dx: 7,   dy: -1, anchor: 'start' },
-    macau:       { dx: -7,  dy: 0,  anchor: 'end' },
-    hongkong:    { dx: 7,   dy: 7,  anchor: 'start' },
-    manila:      { dx: 7,   dy: 2,  anchor: 'start' },
-    bangkok:     { dx: -7,  dy: 1,  anchor: 'end' },
-    kualalumpur: { dx: -7,  dy: 0,  anchor: 'end' },
-    singapore:   { dx: 7,   dy: 4,  anchor: 'start' },
-    fukui:       { dx: -6,  dy: -6, anchor: 'end' },
-    nyc:         { dx: 6,   dy: -5, anchor: 'start' },
-    dc:          { dx: 6,   dy: 8,  anchor: 'start' },
-    oakland:     { dx: -6,  dy: -5, anchor: 'end' },
-    la:          { dx: 6,   dy: 7,  anchor: 'start' },
-    jakarta:     { dx: 0,   dy: 11, anchor: 'middle' },
-  };
+    _pwLeafletLayer.clearLayers();
+    const seoul = TREASURE_TOURS.find(x => x.id === 'seoul') || TREASURE_TOURS[0];
+    const bounds = [];
 
-  const pins = filtered.map(t => {
-    const isSel = t.id === active.id;
-    const fill = isSel ? '#A855F7' : '#34D399';
-    const off = labelOffsets[t.id] || { dx: 0, dy: -6, anchor: 'middle' };
-    return `
-      <g class="tour-pin cursor-pointer" data-city="${t.id}">
-        ${isSel ? `<circle cx="${t.x}" cy="${t.y}" r="6.5" fill="${fill}" opacity="0.28" />` : ''}
-        <circle cx="${t.x}" cy="${t.y}" r="${isSel ? '3.4' : '2.4'}" fill="${fill}" stroke="#0B0E1A" stroke-width="0.9" />
-        ${(!isSel && t.hideLabelInWorld && filtered.length > 6) ? '' : `<text x="${t.x + off.dx}" y="${t.y + off.dy}" text-anchor="${off.anchor}" fill="${isSel ? '#FFFFFF' : '#E2E8F0'}" font-size="${isSel ? '6.2' : '4.8'}" font-weight="${isSel ? '800' : '600'}" font-family="Plus Jakarta Sans, sans-serif" style="paint-order: stroke; stroke: #071326; stroke-width: 1.6px;">${t.city}</text>`}
-      </g>
-    `;
-  }).join('');
+    filtered.forEach(t => {
+      if (typeof t.lat !== 'number' || typeof t.lng !== 'number') return;
+      const isSel = t.id === active.id;
+      bounds.push([t.lat, t.lng]);
 
-  mapWrap.innerHTML = `
-    <svg viewBox="${state.tourRegion === 'usa' || selTour === 'SPECIAL MOMENT (2025)' ? '45 45 270 155' : (filtered.some(t => t.region === 'usa') ? '25 40 865 250' : '655 88 188 158')}" class="w-full h-auto max-h-[520px] rounded-xl bg-[radial-gradient(ellipse_at_center,_#102B52_0%,_#09172E_55%,_#050D1C_100%)] border border-sky-400/25 shadow-inner">
-      <defs>
-        <pattern id="worldGrid" width="46" height="38" patternUnits="userSpaceOnUse">
-          <path d="M 46 0 L 0 0 0 38" fill="none" stroke="rgba(56,189,248,0.08)" stroke-width="0.8" />
-        </pattern>
-        <linearGradient id="landGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#1E3A5F" />
-          <stop offset="100%" stop-color="#132844" />
-        </linearGradient>
-      </defs>
-      <rect width="920" height="380" fill="url(#worldGrid)" />
-      <!-- Garis Khatulistiwa (Equator) & Garis Bujur -->
-      <line x1="0" y1="205" x2="920" y2="205" stroke="rgba(56,189,248,0.22)" stroke-width="1" stroke-dasharray="4 4" />
-      <text x="14" y="200" fill="rgba(125,211,252,0.55)" font-size="8.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">KHATULISTIWA (0°)</text>
+      // Garis rute halus dari Seoul
+      if (t.id !== 'seoul' && typeof seoul.lat === 'number' && typeof seoul.lng === 'number') {
+        L.polyline([[seoul.lat, seoul.lng], [t.lat, t.lng]], {
+          color: isSel ? '#a855f7' : '#38bdf8',
+          weight: isSel ? 2.5 : 1,
+          opacity: isSel ? 0.85 : 0.25,
+          dashArray: '5 5',
+        }).addTo(_pwLeafletLayer);
+      }
 
-      <!-- Benua Amerika Utara & Tengah -->
-      <path d="M 75 72 L 155 56 L 235 64 L 265 98 L 238 134 L 205 154 L 188 184 L 166 178 L 146 146 L 114 128 L 88 102 Z" fill="url(#landGrad)" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.1" />
-      <!-- Greenland -->
-      <path d="M 285 38 L 348 34 L 362 58 L 325 74 L 292 62 Z" fill="url(#landGrad)" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.1" />
-      <!-- Benua Amerika Selatan -->
-      <path d="M 205 202 L 258 208 L 292 246 L 274 304 L 240 344 L 218 332 L 212 272 L 194 232 Z" fill="url(#landGrad)" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.1" />
+      const marker = L.circleMarker([t.lat, t.lng], {
+        radius: isSel ? 9 : 6,
+        fillColor: isSel ? '#a855f7' : '#34d399',
+        color: '#0b0e1a',
+        weight: 2,
+        fillOpacity: 0.95,
+      }).addTo(_pwLeafletLayer);
 
-      <!-- Benua Eropa -->
-      <path d="M 432 76 L 478 58 L 535 62 L 552 94 L 532 118 L 494 122 L 464 118 L 440 106 Z" fill="url(#landGrad)" stroke="#38BDF8" stroke-opacity="0.38" stroke-width="1.1" />
-      <!-- Inggris & Irlandia -->
-      <path d="M 434 86 L 448 82 L 452 98 L 436 100 Z" fill="url(#landGrad)" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1" />
+      marker.bindTooltip(`<b>${t.city}</b><br><span style="font-size:11px;opacity:.85">${t.venue}</span>`, {
+        direction: 'top',
+        offset: [0, -6],
+      });
+      marker.on('click', () => {
+        state.tourCity = t.id;
+        renderTourMap();
+      });
+      if (isSel) {
+        marker.openTooltip();
+      }
+    });
 
-      <!-- Benua Afrika -->
-      <path d="M 442 134 L 516 132 L 556 164 L 564 214 L 534 282 L 502 308 L 480 274 L 474 216 L 438 184 Z" fill="url(#landGrad)" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.1" />
-      <!-- Madagaskar -->
-      <path d="M 572 252 L 584 250 L 582 282 L 568 280 Z" fill="url(#landGrad)" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="1" />
-
-      <!-- Benua Asia (Timur Tengah, Asia Selatan, Asia Timur, Siberia) -->
-      <path d="M 548 64 L 665 56 L 788 64 L 838 88 L 812 118 L 768 136 L 748 164 L 716 184 L 692 192 L 668 172 L 642 188 L 618 162 L 582 164 L 554 134 L 538 106 Z" fill="url(#landGrad)" stroke="#38BDF8" stroke-opacity="0.38" stroke-width="1.1" />
-      <!-- Kepulauan Jepang -->
-      <path d="M 780 124 L 802 120 L 806 146 L 784 154 Z" fill="url(#landGrad)" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.1" />
-      <!-- Filipina -->
-      <path d="M 744 176 L 758 176 L 760 198 L 744 198 Z" fill="url(#landGrad)" stroke="#38BDF8" stroke-opacity="0.42" stroke-width="1.1" />
-      <!-- Kepulauan Indonesia (Sumatra, Jawa, Kalimantan, Sulawesi, Papua) -->
-      <path d="M 684 204 L 706 216 L 702 224 L 680 212 Z" fill="url(#landGrad)" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.1" />
-      <path d="M 708 224 L 742 226 L 742 233 L 708 231 Z" fill="url(#landGrad)" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.1" />
-      <path d="M 718 202 L 738 200 L 740 218 L 718 218 Z" fill="url(#landGrad)" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.1" />
-      <path d="M 754 214 L 786 216 L 788 228 L 754 226 Z" fill="url(#landGrad)" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.1" />
-
-      <!-- Benua Australia & Selandia Baru -->
-      <path d="M 738 256 L 806 254 L 826 286 L 804 316 L 752 314 L 732 286 Z" fill="url(#landGrad)" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.1" />
-      <path d="M 842 312 L 856 310 L 852 334 L 838 332 Z" fill="url(#landGrad)" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="1" />
-
-      <!-- Label Benua -->
-      <text x="155" y="108" text-anchor="middle" fill="rgba(148,163,184,0.45)" font-size="9.5" font-weight="800" letter-spacing="1.5" font-family="Plus Jakarta Sans, sans-serif">AMERIKA UTARA</text>
-      <text x="242" y="264" text-anchor="middle" fill="rgba(148,163,184,0.45)" font-size="9.5" font-weight="800" letter-spacing="1.5" font-family="Plus Jakarta Sans, sans-serif">AMERIKA SELATAN</text>
-      <text x="492" y="72" text-anchor="middle" fill="rgba(148,163,184,0.55)" font-size="9.5" font-weight="800" letter-spacing="1.5" font-family="Plus Jakarta Sans, sans-serif">EROPA</text>
-      <text x="504" y="205" text-anchor="middle" fill="rgba(148,163,184,0.45)" font-size="9.5" font-weight="800" letter-spacing="1.5" font-family="Plus Jakarta Sans, sans-serif">AFRIKA</text>
-      <text x="655" y="112" text-anchor="middle" fill="rgba(148,163,184,0.55)" font-size="10" font-weight="800" letter-spacing="2" font-family="Plus Jakarta Sans, sans-serif">ASIA</text>
-      <text x="778" y="290" text-anchor="middle" fill="rgba(148,163,184,0.45)" font-size="9.5" font-weight="800" letter-spacing="1.5" font-family="Plus Jakarta Sans, sans-serif">AUSTRALIA</text>
-
-      ${arcs}
-      ${pins}
-    </svg>
-  `;
+    setTimeout(() => {
+      if (!_pwLeafletMap) return;
+      _pwLeafletMap.invalidateSize();
+      if (bounds.length === 1) {
+        _pwLeafletMap.setView(bounds[0], 11, { animate: true });
+      } else if (bounds.length > 1) {
+        _pwLeafletMap.fitBounds(bounds, { padding: [36, 36], maxZoom: 6, animate: true });
+      }
+    }, 80);
+  } else {
+    mapWrap.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-slate-400">Memuat peta interaktif...</div>`;
+  }
 
   pillsWrap.innerHTML = filtered.map(t => {
     const isSel = t.id === active.id;
