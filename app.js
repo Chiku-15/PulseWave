@@ -1313,44 +1313,64 @@ function openStageChartDetail(item) {
             const yrStr = String(item.year || ((item.title || '') + ' ' + (item.venue || '')).match(/202\d/) || '');
             const titleHasYr = yrStr && String(item.title || '').includes(yrStr);
             const qRaw = `TREASURE ${item.title || ''}${titleHasYr ? '' : ' ' + yrStr} full performance`.replace(/\s+/g, ' ').trim();
-            const searchUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(qRaw);
-            if (!merged.length) {
-              if (item.status === 'UPCOMING') {
-                return `
-                <div class="rounded-2xl p-6 bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-dashed border-amber-500/40 text-center space-y-2">
-                  <div class="text-2xl">⏳</div>
-                  <div class="text-xs sm:text-sm font-bold text-amber-500">Acara belum berlangsung — video akan ditambahkan setelah penampilan selesai.</div>
-                </div>`;
-              }
+            const searchQueryPlus = encodeURIComponent(qRaw).replace(/%20/g, '+');
+            const searchUrl = 'https://www.youtube.com/results?search_query=' + searchQueryPlus;
+            const searchEmbedUrl = 'https://www.youtube.com/embed?listType=search&list=' + searchQueryPlus;
+
+            if (item.status === 'UPCOMING') {
               return `
-              <div class="rounded-2xl p-6 bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2.5">
-                <div class="text-2xl">📺</div>
-                <div class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">Video embed dibatasi hak siar / belum ditautkan.</div>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 max-w-md mx-auto">Klik tombol di bawah untuk menonton langsung di YouTube (pencarian otomatis: <span class="font-semibold text-slate-700 dark:text-slate-200">${qRaw}</span>).</p>
-                <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">🔍 Cari &amp; Tonton di YouTube →</a>
+              <div class="rounded-2xl p-6 bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-dashed border-amber-500/40 text-center space-y-2">
+                <div class="text-2xl">⏳</div>
+                <div class="text-xs sm:text-sm font-bold text-amber-500">Acara belum berlangsung — video akan ditambahkan setelah penampilan selesai.</div>
               </div>`;
             }
-            return `
-            <div class="space-y-2.5" id="stagePlayerSection">
-              <div class="text-xs font-extrabold">🎬 Thumbnail Video Penampilan (${merged.length} klip — klik untuk buka di YouTube)</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                ${merged.map(v => `
-                  <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer" class="group rounded-2xl overflow-hidden bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800 hover:border-purple-500/60 transition flex flex-col">
-                    <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
-                      <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${v.id}/mqdefault.jpg';" alt="${String(v.title).replace(/"/g, '&quot;')}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
 
-                      <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-extrabold backdrop-blur-sm ${v.official ? 'bg-emerald-600/85 text-white' : 'bg-amber-500/90 text-slate-950'}">${v.official ? 'Resmi' : '(Fancam / Alternatif)'}</span>
-                    </div>
-                    <div class="p-3 space-y-1.5 flex-1 flex flex-col justify-between">
-                      <div class="text-xs font-bold leading-snug line-clamp-2 group-hover:text-purple-400">${v.title}</div>
-                      <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1">
-                        <span class="truncate max-w-[140px]">${v.channel}</span>
-                        ${v.views > 0 ? `<span class="font-mono font-bold text-emerald-400">${Number(v.views).toLocaleString('id-ID')}</span>` : '<span class="text-rose-400 font-bold">Buka di YouTube →</span>'}
+            if (!merged.length) {
+              return `
+              <div class="space-y-2.5" id="stagePlayerSection">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="text-xs font-extrabold flex items-center gap-2">
+                    <span>🎬 Pemutar Video YouTube (Auto-Search)</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-400">Otomatis</span>
+                  </div>
+                  <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold transition">▶ Buka di YouTube</a>
+                </div>
+                <div class="rounded-2xl overflow-hidden bg-black border border-slate-200/70 dark:border-slate-800 shadow-sm aspect-video w-full">
+                  <iframe class="w-full h-full" src="${searchEmbedUrl}" title="${String(item.title || '').replace(/"/g, '&quot;')}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <div class="text-[11px] text-slate-400">Query pencarian: <span class="font-semibold text-slate-600 dark:text-slate-300">${qRaw}</span> · Jika player diblokir di browser tertentu, klik <strong>Buka di YouTube</strong>.</div>
+              </div>`;
+            }
+
+            const first = merged[0];
+            return `
+            <div class="space-y-3" id="stagePlayerSection">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs font-extrabold flex items-center gap-2">
+                  <span>🎬 Pemutar Video YouTube (${merged.length} klip)</span>
+                  <span id="stagePlayerSourceBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full ${first.official ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400'}">${first.official ? 'Resmi' : '(Fancam / Alternatif)'}</span>
+                </div>
+                <a id="stagePlayerYtBtn" href="https://www.youtube.com/watch?v=${first.id}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold transition">▶ Buka di YouTube</a>
+              </div>
+              <div class="rounded-2xl overflow-hidden bg-black border border-slate-200/70 dark:border-slate-800 shadow-sm aspect-video w-full">
+                <iframe id="stageYtIframe" class="w-full h-full" src="https://www.youtube.com/embed/${first.id}?rel=0" title="${String(first.title || '').replace(/"/g, '&quot;')}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+              <div id="stagePlayerNowPlaying" class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">Sedang diputar: ${first.title}</div>
+              ${merged.length > 1 ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                ${merged.map((v, i) => `
+                  <button type="button" data-stage-vid-id="${v.id}" data-stage-vid-title="${String(v.title).replace(/"/g, '&quot;')}" data-stage-vid-official="${v.official ? '1' : '0'}" class="stage-vid-switch-btn text-left p-2.5 rounded-xl border transition flex items-center gap-2.5 ${i === 0 ? 'border-purple-500 bg-purple-500/10' : 'border-slate-200/70 dark:border-slate-800 bg-[#F5F6FA] dark:bg-[#0B0E1A] hover:border-purple-500/50'}">
+                    <img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="${String(v.title).replace(/"/g, '&quot;')}" loading="lazy" class="w-16 h-10 rounded-lg object-cover shrink-0 bg-slate-900" />
+                    <div class="min-w-0 flex-1">
+                      <div class="text-[11px] font-bold leading-snug line-clamp-2">${v.title}</div>
+                      <div class="text-[10px] text-slate-400 flex items-center gap-1.5 mt-0.5">
+                        <span class="truncate">${v.channel}</span>
+                        ${v.official ? '' : '<span class="text-amber-400 font-bold shrink-0">(Fancam / Alternatif)</span>'}
                       </div>
                     </div>
-                  </a>
+                  </button>
                 `).join('')}
-              </div>
+              </div>` : ''}
             </div>`;
           })()}
 
@@ -1371,6 +1391,28 @@ function openStageChartDetail(item) {
           </div>
         </section>
       `;
+      container.querySelectorAll('.stage-vid-switch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const vidId = btn.dataset.stageVidId;
+          const vidTitle = btn.dataset.stageVidTitle || '';
+          const isOfficial = btn.dataset.stageVidOfficial === '1';
+          const iframe = document.getElementById('stageYtIframe');
+          const nowPlaying = document.getElementById('stagePlayerNowPlaying');
+          const ytBtn = document.getElementById('stagePlayerYtBtn');
+          const badge = document.getElementById('stagePlayerSourceBadge');
+          if (iframe && vidId) iframe.src = `https://www.youtube.com/embed/${vidId}?rel=0&autoplay=1`;
+          if (nowPlaying) nowPlaying.textContent = 'Sedang diputar: ' + vidTitle;
+          if (ytBtn && vidId) ytBtn.href = `https://www.youtube.com/watch?v=${vidId}`;
+          if (badge) {
+            badge.textContent = isOfficial ? 'Resmi' : '(Fancam / Alternatif)';
+            badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' + (isOfficial ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400');
+          }
+          container.querySelectorAll('.stage-vid-switch-btn').forEach(b => {
+            const active = b === btn;
+            b.className = 'stage-vid-switch-btn text-left p-2.5 rounded-xl border transition flex items-center gap-2.5 ' + (active ? 'border-purple-500 bg-purple-500/10' : 'border-slate-200/70 dark:border-slate-800 bg-[#F5F6FA] dark:bg-[#0B0E1A] hover:border-purple-500/50');
+          });
+        });
+      });
       const canvas = document.getElementById('stageDetailChart');
       if (canvas) {
         const liveVids = Array.isArray(item.liveStageVideos) ? item.liveStageVideos : [];
@@ -1412,25 +1454,32 @@ function openStageChartDetail(item) {
             },
           });
         } else {
-          const yrMatch = String(item.year || ((item.title || '') + ' ' + (item.venue || '')).match(/202\d/) || '');
-          const qText = encodeURIComponent(`TREASURE ${item.title || ''} ${yrMatch}`.trim());
-          const searchUrl = `https://www.youtube.com/results?search_query=${qText}`;
-          const directUrl = item.youtubeUrl && /^https:\/\/www\.youtube\.com\//.test(item.youtubeUrl) ? item.youtubeUrl : '';
-          const badgeHtml = item.tvArchive
-            ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-violet-500/15 text-violet-400 border border-violet-500/30 mb-2">📺 Arsip Siaran TV / Offline</span>'
-            : '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-500/15 text-slate-400 border border-slate-500/25 mb-2">🎤 Arsip Panggung Resmi</span>';
-          const btnHtml = directUrl
-            ? `<div class="flex flex-wrap justify-center gap-2 mt-3">
-                 <a href="${directUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold transition">▶ Tonton di YouTube Resmi →</a>
-                 <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-[11px] font-bold transition">🔍 Cari Klip Lain</a>
-               </div>`
-            : `<a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-bold transition">🔍 Cari di YouTube →</a>`;
-          canvas.parentElement.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center p-4 rounded-xl bg-slate-100/70 dark:bg-slate-900/60 border border-dashed border-slate-300 dark:border-slate-700">
-            ${badgeHtml}
-            <div class="text-xs font-bold text-slate-600 dark:text-slate-300">${item.tvArchive ? 'Acara ini tidak merilis embed video resmi di YouTube' : 'Klip live otomatis belum tersedia untuk acara ini'}</div>
-            <div class="text-[11px] text-slate-400 mt-1">Lihat setlist resmi di panel kanan atau gunakan tombol pencarian di bawah.</div>
-            ${btnHtml}
-          </div>`;
+          const catLabel = getStageCardCategory(item) === 'award' ? 'Award Show' : 'Festival / Gayo / Konser';
+          const hdr = canvas.parentElement.previousElementSibling;
+          if (hdr) hdr.textContent = '📍 Info & Detail Panggung';
+          canvas.parentElement.className = 'space-y-2.5 text-xs';
+          canvas.parentElement.innerHTML = `
+            <div class="p-3 rounded-xl bg-white dark:bg-[#121526] border border-slate-200/70 dark:border-slate-800 flex items-start justify-between gap-3">
+              <span class="text-slate-400 shrink-0">Venue &amp; Tanggal</span>
+              <span class="font-bold text-right text-slate-800 dark:text-slate-100">${item.venue || '-'}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-[#121526] border border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-3">
+              <span class="text-slate-400">Kategori Acara</span>
+              <span class="font-bold text-purple-500 dark:text-purple-300">${catLabel}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-[#121526] border border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-3">
+              <span class="text-slate-400">Tema Panggung</span>
+              <span class="font-bold text-slate-800 dark:text-slate-100">${item.theme || '-'}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-[#121526] border border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-3">
+              <span class="text-slate-400">Durasi / Lineup</span>
+              <span class="font-bold text-slate-800 dark:text-slate-100">${item.duration || 'TBA'} · ${item.artistsCount || '-'}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-[#121526] border border-slate-200/70 dark:border-slate-800 flex items-start justify-between gap-3">
+              <span class="text-slate-400 shrink-0">Catatan</span>
+              <span class="font-semibold text-right text-emerald-500">${item.treasureNote || '-'}</span>
+            </div>
+          `;
         }
       }
     } else {
