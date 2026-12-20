@@ -181,7 +181,9 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
                 })
         recent_videos.sort(key=lambda x: x.get("publishedAt") or "", reverse=True)
         thumb_map = dict((prev_yt or {}).get("videoThumbMap") or {})
-        for rv in recent_videos:
+        cat_prio = {"MV": 3, "PV": 2, "DP": 1}
+        ordered_for_map = sorted(recent_videos, key=lambda x: (cat_prio.get(x.get("category"), 0), x.get("views") or 0))
+        for rv in ordered_for_map:
             t_low = (rv.get("title") or "").lower()
             vid = rv.get("id")
             if not vid:
@@ -190,12 +192,15 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
             m_q = re.search(r"'([^']+)'", rv.get("title") or "")
             if m_q:
                 q_low = m_q.group(1).lower().strip()
-                thumb_map[q_low] = vid
+                if q_low not in thumb_map or rv.get("category") == "MV":
+                    thumb_map[q_low] = vid
                 m_p = re.search(r"\(([^)]+)\)", q_low)
                 if m_p:
-                    thumb_map[m_p.group(1).strip()] = vid
+                    pk = m_p.group(1).strip()
+                    if pk not in thumb_map or rv.get("category") == "MV":
+                        thumb_map[pk] = vid
                 core_q = re.sub(r"\([^)]*\)", "", q_low).strip()
-                if core_q:
+                if core_q and (core_q not in thumb_map or rv.get("category") == "MV"):
                     thumb_map[core_q] = vid
         recent_videos = recent_videos[:12]
 
@@ -324,6 +329,77 @@ def update_daily_history(payload: dict, now_kst: dt.datetime) -> int:
     return len(history)
 
 
+
+def fetch_official_stages(api_key: str) -> dict:
+    """Ambil total views live penampilan resmi TREASURE dari Mnet K-POP, KGMA_OFFICIAL, dan SBSKPOP."""
+    targets = {
+        "mama26": {"q": "#2026MAMA TREASURE", "channels": ("mnet k-pop", "mnet")},
+        "kgma26": {"q": "2026 KGMA TREASURE", "channels": ("kgma_official", "kgma")},
+        "gayo25": {"q": "TREASURE SBS GayoDaejeon 2025", "channels": ("sbskpop", "inkigayo", "sbs")},
+        "gayo24": {"q": "TREASURE GayoDaejeon 20241225", "channels": ("sbskpop", "inkigayo", "sbs")},
+    }
+    found_map = {}
+    all_ids = []
+    for key, cfg in targets.items():
+        try:
+            s_url = "https://www.googleapis.com/youtube/v3/search?" + urllib.parse.urlencode({
+                "part": "snippet",
+                "q": cfg["q"],
+                "type": "video",
+                "maxResults": 5,
+                "key": api_key,
+            })
+            s_data = http_get_json(s_url)
+            ids = []
+            for it in s_data.get("items") or []:
+                sn = it.get("snippet") or {}
+                ch_low = (sn.get("channelTitle") or "").lower()
+                title_low = (sn.get("title") or "").lower()
+                if "treasure" not in title_low:
+                    continue
+                if any(c in ch_low for c in cfg["channels"]):
+                    vid = (it.get("id") or {}).get("videoId")
+                    if vid and vid not in ids:
+                        ids.append(vid)
+                        if vid not in all_ids:
+                            all_ids.append(vid)
+            found_map[key] = ids
+        except Exception as exc:
+            print(f"[Stages] SKIP {key}: {exc}")
+            found_map[key] = []
+
+    stats_by_id = {}
+    for i in range(0, len(all_ids), 50):
+        batch = all_ids[i:i + 50]
+        if not batch:
+            continue
+        v_url = "https://www.googleapis.com/youtube/v3/videos?" + urllib.parse.urlencode({
+            "part": "snippet,statistics",
+            "id": ",".join(batch),
+            "key": api_key,
+        })
+        v_data = http_get_json(v_url)
+        for v in v_data.get("items") or []:
+            sn = v.get("snippet") or {}
+            vs = v.get("statistics") or {}
+            stats_by_id[v.get("id")] = {
+                "id": v.get("id"),
+                "title": sn.get("title") or "",
+                "channel": sn.get("channelTitle") or "",
+                "views": int(vs.get("viewCount", 0)),
+            }
+
+    out = {}
+    for key, ids in found_map.items():
+        vids = [stats_by_id[vid] for vid in ids if vid in stats_by_id]
+        vids.sort(key=lambda x: x["views"], reverse=True)
+        out[key] = {
+            "totalViews": sum(x["views"] for x in vids),
+            "videoCount": len(vids),
+            "videos": vids[:4],
+        }
+    return out
+
 def main() -> int:
     payload = load_existing()
     prev_updated_utc = payload.get("updatedAtUtc")
@@ -339,6 +415,12 @@ def main() -> int:
             dv = payload["youtube"].get("deltaViews")
             n_vid = len(payload["youtube"].get("recentVideos") or [])
             print(f"[YouTube] OK: {payload['youtube']['totalViews']:,} views (delta: {dv}, filtered MV/PV/DP: {n_vid})")
+            try:
+                stages = fetch_official_stages(yt_key)
+                payload["stages"] = stages
+                print("[Stages] OK: " + ", ".join(f"{k}={v['totalViews']:,}" for k, v in stages.items()))
+            except Exception as exc_st:
+                print(f"[Stages] WARN: {exc_st}")
         except Exception as exc:
             print(f"[YouTube] ERROR: {exc}", file=sys.stderr)
             return 1

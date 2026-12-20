@@ -71,6 +71,26 @@
       </div>`).join('');
   }
 
+
+  function applyOfficialStages(stages) {
+    if (!stages || typeof stages !== 'object') return;
+    const pw = window.PULSEWAVE_DATA || {};
+    const list = (pw.artists && pw.artists.treasure && Array.isArray(pw.artists.treasure.stageFestivalCards))
+      ? pw.artists.treasure.stageFestivalCards
+      : (Array.isArray(window.STAGE_FESTIVAL_CARDS) ? window.STAGE_FESTIVAL_CARDS : []);
+    let changed = false;
+    list.forEach(card => {
+      const st = stages[card.id];
+      if (!st || !st.totalViews || st.totalViews <= 0) return;
+      card.treasureNote = `${fmtId(st.totalViews)} views live · ${st.videoCount} video resmi`;
+      card.liveStageVideos = st.videos || [];
+      changed = true;
+    });
+    if (changed && typeof window.renderStageChartFestGrid === 'function') {
+      try { window.renderStageChartFestGrid(); } catch (e) {}
+    }
+  }
+
   function populateThumbMap(videos) {
     const map = window.PULSEWAVE_YT_THUMB_MAP || {};
     (Array.isArray(videos) ? videos : []).forEach(v => {
@@ -473,6 +493,7 @@
         renderRecentVideos([], '');
       }
 
+      applyOfficialStages(data.stages);
       renderCompareTable(data);
 
       const updBadge = document.getElementById('liveUpdatedBadge');
