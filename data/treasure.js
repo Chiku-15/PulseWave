@@ -759,7 +759,7 @@ const AWARDS_LIST = [
   // 2020
   { title: 'Asia Artist Awards 2020 — Rookie of the Year (Male Singer)', sub: 'Trofi Rookie Debut • Nov 2020', badge: 'Debut Win', color: 'amber' },
   { title: 'APAN Music Awards 2020 — New Wave Award (Male)', sub: 'Penghargaan Era Debut • 2020', badge: 'Debut Win', color: 'purple' },
-  { title: '2020 MAMA — Best New Male Artist & Worldwide Fans\' Choice Top 10', detail: '2 Penghargaan Utama (4 bulan setelah debut) • 6 Des 2020', badge: '2 Trofi', year: 2020, tone: 'bg-amber-500/15 text-amber-500' },
+  { title: '2020 MAMA — Best New Male Artist & Worldwide Fans\' Choice Top 10', sub: '2 Penghargaan Utama (4 bulan setelah debut) • 6 Des 2020', badge: '2 Trofi', color: 'amber' },
 ];
 
 const TREASURE_STAGES = [
@@ -864,7 +864,7 @@ const STAGE_FESTIVAL_CARDS = [
     status: 'UPCOMING',
     statusCls: 'bg-amber-500/15 text-amber-500',
     title: 'Golden Disc Awards (GDA) 2027',
-    venue: 'Tokyo Dome · 9–10 Jan 2027',
+    venue: 'Vietnam Exposition Center, Hanoi · 9–10 Jan 2027',
     artistsCount: '20+ Nominasi & Artis',
     treasureNote: 'Nominasi Album & Digital',
     accentBorder: 'border-t-amber-500',

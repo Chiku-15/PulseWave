@@ -1068,13 +1068,20 @@ function renderSongTableAndMilestones() {
               for (const ck of exactCands) {
                 if (tMap[ck]) { matchedId = tMap[ck]; break; }
               }
-              // Hanya fallback pencarian parsial dalam KATEGORI YANG SAMA (tidak pernah silang MV <-> PV/DP)
-              if (!matchedId && cat && coreKey && coreKey.length >= 3) {
+              // Alias aman khusus judul pendek/bertitik (MMM, 음, B.O.M.B) dalam KATEGORI YANG SAMA
+              if (!matchedId && cat) {
+                const normStr = (x) => String(x || '').toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ').trim();
+                const nCore = normStr(coreKey);
+                const nParen = normStr(safeParen);
                 const prefix = `${cat}|`;
                 const sameCatKeys = Object.keys(tMap).filter(k => k.startsWith(prefix) && tMap[k]);
                 const found = sameCatKeys.find(mk => {
-                  const sub = mk.slice(prefix.length);
-                  return sub.length >= 3 && (sub === coreKey || sub.includes(`'${coreKey}'`) || sub.includes(`(${coreKey})`) || sub.includes(coreKey));
+                  const sub = normStr(mk.slice(prefix.length));
+                  if (!sub) return false;
+                  if (nCore && nCore.length >= 2 && (sub === nCore || sub.includes(`'${nCore}'`) || sub.includes(`(${nCore})`) || (nCore.length >= 3 && sub.includes(nCore)))) return true;
+                  if (nParen && nParen.length >= 3 && (sub === nParen || sub.includes(`'${nParen}'`) || sub.includes(`(${nParen})`) || sub.includes(nParen))) return true;
+                  if (nCore === '음' && (sub.includes('mmm') || sub.includes('음'))) return true;
+                  return false;
                 });
                 if (found) matchedId = tMap[found];
               }
@@ -1262,25 +1269,46 @@ function openStageChartDetail(item) {
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <div class="p-4 rounded-2xl bg-[#F5F6FA] dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
-              <div class="text-slate-400">Total Views YouTube</div>
-              <div class="text-lg font-extrabold text-pink-500 mt-1">5.622.124</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">4 klip resmi panggung</div>
+              <div class="text-slate-400">Total Views Live (Resmi)</div>
+              <div class="text-lg font-extrabold text-pink-500 mt-1">${item.liveStageVideos && item.liveStageVideos.length ? Number(item.liveStageVideos.reduce((s,v)=>s+Number(v.views||0),0)).toLocaleString('id-ID') : 'Arsip'}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">${item.liveStageVideos && item.liveStageVideos.length ? item.liveStageVideos.length + ' video resmi YouTube' : 'Menunggu sinkron API / arsip'}</div>
             </div>
             <div class="p-4 rounded-2xl bg-[#F5F6FA] dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
               <div class="text-slate-400">Durasi Penampilan</div>
               <div class="text-lg font-extrabold mt-1">${item.duration}</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Full Live Band &amp; Dance Break</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">${item.venue}</div>
             </div>
             <div class="p-4 rounded-2xl bg-[#F5F6FA] dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
-              <div class="text-slate-400">Pencapaian Acara</div>
-              <div class="text-lg font-extrabold text-emerald-500 mt-1">2 Trofi MAMA</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Fans' Choice &amp; Global Performer</div>
+              <div class="text-slate-400">Highlight Acara</div>
+              <div class="text-sm font-extrabold text-emerald-500 mt-1 leading-snug">${item.treasureNote}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">${item.artistsCount}</div>
             </div>
           </div>
 
+          ${item.liveStageVideos && item.liveStageVideos.length ? `
+          <div class="space-y-2.5">
+            <div class="text-xs font-extrabold">🎬 Video Resmi Terhubung (${item.liveStageVideos.length} klip live)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${item.liveStageVideos.map(v => `
+                <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer" class="group rounded-2xl overflow-hidden bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800 hover:border-purple-500/60 transition flex flex-col">
+                  <div class="aspect-video w-full overflow-hidden bg-slate-900">
+                    <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                  </div>
+                  <div class="p-3 space-y-1 flex-1 flex flex-col justify-between">
+                    <div class="text-xs font-bold leading-snug line-clamp-2 group-hover:text-purple-400">${v.title}</div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+                      <span class="truncate max-w-[140px]">${v.channel || 'Official'}</span>
+                      <span class="font-mono font-bold text-emerald-400">${Number(v.views||0).toLocaleString('id-ID')}</span>
+                    </div>
+                  </div>
+                </a>
+              `).join('')}
+            </div>
+          </div>` : ''}
+
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div class="lg:col-span-7 rounded-2xl p-4 bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800">
-              <div class="text-xs font-extrabold mb-3">📊 Grafik Peringkat Views Klip Stage MAMA 2026 (YouTube)</div>
+              <div class="text-xs font-extrabold mb-3">📊 Grafik Peringkat Views Klip Stage ${item.title} (YouTube)</div>
               <div class="relative h-56"><canvas id="stageDetailChart"></canvas></div>
             </div>
             <div class="lg:col-span-5 rounded-2xl p-4 bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800 space-y-2.5">
@@ -1395,9 +1423,9 @@ function renderAwardsAndStages() {
     <div class="p-3 rounded-2xl bg-[#F5F6FA] dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
       <div>
         <div class="font-bold text-xs sm:text-sm">${a.title}</div>
-        <div class="text-[11px] text-slate-500 dark:text-slate-400">${a.sub}</div>
+        <div class="text-[11px] text-slate-500 dark:text-slate-400">${a.sub || a.detail || ''}</div>
       </div>
-      <span class="text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0 ${badgeMap[a.color]}">${a.badge}</span>
+      <span class="text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0 ${badgeMap[a.color] || badgeMap.amber}">${a.badge}</span>
     </div>
   `).join('');
 
@@ -1477,7 +1505,7 @@ function renderTourMap() {
   }).join('');
 
   mapWrap.innerHTML = `
-    <svg viewBox="${state.tourRegion === 'usa' || selTour === 'SPECIAL MOMENT (2025)' ? '45 45 270 155' : (filtered.some(t => t.region === 'usa') ? '25 40 865 250' : '655 88 188 158')}" class="w-full h-auto max-h-[520px] rounded-xl bg-gradient-to-b from-[#071326] via-[#0B1C38] to-[#071122] border border-sky-500/20">
+    <svg viewBox="${state.tourRegion === 'usa' || selTour === 'SPECIAL MOMENT (2025)' ? '45 45 270 155' : (filtered.some(t => t.region === 'usa') ? '25 40 865 250' : '655 88 188 158')}" class="w-full h-auto max-h-[520px] rounded-xl bg-[radial-gradient(ellipse_at_center,_#102B52_0%,_#09172E_55%,_#050D1C_100%)] border border-sky-400/25 shadow-inner">
       <defs>
         <pattern id="worldGrid" width="46" height="38" patternUnits="userSpaceOnUse">
           <path d="M 46 0 L 0 0 0 38" fill="none" stroke="rgba(56,189,248,0.08)" stroke-width="0.8" />
