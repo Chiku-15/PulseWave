@@ -86,8 +86,8 @@
       card.liveStageVideos = st.videos || [];
       changed = true;
     });
-    if (changed && typeof window.renderStageChartFestGrid === 'function') {
-      try { window.renderStageChartFestGrid(); } catch (e) {}
+    if (changed && typeof window.renderStageFestivalGrid === 'function') {
+      try { window.renderStageFestivalGrid(); } catch (e) {}
     }
   }
 

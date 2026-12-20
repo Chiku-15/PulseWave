@@ -80,6 +80,24 @@ const TREASURE_SONGS = [
     thumbGrad: 'from-rose-500 to-purple-600',
   },
   {
+    id: 'nallyna_mv',
+    title: "TREASURE (HYUNHAYO) - '난리나 (NALLY-NA)' M/V",
+    shortTitle: 'NALLY-NA',
+    era: '4th Mini Album [NEW WAV] (Rapper Unit)',
+    type: 'MV',
+    isTitle: false,
+    year: 2026,
+    releaseIso: '2026-06-22',
+    releaseDate: '22 Jun 2026',
+    ytViews: 32500000,
+    ytDaily: 135000,
+    ytLikes: 420000,
+    weeklyGain: '+945K',
+    bars: [50, 54, 58, 62, 66, 70, 74],
+    trend: 'rising',
+    thumbGrad: 'from-fuchsia-500 to-rose-600',
+  },
+  {
     id: 'nallyna_pv',
     title: "TREASURE - '난리나 (NALLY-NA) (HYUNHAYO)' DANCE PERFORMANCE VIDEO",
     shortTitle: 'NALLY-NA (HYUNHAYO)',
@@ -741,6 +759,7 @@ const AWARDS_LIST = [
   // 2020
   { title: 'Asia Artist Awards 2020 — Rookie of the Year (Male Singer)', sub: 'Trofi Rookie Debut • Nov 2020', badge: 'Debut Win', color: 'amber' },
   { title: 'APAN Music Awards 2020 — New Wave Award (Male)', sub: 'Penghargaan Era Debut • 2020', badge: 'Debut Win', color: 'purple' },
+  { title: '2020 MAMA — Best New Male Artist & Worldwide Fans\' Choice Top 10', detail: '2 Penghargaan Utama (4 bulan setelah debut) • 6 Des 2020', badge: '2 Trofi', year: 2020, tone: 'bg-amber-500/15 text-amber-500' },
 ];
 
 const TREASURE_STAGES = [
@@ -761,6 +780,8 @@ const TREASURE_STAGES = [
 ];
 
 const TREASURE_SCHEDULE = [
+  { id: 's_fs_dec20', cat: 'content', title: 'Offline Fan Signing TREASURE', date: '20 Des 2026', timeWib: 'Jadwal Resmi', timeKst: 'KST', status: 'Hari Ini', detail: 'Sesi fan signing offline resmi TREASURE' },
+  { id: 's_mag_dec24', cat: 'content', title: 'Smart Magazine (Edisi Feb 2027)', date: '24 Des 2026', timeWib: 'Rilis Majalah', timeKst: 'Jepang', status: 'Media', detail: 'Terbitan fitur resmi edisi Februari 2027' },
   { id: 's3', cat: 'content', title: 'SBS Gayo Daejeon 2026 (Day 2)', date: '25 Des 2026', timeWib: '15:30 WIB', timeKst: '17:30 KST', status: 'Terkonfirmasi', detail: 'Lineup resmi Hari ke-2 • KINTEX, Goyang, Korea Selatan' },
   { id: 's12', cat: 'anniversary', title: 'Anniversary Debut ke-7 TREASURE', date: '7 Agu 2027', timeWib: '16:00 WIB', timeKst: '18:00 KST', status: 'Anniversary', detail: 'Peringatan 7 tahun debut resmi TREASURE (7 Agustus 2020 · BOY)' },
 ];
@@ -1060,8 +1081,8 @@ const TREASURE_TOURS = [
   { id: 'jakarta', city: 'Jakarta', country: 'Indonesia', region: 'asia', year: '2024–2026', tourName: 'PULSE ON Tour', x: 716, y: 222, tour: 'HELLO, REBOOT & PULSE ON Tour', venue: 'ICE BSD / Indonesia Arena, GBK', cap: '16.500 kursi', date: 'Mar 2023, Jun 2024 & 25–26 Apr 2026', status: 'Selesai', highlight: 'Rangkaian konser sold out termasuk 2 malam PULSE ON di Indonesia Arena GBK (25–26 Apr 2026).', setlist: ['BONA BONA', 'JIKJIN', 'HELLO', 'I LOVE YOU', 'DARARI'] },
   { id: 'singapore', city: 'Singapura', country: 'Singapura', region: 'asia', year: '2024', tourName: 'REBOOT Tour', x: 706, y: 207, tour: 'HELLO & REBOOT Tour', venue: 'Singapore Indoor Stadium', cap: '12.000 kursi', date: 'Apr 2023 & Jul 2024', status: 'Selesai', highlight: 'Energi medley penutup & interaksi langsung di area standing.', setlist: ['BONA BONA', 'JIKJIN', 'MMM', 'HELLO', 'DARARI'] },
   { id: 'hiroshima', city: 'Hiroshima', country: 'Jepang', region: 'japan', year: '2024', tourName: 'WONDERLAND Fan Meeting (2024)', x: 773, y: 145, tour: 'REBOOT Tour & WONDERLAND Fan Meeting', venue: 'Hiroshima Green Arena', cap: '10.000 kursi', date: 'Feb 2024 & Jul 2024', status: 'Selesai', highlight: 'Salah satu arena utama rangkaian tur Jepang REBOOT & fan meeting WONDERLAND.', setlist: ['BONA BONA', 'JIKJIN', 'KING KONG', 'DARARI'] },
-  { id: 'seoul_trace', city: 'Seoul (TRACE)', country: 'Korea Selatan', region: 'asia', year: '2022', tourName: 'TRACE First Concert (2022)', x: 753, y: 129, tour: '1st Concert [TRACE]', venue: 'Olympic Hall, Seoul', cap: '3.000+ kursi/malam', date: '9–10 Apr 2022', status: 'Selesai', highlight: 'Konser solo perdana TREASURE sejak debut 2020.', setlist: ['JIKJIN', 'BOY', 'I LOVE YOU', 'MMM', 'DARARI'] },
-  { id: 'tokyo_ha', city: 'Tokyo (HELLO AGAIN)', country: 'Jepang', region: 'japan', year: '2023', tourName: 'HELLO AGAIN Fan Meeting (2023)', x: 799, y: 135, tour: '2023 Fan Meeting [HELLO AGAIN] Special', venue: 'Tokyo Dome', cap: '55.000 kursi', date: '12 Nov 2023', status: 'Selesai', highlight: 'Penampilan perdana TREASURE di panggung legendaris Tokyo Dome.', setlist: ['BONA BONA', 'JIKJIN', 'HELLO', 'I LOVE YOU', 'DARARI'] },
+  { id: 'seoul_trace', hideLabelInWorld: true, city: 'Seoul (TRACE)', country: 'Korea Selatan', region: 'asia', year: '2022', tourName: 'TRACE First Concert (2022)', x: 753, y: 129, tour: '1st Concert [TRACE]', venue: 'Olympic Hall, Seoul', cap: '3.000+ kursi/malam', date: '9–10 Apr 2022', status: 'Selesai', highlight: 'Konser solo perdana TREASURE sejak debut 2020.', setlist: ['JIKJIN', 'BOY', 'I LOVE YOU', 'MMM', 'DARARI'] },
+  { id: 'tokyo_ha', hideLabelInWorld: true, city: 'Tokyo (HELLO AGAIN)', country: 'Jepang', region: 'japan', year: '2023', tourName: 'HELLO AGAIN Fan Meeting (2023)', x: 799, y: 135, tour: '2023 Fan Meeting [HELLO AGAIN] Special', venue: 'Tokyo Dome', cap: '55.000 kursi', date: '12 Nov 2023', status: 'Selesai', highlight: 'Penampilan perdana TREASURE di panggung legendaris Tokyo Dome.', setlist: ['BONA BONA', 'JIKJIN', 'HELLO', 'I LOVE YOU', 'DARARI'] },
   { id: 'fukui', city: 'Fukui', country: 'Jepang', region: 'japan', year: '2026', tourName: 'THE STAGE 2026 [NEW WAV]', x: 785, y: 132, tour: 'TREASURE THE STAGE 2026 [NEW WAV]', venue: 'Sundome Fukui', cap: 'Arena', date: '8–9 Agu 2026', status: 'Selesai', highlight: 'Dua malam tur Jepang [NEW WAV] di Sundome Fukui.', setlist: ['IF I', 'SHOCK', 'YELLOW', 'JIKJIN', 'DARARI'] },
   { id: 'nyc', city: 'New York', country: 'Amerika Serikat', region: 'usa', year: '2025', tourName: 'SPECIAL MOMENT (2025)', x: 244, y: 118, tour: '2025 FIRST US TOUR [SPECIAL MOMENT]', venue: 'Brooklyn Paramount', cap: '2.700+ kapasitas', date: '6 Apr 2025', status: 'Selesai', highlight: 'Pembuka tur Amerika Utara perdana TREASURE.', setlist: ['YELLOW', 'JIKJIN', 'BONA BONA', 'KING KONG', 'DARARI'] },
   { id: 'dc', city: 'Washington D.C.', country: 'Amerika Serikat', region: 'usa', year: '2025', tourName: 'SPECIAL MOMENT (2025)', x: 228, y: 129, tour: '2025 FIRST US TOUR [SPECIAL MOMENT]', venue: 'MGM National Harbor', cap: '3.000 kapasitas', date: '8 Apr 2025', status: 'Selesai', highlight: 'Pemberhentian kedua tur Amerika Serikat.', setlist: ['YELLOW', 'JIKJIN', 'HELLO', 'DARARI'] },

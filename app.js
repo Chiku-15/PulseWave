@@ -1461,7 +1461,7 @@ function renderTourMap() {
       <g class="tour-pin cursor-pointer" data-city="${t.id}">
         ${isSel ? `<circle cx="${t.x}" cy="${t.y}" r="6.5" fill="${fill}" opacity="0.28" />` : ''}
         <circle cx="${t.x}" cy="${t.y}" r="${isSel ? '3.4' : '2.4'}" fill="${fill}" stroke="#0B0E1A" stroke-width="0.9" />
-        <text x="${t.x + off.dx}" y="${t.y + off.dy}" text-anchor="${off.anchor}" fill="${isSel ? '#FFFFFF' : '#E2E8F0'}" font-size="${isSel ? '6.2' : '4.8'}" font-weight="${isSel ? '800' : '600'}" font-family="Plus Jakarta Sans, sans-serif" style="paint-order: stroke; stroke: #071326; stroke-width: 1.6px;">${t.city}</text>
+        ${(!isSel && t.hideLabelInWorld && filtered.length > 6) ? '' : `<text x="${t.x + off.dx}" y="${t.y + off.dy}" text-anchor="${off.anchor}" fill="${isSel ? '#FFFFFF' : '#E2E8F0'}" font-size="${isSel ? '6.2' : '4.8'}" font-weight="${isSel ? '800' : '600'}" font-family="Plus Jakarta Sans, sans-serif" style="paint-order: stroke; stroke: #071326; stroke-width: 1.6px;">${t.city}</text>`}
       </g>
     `;
   }).join('');
