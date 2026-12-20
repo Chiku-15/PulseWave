@@ -1293,26 +1293,59 @@ function openStageChartDetail(item) {
             </div>
           </div>
 
-          ${item.liveStageVideos && item.liveStageVideos.length ? `
-          <div class="space-y-2.5">
-            <div class="text-xs font-extrabold">🎬 Video Resmi Terhubung (${item.liveStageVideos.length} klip live)</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              ${item.liveStageVideos.map(v => `
-                <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer" class="group rounded-2xl overflow-hidden bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800 hover:border-purple-500/60 transition flex flex-col">
-                  <div class="aspect-video w-full overflow-hidden bg-slate-900">
-                    <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-                  </div>
-                  <div class="p-3 space-y-1 flex-1 flex flex-col justify-between">
-                    <div class="text-xs font-bold leading-snug line-clamp-2 group-hover:text-purple-400">${v.title}</div>
-                    <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1">
-                      <span class="truncate max-w-[140px]">${v.channel || 'Official'}</span>
-                      <span class="font-mono font-bold text-emerald-400">${Number(v.views||0).toLocaleString('id-ID')}</span>
+          ${(() => {
+            const liveList = Array.isArray(item.liveStageVideos) ? item.liveStageVideos : [];
+            const staticList = Array.isArray(item.videos) ? item.videos : [];
+            const merged = [];
+            const seenIds = new Set();
+            [...liveList, ...staticList].forEach(v => {
+              if (v && v.id && !seenIds.has(v.id)) {
+                seenIds.add(v.id);
+                merged.push({
+                  id: v.id,
+                  title: v.title || item.title,
+                  channel: v.channel || 'YouTube',
+                  views: Number(v.views || 0),
+                  official: v.official !== false,
+                });
+              }
+            });
+            const yrStr = String(item.year || ((item.title || '') + ' ' + (item.venue || '')).match(/202\d/) || '');
+            const searchUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(`TREASURE ${item.title || ''} ${yrStr}`.trim());
+            if (!merged.length) {
+              return `
+              <div class="rounded-2xl p-6 bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2.5">
+                <div class="text-2xl">📺</div>
+                <div class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">Video penampilan belum tersedia untuk panggung ini.</div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 max-w-md mx-auto">Belum ada klip embed YouTube terverifikasi yang tersambung. Kamu tetap bisa mencari versi resmi maupun fancam HD lewat tombol di bawah.</p>
+                <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition">🔍 Cari Penampilan di YouTube →</a>
+              </div>`;
+            }
+            return `
+            <div class="space-y-2.5" id="stagePlayerSection">
+              <div class="text-xs font-extrabold">🎬 Thumbnail Video Penampilan (${merged.length} klip — klik untuk buka di YouTube)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                ${merged.map(v => `
+                  <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer" class="group rounded-2xl overflow-hidden bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800 hover:border-purple-500/60 transition flex flex-col">
+                    <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
+                      <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/mqdefault.jpg';" alt="${String(v.title).replace(/"/g, '&quot;')}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                      <div class="absolute inset-0 bg-black/25 group-hover:bg-black/15 transition flex items-center justify-center">
+                        <span class="w-11 h-11 rounded-full bg-rose-600/90 text-white flex items-center justify-center text-base shadow-lg group-hover:scale-110 transition">▶</span>
+                      </div>
+                      <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-extrabold backdrop-blur-sm ${v.official ? 'bg-emerald-600/85 text-white' : 'bg-amber-500/90 text-slate-950'}">${v.official ? 'Resmi' : 'Fancam / Non-Resmi'}</span>
                     </div>
-                  </div>
-                </a>
-              `).join('')}
-            </div>
-          </div>` : ''}
+                    <div class="p-3 space-y-1.5 flex-1 flex flex-col justify-between">
+                      <div class="text-xs font-bold leading-snug line-clamp-2 group-hover:text-purple-400">${v.title}</div>
+                      <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+                        <span class="truncate max-w-[140px]">${v.channel}</span>
+                        ${v.views > 0 ? `<span class="font-mono font-bold text-emerald-400">${Number(v.views).toLocaleString('id-ID')}</span>` : '<span class="text-rose-400 font-bold">Buka di YouTube →</span>'}
+                      </div>
+                    </div>
+                  </a>
+                `).join('')}
+              </div>
+            </div>`;
+          })()}
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div class="lg:col-span-7 rounded-2xl p-4 bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800">
@@ -1446,12 +1479,15 @@ function renderStageFestivalGrid() {
     scSel.addEventListener('change', () => { state.stageCategory = scSel.value || 'all'; renderStageFestivalGrid(); });
   }
 
-  const list = STAGE_FESTIVAL_CARDS.filter(c => {
-    const okStatus = state.stageEvent === 'all' || c.status === state.stageEvent;
-    const okYear = state.stageYear === 'all' || getStageCardYear(c) === state.stageYear;
-    const okCat = state.stageCategory === 'all' || getStageCardCategory(c) === state.stageCategory;
-    return okStatus && okYear && okCat;
-  });
+  const list = STAGE_FESTIVAL_CARDS
+    .filter(c => {
+      const okStatus = state.stageEvent === 'all' || c.status === state.stageEvent;
+      const okYear = state.stageYear === 'all' || getStageCardYear(c) === state.stageYear;
+      const okCat = state.stageCategory === 'all' || getStageCardCategory(c) === state.stageCategory;
+      return okStatus && okYear && okCat;
+    })
+    .slice()
+    .sort((a, b) => String(b.isoDate || '').localeCompare(String(a.isoDate || '')));
 
   const allBtn = document.querySelector('.stage-filter-btn[data-event="all"]');
   if (allBtn) {
