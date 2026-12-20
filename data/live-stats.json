@@ -1,6 +1,6 @@
 {
-  "updatedAtUtc": "2026-12-19T18:59:50Z",
-  "updatedAtWib": "20 Dec 2026, 01:59 WIB",
+  "updatedAtUtc": "2026-12-20T03:37:16Z",
+  "updatedAtWib": "20 Dec 2026, 10:37 WIB",
   "youtube": {
     "enabled": true,
     "handle": "@treasure",
@@ -22,9 +22,9 @@
         "category": "MV",
         "durationSec": 173,
         "publishedAt": "2026-11-02T09:10:03Z",
-        "views": 113898342,
-        "likes": 275060,
-        "comments": 60432
+        "views": 113902735,
+        "likes": 275146,
+        "comments": 60440
       },
       {
         "id": "DIxRlfHq9Fo",
@@ -32,8 +32,8 @@
         "category": "PV",
         "durationSec": 169,
         "publishedAt": "2026-08-23T15:00:04Z",
-        "views": 30994275,
-        "likes": 114257,
+        "views": 30995004,
+        "likes": 114268,
         "comments": 6180
       },
       {
@@ -42,8 +42,8 @@
         "category": "PV",
         "durationSec": 176,
         "publishedAt": "2026-06-24T09:00:02Z",
-        "views": 29144905,
-        "likes": 64226,
+        "views": 29145245,
+        "likes": 64235,
         "comments": 2403
       },
       {
@@ -52,9 +52,9 @@
         "category": "MV",
         "durationSec": 184,
         "publishedAt": "2026-06-22T09:00:06Z",
-        "views": 58162697,
-        "likes": 190367,
-        "comments": 18408
+        "views": 58163251,
+        "likes": 190379,
+        "comments": 18410
       },
       {
         "id": "nSKPJ2UmnqU",
@@ -62,9 +62,9 @@
         "category": "DP",
         "durationSec": 195,
         "publishedAt": "2026-06-16T09:00:01Z",
-        "views": 31818133,
-        "likes": 160159,
-        "comments": 10485
+        "views": 31819144,
+        "likes": 160173,
+        "comments": 10489
       },
       {
         "id": "WL5PnZkZ7oM",
@@ -72,9 +72,9 @@
         "category": "PV",
         "durationSec": 195,
         "publishedAt": "2026-06-02T15:00:04Z",
-        "views": 42741254,
-        "likes": 152175,
-        "comments": 6909
+        "views": 42741981,
+        "likes": 152189,
+        "comments": 6913
       },
       {
         "id": "QERKD90hG98",
@@ -82,9 +82,59 @@
         "category": "MV",
         "durationSec": 188,
         "publishedAt": "2026-06-01T09:00:03Z",
-        "views": 127751539,
-        "likes": 538352,
-        "comments": 190009
+        "views": 127754693,
+        "likes": 538388,
+        "comments": 190014
+      },
+      {
+        "id": "-3NRu9GB8zs",
+        "title": "TREASURE - ‘NOW FOREVER’ DANCE PERFORMANCE VIDEO",
+        "category": "PV",
+        "durationSec": 197,
+        "publishedAt": "2025-09-25T15:00:03Z",
+        "views": 32548442,
+        "likes": 125375,
+        "comments": 8083
+      },
+      {
+        "id": "KcW1_wI6rsc",
+        "title": "TREASURE - ‘EVERYTHING’ M/V",
+        "category": "MV",
+        "durationSec": 232,
+        "publishedAt": "2025-09-18T15:00:07Z",
+        "views": 33451529,
+        "likes": 199440,
+        "comments": 19251
+      },
+      {
+        "id": "9v32bIz4WGs",
+        "title": "TREASURE - ‘PARADISE’ DANCE PERFORMANCE VIDEO",
+        "category": "PV",
+        "durationSec": 182,
+        "publishedAt": "2025-09-03T09:00:02Z",
+        "views": 29567642,
+        "likes": 117321,
+        "comments": 4760
+      },
+      {
+        "id": "gZNQs3jA7aE",
+        "title": "TREASURE - ‘PARADISE’ M/V",
+        "category": "MV",
+        "durationSec": 184,
+        "publishedAt": "2025-09-01T09:00:07Z",
+        "views": 78465023,
+        "likes": 375231,
+        "comments": 195161
+      },
+      {
+        "id": "zjJs3I4hsCg",
+        "title": "TREASURE - ‘EVERYTHING’ DANCE PRACTICE VIDEO",
+        "category": "DP",
+        "durationSec": 173,
+        "publishedAt": "2025-08-18T15:00:26Z",
+        "views": 17500892,
+        "likes": 140947,
+        "comments": 20178
       }
     ],
     "videoThumbMap": {
@@ -94,12 +144,81 @@
       "treasure - '난리나 (nally-na) (hyunhayo)’ m/v": "GCedXwbwMfQ",
       "treasure - ‘zoom zoom’ dance practice video": "nSKPJ2UmnqU",
       "treasure - ‘if i’ dance performance video": "WL5PnZkZ7oM",
-      "treasure - ‘if i’ m/v": "QERKD90hG98"
+      "treasure - ‘if i’ m/v": "QERKD90hG98",
+      "treasure - ‘now forever’ dance performance video": "-3NRu9GB8zs",
+      "treasure - ‘everything’ m/v": "KcW1_wI6rsc",
+      "treasure - ‘paradise’ dance performance video": "9v32bIz4WGs",
+      "treasure - ‘paradise’ m/v": "gZNQs3jA7aE",
+      "treasure - ‘everything’ dance practice video": "zjJs3I4hsCg",
+      "treasure - ‘사르르 (saruru)’ dance practice video": "NkO_8gCLMZ0",
+      "treasure - ‘yellow’ dance performance video": "bQN4aoknQg4",
+      "treasure - ‘yellow’ m/v": "R55VGD7aYUI",
+      "treasure - ‘last night' dance performance video": "1662wSi7nes",
+      "treasure - 'last night' m/v": "eBrvBlnhR9c",
+      "last night": "eBrvBlnhR9c",
+      "treasure - ‘king kong' dance performance video": "GC0FRaUlsNQ",
+      "treasure - 'king kong' m/v": "RiLdxgHYzU8",
+      "king kong": "RiLdxgHYzU8",
+      "treasure - 2023 concert [reboot] in seoul ‘음 (mmm)’ rock ver. live performance": "UU8mic7Z1HY",
+      "treasure - 2023 concert [reboot] in seoul ‘bona bona’ live performance": "iDcDsVHYuxg",
+      "treasure - ‘b.o.m.b (kaboom ver.)’ dance performance video": "uxmzwbGpH30",
+      "treasure - ‘b.o.m.b (kaboom ver.)’ white dance performance video": "ehOVBOAtxU4",
+      "treasure - ‘bona bona’ dance practice video": "SkyQR3Tdl_E",
+      "treasure - 'bona bona' m/v": "gxeyC1cPJsA",
+      "bona bona": "gxeyC1cPJsA",
+      "treasure - 'move (t5)' m/v": "IR8gXjm507Y",
+      "move (t5)": "IR8gXjm507Y",
+      "t5": "IR8gXjm507Y",
+      "move": "w9bDxez7YgE",
+      "treasure (t5) - 'move' dance practice video": "w9bDxez7YgE",
+      "treasure - hello (japanese ver.) m/v": "v3SQVaG7ej0",
+      "treasure - ‘volkno’ m/v": "Dbs3l_ZJR6o",
+      "treasure - ‘hello’ special performance video": "nDhIZIGz0xo",
+      "treasure - ‘hello’ dance practice video (raw version)": "3E7rLh2Jd6Q",
+      "treasure - ‘hello’ dance practice video": "kDkdtNoW9Rw",
+      "treasure - ‘hello’ m/v": "aPd9exmH17o",
+      "treasure - 'darari (remix)' exclusive performance video": "4bBczzrciP0",
+      "darari (remix)": "4bBczzrciP0",
+      "remix": "4bBczzrciP0",
+      "darari": "4bBczzrciP0",
+      "treasure - ‘다라리 (darari)’ dance practice video": "2bCdVnoztc8",
+      "treasure - jikjin (japanese ver.) m/v": "rP8fq4x2tEo",
+      "treasure - '직진 (jikjin)' dance performance video": "Q5SIYzCRRv4",
+      "직진 (jikjin)": "ZJaKdBBzUYk",
+      "jikjin": "ZJaKdBBzUYk",
+      "직진": "ZJaKdBBzUYk",
+      "treasure - '직진 (jikjin)' m/v": "ZJaKdBBzUYk",
+      "treasure - 'beautiful' m/v": "UKXeico0yeI",
+      "beautiful": "UKXeico0yeI",
+      "treasure japan debut special program ～congrats on japandebut & cowntdown beautiful m/v ～": "DnyYN8ZkBNw",
+      "treasure - my treasure (japanese ver.) m/v": "J_1zJ4ka37A",
+      "treasure - mmm (japanese ver.) m/v": "M_J8awMzJ7Y",
+      "treasure - i love you (japanese ver.) m/v": "oLstWoMF4Pc",
+      "treasure - boy (japanese ver.) m/v": "VOapML6KyWE",
+      "treasure - ‘my treasure’ dance practice video": "x0tW4mqmLyU",
+      "treasure - ‘my treasure’ m/v": "p9LLoijPQfg",
+      "treasure - ‘sbs 2020 k-pop awards’ stage practice video": "xU9ZA4apPaU",
+      "treasure - ‘음 (mmm)’ dance performance video (halloween ver.)": "HBzzYDSDI-U",
+      "treasure - ‘음 (mmm)’ dance performance video (space set ver.)": "GCPK6u39ZK0",
+      "treasure - ‘음 (mmm)’ m/v": "RjbNMogQw8s",
+      "treasure - ‘사랑해 (i love you)’ special performance video": "g2i5hKKMaS0",
+      "treasure - ‘사랑해 (i love you)’ dance practice video": "5-UzO747ruM",
+      "treasure - ‘사랑해 (i love you)’ m/v": "_hFarg-Obuc",
+      "treasure - ‘boy’ special performance video": "EKHd0OgwabY",
+      "treasure - ‘boy’ dance practice video": "jMuos6u0cFg",
+      "treasure - 'boy' m/v": "JSAfPh1A25E",
+      "boy": "JSAfPh1A25E",
+      "bang ye dam of treasure - '왜요 (wayo)' m/v": "k-U9YOXG4Qg",
+      "왜요 (wayo)": "k-U9YOXG4Qg",
+      "wayo": "k-U9YOXG4Qg",
+      "왜요": "k-U9YOXG4Qg",
+      "treasure - 미쳐가네(going crazy) performance film (emoji ver.)": "GtCvi67kQ9Y",
+      "treasure - 미쳐가네(going crazy) performance film (4k)": "u01r0O5WsEo"
     }
   },
   "spotify": {
     "enabled": false,
     "note": "Siap diaktifkan: tambahkan SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, dan SPOTIFY_ARTIST_ID di GitHub Secrets."
   },
-  "updatedAtKst": "20 Dec 2026, 03:59 KST"
+  "updatedAtKst": "20 Dec 2026, 12:37 KST"
 }
