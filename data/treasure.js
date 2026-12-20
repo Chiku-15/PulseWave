@@ -733,33 +733,34 @@ const HALL_OF_RECORDS_BY_YEAR = {
 
 const AWARDS_LIST = [
   // 2026
-  { title: "2026 MAMA Awards — Fans' Choice & Visa Super Stage Artist", sub: 'Kyocera Dome Osaka • 20 Nov 2026', badge: '2 Trofi', color: 'amber' },
-  { title: '2026 Korea Grand Music Awards (KGMA)', sub: '4 Penghargaan termasuk Daesang (Grand Prize) • Nov 2026', badge: '4 Trofi', color: 'purple' },
-  { title: '2026 The Fact Music Awards (TMA)', sub: 'Artist of the Year (Bonsang) & World Best Performer • Sep 2026', badge: '2 Trofi', color: 'amber' },
-  { title: 'M Countdown — IF I', sub: 'Music Show Win • 11 Jun 2026', badge: '2026 Win', color: 'sky' },
+  { title: "2026 MAMA Awards — Fans' Choice & Visa Super Stage Artist", sub: 'Kyocera Dome Osaka • 20 Nov 2026', badge: '2 Trofi', color: 'amber', category: 'award' },
+  { title: '2026 Korea Grand Music Awards (KGMA)', sub: '4 Penghargaan termasuk Daesang (Grand Prize) • Nov 2026', badge: '4 Trofi', color: 'purple', category: 'award' },
+  { title: '2026 The Fact Music Awards (TMA)', sub: 'Artist of the Year (Bonsang) & World Best Performer • Sep 2026', badge: '2 Trofi', color: 'amber', category: 'award' },
+  { title: 'M Countdown — IF I', sub: 'Music Show Win • 11 Jun 2026', badge: 'Music Show', color: 'sky', category: 'music_show' },
   // 2025
-  { title: 'D Awards 2025 — Delights Blue & Best Tour', sub: '2 Penghargaan Utama • 2025', badge: '2 Trofi', color: 'purple' },
-  { title: 'Asian Pop Music Awards 2025 — Top 20 Songs of the Year', sub: 'Lagu: YELLOW • 2025', badge: '2025 Win', color: 'amber' },
-  { title: 'Show Champion — YELLOW', sub: 'Music Show Win • 19 Mar 2025 (4.259 poin)', badge: '2025 Win', color: 'sky' },
+  { title: 'D Awards 2025 — Delights Blue & Best Tour', sub: '2 Penghargaan Utama • 2025', badge: '2 Trofi', color: 'purple', category: 'award' },
+  { title: 'Asian Pop Music Awards 2025 — Top 20 Songs of the Year', sub: 'Lagu: YELLOW • 2025', badge: '2025 Win', color: 'amber', category: 'award' },
+  { title: 'Show Champion — YELLOW', sub: 'Music Show Win • 19 Mar 2025 (4.259 poin)', badge: 'Music Show', color: 'sky', category: 'music_show' },
   // 2024
-  { title: 'Asia Star Entertainer Awards (ASEA) 2024', sub: 'Best Touring, Best Hip-Hop & Platinum Worldwide Star', badge: '3 Trofi', color: 'purple' },
+  { title: 'Asia Star Entertainer Awards (ASEA) 2024', sub: 'Best Touring, Best Hip-Hop & Platinum Worldwide Star', badge: '3 Trofi', color: 'purple', category: 'award' },
   // 2023
-  { title: 'The Fact Music Awards 2023 — Artist of the Year (Bonsang)', sub: 'Pencapaian Bonsang ke-2 berturut-turut • 2023', badge: '2023 Win', color: 'amber' },
-  { title: '37th Golden Disc Awards — Best Group', sub: 'Penghargaan Grup Terbaik • Jan 2023', badge: '2023 Win', color: 'amber' },
+  { title: 'The Fact Music Awards 2023 — Artist of the Year (Bonsang)', sub: 'Pencapaian Bonsang ke-2 berturut-turut • 2023', badge: '2023 Win', color: 'amber', category: 'award' },
+  { title: '37th Golden Disc Awards — Best Group', sub: 'Penghargaan Grup Terbaik • Jan 2023', badge: '2023 Win', color: 'amber', category: 'award' },
   // 2022
-  { title: 'The Fact Music Awards 2022 — Artist of the Year (Bonsang)', sub: 'Bonsang pertama TREASURE • 2022', badge: '2022 Win', color: 'amber' },
-  { title: 'Asia Artist Awards 2022 — Best Musician Award', sub: 'Penghargaan Musisi Terbaik • 2022', badge: '2022 Win', color: 'purple' },
-  { title: 'Asian Pop Music Awards 2022 — Top 20 Albums (Overseas)', sub: 'The Second Step: Chapter One • 2022', badge: '2022 Win', color: 'amber' },
-  { title: 'Brand Customer Loyalty Awards 2022 — Male Idol Rising Star', sub: '2022', badge: '2022 Win', color: 'purple' },
-  { title: 'Music Bank & Show Champion — JIKJIN', sub: 'Music Show Win • 25 Feb & 23 Feb 2022', badge: '2 Trofi', color: 'sky' },
+  { title: 'The Fact Music Awards 2022 — Artist of the Year (Bonsang)', sub: 'Bonsang pertama TREASURE • 2022', badge: '2022 Win', color: 'amber', category: 'award' },
+  { title: 'Asia Artist Awards 2022 — Best Musician Award', sub: 'Penghargaan Musisi Terbaik • 2022', badge: '2022 Win', color: 'purple', category: 'award' },
+  { title: 'Asian Pop Music Awards 2022 — Top 20 Albums (Overseas)', sub: 'The Second Step: Chapter One • 2022', badge: '2022 Win', color: 'amber', category: 'award' },
+  { title: 'Brand Customer Loyalty Awards 2022 — Male Idol Rising Star', sub: '2022', badge: '2022 Win', color: 'purple', category: 'award' },
+  { title: 'Music Bank — JIKJIN', sub: 'Music Show Win • 25 Feb 2022', badge: 'Music Show', color: 'sky', category: 'music_show' },
+  { title: 'Show Champion — JIKJIN', sub: 'Music Show Win • 23 Feb 2022', badge: 'Music Show', color: 'sky', category: 'music_show' },
   // 2021
-  { title: '35th Golden Disc Awards — Rookie Artist of the Year', sub: 'Penghargaan Pendatang Baru Terbaik • Jan 2021', badge: 'Rookie', color: 'amber' },
-  { title: 'Hanteo Music Awards 2021 — WhosFandom Award', sub: 'Penghargaan untuk TREASURE MAKER (Teume)', badge: '2021 Win', color: 'purple' },
-  { title: 'Brand of the Year & Customer Loyalty 2021 — Rookie Male Idol', sub: '2 Penghargaan Rookie • 2021', badge: '2 Trofi', color: 'amber' },
+  { title: '35th Golden Disc Awards — Rookie Artist of the Year', sub: 'Penghargaan Pendatang Baru Terbaik • 10 Jan 2021', badge: 'Rookie', color: 'amber', category: 'award' },
+  { title: 'Hanteo Music Awards 2021 — WhosFandom Award', sub: 'Penghargaan untuk TREASURE MAKER (Teume)', badge: '2021 Win', color: 'purple', category: 'award' },
+  { title: 'Brand of the Year & Customer Loyalty 2021 — Rookie Male Idol', sub: '2 Penghargaan Rookie • 2021', badge: '2 Trofi', color: 'amber', category: 'award' },
   // 2020
-  { title: 'Asia Artist Awards 2020 — Rookie of the Year (Male Singer)', sub: 'Trofi Rookie Debut • Nov 2020', badge: 'Debut Win', color: 'amber' },
-  { title: 'APAN Music Awards 2020 — New Wave Award (Male)', sub: 'Penghargaan Era Debut • 2020', badge: 'Debut Win', color: 'purple' },
-  { title: '2020 MAMA — Best New Male Artist & Worldwide Fans\' Choice Top 10', sub: '2 Penghargaan Utama (4 bulan setelah debut) • 6 Des 2020', badge: '2 Trofi', color: 'amber' },
+  { title: 'Asia Artist Awards 2020 — Rookie of the Year (Male Singer)', sub: 'Trofi Rookie Debut • Nov 2020', badge: 'Debut Win', color: 'amber', category: 'award' },
+  { title: 'APAN Music Awards 2020 — New Wave Award (Male)', sub: 'Penghargaan Era Debut • 2020', badge: 'Debut Win', color: 'purple', category: 'award' },
+  { title: "2020 MAMA — Best New Male Artist & Worldwide Fans' Choice Top 10", sub: '2 Penghargaan Utama (4 bulan setelah debut) • 6 Des 2020', badge: '2 Trofi', color: 'amber', category: 'award' },
 ];
 
 const TREASURE_STAGES = [

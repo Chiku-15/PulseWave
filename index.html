@@ -98,27 +98,24 @@
           🔔 Rilis
           <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400"></span>
         </button>
-        <button id="supportBtn" type="button" class="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-sm transition whitespace-nowrap">
+        <button id="supportBtn" type="button" class="hidden sm:inline-flex px-3 py-1.5 rounded-full text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-sm transition whitespace-nowrap">
           ☕ Dukung
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Buka Menu Navigasi" aria-expanded="false" class="md:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+          <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Nav Strip -->
-    <div class="md:hidden border-t border-slate-200/70 dark:border-slate-800/70 px-3 py-2 flex items-center gap-1.5 overflow-x-auto scrollbar-hide text-xs font-semibold">
-      <button type="button" data-page="beranda" class="nav-page-btn px-3 py-1 rounded-full bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300 whitespace-nowrap">Beranda</button>
-      <button type="button" data-page="charts" class="nav-page-btn px-3 py-1 rounded-full text-slate-600 dark:text-slate-300 whitespace-nowrap">Charts</button>
-      <button type="button" data-page="events" class="nav-page-btn px-3 py-1 rounded-full text-slate-600 dark:text-slate-300 whitespace-nowrap">Events</button>
-      <button type="button" data-page="fandom" class="nav-page-btn px-3 py-1 rounded-full text-slate-600 dark:text-slate-300 whitespace-nowrap">Arsip</button>
-      <button type="button" data-page="eksplorasi" class="nav-page-btn px-3 py-1 rounded-full text-slate-600 dark:text-slate-300 whitespace-nowrap">Eksplorasi</button>
-    </div>
+    <!-- Mobile Nav Mount (dirender hanya saat tombol hamburger dibuka agar tidak duplikasi di DOM) -->
+    <div id="mobileNavMount" class="hidden md:hidden border-t border-slate-200/70 dark:border-slate-800/70 bg-white/95 dark:bg-[#0B0D17]/95 backdrop-blur-md"></div>
   </header>
 
   <!-- MAIN CONTENT -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8">
 
     <!-- ========================================================= -->
-    <!-- HALAMAN 1: BERANDA (BERHENTI SAMPAI BANNER GDA 2027 SAJA)  -->
+    <!-- HALAMAN 1: BERANDA (STATISTIK MURNI TREASURE)                -->
     <!-- ========================================================= -->
     <div id="page-beranda" class="page-section space-y-8">
       <!-- Hero Section (2 Kolom) -->
@@ -284,33 +281,30 @@
         <div id="liveRecentVideosList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </section>
 
-      <!-- Perbandingan Total Tahunan (YouTube & Siap Spotify) -->
+      <!-- Perbandingan Performa Antar Era TREASURE (2020–2026) -->
       <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-extrabold">📊 Perbandingan Total YouTube &amp; Spotify</h2>
+            <h2 class="text-lg font-extrabold">📊 Perbandingan Performa Antar Era TREASURE (2020–2026)</h2>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Pantau total rilis per tahun dan bandingkan antar agensi (data Spotify otomatis aktif saat API tersambung).
+              Ringkasan total tayangan YouTube, jumlah rilis resmi, dan video teratas di tiap tahun sejak debut.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <select id="compareScopeSelect" aria-label="Filter Agensi" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none">
-              <option value="active">Artis Aktif (TREASURE)</option>
-              <option value="yg">Khusus YG Entertainment</option>
-              <option value="all">Semua Artis</option>
-              <option value="hybe">Khusus HYBE</option>
-              <option value="sm">Khusus SM Entertainment</option>
-              <option value="jyp">Khusus JYP Entertainment</option>
+            <select id="compareScopeSelect" aria-label="Urutkan Era" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none">
+              <option value="newest">Terbaru (2026 → 2020)</option>
+              <option value="views">Views Tertinggi</option>
+              <option value="releases">Rilis Terbanyak</option>
             </select>
-            <select id="compareYearSelect" aria-label="Filter Tahun" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none">
-              <option value="all">Semua Tahun (2020–2026)</option>
-              <option value="2026">2026</option>
-              <option value="2025">2025</option>
-              <option value="2024">2024</option>
-              <option value="2023">2023</option>
-              <option value="2022">2022</option>
-              <option value="2021">2021</option>
-              <option value="2020">2020</option>
+            <select id="compareYearSelect" aria-label="Filter Era Tahun" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none">
+              <option value="all">Semua Era (2020–2026)</option>
+              <option value="2026">Era 2026</option>
+              <option value="2025">Era 2025</option>
+              <option value="2024">Era 2024</option>
+              <option value="2023">Era 2023</option>
+              <option value="2022">Era 2022</option>
+              <option value="2021">Era 2021</option>
+              <option value="2020">Era 2020</option>
             </select>
           </div>
         </div>
@@ -319,10 +313,10 @@
             <thead>
               <tr class="border-b border-slate-200 dark:border-slate-800 text-[10px] uppercase tracking-wider text-slate-400">
                 <th class="py-2.5 px-2">#</th>
-                <th class="py-2.5 px-2">Artis &amp; Agensi</th>
-                <th class="py-2.5 px-2">Status</th>
+                <th class="py-2.5 px-2">Era / Tahun</th>
+                <th class="py-2.5 px-2">Video Teratas</th>
                 <th class="py-2.5 px-2 text-right">Total Views YT</th>
-                <th class="py-2.5 px-2 text-right">Subscribers YT</th>
+                <th class="py-2.5 px-2 text-right">Rata-rata / Video</th>
                 <th class="py-2.5 px-2 text-right">Spotify</th>
                 <th class="py-2.5 px-2 text-right">Rilis</th>
               </tr>
@@ -341,9 +335,15 @@
               Menampilkan <strong>kenaikan khusus 1 hari itu</strong> (setelah ada data hari sebelumnya) + total kumulatif sejak debut. Disimpan maks. 730 hari (14 terbaru tampil di sini).
             </p>
           </div>
-          <span id="liveHistoryCountBadge" class="px-3 py-1 rounded-full bg-purple-500/10 text-purple-500 dark:text-purple-300 border border-purple-500/25 text-[11px] font-bold shrink-0">
-            1 hari tercatat
-          </span>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="copyDailyReportBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-bold shadow-sm transition">
+              <span>📋</span>
+              <span>Salin Laporan Harian</span>
+            </button>
+            <span id="liveHistoryCountBadge" class="px-3 py-1 rounded-full bg-purple-500/10 text-purple-500 dark:text-purple-300 border border-purple-500/25 text-[11px] font-bold shrink-0">
+              1 hari tercatat
+            </span>
+          </div>
         </div>
         <div id="dailyDiffSummary" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs"></div>
         <div class="overflow-x-auto">
@@ -394,10 +394,10 @@
         <div class="space-y-1.5">
           <div class="flex items-center justify-between text-[11px] font-bold">
             <span class="text-slate-500 dark:text-slate-400">Progres Otomatis (Live YouTube)</span>
-            <span id="milestoneViewsPct" class="font-mono text-purple-600 dark:text-purple-300">87,3%</span>
+            <span id="milestoneViewsPct" class="font-mono text-purple-600 dark:text-purple-300">87,04%</span>
           </div>
           <div class="h-2.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-            <div id="milestoneViewsProgressBar" class="h-full rounded-full pw-gradient transition-all duration-700" style="width: 87.3%;"></div>
+            <div id="milestoneViewsProgressBar" class="h-full rounded-full pw-gradient transition-all duration-700" style="width: 87.04%;"></div>
           </div>
         </div>
       </section>
@@ -420,7 +420,7 @@
         </select>
       </div>
       <div id="chartsSpotifySoonNote" class="hidden rounded-2xl p-4 bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-700 dark:text-emerald-300">
-        <strong>Spotify</strong> siap dihubungkan ke seluruh halaman Charts. Begitu secret <code>SPOTIFY_CLIENT_ID</code>, <code>SPOTIFY_CLIENT_SECRET</code>, dan <code>SPOTIFY_ARTIST_ID</code> ditambahkan di GitHub, data otomatis mengalir ke sini. Sementara itu, tabel di bawah masih menampilkan data <strong>YouTube</strong>.
+        Integrasi data streaming Spotify sedang dipersiapkan dan akan segera hadir. Sementara itu, tabel di bawah masih menampilkan data <strong>YouTube</strong>.
       </div>
 
       <!-- 1. Grafik Tren Streaming — YouTube (Detail Per Hari s/d Per Jam) -->
@@ -652,9 +652,16 @@
         </div>
 
         <div class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h2 class="text-base sm:text-lg font-extrabold">🏆 Arsip Trofi &amp; Penghargaan</h2>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-500">Rekap Resmi</span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2">
+              <h2 class="text-base sm:text-lg font-extrabold">🏆 Arsip Trofi &amp; Penghargaan</h2>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-500">Rekap Resmi</span>
+            </div>
+            <div class="flex flex-wrap gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-[11px] font-semibold w-fit">
+              <button type="button" class="awards-filter-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm" data-awardcat="all">Semua</button>
+              <button type="button" class="awards-filter-btn px-2.5 py-1 rounded-lg text-slate-500" data-awardcat="award">🏆 Awards</button>
+              <button type="button" class="awards-filter-btn px-2.5 py-1 rounded-lg text-slate-500" data-awardcat="music_show">🎵 Music Show Wins</button>
+            </div>
           </div>
           <div id="awardsCombinedList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
         </div>
@@ -669,10 +676,27 @@
               Klik kartu acara yang sudah selesai (MAMA, KGMA) untuk melihat setlist lagu &amp; klip YouTube, atau cek status lineup acara mendatang.
             </p>
           </div>
-          <div class="flex flex-wrap gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold shrink-0 self-start sm:self-auto">
-            <button type="button" class="stage-filter-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm" data-event="all">Semua (38)</button>
-            <button type="button" class="stage-filter-btn px-2.5 py-1 rounded-lg text-slate-500" data-event="SELESAI">Selesai</button>
-            <button type="button" class="stage-filter-btn px-2.5 py-1 rounded-lg text-slate-500" data-event="UPCOMING">Upcoming</button>
+          <div class="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-auto">
+            <select id="stageYearSelect" aria-label="Filter Tahun Stage" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none">
+              <option value="all">Semua Tahun</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+              <option value="2022">2022</option>
+              <option value="2021">2021</option>
+              <option value="2020">2020</option>
+            </select>
+            <select id="stageCategorySelect" aria-label="Filter Kategori Acara" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none">
+              <option value="all">Semua Kategori</option>
+              <option value="award">Award Show</option>
+              <option value="festival">Festival / Gayo / Konser</option>
+            </select>
+            <div class="flex flex-wrap gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold">
+              <button type="button" class="stage-filter-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm" data-event="all">Semua (38)</button>
+              <button type="button" class="stage-filter-btn px-2.5 py-1 rounded-lg text-slate-500" data-event="SELESAI">Selesai</button>
+              <button type="button" class="stage-filter-btn px-2.5 py-1 rounded-lg text-slate-500" data-event="UPCOMING">Upcoming</button>
+            </div>
           </div>
         </div>
 
@@ -1029,7 +1053,7 @@
     </div>
   </footer>
 
-  <!-- MODAL PREDIKSI GDA 2027 -->
+  <!-- MODAL DETAIL STAGE CHART -->
   <div id="stageChartModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="max-w-lg w-full rounded-3xl bg-white dark:bg-[#15182B] border border-slate-200 dark:border-slate-700 p-6 space-y-4 shadow-2xl">
       <div class="flex items-start justify-between gap-3">
@@ -1055,23 +1079,6 @@
         <button id="closeFandomFeatureModal" type="button" class="text-slate-400 hover:text-slate-600 dark:hover:text-white text-sm font-bold px-2 py-1">✕</button>
       </div>
       <div id="ffModalBody" class="space-y-3 text-xs"></div>
-    </div>
-  </div>
-
-  <div id="gdaModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="max-w-md w-full rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-lg">🏆 41st Golden Disc Awards GDA 2027</h3>
-        <button id="closeGdaBtn" type="button" class="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <p class="text-xs text-slate-500 dark:text-slate-400">Pilih kategori yang menurutmu paling berpeluang dimenangkan TREASURE pada 9–10 Jan 2027:</p>
-      <div class="space-y-2 text-xs font-semibold">
-        <button type="button" data-gda="Album Bonsang" class="gda-pick w-full text-left p-3 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-purple-500 transition">💿 Best Album (Bonsang)</button>
-        <button type="button" data-gda="Best Performance" class="gda-pick w-full text-left p-3 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-purple-500 transition">🎤 Best Group Performance</button>
-        <button type="button" data-gda="Global Popularity" class="gda-pick w-full text-left p-3 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-purple-500 transition">🌍 Golden Disc Popularity Award</button>
-      </div>
     </div>
   </div>
 

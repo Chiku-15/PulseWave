@@ -473,6 +473,9 @@ let state = {
   archiveYear: 2022,
   trSort: 'total',
   stageEvent: 'all',
+  stageYear: 'all',
+  stageCategory: 'all',
+  awardsFilter: 'all',
   schedCat: 'all',
   schedKst: false,
   votedPoll: safeGet('pw_tr_poll', ''),
@@ -1040,6 +1043,8 @@ function renderSongTableAndMilestones() {
 
     const step = totalVal >= 200000000 ? 250000000 : (totalVal >= 150000000 ? 200000000 : (totalVal >= 100000000 ? 150000000 : (Math.ceil((totalVal + 1) / 25000000) * 25000000)));
     const remain = Math.max(100000, step - totalVal);
+    const milestonePct = Math.min(100, (totalVal / step) * 100);
+    const isAlmostMilestone = milestonePct >= 95;
     const estDays = Math.ceil(remain / dailyVal);
     const estText = estDays > 3650 ? 'estimasi >10 tahun' : (estDays > 365 ? `estimasi ~${(estDays / 365).toFixed(1)} thn` : `estimasi ~${estDays} hari`);
 
@@ -1113,8 +1118,11 @@ function renderSongTableAndMilestones() {
           <div class="text-[10px] text-slate-400">≈ ${((s.ytLikes / s.ytViews) * 100).toFixed(1)}% dari views</div>
         </td>
         <td class="py-3 px-2 text-right whitespace-nowrap">
-          <div class="inline-block text-left px-3 py-1.5 rounded-xl bg-[#F5F6FA] dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
-            <div class="text-[10px] text-slate-400">Target</div>
+          <div class="inline-block text-left px-3 py-1.5 rounded-xl bg-[#F5F6FA] dark:bg-slate-900 border ${isAlmostMilestone ? 'border-orange-500/60 bg-orange-500/5' : 'border-slate-200/70 dark:border-slate-800'}">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] text-slate-400">Target (${milestonePct.toFixed(1)}%)</span>
+              ${isAlmostMilestone ? '<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-full bg-orange-500/20 text-orange-400 whitespace-nowrap">🔥 Hampir Milestone!</span>' : ''}
+            </div>
             <div class="text-xs font-mono font-bold text-purple-500 dark:text-purple-300">${fmtNum(step)}</div>
             <div class="text-[10px] text-slate-400">${estText}</div>
           </div>
@@ -1396,12 +1404,56 @@ function openStageChartDetail(item) {
   });
 }
 
+function getStageCardYear(c) {
+  const m = String((c.title || '') + ' ' + (c.venue || '')).match(/202\d/);
+  return m ? m[0] : '';
+}
+
+function getStageCardCategory(c) {
+  const tl = String(c.title || '').toLowerCase();
+  if (tl.includes('mama') || tl.includes('kgma') || tl.includes('tma') || tl.includes('golden disc') || tl.includes('gda') || tl.includes('aaa') || tl.includes('asia artist') || tl.includes('tima') || tl.includes('music awards') || tl.includes('dream awards')) {
+    return 'award';
+  }
+  return 'festival';
+}
+
 function renderStageFestivalGrid() {
   const grid = document.getElementById('stageChartFestGrid');
   if (!grid) return;
 
-  const list = STAGE_FESTIVAL_CARDS.filter(c => state.stageEvent === 'all' || c.status === state.stageEvent);
-  grid.innerHTML = list.map(c => `
+  const sySel = document.getElementById('stageYearSelect');
+  const scSel = document.getElementById('stageCategorySelect');
+  if (sySel && !sySel._pwBound) {
+    sySel._pwBound = true;
+    sySel.addEventListener('change', () => { state.stageYear = sySel.value || 'all'; renderStageFestivalGrid(); });
+  }
+  if (scSel && !scSel._pwBound) {
+    scSel._pwBound = true;
+    scSel.addEventListener('change', () => { state.stageCategory = scSel.value || 'all'; renderStageFestivalGrid(); });
+  }
+
+  const list = STAGE_FESTIVAL_CARDS.filter(c => {
+    const okStatus = state.stageEvent === 'all' || c.status === state.stageEvent;
+    const okYear = state.stageYear === 'all' || getStageCardYear(c) === state.stageYear;
+    const okCat = state.stageCategory === 'all' || getStageCardCategory(c) === state.stageCategory;
+    return okStatus && okYear && okCat;
+  });
+
+  const allBtn = document.querySelector('.stage-filter-btn[data-event="all"]');
+  if (allBtn) {
+    allBtn.textContent = (state.stageYear === 'all' && state.stageCategory === 'all')
+      ? `Semua (${STAGE_FESTIVAL_CARDS.length})`
+      : `Semua (${list.length})`;
+  }
+
+  if (!list.length) {
+    grid.innerHTML = `<div class="col-span-full rounded-2xl p-8 text-center bg-[#F5F6FA] dark:bg-[#0D1020] border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400">Tidak ada acara yang cocok dengan kombinasi filter Tahun/Kategori/Status ini.</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(c => {
+    const catTag = getStageCardCategory(c) === 'award' ? '🏆 Award Show' : '🎤 Festival / Gayo';
+    return `
     <div data-sc-id="${c.id}" class="sc-open-btn cursor-pointer rounded-2xl p-4 bg-[#F5F6FA] dark:bg-[#0D1020] border border-slate-200/80 dark:border-slate-800 border-t-4 ${c.accentBorder} flex flex-col justify-between gap-3 hover:-translate-y-0.5 hover:border-purple-500/60 transition">
       <div class="space-y-2.5">
         <div class="flex items-center justify-between gap-2">
@@ -1409,7 +1461,10 @@ function renderStageFestivalGrid() {
             <span class="text-sm font-extrabold">${c.day}</span>
             <span class="text-[9px] font-bold uppercase tracking-wider mt-0.5">${c.month}</span>
           </div>
-          <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${c.statusCls}">${c.status}</span>
+          <div class="flex items-center gap-1.5 flex-wrap justify-end">
+            <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${catTag}</span>
+            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${c.statusCls}">${c.status}</span>
+          </div>
         </div>
         <div>
           <h3 class="font-extrabold text-sm leading-snug">${c.title}</h3>
@@ -1425,7 +1480,8 @@ function renderStageFestivalGrid() {
         <span>→</span>
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 
   grid.querySelectorAll('.sc-open-btn').forEach(card => {
     card.addEventListener('click', () => {
@@ -1435,13 +1491,27 @@ function renderStageFestivalGrid() {
   });
 }
 
-function renderAwardsAndStages() {
+function renderAwardsList() {
+  const wrap = document.getElementById('awardsCombinedList');
+  if (!wrap) return;
   const badgeMap = {
     amber: 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300',
     purple: 'bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300',
     sky: 'bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300',
   };
-  document.getElementById('awardsCombinedList').innerHTML = AWARDS_LIST.map(a => `
+  const cat = state.awardsFilter || 'all';
+  const filtered = AWARDS_LIST.filter(a => {
+    if (cat === 'all') return true;
+    const itemCat = a.category || (String(a.sub || '').toLowerCase().includes('music show') ? 'music_show' : 'award');
+    return itemCat === cat;
+  });
+
+  if (!filtered.length) {
+    wrap.innerHTML = '<div class="col-span-full text-center text-xs text-slate-400 py-6">Tidak ada penghargaan pada kategori ini.</div>';
+    return;
+  }
+
+  wrap.innerHTML = filtered.map(a => `
     <div class="p-3 rounded-2xl bg-[#F5F6FA] dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
       <div>
         <div class="font-bold text-xs sm:text-sm">${a.title}</div>
@@ -1450,7 +1520,25 @@ function renderAwardsAndStages() {
       <span class="text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0 ${badgeMap[a.color] || badgeMap.amber}">${a.badge}</span>
     </div>
   `).join('');
+}
 
+function renderAwardsAndStages() {
+  document.querySelectorAll('.awards-filter-btn').forEach(btn => {
+    if (!btn._pwBound) {
+      btn._pwBound = true;
+      btn.addEventListener('click', () => {
+        state.awardsFilter = btn.dataset.awardcat || 'all';
+        document.querySelectorAll('.awards-filter-btn').forEach(b => {
+          const active = (b.dataset.awardcat || 'all') === state.awardsFilter;
+          b.className = active
+            ? 'awards-filter-btn px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 shadow-sm'
+            : 'awards-filter-btn px-2.5 py-1 rounded-lg text-slate-500';
+        });
+        renderAwardsList();
+      });
+    }
+  });
+  renderAwardsList();
   renderStageFestivalGrid();
 }
 
@@ -9968,15 +10056,56 @@ function init() {
     });
   }
 
-  const gdaModal = document.getElementById('gdaModal');
-  document.getElementById('openGdaBtn')?.addEventListener('click', () => gdaModal.classList.remove('hidden'));
-  document.getElementById('closeGdaBtn').addEventListener('click', () => gdaModal.classList.add('hidden'));
-  document.querySelectorAll('.gda-pick').forEach(btn => {
-    btn.addEventListener('click', () => {
-      gdaModal.classList.add('hidden');
-      showToast('Prediksi GDA 2027 tersimpan: TREASURE — ' + btn.dataset.gda);
+
+
+  // Mobile Hamburger Menu (lazy DOM render — tanpa duplikasi nav di DOM saat tertutup)
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileNavMount = document.getElementById('mobileNavMount');
+  const closeMobileMenu = () => {
+    if (!mobileNavMount || !mobileMenuBtn) return;
+    mobileNavMount.classList.add('hidden');
+    mobileNavMount.innerHTML = '';
+    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+  };
+  if (mobileMenuBtn && mobileNavMount) {
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+      if (isOpen) {
+        closeMobileMenu();
+        return;
+      }
+      const items = [
+        { id: 'beranda', label: 'Beranda' },
+        { id: 'charts', label: 'Charts' },
+        { id: 'events', label: 'Events' },
+        { id: 'fandom', label: 'Arsip' },
+        { id: 'eksplorasi', label: 'Eksplorasi' },
+      ];
+      mobileNavMount.innerHTML = `<div class="px-3 py-2.5 flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+        ${items.map(it => {
+          const active = state.currentPage === it.id;
+          return `<button type="button" data-mobile-page="${it.id}" class="px-3 py-1.5 rounded-full transition ${active ? 'bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">${it.label}</button>`;
+        }).join('')}
+        <button type="button" id="mobileSupportTrigger" class="ml-auto px-3 py-1.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950">☕ Dukung</button>
+      </div>`;
+      mobileNavMount.classList.remove('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      mobileNavMount.querySelectorAll('[data-mobile-page]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setPage(btn.dataset.mobilePage);
+          closeMobileMenu();
+        });
+      });
+      const mobSup = document.getElementById('mobileSupportTrigger');
+      if (mobSup) {
+        mobSup.addEventListener('click', () => {
+          closeMobileMenu();
+          const deskSup = document.getElementById('supportBtn');
+          if (deskSup) deskSup.click();
+        });
+      }
     });
-  });
+  }
 
   renderArtistDropdown();
   renderSurgesAndPoll();

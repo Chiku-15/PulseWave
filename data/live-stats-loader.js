@@ -136,8 +136,8 @@
     const pct = Math.min(100, (current / target) * 100);
     const remain = Math.max(0, target - current);
 
-    if (bar) bar.style.width = pct.toFixed(1) + '%';
-    if (pctEl) pctEl.textContent = pct.toFixed(1).replace('.', ',') + '%';
+    if (bar) bar.style.width = pct.toFixed(2) + '%';
+    if (pctEl) pctEl.textContent = pct.toFixed(2).replace('.', ',') + '%';
     if (leftEl) {
       if (remain > 0) {
         leftEl.innerHTML = `Saat ini <strong>${fmtId(current)}</strong> views · kurang <strong>${fmtId(remain)}</strong> tayangan lagi menuju rekor <strong>5.000.000.000 (5B)</strong> views kanal resmi @treasure.`;
@@ -241,79 +241,65 @@
 
   function renderCompareTable(liveData) {
     const tbody = document.getElementById('compareTableBody');
-    const scopeEl = document.getElementById('compareScopeSelect');
+    const sortEl = document.getElementById('compareScopeSelect');
     const yearEl = document.getElementById('compareYearSelect');
-    if (!tbody || !scopeEl || !yearEl) return;
+    if (!tbody || !yearEl) return;
 
-    const scope = scopeEl.value || 'active';
-    const year = yearEl.value || 'all';
+    const sortMode = (sortEl && sortEl.value) || 'newest';
+    const yearFilter = yearEl.value || 'all';
     const songs = getTreasureSongs();
-    const filteredSongs = year === 'all' ? songs : songs.filter(s => String(s.year) === year);
-    const songsViews = filteredSongs.reduce((sum, s) => sum + Number(s.ytViews || 0), 0);
-
-    const yt = (liveData && liveData.youtube) || {};
     const sp = (liveData && liveData.spotify) || {};
 
-    const treasureRow = {
-      name: 'TREASURE',
-      agency: 'YG Entertainment',
-      active: true,
-      ytViews: year === 'all' && yt.totalViews ? yt.totalViews : songsViews,
-      ytViewsNote: year === 'all' && yt.totalViews ? 'Total Kanal @treasure' : `Rilis ${year}`,
-      subs: yt.subscribers || 8090000,
-      spotifyText: sp.enabled && sp.followers ? `${fmtShort(sp.followers)} followers` : 'Segera',
-      releaseCount: filteredSongs.length,
-    };
+    const eraMap = {};
+    songs.forEach(s => {
+      const y = String(s.year || '');
+      if (!y) return;
+      if (!eraMap[y]) {
+        eraMap[y] = { year: y, views: 0, count: 0, topSong: null };
+      }
+      const v = Number(s.ytViews || 0);
+      eraMap[y].views += v;
+      eraMap[y].count += 1;
+      if (!eraMap[y].topSong || v > Number(eraMap[y].topSong.ytViews || 0)) {
+        eraMap[y].topSong = s;
+      }
+    });
 
-    const pw = window.PULSEWAVE_DATA || {};
-    const pool = Array.isArray(pw.INITIAL_ARTIST_VOTE_POOL) ? pw.INITIAL_ARTIST_VOTE_POOL : [];
-    const others = pool.map(item => ({
-      name: item.name,
-      agency: item.agency || 'Agensi Lain',
-      active: false,
-      ytViews: null,
-      ytViewsNote: '',
-      subs: null,
-      spotifyText: 'Segera',
-      releaseCount: null,
-    }));
+    let rows = Object.values(eraMap).filter(r => yearFilter === 'all' || r.year === yearFilter);
+    if (sortMode === 'views') rows.sort((a, b) => b.views - a.views);
+    else if (sortMode === 'releases') rows.sort((a, b) => b.count - a.count || Number(b.year) - Number(a.year));
+    else rows.sort((a, b) => Number(b.year) - Number(a.year));
 
-    const rows = [treasureRow, ...others]
-      .filter(r => matchScope(r.agency, scope, r.active))
-      .sort((a, b) => (b.active - a.active) || ((b.ytViews || 0) - (a.ytViews || 0)) || a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="7" class="py-6 text-center text-slate-400">Belum ada data rilis untuk era yang dipilih.</td></tr>';
+      return;
+    }
 
-    tbody.innerHTML = rows.map((r, idx) => `
-      <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/40 transition ${r.active ? 'bg-purple-500/5' : ''}">
+    tbody.innerHTML = rows.map((r, idx) => {
+      const avg = r.count > 0 ? Math.round(r.views / r.count) : 0;
+      const topTitle = r.topSong ? (r.topSong.shortTitle || r.topSong.title || '-') : '-';
+      const topType = r.topSong ? (r.topSong.type || 'MV') : '';
+      return `
+      <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/40 transition ${idx === 0 ? 'bg-purple-500/5' : ''}">
         <td class="py-2.5 px-2 font-mono font-bold text-slate-400">${idx + 1}</td>
         <td class="py-2.5 px-2">
           <div class="font-extrabold flex items-center gap-1.5">
-            ${r.active ? '<span>💎</span>' : ''}${escHtml(r.name)}
+            <span>💎</span>Era ${escHtml(r.year)}
           </div>
-          <div class="text-[10px] text-slate-400">${escHtml(r.agency)}</div>
+          <div class="text-[10px] text-slate-400">TREASURE · Katalog Resmi</div>
         </td>
         <td class="py-2.5 px-2">
-          ${r.active
-            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-500">Aktif · Live</span>'
-            : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Segera Hadir</span>'}
+          <div class="font-semibold text-slate-800 dark:text-slate-100">${escHtml(topTitle)}</div>
+          <div class="text-[10px] text-slate-400">${escHtml(topType)}${r.topSong ? ' · ' + fmtShort(r.topSong.ytViews) + ' views' : ''}</div>
         </td>
+        <td class="py-2.5 px-2 text-right font-mono font-extrabold text-slate-900 dark:text-white">${fmtId(r.views)}</td>
+        <td class="py-2.5 px-2 text-right font-mono font-semibold text-slate-600 dark:text-slate-300">${fmtShort(avg)}</td>
         <td class="py-2.5 px-2 text-right font-mono">
-          ${r.ytViews !== null
-            ? `<div class="font-extrabold text-slate-900 dark:text-white">${fmtId(r.ytViews)}</div><div class="text-[10px] text-slate-400">${escHtml(r.ytViewsNote)}</div>`
-            : '<span class="text-slate-400">—</span>'}
+          ${sp.enabled ? '<span class="text-emerald-500 font-bold">Aktif</span>' : '<span class="text-[11px] text-slate-400">Segera hadir</span>'}
         </td>
-        <td class="py-2.5 px-2 text-right font-mono font-semibold">
-          ${r.subs !== null ? fmtShort(r.subs) : '<span class="text-slate-400">—</span>'}
-        </td>
-        <td class="py-2.5 px-2 text-right font-mono">
-          ${r.active && sp.enabled
-            ? `<span class="font-bold text-emerald-500">${escHtml(r.spotifyText)}</span>`
-            : `<span class="text-[11px] text-slate-400">${escHtml(r.spotifyText)}</span>`}
-        </td>
-        <td class="py-2.5 px-2 text-right font-mono font-bold">
-          ${r.releaseCount !== null ? `${r.releaseCount} video` : '<span class="text-slate-400">—</span>'}
-        </td>
-      </tr>
-    `).join('');
+        <td class="py-2.5 px-2 text-right font-mono font-bold">${r.count} video</td>
+      </tr>`;
+    }).join('');
   }
 
   function wireCompareControls() {
@@ -326,6 +312,62 @@
     if (yearEl && !yearEl._pwBound) {
       yearEl._pwBound = true;
       yearEl.addEventListener('change', () => renderCompareTable(window.PULSEWAVE_LIVE_STATS || null));
+    }
+    const copyBtn = document.getElementById('copyDailyReportBtn');
+    if (copyBtn && !copyBtn._pwBound) {
+      copyBtn._pwBound = true;
+      copyBtn.addEventListener('click', () => {
+        const live = window.PULSEWAVE_LIVE_STATS || {};
+        const yt = live.youtube || {};
+        const hist = Array.isArray(window.PULSEWAVE_DAILY_HISTORY) ? window.PULSEWAVE_DAILY_HISTORY.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))) : [];
+        const latest = hist[0] || {};
+        const prev = hist[1] || null;
+        const totalV = Number(yt.totalViews || latest.totalViews || 0);
+        const subs = Number(yt.subscribers || latest.subscribers || 0);
+        let gainVal = null;
+        if (typeof latest.dailyGainViews === 'number' && latest.dailyGainViews > 0) gainVal = latest.dailyGainViews;
+        else if (prev && latest.totalViews && prev.totalViews) gainVal = Math.max(0, Number(latest.totalViews) - Number(prev.totalViews));
+        else if (typeof yt.viewsDelta === 'number' && yt.viewsDelta > 0) gainVal = yt.viewsDelta;
+
+        const dateLabel = latest.date || new Date().toISOString().slice(0, 10);
+        const pct5b = totalV > 0 ? Math.min(100, (totalV / 5000000000) * 100).toFixed(2).replace('.', ',') : '0,00';
+        const lines = [
+          `📊 Laporan Harian YouTube TREASURE (${dateLabel})`,
+          `• Total Views: ${fmtId(totalV)} (${pct5b}% menuju 5B)`,
+          gainVal !== null ? `• Kenaikan Harian: +${fmtId(gainVal)} views` : `• Kenaikan Harian: Menunggu snapshot hari berikutnya`,
+          `• Subscribers: ${fmtShort(subs)} (${fmtId(subs)})`,
+          `• Cek statistik lengkap: https://pulsewave-kpop.vercel.app/`,
+          `#TREASURE #트레저 #TEUME #PulseWave`,
+        ];
+        const reportText = lines.join('\n');
+        const onSuccess = () => {
+          const orig = copyBtn.innerHTML;
+          copyBtn.innerHTML = '<span>✅</span><span>Tersalin!</span>';
+          setTimeout(() => { copyBtn.innerHTML = orig; }, 2200);
+          if (typeof window.showToast === 'function') {
+            window.showToast('Laporan harian berhasil disalin! Siap di-share ke X/Twitter.');
+          }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(reportText).then(onSuccess).catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = reportText;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            onSuccess();
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = reportText;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          onSuccess();
+        }
+      });
     }
   }
 
