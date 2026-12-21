@@ -1961,18 +1961,38 @@ function renderSchedule() {
   });
 }
 
+function getBirthdayCountdownText(month, day) {
+  if (!month || !day) return '';
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let next = new Date(now.getFullYear(), month - 1, day);
+  if (next < today) next = new Date(now.getFullYear() + 1, month - 1, day);
+  const diffDays = Math.round((next - today) / (1000 * 60 * 60 * 24));
+  if (diffDays === 0) return '🎉 Hari ini ulang tahun!';
+  if (diffDays === 1) return '🎂 Besok ulang tahun!';
+  return `⏳ ${diffDays} hari lagi`;
+}
+
 function renderMemberCards() {
   const grid = document.getElementById('memberCardsGrid');
   const btn = document.getElementById('toggleMemberCardsBtn');
   if (!grid || !btn) return;
 
-  grid.innerHTML = TREASURE_MEMBERS.map((m, idx) => `
+  const former = (typeof TREASURE_FORMER_MEMBERS !== 'undefined' && Array.isArray(TREASURE_FORMER_MEMBERS)) ? TREASURE_FORMER_MEMBERS : [];
+  const activeHtml = TREASURE_MEMBERS.map((m, idx) => {
+    const badgeCls = m.badge === 'Hiatus 2026'
+      ? 'bg-amber-500/15 text-amber-500 border border-amber-500/30'
+      : (m.badge === 'Ketua 2026' || m.badge === 'Wakil Ketua'
+        ? 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30'
+        : 'bg-purple-500/15 text-purple-600 dark:text-purple-300');
+    const cd = getBirthdayCountdownText(m.bMonth, m.bDay);
+    return `
     <button type="button" data-member-idx="${idx}" class="member-detail-trigger text-left cursor-pointer p-3.5 rounded-2xl bg-[#F5F6FA] dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 hover:border-purple-400 transition flex flex-col justify-between gap-2">
       <div class="flex items-start justify-between gap-2">
-        <div class="w-8 h-8 rounded-xl pw-gradient text-white font-extrabold text-xs flex items-center justify-center shrink-0">
-          ${m.name.slice(0, 2).toUpperCase()}
+        <div class="w-9 h-9 rounded-xl bg-purple-500/15 border border-purple-500/25 flex items-center justify-center text-lg shrink-0">
+          ${m.emoji || m.name.slice(0, 2).toUpperCase()}
         </div>
-        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-300">${m.badge}</span>
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeCls}">${m.badge}</span>
       </div>
       <div>
         <div class="font-extrabold text-sm">${m.name}</div>
@@ -1981,9 +2001,34 @@ function renderMemberCards() {
       <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 text-[11px] space-y-0.5">
         <div class="font-semibold text-slate-700 dark:text-slate-200">${m.role}</div>
         <div class="text-slate-500 dark:text-slate-400">🎂 ${m.born}</div>
+        ${cd ? `<div class="text-[10px] font-bold text-purple-500 dark:text-purple-300 pt-0.5">${cd}</div>` : ''}
       </div>
-    </button>
-  `).join('');
+    </button>`;
+  }).join('');
+
+  const formerHtml = former.map(m => {
+    const cd = getBirthdayCountdownText(m.bMonth, m.bDay);
+    return `
+    <div class="text-left p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/40 border border-dashed border-slate-300 dark:border-slate-700 flex flex-col justify-between gap-2 opacity-85">
+      <div class="flex items-start justify-between gap-2">
+        <div class="w-9 h-9 rounded-xl bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-lg shrink-0">
+          ${m.emoji || '💎'}
+        </div>
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${m.badge}</span>
+      </div>
+      <div>
+        <div class="font-extrabold text-sm text-slate-700 dark:text-slate-200">${m.name}</div>
+        <div class="text-[11px] text-slate-500 dark:text-slate-400">${m.full}</div>
+      </div>
+      <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 text-[11px] space-y-0.5">
+        <div class="font-semibold text-slate-600 dark:text-slate-300">${m.role}</div>
+        <div class="text-slate-500 dark:text-slate-400">🎂 ${m.born}</div>
+        ${cd ? `<div class="text-[10px] font-bold text-slate-400 pt-0.5">${cd}</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+
+  grid.innerHTML = activeHtml + formerHtml;
   grid.querySelectorAll('.member-detail-trigger').forEach(el => {
     el.addEventListener('click', () => openMemberDetailModal(Number(el.dataset.memberIdx)));
   });
@@ -3103,9 +3148,9 @@ function openFandomCardPage(key) {
       container.innerHTML = `
         <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
           <div>
-            <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-400">YG Entertainment Family Tree</span>
+            <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-400">Peta Informatif • YG Entertainment</span>
             <h1 class="text-xl sm:text-2xl font-extrabold mt-2">🧬 Pohon Silsilah &amp; Generasi YG Entertainment</h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Garis keturunan musik YG dari Gen 2 hingga Gen 5 yang terhubung ke roadmap PulseWave.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Peta silsilah informatif senior–junior di YG Entertainment (Gen 2 hingga Gen 5). Saat ini PulseWave berfokus penuh pada data TREASURE.</p>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             ${gens.map(g => `
@@ -3117,7 +3162,7 @@ function openFandomCardPage(key) {
                       <div class="font-extrabold text-sm">${gr.name} <span class="text-[11px] font-normal text-slate-400">(${gr.year})</span></div>
                       <div class="text-[11px] text-slate-500 dark:text-slate-400">${gr.note}</div>
                     </div>
-                    ${gr.active ? '<span class="px-2.5 py-1 rounded-lg pw-gradient text-white text-[10px] font-extrabold">AKTIF</span>' : '<span class="px-2 py-0.5 rounded-lg bg-slate-800 text-slate-400 text-[10px] font-bold">Fase 2</span>'}
+                    ${gr.active ? '<span class="px-2.5 py-1 rounded-lg pw-gradient text-white text-[10px] font-extrabold">FOKUS UTAMA</span>' : '<span class="px-2 py-0.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[10px] font-bold">Informatif</span>'}
                   </div>
                 `).join('')}
               </div>
@@ -3232,31 +3277,65 @@ function openFandomCardPage(key) {
     }
 
     if (key === 'members') {
+      const formerList = (typeof TREASURE_FORMER_MEMBERS !== 'undefined' && Array.isArray(TREASURE_FORMER_MEMBERS)) ? TREASURE_FORMER_MEMBERS : [];
       container.innerHTML = `
         <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
           <div>
-            <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-400">10 Member Aktif • TREASURE</span>
+            <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-400">10 Member Formasi 2026 • 12 Riwayat Debut 2020</span>
             <h1 class="text-xl sm:text-2xl font-extrabold mt-2">💎 Daftar Lengkap Member TREASURE</h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Klik salah satu member untuk melihat detail peran dan tanggal ulang tahunnya.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sinkron dengan Line Distribution Visualizer — dilengkapi posisi era 2026, emoji representatif, dan hitung mundur ulang tahun otomatis.</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            ${TREASURE_MEMBERS.map((m, idx) => `
+            ${TREASURE_MEMBERS.map((m, idx) => {
+              const cd = getBirthdayCountdownText(m.bMonth, m.bDay);
+              const badgeCls = m.badge === 'Hiatus 2026'
+                ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
+                : (m.badge === 'Ketua 2026' || m.badge === 'Wakil Ketua'
+                  ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                  : 'bg-purple-500/15 text-purple-400');
+              return `
               <button type="button" data-memfull="${idx}" class="mem-full-btn text-left p-4 rounded-2xl bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/80 dark:border-slate-800 hover:border-purple-400 transition space-y-2">
                 <div class="flex items-center justify-between">
-                  <span class="w-9 h-9 rounded-xl pw-gradient text-white font-extrabold text-xs flex items-center justify-center">${m.name.slice(0, 2).toUpperCase()}</span>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-400">${m.badge}</span>
+                  <span class="w-9 h-9 rounded-xl bg-purple-500/15 border border-purple-500/25 flex items-center justify-center text-lg">${m.emoji || m.name.slice(0, 2).toUpperCase()}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeCls}">${m.badge}</span>
                 </div>
                 <div>
                   <div class="font-extrabold text-sm">${m.name}</div>
                   <div class="text-[11px] text-slate-400">${m.full}</div>
                 </div>
-                <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 text-[11px]">
+                <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 text-[11px] space-y-0.5">
                   <div class="font-semibold">${m.role}</div>
-                  <div class="text-slate-400 mt-0.5">🎂 ${m.born}</div>
+                  <div class="text-slate-400">🎂 ${m.born}</div>
+                  ${cd ? `<div class="text-[10px] font-bold text-purple-400 pt-0.5">${cd}</div>` : ''}
                 </div>
-              </button>
-            `).join('')}
+              </button>`;
+            }).join('')}
           </div>
+          ${formerList.length ? `
+          <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800 space-y-3">
+            <div class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Riwayat Formasi Debut 2020 (Era 12 Member · 2020–2022)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              ${formerList.map(m => {
+                const cd = getBirthdayCountdownText(m.bMonth, m.bDay);
+                return `
+                <div class="text-left p-4 rounded-2xl bg-slate-100/70 dark:bg-slate-900/40 border border-dashed border-slate-300 dark:border-slate-700 space-y-2 opacity-85">
+                  <div class="flex items-center justify-between">
+                    <span class="w-9 h-9 rounded-xl bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-lg">${m.emoji || '💎'}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${m.badge}</span>
+                  </div>
+                  <div>
+                    <div class="font-extrabold text-sm">${m.name}</div>
+                    <div class="text-[11px] text-slate-400">${m.full}</div>
+                  </div>
+                  <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 text-[11px] space-y-0.5">
+                    <div class="font-semibold text-slate-500 dark:text-slate-300">${m.role}</div>
+                    <div class="text-slate-400">🎂 ${m.born}</div>
+                    ${cd ? `<div class="text-[10px] font-bold text-slate-400 pt-0.5">${cd}</div>` : ''}
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>` : ''}
         </section>
       `;
       container.querySelectorAll('.mem-full-btn').forEach(b => b.onclick = () => openMemberDetailModal(Number(b.dataset.memfull)));

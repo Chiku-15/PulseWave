@@ -788,16 +788,21 @@ const TREASURE_SCHEDULE = [
 ];
 
 const TREASURE_MEMBERS = [
-  { name: 'Choi Hyun-suk', full: 'Choi Hyun-suk', born: '21 Apr 1999', role: 'Rapper · Dancer', badge: '1999' },
-  { name: 'Jihoon', full: 'Park Ji-hoon', born: '14 Mar 2000', role: 'Vocalist · Dancer', badge: '2000' },
-  { name: 'Yoshi', full: 'Kanemoto Yoshinori', born: '15 Mei 2000', role: 'Rapper', badge: '2000' },
-  { name: 'Junkyu', full: 'Kim Jun-kyu', born: '9 Sep 2000', role: 'Leader · Vocalist', badge: 'Leader' },
-  { name: 'Yoon Jae-hyuk', full: 'Yoon Jae-hyuk', born: '21 Jul 2001', role: 'Vocalist · Dancer', badge: '2001' },
-  { name: 'Asahi', full: 'Hamada Asahi', born: '20 Agu 2001', role: 'Leader · Vocalist · Producer', badge: 'Leader' },
-  { name: 'Doyoung', full: 'Kim Do-young', born: '4 Des 2003', role: 'Dancer · Vocalist', badge: '2003' },
-  { name: 'Haruto', full: 'Watanabe Haruto', born: '5 Apr 2004', role: 'Rapper', badge: '2004' },
-  { name: 'Park Jeong-woo', full: 'Park Jeong-woo', born: '28 Sep 2004', role: 'Main Vocalist', badge: '2004' },
-  { name: 'So Jung-hwan', full: 'So Jung-hwan', born: '18 Feb 2005', role: 'Vocalist · Dancer · Maknae', badge: 'Maknae' },
+  { name: 'Choi Hyun-suk', full: 'Choi Hyun-suk', born: '21 Apr 1999', bMonth: 4, bDay: 21, emoji: '🦔', role: 'Rap · Ex-Leader', badge: 'Aktif 2026' },
+  { name: 'Jihoon', full: 'Park Ji-hoon', born: '14 Mar 2000', bMonth: 3, bDay: 14, emoji: '🐼', role: 'Vocal · Ex-Leader', badge: 'Aktif 2026' },
+  { name: 'Yoshi', full: 'Kanemoto Yoshinori', born: '15 Mei 2000', bMonth: 5, bDay: 15, emoji: '🐯', role: 'Main Rap', badge: 'Aktif 2026' },
+  { name: 'Junkyu', full: 'Kim Jun-kyu', born: '9 Sep 2000', bMonth: 9, bDay: 9, emoji: '🐨', role: 'Main Vocal (Hiatus Jun 2026)', badge: 'Hiatus 2026' },
+  { name: 'Yoon Jae-hyuk', full: 'Yoon Jae-hyuk', born: '21 Jul 2001', bMonth: 7, bDay: 21, emoji: '🦁', role: 'Vocal · Wakil Ketua', badge: 'Wakil Ketua' },
+  { name: 'Asahi', full: 'Hamada Asahi', born: '20 Agu 2001', bMonth: 8, bDay: 20, emoji: '🤖', role: 'Vocal · Producer', badge: 'Aktif 2026' },
+  { name: 'Doyoung', full: 'Kim Do-young', born: '4 Des 2003', bMonth: 12, bDay: 4, emoji: '🐰', role: 'Vocal · Dance', badge: 'Aktif 2026' },
+  { name: 'Haruto', full: 'Watanabe Haruto', born: '5 Apr 2004', bMonth: 4, bDay: 5, emoji: '🦋', role: 'Main Rap · Ketua', badge: 'Ketua 2026' },
+  { name: 'Park Jeong-woo', full: 'Park Jeong-woo', born: '28 Sep 2004', bMonth: 9, bDay: 28, emoji: '🐺', role: 'Main Vocal', badge: 'Aktif 2026' },
+  { name: 'So Jung-hwan', full: 'So Jung-hwan', born: '18 Feb 2005', bMonth: 2, bDay: 18, emoji: '🐮', role: 'Vocal · Maknae', badge: 'Maknae' },
+];
+
+const TREASURE_FORMER_MEMBERS = [
+  { name: 'Mashiho', full: 'Takata Mashiho', born: '25 Mar 2001', bMonth: 3, bDay: 25, emoji: '🐹', role: 'Vocal & Dance (2020–2022)', badge: 'Debut 2020' },
+  { name: 'Bang Yedam', full: 'Bang Ye-dam', born: '7 Mei 2002', bMonth: 5, bDay: 7, emoji: '🦊', role: 'Main Vocal (2020–2022)', badge: 'Debut 2020' },
 ];
 
 const FANDOM_STAGE_POLL = [
