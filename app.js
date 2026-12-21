@@ -10122,6 +10122,172 @@ function init() {
     state.searchQuery = e.target.value;
     renderSurgesAndPoll();
     renderSongTableAndMilestones();
+
+  // =========================================================================
+  // PERINGKAT & DISTRIBUSI STREAMING PER NEGARA (AUTO-SORT DESCENDING)
+  // Otomatis membaca live-stats.json -> countryShares jika tersedia nanti.
+  // =========================================================================
+  const DEFAULT_COUNTRY_SHARES = [
+    {
+      code: 'jp', name: 'Jepang', flag: '🇯🇵', sharePct: 31.4,
+      platform: 'YouTube & Spotify JP',
+      topSongs: ['HERE I STAND', 'BEAUTIFUL', 'JIKJIN (JP Ver.)', 'HELLO'],
+      note: 'Pasar tur dome/arena terbesar TREASURE dengan konsistensi streaming tinggi.',
+    },
+    {
+      code: 'id', name: 'Indonesia', flag: '🇮🇩', sharePct: 21.8,
+      platform: 'YouTube & TikTok ID',
+      topSongs: ['DARARI', 'JIKJIN', 'HELLO', 'YELLOW'],
+      note: 'Basis Teume Asia Tenggara terbesar dengan lonjakan views tinggi saat comeback & festival Jakarta.',
+    },
+    {
+      code: 'th', name: 'Thailand', flag: '🇹🇭', sharePct: 12.6,
+      platform: 'YouTube & Spotify TH',
+      topSongs: ['DARARI', 'BOY', 'JIKJIN', 'BONA BONA'],
+      note: 'Sangat kuat pada katalog MV dan stage clips dari tur & GDA Bangkok.',
+    },
+    {
+      code: 'ph', name: 'Filipina', flag: '🇵🇭', sharePct: 9.8,
+      platform: 'YouTube & Spotify PH',
+      topSongs: ['DARARI', 'HELLO', 'I LOVE YOU', 'JIKJIN'],
+      note: 'Pertumbuhan viral lagu-lagu catchy & Dance Practice stabil sepanjang tahun.',
+    },
+    {
+      code: 'kr', name: 'Korea Selatan', flag: '🇰🇷', sharePct: 8.5,
+      platform: 'YouTube & Music Show KR',
+      topSongs: ['IF I', 'SHOCK', 'YELLOW', 'JIKJIN'],
+      note: 'Didorong penampilan live panggung musik mingguan, MAMA, dan festival akhir tahun.',
+    },
+    {
+      code: 'us', name: 'Amerika Serikat', flag: '🇺🇸', sharePct: 5.4,
+      platform: 'YouTube & Spotify US',
+      topSongs: ['KING KONG', 'DARARI', 'BONA BONA', 'RUN'],
+      note: 'Meningkat sejak rangkaian tur SPECIAL MOMENT US & panggung KCON LA.',
+    },
+    {
+      code: 'my', name: 'Malaysia', flag: '🇲🇾', sharePct: 3.9,
+      platform: 'YouTube & Spotify MY',
+      topSongs: ['DARARI', 'JIKJIN', 'HELLO', 'KING KONG'],
+      note: 'Pendengar aktif konsisten dari kawasan Asia Tenggara.',
+    },
+  ];
+
+  function renderCountryStreamingSection(selectedCode) {
+    const pillsWrap = document.getElementById('countryFilterPills');
+    const lbWrap = document.getElementById('countryLeaderboardWrap');
+    const hlWrap = document.getElementById('countryHighlightCard');
+    const badge = document.getElementById('countryDataSourceBadge');
+    if (!pillsWrap || !lbWrap || !hlWrap) return;
+
+    const live = window.PULSEWAVE_LIVE_STATS || {};
+    const hasLiveCountries = Array.isArray(live.countryShares) && live.countryShares.length > 0;
+    const rawList = hasLiveCountries ? live.countryShares : DEFAULT_COUNTRY_SHARES;
+    const sorted = rawList.slice().sort((a, b) => Number(b.sharePct || 0) - Number(a.sharePct || 0));
+    const maxPct = Math.max(1, ...sorted.map(c => Number(c.sharePct || 0)));
+
+    if (badge) {
+      badge.textContent = hasLiveCountries ? '● Data Regional Live' : 'Estimasi Regional · Siap Sinkron';
+      badge.className = 'px-3 py-1 rounded-full text-[11px] font-bold shrink-0 w-fit border ' + (
+        hasLiveCountries
+          ? 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30'
+          : 'bg-purple-500/10 text-purple-600 dark:text-purple-300 border-purple-500/25'
+      );
+    }
+
+    const active = selectedCode || (window.__pwSelectedCountry || 'global');
+    window.__pwSelectedCountry = active;
+
+    pillsWrap.innerHTML = [
+      `<button type="button" data-ccode="global" class="pw-country-pill px-3 py-1.5 rounded-full text-xs font-bold border transition ${active === 'global' ? 'pw-gradient text-white border-transparent shadow-sm' : 'bg-[#F5F6FA] dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-purple-400'}">🌍 Global (100%)</button>`,
+      ...sorted.map((c, idx) => `
+        <button type="button" data-ccode="${c.code}" class="pw-country-pill px-3 py-1.5 rounded-full text-xs font-bold border transition ${active === c.code ? 'pw-gradient text-white border-transparent shadow-sm' : 'bg-[#F5F6FA] dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-purple-400'}">#${idx + 1} ${c.flag} ${c.name}</button>
+      `),
+    ].join('');
+
+    const barColors = ['bg-purple-500', 'bg-pink-500', 'bg-sky-500', 'bg-emerald-500', 'bg-amber-500', 'bg-indigo-500', 'bg-rose-500'];
+    lbWrap.innerHTML = sorted.map((c, idx) => {
+      const pct = Number(c.sharePct || 0);
+      const widthPct = Math.max(8, (pct / maxPct) * 100).toFixed(1);
+      const isSel = active === c.code;
+      return `
+        <button type="button" data-ccode="${c.code}" class="pw-country-row w-full text-left p-3 rounded-2xl border transition space-y-1.5 ${isSel ? 'border-purple-500 bg-purple-500/10' : 'border-slate-200/70 dark:border-slate-800 bg-[#F5F6FA] dark:bg-[#0B0E1A] hover:border-purple-500/50'}">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono font-extrabold text-slate-400 w-5">#${idx + 1}</span>
+              <span class="text-sm">${c.flag}</span>
+              <span class="font-extrabold truncate">${c.name}</span>
+              <span class="hidden sm:inline text-[10px] px-2 py-0.5 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400 truncate">${c.platform || 'YouTube'}</span>
+            </div>
+            <span class="font-mono font-extrabold text-purple-500 dark:text-purple-300 shrink-0">${pct.toFixed(1).replace('.', ',')}%</span>
+          </div>
+          <div class="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full rounded-full ${barColors[idx % barColors.length]} transition-all duration-500" style="width: ${widthPct}%;"></div>
+          </div>
+        </button>`;
+    }).join('');
+
+    const selObj = active === 'global'
+      ? {
+          code: 'global', name: 'Global', flag: '🌍', sharePct: 100,
+          platform: 'YouTube Global & Spotify Global',
+          topSongs: ['DARARI', 'JIKJIN', 'HELLO', 'SHOCK', 'IF I'],
+          note: 'Akumulasi performa global seluruh katalog resmi TREASURE sejak debut Agustus 2020.',
+          rankLabel: 'Akumulasi Dunia',
+        }
+      : (() => {
+          const i = sorted.findIndex(x => x.code === active);
+          const item = sorted[i >= 0 ? i : 0];
+          return { ...item, rankLabel: `Peringkat #${i >= 0 ? i + 1 : 1}` };
+        })();
+
+    const ytChartUrl = `https://charts.youtube.com/charts/TopSongs/${selObj.code}/weekly`;
+    const spChartUrl = `https://charts.spotify.com/charts/overview/${selObj.code}`;
+    const songs = Array.isArray(selObj.topSongs) ? selObj.topSongs : ['JIKJIN', 'DARARI', 'HELLO'];
+
+    hlWrap.innerHTML = `
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">${selObj.flag}</span>
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-purple-400">${selObj.rankLabel}</div>
+            <h3 class="text-base sm:text-lg font-extrabold leading-tight">${selObj.name}</h3>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 font-mono text-xs font-extrabold text-purple-400">${Number(selObj.sharePct || 0).toFixed(1).replace('.', ',')}%</span>
+      </div>
+      <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+        Kekuatan Platform: <span class="text-slate-800 dark:text-slate-200 font-bold">${selObj.platform || 'YouTube'}</span>
+      </div>
+      <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${selObj.note || ''}</p>
+      <div class="space-y-1.5">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Lagu Paling Dominan</div>
+        <div class="flex flex-wrap gap-1.5">
+          ${songs.map(sg => `<span class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#121526] border border-slate-200/70 dark:border-slate-800 text-[11px] font-bold">${sg}</span>`).join('')}
+        </div>
+      </div>
+      <div class="space-y-2 pt-1">
+        <a href="${ytChartUrl}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">
+          ▶ Cek YouTube Music Chart ${selObj.name}
+        </a>
+        <a href="${spChartUrl}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+          🎵 Cek Spotify Chart ${selObj.name}
+        </a>
+      </div>
+      <div class="text-[10px] text-slate-400 leading-snug pt-1 border-t border-slate-200/70 dark:border-slate-800">
+        Data mencakup kontribusi tayangan YouTube resmi dan otomatis menyesuaikan jika <code>countryShares</code> di <code>live-stats.json</code> atau API Spotify diperbarui.
+      </div>
+    `;
+
+    pillsWrap.querySelectorAll('.pw-country-pill').forEach(btn => {
+      btn.addEventListener('click', () => renderCountryStreamingSection(btn.dataset.ccode));
+    });
+    lbWrap.querySelectorAll('.pw-country-row').forEach(btn => {
+      btn.addEventListener('click', () => renderCountryStreamingSection(btn.dataset.ccode));
+    });
+  }
+  window.renderCountryStreamingSection = renderCountryStreamingSection;
+  renderCountryStreamingSection('global');
+
   });
 
   // Charts Page Controls
