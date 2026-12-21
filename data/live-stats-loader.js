@@ -541,6 +541,9 @@
 
       applyOfficialStages(data.stages);
       renderCompareTable(data);
+      if (typeof window.renderCountryStreamingSection === 'function') {
+        try { window.renderCountryStreamingSection(); } catch (e) {}
+      }
 
       const updBadge = document.getElementById('liveUpdatedBadge');
       if (updBadge && (data.updatedAtKst || data.updatedAtWib)) {
