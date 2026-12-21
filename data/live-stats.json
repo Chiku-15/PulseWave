@@ -1,6 +1,6 @@
 {
-  "updatedAtUtc": "2026-12-21T03:09:38Z",
-  "updatedAtWib": "21 Dec 2026, 10:09 WIB",
+  "updatedAtUtc": "2026-12-21T07:17:49Z",
+  "updatedAtWib": "21 Dec 2026, 14:17 WIB",
   "youtube": {
     "enabled": true,
     "handle": "@treasure",
@@ -22,8 +22,8 @@
         "category": "MV",
         "durationSec": 173,
         "publishedAt": "2026-11-02T09:10:03Z",
-        "views": 113943006,
-        "likes": 275454,
+        "views": 113951049,
+        "likes": 275512,
         "comments": 60461
       },
       {
@@ -32,9 +32,9 @@
         "category": "PV",
         "durationSec": 169,
         "publishedAt": "2026-08-23T15:00:04Z",
-        "views": 31001897,
-        "likes": 114307,
-        "comments": 6180
+        "views": 31003221,
+        "likes": 114321,
+        "comments": 6181
       },
       {
         "id": "vW-FVdrv_8Q",
@@ -42,9 +42,9 @@
         "category": "PV",
         "durationSec": 176,
         "publishedAt": "2026-06-24T09:00:02Z",
-        "views": 29148378,
-        "likes": 64248,
-        "comments": 2403
+        "views": 29148893,
+        "likes": 64250,
+        "comments": 2404
       },
       {
         "id": "GCedXwbwMfQ",
@@ -52,8 +52,8 @@
         "category": "MV",
         "durationSec": 184,
         "publishedAt": "2026-06-22T09:00:06Z",
-        "views": 58168049,
-        "likes": 190410,
+        "views": 58168988,
+        "likes": 190417,
         "comments": 18411
       },
       {
@@ -62,9 +62,9 @@
         "category": "DP",
         "durationSec": 195,
         "publishedAt": "2026-06-16T09:00:01Z",
-        "views": 31829942,
-        "likes": 160215,
-        "comments": 10492
+        "views": 31832242,
+        "likes": 160227,
+        "comments": 10493
       },
       {
         "id": "WL5PnZkZ7oM",
@@ -72,8 +72,8 @@
         "category": "PV",
         "durationSec": 195,
         "publishedAt": "2026-06-02T15:00:04Z",
-        "views": 42748884,
-        "likes": 152236,
+        "views": 42750210,
+        "likes": 152251,
         "comments": 6914
       },
       {
@@ -82,8 +82,8 @@
         "category": "MV",
         "durationSec": 188,
         "publishedAt": "2026-06-01T09:00:03Z",
-        "views": 127782874,
-        "likes": 538526,
+        "views": 127788366,
+        "likes": 538552,
         "comments": 190019
       },
       {
@@ -92,8 +92,8 @@
         "category": "PV",
         "durationSec": 197,
         "publishedAt": "2025-09-25T15:00:03Z",
-        "views": 32555085,
-        "likes": 125395,
+        "views": 32556347,
+        "likes": 125402,
         "comments": 8083
       },
       {
@@ -102,9 +102,9 @@
         "category": "MV",
         "durationSec": 232,
         "publishedAt": "2025-09-18T15:00:07Z",
-        "views": 33454970,
-        "likes": 199457,
-        "comments": 19252
+        "views": 33455682,
+        "likes": 199464,
+        "comments": 19251
       },
       {
         "id": "9v32bIz4WGs",
@@ -112,8 +112,8 @@
         "category": "PV",
         "durationSec": 182,
         "publishedAt": "2025-09-03T09:00:02Z",
-        "views": 29573114,
-        "likes": 117336,
+        "views": 29574081,
+        "likes": 117346,
         "comments": 4763
       },
       {
@@ -122,8 +122,8 @@
         "category": "MV",
         "durationSec": 184,
         "publishedAt": "2025-09-01T09:00:07Z",
-        "views": 78472751,
-        "likes": 375259,
+        "views": 78474126,
+        "likes": 375266,
         "comments": 195162
       },
       {
@@ -132,8 +132,8 @@
         "category": "DP",
         "durationSec": 173,
         "publishedAt": "2025-08-18T15:00:26Z",
-        "views": 17505171,
-        "likes": 140951,
+        "views": 17506000,
+        "likes": 140953,
         "comments": 20178
       }
     ],
@@ -282,7 +282,7 @@
     "enabled": false,
     "note": "Siap diaktifkan: tambahkan SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, dan SPOTIFY_ARTIST_ID di GitHub Secrets."
   },
-  "updatedAtKst": "21 Dec 2026, 12:09 KST",
+  "updatedAtKst": "21 Dec 2026, 16:17 KST",
   "stages": {
     "mama26": {
       "totalViews": 0,
