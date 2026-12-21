@@ -10334,8 +10334,8 @@ function init() {
   // dan `contactEmail` dengan email tujuanmu untuk tombol Kirim via Email.
   // =========================================================================
   window.PULSEWAVE_FEEDBACK_CONFIG = window.PULSEWAVE_FEEDBACK_CONFIG || {
-    web3formsKey: '', // <-- GANTI DENGAN ACCESS_KEY WEB3FORMS KAMU
-    contactEmail: '', // <-- Opsional: contoh 'emailkamu@gmail.com'
+    web3formsKey: '025d2211-1ac4-4b7d-ae8a-5cd916004ce7',
+    contactEmail: 'vivobiru070120@gmail.com',
     cooldownSec: 30,
   };
 
