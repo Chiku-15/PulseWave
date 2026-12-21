@@ -1182,14 +1182,15 @@ const STAGE_FESTIVAL_CARDS = [
     "title": "MyK Festa 2026",
     "venue": "KINTEX Hall 1, Goyang · 26 Jun 2026",
     "artistsCount": "Lineup Festival",
-    "treasureNote": "KING KONG, PARADISE, RUN & DARARI",
+    "treasureNote": "IF I, ZOOM ZOOM, PARADISE, RUN & DARARI",
     "accentBorder": "border-t-emerald-500",
     "dateBg": "bg-emerald-500",
     "btnCls": "bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20",
     "theme": "MYK FESTA 2026",
     "duration": "20:00",
     "setlist": [
-      "KING KONG",
+      "IF I",
+      "ZOOM ZOOM",
       "PARADISE",
       "RUN",
       "DARARI"
@@ -1324,16 +1325,16 @@ const STAGE_FESTIVAL_CARDS = [
     "title": "2025 MAMA Awards",
     "venue": "Kai Tak Stadium, Hong Kong · 28 Nov 2025",
     "artistsCount": "Lineup Utama",
-    "treasureNote": "2025 FREE, PARADISE & I WANT YOUR LOVE",
+    "treasureNote": "Free, PARADISE (Remix) & I WANT YOUR LOVE",
     "accentBorder": "border-t-pink-500",
     "dateBg": "bg-pink-500",
     "btnCls": "bg-pink-500/10 text-pink-500 hover:bg-pink-500/20",
     "theme": "2025 MAMA HONG KONG",
     "duration": "7:30",
     "setlist": [
-      "2025 FREE",
+      "Free",
       "PARADISE (Remix)",
-      "I WANT YOUR LOVE (Band Ver.)"
+      "I WANT YOUR LOVE"
     ],
     "videos": [
       {
@@ -1738,16 +1739,39 @@ const STAGE_FESTIVAL_CARDS = [
     "title": "2024 Korea Grand Music Awards (KGMA)",
     "venue": "INSPIRE Arena, Incheon · 17 Nov 2024",
     "artistsCount": "Lineup Penghargaan",
-    "treasureNote": "Penampilan Perdana di Ajang KGMA",
+    "treasureNote": "I WANT YOUR LOVE & MMM (Rock Ver.)",
     "accentBorder": "border-t-purple-500",
     "dateBg": "bg-purple-500",
     "btnCls": "bg-purple-500/10 text-purple-400 hover:bg-purple-500/20",
     "theme": "KGMA 2024 STAGE",
     "duration": "7:20",
     "setlist": [
-      "KING KONG",
-      "BONA BONA",
-      "RUN"
+      "I WANT YOUR LOVE",
+      "MMM (Rock Ver.)"
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=Y2bcJ-bzhGM",
+    "videos": [
+      {
+        "id": "Y2bcJ-bzhGM",
+        "title": "TREASURE - I WANT YOUR LOVE + MMM Rock Ver. | 2024 KGMA Day 2",
+        "channel": "KGMA Official",
+        "typeLabel": "Full Performance",
+        "official": true
+      },
+      {
+        "id": "91tp1A7cq58",
+        "title": "TREASURE - I WANT YOUR LOVE Full Performance | 2024 KGMA",
+        "channel": "KGMA Official",
+        "typeLabel": "Song Clip",
+        "official": true
+      },
+      {
+        "id": "OOTKapwlF_s",
+        "title": "[2024 KGMA] TREASURE - MMM Official Stage",
+        "channel": "KGMA Official",
+        "typeLabel": "Song Clip",
+        "official": true
+      }
     ]
   },
   {
@@ -1930,13 +1954,14 @@ const STAGE_FESTIVAL_CARDS = [
     "title": "2023 The Fact Music Awards (TMA)",
     "venue": "Namdong Gymnasium, Incheon · 10 Okt 2023",
     "artistsCount": "Lineup Penghargaan",
-    "treasureNote": "Artist of the Year (Bonsang)",
+    "treasureNote": "Artist of the Year · INTRO & BONA BONA",
     "accentBorder": "border-t-indigo-500",
     "dateBg": "bg-indigo-500",
     "btnCls": "bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20",
     "theme": "REBOOT ERA STAGE",
     "duration": "6:10",
     "setlist": [
+      "INTRO",
       "BONA BONA"
     ],
     "videos": [
@@ -2072,14 +2097,14 @@ const STAGE_FESTIVAL_CARDS = [
     "title": "7th Asia Artist Awards (AAA 2022)",
     "venue": "Nippon Gaishi Hall, Nagoya · 13 Des 2022",
     "artistsCount": "Lineup Penghargaan",
-    "treasureNote": "Best Musician Award",
+    "treasureNote": "Best Musician · Good Boy x VolKno, JIKJIN & HELLO",
     "accentBorder": "border-t-purple-500",
     "dateBg": "bg-purple-500",
     "btnCls": "bg-purple-500/10 text-purple-400 hover:bg-purple-500/20",
     "theme": "BEST MUSICIAN STAGE",
     "duration": "6:30",
     "setlist": [
-      "VOLKNO",
+      "Good Boy x VolKno",
       "JIKJIN",
       "HELLO"
     ],
@@ -2145,7 +2170,7 @@ const STAGE_FESTIVAL_CARDS = [
     "theme": "MUSIC MAKES ONE",
     "duration": "7:50",
     "setlist": [
-      "VOLKNO",
+      "VolKno",
       "JIKJIN",
       "HELLO"
     ],
@@ -2193,6 +2218,7 @@ const STAGE_FESTIVAL_CARDS = [
     "duration": "5:20",
     "setlist": [
       "I LOVE YOU",
+      "BOY",
       "GOING CRAZY"
     ],
     "videos": [
@@ -2224,8 +2250,8 @@ const STAGE_FESTIVAL_CARDS = [
     "theme": "THE WONDER YEAR",
     "duration": "5:30",
     "setlist": [
-      "BOY",
       "I LOVE YOU",
+      "BOY",
       "MMM"
     ],
     "videos": [
