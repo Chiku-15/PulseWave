@@ -857,52 +857,63 @@
           </div>
         </div>
 
-        <!-- TABEL KOMPONEN METRIK PENILAIAN (KRITERIA SKOR RESMI PWMA) -->
-        <div class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-purple-500/35 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">📋 Komponen Metrik Penilaian (Kriteria Skor Resmi PWMA)</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Seluruh skor dihitung <strong>100% otomatis</strong> dengan mode adaptif <strong>60% YouTube + 40% Spotify</strong> (otomatis <strong>100% YouTube</strong> sementara bila data Spotify suatu lagu masih <code>0</code> / dalam persiapan).
+        <!-- BOX SYARAT KELAYAKAN & RUMUS KONVERSI PROPORSIONAL + MATRIKS BIG 4 AWARDS -->
+        <div class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-purple-500/35 shadow-sm space-y-5">
+          <!-- Syarat Kelayakan & Rumus Konversi Skor -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-4 rounded-2xl bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-sky-500/30 space-y-1.5">
+              <div class="font-extrabold text-sky-400 flex items-center gap-1.5">📌 Syarat Kelayakan (Eligibility)</div>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                Rilisan dan aktivitas resmi dalam periode <code>1 Januari – 31 Desember</code> tahun berjalan. Untuk kategori lagu, versi <code>MV + Performance Video + Dance Practice</code> dengan judul lagu sama otomatis digabung menjadi <strong>1 entri nominasi</strong>.
               </p>
             </div>
-            <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[11px] font-bold shrink-0">Mode Adaptif YT + Spotify</span>
+            <div class="p-4 rounded-2xl bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-emerald-500/30 space-y-1.5">
+              <div class="font-extrabold text-emerald-400 flex items-center gap-1.5">🧮 Rumus Konversi Proporsional</div>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                Kandidat tertinggi pada setiap indikator memperoleh <strong>poin penuh sesuai bobot kolom</strong> (misal <code>60,00</code> poin jika bobot <code>60%</code>), dan kandidat lain memperoleh skor proporsional <code>(Nilai Kandidat ÷ Nilai Tertinggi) × Bobot Maksimal</code> sehingga total tidak pernah melebihi <strong>100,00 poin</strong>.
+              </p>
+            </div>
           </div>
+
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">📋 Matriks Kriteria Resmi PWMA (Format Big 4 Awards Korea)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Kompilasi <strong>MAMA Awards · Melon Music Awards · Golden Disc Awards</strong> — mode adaptif otomatis: bila data Spotify masih <code>0</code> / dalam persiapan, porsi Spotify pada kolom <code>Digital</code> dialihkan sementara ke <strong>YouTube</strong>.
+              </p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-purple-500/15 text-purple-400 border border-purple-500/30 text-[11px] font-bold shrink-0">Maks. 100,00 Poin</span>
+          </div>
+
           <div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-800">
-            <table class="w-full text-left border-collapse text-xs min-w-[640px]">
+            <table class="w-full text-left border-collapse text-xs min-w-[780px]">
               <thead>
                 <tr class="bg-slate-100 dark:bg-[#161B33] text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-300 font-extrabold">
-                  <th class="py-3 px-4 w-[26%]">Komponen Penilaian</th>
-                  <th class="py-3 px-4 w-[42%]">Sumber Data di PulseWave</th>
-                  <th class="py-3 px-4 w-[32%]">Fokus Kategori</th>
+                  <th class="py-3 px-4">Kategori Penghargaan</th>
+                  <th class="py-3 px-3 text-center">Digital<br><span class="text-[9px] font-normal opacity-80">(YT &amp; Spotify)</span></th>
+                  <th class="py-3 px-3 text-center">Album &amp; Era</th>
+                  <th class="py-3 px-3 text-center">Global &amp; Stage</th>
+                  <th class="py-3 px-3 text-center">Panel Kurasi / Kualitas<br><span class="text-[9px] font-normal opacity-80">(Auto)</span></th>
+                  <th class="py-3 px-3 text-center">Voting Penggemar</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-200/70 dark:divide-slate-800/80 bg-white dark:bg-[#0B0E1A]">
-                <tr class="hover:bg-purple-500/5 transition">
-                  <td class="py-3 px-4 font-extrabold">🎵 Digital Streaming &amp; Views (YT &amp; Spotify)</td>
-                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Gabungan akumulasi tayangan &amp; laju harian <strong>YouTube (<code>@treasure</code> / <code>live-stats.json</code>)</strong> serta jumlah pemutaran <strong>Spotify Streams</strong> pada katalog lagu.</td>
-                  <td class="py-3 px-4 text-slate-500 dark:text-slate-400 italic">Song of the Year, Digital Bonsang, Best B-Side Song, Best Japanese Release</td>
-                </tr>
-                <tr class="hover:bg-purple-500/5 transition">
-                  <td class="py-3 px-4 font-extrabold">💿 Katalog Era &amp; Album</td>
-                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Rata-rata performa seluruh <em>tracklist</em> dalam satu era rilisan (otomatis adaptif tanpa penalti untuk <em>Single</em>).</td>
-                  <td class="py-3 px-4 text-slate-500 dark:text-slate-400 italic">Project / Era of the Year, Best Era Concept</td>
-                </tr>
-                <tr class="hover:bg-purple-500/5 transition">
-                  <td class="py-3 px-4 font-extrabold">🎤 Aksi Panggung &amp; Koreografi</td>
-                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Arsip jadwal konser tur, festival internasional (<code>Events</code>), serta klip <em>Live Stage</em> &amp; <em>Dance Practice</em>.</td>
-                  <td class="py-3 px-4 text-slate-500 dark:text-slate-400 italic">Stage / Performance of the Year, Stage Bonsang, Best Festival, Best Award Show, Best Choreography</td>
-                </tr>
-                <tr class="hover:bg-purple-500/5 transition">
-                  <td class="py-3 px-4 font-extrabold">💖 Data Global &amp; Fan Voting</td>
-                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Sebaran pendengar lintas negara (<em>Leaderboard Negara</em>), voting interaktif khusus kategori <em>Fans' Choice</em> (<strong>90% Vote + 10% Spotify Streams</strong>), serta dukungan organik (<em>Likes</em>).</td>
-                  <td class="py-3 px-4 text-slate-500 dark:text-slate-400 italic">Global Impact of the Year, Milestone / Moment of the Year, Fans' Choice of the Year</td>
-                </tr>
-                <tr class="hover:bg-purple-500/5 transition">
-                  <td class="py-3 px-4 font-extrabold">🎬 Kualitas Visual &amp; Musikalitas</td>
-                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Daya tahan pemutaran harian (<em>Replay Value</em>), rasio apresiasi mendalam (<code>Likes ÷ Views</code>), serta produksi visual MV &amp; <em>styling</em>.</td>
-                  <td class="py-3 px-4 text-slate-500 dark:text-slate-400 italic">Best Official Video, Best Vocal, Best Dance, Best Hip-Hop, Best Lyricism, Best Stage Styling</td>
-                </tr>
+                <tr class="hover:bg-purple-500/5"><td class="py-2.5 px-4 font-bold">#01 Song of the Year (Daesang)</td><td class="py-2.5 px-3 text-center font-mono text-sky-400 font-semibold">60% (30% YT + 30% SP)</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center font-mono text-amber-400 font-semibold">20%</td><td class="py-2.5 px-3 text-center font-mono text-purple-400 font-semibold">20%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td></tr>
+                <tr class="hover:bg-purple-500/5"><td class="py-2.5 px-4 font-bold">#02 Project / Era of the Year (Daesang)</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center font-mono text-emerald-400 font-semibold">60%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center font-mono text-purple-400 font-semibold">40%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td></tr>
+                <tr class="hover:bg-purple-500/5"><td class="py-2.5 px-4 font-bold">#03 Stage / Performance of the Year (Daesang)</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center font-mono text-amber-400 font-semibold">60%</td><td class="py-2.5 px-3 text-center font-mono text-purple-400 font-semibold">40%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td></tr>
+                <tr class="hover:bg-purple-500/5"><td class="py-2.5 px-4 font-bold">#04 Global Impact of the Year (Daesang)</td><td class="py-2.5 px-3 text-center font-mono text-sky-400 font-semibold">30%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center font-mono text-amber-400 font-semibold">50%</td><td class="py-2.5 px-3 text-center font-mono text-purple-400 font-semibold">20%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td></tr>
+                <tr class="hover:bg-purple-500/5"><td class="py-2.5 px-4 font-bold">#05 Milestone / Moment of the Year (Daesang)</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center font-mono text-amber-400 font-semibold">40%</td><td class="py-2.5 px-3 text-center font-mono text-purple-400 font-semibold">60%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td></tr>
+                <tr class="hover:bg-purple-500/5"><td class="py-2.5 px-4 font-bold">#06 Best Dance &amp; #08 Best Hip-Hop / Rap</td><td class="py-2.5 px-3 text-center font-mono text-sky-400 font-semibold">50%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center font-mono text-purple-400 font-semibold">50%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td></tr>
+                <tr class="hover:bg-purple-500/5"><td class="py-2.5 px-4 font-bold">#07 Best Vocal</td><td class="py-2.5 px-3 text-center font-mono text-sky-400 font-semibold">40%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center font-mono text-purple-400 font-semibold">60%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td></tr>
+                <tr class="hover:bg-purple-500/5"><td class="py-2.5 px-4 font-bold">#09 Best B-Side Song &amp; #10 Best Japanese Release</td><td class="py-2.5 px-3 text-center font-mono text-sky-400 font-semibold">70%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center font-mono text-purple-400 font-semibold">30%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td></tr>
+                <tr class="hover:bg-purple-500/5"><td class="py-2.5 px-4 font-bold">#11 Best Lyricism &amp; #12 Best Arrangement</td><td class="py-2.5 px-3 text-center font-mono text-sky-400 font-semibold">30%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center font-mono text-purple-400 font-semibold">70%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td></tr>
+                <tr class="hover:bg-purple-500/5"><td class="py-2.5 px-4 font-bold">#13 Best MV, #14 Choreography, #15 Era Concept, #16 Styling</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center font-mono text-purple-400 font-semibold">100%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td></tr>
+                <tr class="bg-pink-500/5 hover:bg-pink-500/10"><td class="py-2.5 px-4 font-bold text-pink-400">#17 Fans' Choice of the Year (Teume's Pick)</td><td class="py-2.5 px-3 text-center font-mono text-sky-400 font-semibold">10% (Spotify)</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center font-mono text-pink-400 font-extrabold">90% (Fan Vote)</td></tr>
+                <tr class="hover:bg-purple-500/5"><td class="py-2.5 px-4 font-bold">#18 Best Festival, #19 Award Show, #20 Live Band</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center font-mono text-amber-400 font-semibold">60%</td><td class="py-2.5 px-3 text-center font-mono text-purple-400 font-semibold">40%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td></tr>
+                <tr class="hover:bg-purple-500/5"><td class="py-2.5 px-4 font-bold">#21 Digital Bonsang (Top 5)</td><td class="py-2.5 px-3 text-center font-mono text-sky-400 font-semibold">80%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center font-mono text-amber-400 font-semibold">20%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center text-slate-400">—</td></tr>
+                <tr class="hover:bg-purple-500/5"><td class="py-2.5 px-4 font-bold">#22 Stage Bonsang (Top 5)</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center font-mono text-amber-400 font-semibold">70%</td><td class="py-2.5 px-3 text-center font-mono text-purple-400 font-semibold">30%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td></tr>
+                <tr class="hover:bg-purple-500/5"><td class="py-2.5 px-4 font-bold">#23 Official Videos &amp; #24 Choreography Moments (Top 5)</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center font-mono text-purple-400 font-semibold">100%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td></tr>
+                <tr class="hover:bg-purple-500/5"><td class="py-2.5 px-4 font-bold">#25 B-Side Tracks (Top 5)</td><td class="py-2.5 px-3 text-center font-mono text-sky-400 font-semibold">80%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center text-slate-400">—</td><td class="py-2.5 px-3 text-center font-mono text-purple-400 font-semibold">20%</td><td class="py-2.5 px-3 text-center text-slate-400">—</td></tr>
               </tbody>
             </table>
           </div>

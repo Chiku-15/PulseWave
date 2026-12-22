@@ -11699,9 +11699,9 @@ function init() {
           <th class="py-2.5 px-3 text-center w-14">RANK</th>
           <th class="py-2.5 px-3">NOMINEE</th>
           <th class="py-2.5 px-3 text-right">CUMULATIVE STREAMS</th>
-          <th class="py-2.5 px-3 text-right">DIGITAL SONG<br><span class="text-[9px] font-normal opacity-80">(음원 · 55%)</span></th>
-          <th class="py-2.5 px-3 text-right">GLOBAL DIGITAL<br><span class="text-[9px] font-normal opacity-80">(글로벌 · 25%)</span></th>
-          <th class="py-2.5 px-3 text-right">SNS<br><span class="text-[9px] font-normal opacity-80">(소셜 · 20%)</span></th>
+          <th class="py-2.5 px-3 text-right">DIGITAL SONG<br><span class="text-[9px] font-normal opacity-80">(음원 · YT/SP)</span></th>
+          <th class="py-2.5 px-3 text-right">GLOBAL / STAGE<br><span class="text-[9px] font-normal opacity-80">(글로벌 · 무대)</span></th>
+          <th class="py-2.5 px-3 text-right">CURATION / SNS<br><span class="text-[9px] font-normal opacity-80">(심사 · 소셜)</span></th>
           <th class="py-2.5 px-3 text-right">FINAL SCORE<br><span class="text-[9px] font-normal opacity-80">(총점 · 100)</span></th>`;
         const maxDigRaw = Math.max(0.01, ...rows.map(x => Number(x.vScore || 0)));
         const maxGlobRaw = Math.max(0.01, ...rows.map(x => Number(x.dScore || 0)));
