@@ -514,6 +514,17 @@
         const vidEl = document.getElementById('liveVideoCount');
         if (vidEl && yt.videoCount > 0) vidEl.textContent = fmtId(yt.videoCount);
 
+        const arsipViewsEl = document.getElementById('arsipLiveViewsBadge');
+        if (arsipViewsEl && yt.totalViews > 0) {
+          arsipViewsEl.textContent = 'YouTube: ' + fmtShort(yt.totalViews, 'B', ' jt') + ' Views';
+          arsipViewsEl.title = fmtId(yt.totalViews) + ' total tayangan resmi @treasure';
+        }
+        const arsipSubsEl = document.getElementById('arsipLiveSubsBadge');
+        if (arsipSubsEl && yt.subscribers > 0) {
+          arsipSubsEl.textContent = 'Subs: ' + fmtShort(yt.subscribers, 'B', ' jt');
+          arsipSubsEl.title = fmtId(yt.subscribers) + ' pelanggan resmi @treasure';
+        }
+
         const deltaBadge = document.getElementById('liveViewsDeltaBadge');
         if (deltaBadge && typeof yt.deltaViews === 'number' && yt.deltaViews > 0) {
           const hrs = yt.deltaHours ? ` (${yt.deltaHours} jam)` : ' (update terakhir)';
@@ -543,6 +554,9 @@
       renderCompareTable(data);
       if (typeof window.renderCountryStreamingSection === 'function') {
         try { window.renderCountryStreamingSection(); } catch (e) {}
+      }
+      if (typeof window.renderPwmaSummaryCard === 'function') {
+        try { window.renderPwmaSummaryCard(); } catch (e) {}
       }
 
       const updBadge = document.getElementById('liveUpdatedBadge');

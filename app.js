@@ -2486,7 +2486,7 @@ function openFandomCardPage(key) {
 
   const exploreKeys = ['discography', 'varietyArchive', 'pcBinder', 'fanchant', 'worldCup', 'lineDistribution', 'eraTimeline', 'globalCatalogue'];
   const retPage = exploreKeys.includes(key) ? 'eksplorasi' : 'fandom';
-  const retLabel = exploreKeys.includes(key) ? 'Eksplorasi' : 'Awards';
+  const retLabel = exploreKeys.includes(key) ? 'Katalog' : 'PWMA';
 
   openDetailPage(retPage, retLabel, retLabel + ' / ' + (titles[key] || key), (container) => {
     // =====================================================
@@ -2791,11 +2791,17 @@ function openFandomCardPage(key) {
       let grp = 'daesang';
       let catIdx = 0;
 
+      let pwmaViewMode = window.__pwmaSelectedYearMode || (getPwmaCycleState().isPreReset2026 ? 'curr' : 'next');
+
       function renderRoadToPwma() {
+        const info = getPwmaCycleState();
+        const showingYear = pwmaViewMode === 'next' ? (info.isPreReset2026 ? 2027 : info.calYear) : (info.isPreReset2026 ? 2026 : info.prevYear);
+        const isZeroReset = showingYear > info.calYear;
         const list = data[grp] || [];
         const cat = list[catIdx] || list[0];
         const f = formulas[cat.fKey] || formulas.lagu;
         const scored = cat.rows.map(r => {
+          if (isZeroReset) return { ...r, dig: 0, phys: 0, stage: 0, tiktok: 0, autoPop: 0, knownScore: 0, totalScore: 0 };
           const autoPop = Number(((r.dig * 0.40) + (r.tiktok * 0.25) + (r.stage * 0.20) + (r.phys * 0.15)).toFixed(1));
           const knownScore = r.dig * f.dig + r.phys * f.phys + r.stage * f.stage + r.tiktok * f.tiktok;
           const totalScore = knownScore + (autoPop * f.fan);
@@ -2806,13 +2812,20 @@ function openFandomCardPage(key) {
           <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-purple-500/40 shadow-sm space-y-5">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">100% Otomatis · Formula ${f.code}</span>
-                <h1 class="text-xl sm:text-2xl font-extrabold mt-2">📈 Road to PWMA 2027 — Skor Otomatis</h1>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">100% Otomatis · Formula ${f.code}</span>
+                  <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-300">Reset Otomatis 1 Jan ${info.nextYear} (${info.daysToReset} hari lagi)</span>
+                </div>
+                <h1 class="text-xl sm:text-2xl font-extrabold mt-2">📈 Road to PWMA ${showingYear} — Skor Otomatis</h1>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   Bobot otomatis: Digital ${Math.round(f.dig * 100)}% • Fisik ${Math.round(f.phys * 100)}% • Stage ${Math.round(f.stage * 100)}% • TikTok ${Math.round(f.tiktok * 100)}% • Pop. Data ${Math.round(f.fan * 100)}% (dihitung otomatis tanpa voting).
                 </p>
               </div>
-              <div class="flex gap-2">
+              <div class="flex flex-wrap gap-2 items-center">
+                <div class="inline-flex rounded-xl p-0.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-bold">
+                  <button type="button" data-rtpyear="next" class="rtp-year-btn px-2.5 py-1 rounded-lg ${pwmaViewMode === 'next' ? 'pw-gradient text-white' : 'text-slate-500'}">${info.isPreReset2026 ? '2027 (Berjalan)' : info.calYear + ' (Berjalan)'}</button>
+                  <button type="button" data-rtpyear="curr" class="rtp-year-btn px-2.5 py-1 rounded-lg ${pwmaViewMode === 'curr' ? 'pw-gradient text-white' : 'text-slate-500'}">${info.isPreReset2026 ? '2026 (Terkunci)' : info.prevYear + ' (Terkunci)'}</button>
+                </div>
                 <button type="button" data-rtpgrp="daesang" class="rtp-grp-btn px-3 py-1.5 rounded-xl text-xs font-extrabold ${grp === 'daesang' ? 'pw-gradient text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">👑 Daesang (20)</button>
                 <button type="button" data-rtpgrp="bonsang" class="rtp-grp-btn px-3 py-1.5 rounded-xl text-xs font-extrabold ${grp === 'bonsang' ? 'pw-gradient text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">🏅 Bonsang (20)</button>
               </div>
@@ -2856,6 +2869,7 @@ function openFandomCardPage(key) {
         `;
 
         container.querySelectorAll('.rtp-grp-btn').forEach(b => b.onclick = () => { grp = b.dataset.rtpgrp; catIdx = 0; renderRoadToPwma(); });
+        container.querySelectorAll('.rtp-year-btn').forEach(b => b.onclick = () => { pwmaViewMode = b.dataset.rtpyear; renderPwmaSummaryCard(pwmaViewMode); renderRoadToPwma(); });
         container.querySelectorAll('.rtp-cat-btn').forEach(b => b.onclick = () => { catIdx = Number(b.dataset.rtpcat); renderRoadToPwma(); });
       }
       renderRoadToPwma();
@@ -10345,8 +10359,8 @@ function init() {
         { id: 'beranda', label: 'Beranda' },
         { id: 'charts', label: 'Charts' },
         { id: 'events', label: 'Events' },
-        { id: 'fandom', label: 'Arsip' },
-        { id: 'eksplorasi', label: 'Eksplorasi' },
+        { id: 'fandom', label: 'PWMA' },
+        { id: 'eksplorasi', label: 'Katalog' },
       ];
       mobileNavMount.innerHTML = `<div class="px-3 py-2.5 flex flex-wrap items-center gap-1.5 text-xs font-semibold">
         ${items.map(it => {
@@ -10458,6 +10472,7 @@ function init() {
     const base = (typeof TREASURE_SONGS !== 'undefined' && Array.isArray(TREASURE_SONGS))
       ? TREASURE_SONGS.map(s => ({
           id: s.ytId || s.id || '',
+          year: Number(s.year || 0),
           title: s.shortTitle || s.title || '',
           fullTitle: (String(s.title || '') + ' ' + String(s.shortTitle || '')).toLowerCase(),
           type: s.type || 'MV',
@@ -10477,6 +10492,7 @@ function init() {
       const lvTitle = String(lv.title || '');
       const lvLower = lvTitle.toLowerCase();
       const lvViews = Number(lv.views || lv.viewCount || 0);
+      const lvYear = Number(String(lv.publishedAt || lv.year || '').slice(0, 4)) || 0;
       if (lvViews <= 0) return;
 
       const match = base.find(b =>
@@ -10485,10 +10501,12 @@ function init() {
       );
       if (match) {
         if (lvViews > match.views) match.views = lvViews;
+        if (!match.year && lvYear) match.year = lvYear;
         if (lvId && !match.url.includes('watch?v=')) match.url = `https://www.youtube.com/watch?v=${lvId}`;
       } else {
         base.push({
           id: lvId,
+          year: lvYear,
           title: lvTitle,
           fullTitle: lvLower,
           type: lv.category || 'YT',
@@ -10501,10 +10519,16 @@ function init() {
     return base.filter(v => v.views > 0);
   }
 
-  function computeAutoYouTubeCountries() {
+  function computeAutoYouTubeCountries(period) {
+    const mode = period || window.__pwCountryPeriod || 'all';
+    const currentYear = new Date().getFullYear();
     const live = window.PULSEWAVE_LIVE_STATS || {};
     const yt = live.youtube || {};
-    const catalog = buildLiveYouTubeCatalog();
+    const fullCatalog = buildLiveYouTubeCatalog();
+    const catalog = mode === 'year'
+      ? fullCatalog.filter(v => Number(v.year) === currentYear)
+      : fullCatalog;
+
     const totalCatalogViews = catalog.reduce((acc, v) => acc + v.views, 0);
 
     const computed = REGIONAL_YT_PROFILES.map(profile => {
@@ -10534,32 +10558,70 @@ function init() {
       };
     });
 
-    const totalScore = Math.max(1, computed.reduce((acc, c) => acc + c.score, 0));
+    const totalScore = computed.reduce((acc, c) => acc + c.score, 0);
     const sorted = computed
       .map(c => ({
         ...c,
-        sharePct: (c.score / totalScore) * 100,
+        sharePct: totalScore > 0 ? (c.score / totalScore) * 100 : 0,
       }))
       .sort((a, b) => b.score - a.score);
 
     const globalTopVideos = catalog.slice().sort((a, b) => b.views - a.views).slice(0, 4);
-    const channelTotalViews = Number(yt.totalViews || totalCatalogViews || 0);
+    const channelTotalViews = mode === 'year'
+      ? totalCatalogViews
+      : Number(yt.totalViews || totalCatalogViews || 0);
 
-    return { sorted, totalCatalogViews, channelTotalViews, globalTopVideos, videoCount: catalog.length };
+    return { sorted, totalCatalogViews, channelTotalViews, globalTopVideos, videoCount: catalog.length, mode, currentYear };
   }
 
-  function renderCountryStreamingSection(selectedCode) {
+  window.getYearlyRegionalScore = function () {
+    const res = computeAutoYouTubeCountries('year');
+    return {
+      year: res.currentYear,
+      period: `1 Jan – 31 Des ${res.currentYear}`,
+      videoCount: res.videoCount,
+      totalViews: res.totalCatalogViews,
+      top5: res.sorted.slice(0, 5).map((c, idx) => ({
+        rank: idx + 1,
+        code: c.code,
+        name: c.name,
+        flag: c.flag,
+        score: c.score,
+        sharePct: Number(c.sharePct.toFixed(2)),
+      })),
+      generatedAt: new Date().toISOString(),
+    };
+  };
+
+  function renderCountryStreamingSection(selectedCode, selectedPeriod) {
     const pillsWrap = document.getElementById('countryFilterPills');
     const lbWrap = document.getElementById('countryLeaderboardWrap');
     const hlWrap = document.getElementById('countryHighlightCard');
     const badge = document.getElementById('countryDataSourceBadge');
+    const yearBtn = document.getElementById('countryPeriodYearBtn');
     if (!pillsWrap || !lbWrap || !hlWrap) return;
 
-    const { sorted, channelTotalViews, globalTopVideos, videoCount } = computeAutoYouTubeCountries();
+    const currentYear = new Date().getFullYear();
+    const period = selectedPeriod || window.__pwCountryPeriod || 'all';
+    window.__pwCountryPeriod = period;
+
+    if (yearBtn) yearBtn.textContent = `Tahun Berjalan (${currentYear})`;
+    document.querySelectorAll('.pw-cperiod-btn').forEach(b => {
+      const isAct = b.dataset.cperiod === period;
+      b.className = 'pw-cperiod-btn px-2.5 py-1 rounded-lg transition ' + (isAct ? 'bg-rose-600 text-white shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white');
+      if (!b.dataset.pwBound) {
+        b.dataset.pwBound = '1';
+        b.addEventListener('click', () => renderCountryStreamingSection(window.__pwSelectedCountry || 'global', b.dataset.cperiod));
+      }
+    });
+
+    const { sorted, channelTotalViews, globalTopVideos, videoCount } = computeAutoYouTubeCountries(period);
     const maxPct = Math.max(0.1, ...sorted.map(c => Number(c.sharePct || 0)));
 
     if (badge) {
-      badge.textContent = `● YouTube Live · ${videoCount} Video Dianalisis`;
+      badge.textContent = period === 'year'
+        ? `● Reset 1 Jan ${currentYear} · ${videoCount} Video`
+        : `● YouTube Live · ${videoCount} Video`;
     }
 
     const active = selectedCode || (window.__pwSelectedCountry || 'global');
@@ -10573,46 +10635,50 @@ function init() {
     ].join('');
 
     const barColors = ['bg-rose-500', 'bg-purple-500', 'bg-sky-500', 'bg-emerald-500', 'bg-amber-500', 'bg-indigo-500', 'bg-pink-500'];
-    lbWrap.innerHTML = sorted.map((c, idx) => {
-      const pct = Number(c.sharePct || 0);
-      const widthPct = Math.max(8, (pct / maxPct) * 100).toFixed(1);
-      const isSel = active === c.code;
-      return `
-        <button type="button" data-ccode="${c.code}" class="pw-country-row w-full text-left p-3 rounded-2xl border transition space-y-1.5 ${isSel ? 'border-rose-500 bg-rose-500/10' : 'border-slate-200/70 dark:border-slate-800 bg-[#F5F6FA] dark:bg-[#0B0E1A] hover:border-rose-500/50'}">
-          <div class="flex items-center justify-between gap-2 text-xs">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="font-mono font-extrabold text-slate-400 w-5">#${idx + 1}</span>
-              <span class="text-sm">${c.flag}</span>
-              <span class="font-extrabold truncate">${c.name}</span>
-              <span class="hidden sm:inline text-[10px] px-2 py-0.5 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400 truncate">${c.focus}</span>
-            </div>
-            <div class="text-right shrink-0">
-              <span class="font-mono font-extrabold text-rose-500 dark:text-rose-400">${pct.toFixed(1).replace('.', ',')}%</span>
-              <span class="hidden md:inline text-[10px] text-slate-400 font-mono ml-1.5">(${fmtYtCompact(c.score)})</span>
-            </div>
-          </div>
-          <div class="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-            <div class="h-full rounded-full ${barColors[idx % barColors.length]} transition-all duration-500" style="width: ${widthPct}%;"></div>
-          </div>
-        </button>`;
-    }).join('');
+    lbWrap.innerHTML = (period === 'year' && videoCount === 0)
+      ? `<div class="p-4 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 text-center">Reset tahunan <strong>1 Januari ${currentYear}</strong> aktif — menunggu rilis dan pertumbuhan views video pertama di tahun ${currentYear}.</div>`
+      : sorted.map((c, idx) => {
+          const pct = Number(c.sharePct || 0);
+          const widthPct = pct > 0 ? Math.max(8, (pct / maxPct) * 100).toFixed(1) : '0';
+          const isSel = active === c.code;
+          return `
+            <button type="button" data-ccode="${c.code}" class="pw-country-row w-full text-left p-3 rounded-2xl border transition space-y-1.5 ${isSel ? 'border-rose-500 bg-rose-500/10' : 'border-slate-200/70 dark:border-slate-800 bg-[#F5F6FA] dark:bg-[#0B0E1A] hover:border-rose-500/50'}">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="font-mono font-extrabold text-slate-400 w-5">#${idx + 1}</span>
+                  <span class="text-sm">${c.flag}</span>
+                  <span class="font-extrabold truncate">${c.name}</span>
+                  <span class="hidden sm:inline text-[10px] px-2 py-0.5 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400 truncate">${c.focus}</span>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="font-mono font-extrabold text-rose-500 dark:text-rose-400">${pct.toFixed(1).replace('.', ',')}%</span>
+                  <span class="hidden md:inline text-[10px] text-slate-400 font-mono ml-1.5">(${fmtYtCompact(c.score)})</span>
+                </div>
+              </div>
+              <div class="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full ${barColors[idx % barColors.length]} transition-all duration-500" style="width: ${widthPct}%;"></div>
+              </div>
+            </button>`;
+        }).join('');
 
     const selObj = active === 'global'
       ? {
           code: 'global',
           name: 'Global',
           flag: '🌍',
-          sharePct: 100,
-          focus: 'Seluruh Katalog Kanal @treasure',
+          sharePct: videoCount > 0 ? 100 : 0,
+          focus: period === 'year' ? `Katalog Tahun Berjalan ${currentYear}` : 'Seluruh Katalog Kanal @treasure',
           score: channelTotalViews,
           topVideos: globalTopVideos,
-          note: 'Akumulasi views resmi kanal YouTube @treasure sejak debut Agustus 2020.',
-          rankLabel: 'Akumulasi Dunia',
+          note: period === 'year'
+            ? `Akumulasi pertumbuhan views YouTube khusus periode 1 Jan – 31 Des ${currentYear} (reset otomatis tiap 1 Januari).`
+            : 'Akumulasi views resmi kanal YouTube @treasure sejak debut Agustus 2020.',
+          rankLabel: period === 'year' ? `Periode ${currentYear}` : 'Akumulasi Dunia',
         }
       : (() => {
           const i = sorted.findIndex(x => x.code === active);
           const item = sorted[i >= 0 ? i : 0];
-          return { ...item, rankLabel: `Peringkat #${i >= 0 ? i + 1 : 1}` };
+          return { ...item, rankLabel: `Peringkat #${i >= 0 ? i + 1 : 1} (${period === 'year' ? currentYear : '2020–' + currentYear})` };
         })();
 
     const ytChartUrl = `https://charts.youtube.com/charts/TopSongs/${selObj.code}/weekly`;
@@ -10639,11 +10705,11 @@ function init() {
       <div class="space-y-1.5">
         <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Video YouTube Pendorong Utama</div>
         <div class="space-y-1.5">
-          ${vids.map(v => `
+          ${vids.length ? vids.map(v => `
             <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-white dark:bg-[#121526] border border-slate-200/70 dark:border-slate-800 hover:border-rose-500/50 transition text-[11px]">
               <span class="font-bold truncate">${v.title}</span>
               <span class="font-mono font-extrabold text-rose-400 shrink-0">${fmtYtCompact(v.views)}</span>
-            </a>`).join('')}
+            </a>`).join('') : '<div class="text-[11px] text-slate-400">Belum ada video tercatat untuk tahun ini.</div>'}
         </div>
       </div>
       <div class="pt-1">
@@ -10652,19 +10718,275 @@ function init() {
         </a>
       </div>
       <div class="text-[10px] text-slate-400 leading-snug pt-1 border-t border-slate-200/70 dark:border-slate-800">
-        100% dihitung otomatis dari views katalog video <strong>@treasure</strong> &amp; <code>live-stats.json</code> tanpa angka manual. Peringkat bergeser otomatis setiap kali data YouTube diperbarui.
+        ${period === 'year'
+          ? `Mode <strong>Tahun Berjalan (${currentYear})</strong> otomatis direset tiap 1 Januari dan diekspos ke <code>getYearlyRegionalScore()</code> untuk integrasi skor PWMA.`
+          : '100% dihitung otomatis dari views katalog video <strong>@treasure</strong> &amp; <code>live-stats.json</code> tanpa angka manual.'}
       </div>
     `;
 
     pillsWrap.querySelectorAll('.pw-country-pill').forEach(btn => {
-      btn.addEventListener('click', () => renderCountryStreamingSection(btn.dataset.ccode));
+      btn.addEventListener('click', () => renderCountryStreamingSection(btn.dataset.ccode, period));
     });
     lbWrap.querySelectorAll('.pw-country-row').forEach(btn => {
-      btn.addEventListener('click', () => renderCountryStreamingSection(btn.dataset.ccode));
+      btn.addEventListener('click', () => renderCountryStreamingSection(btn.dataset.ccode, period));
     });
   }
   window.renderCountryStreamingSection = renderCountryStreamingSection;
-  renderCountryStreamingSection('global');
+  renderCountryStreamingSection('global', 'all');
+
+  // =========================================================================
+  // SISTEM RESET TAHUNAN OTOMATIS & ARSIP PWMA (1 JAN – 31 DES)
+  // Otomatis mengunci akhir tahun sebelumnya di localStorage setiap 1 Januari.
+  // =========================================================================
+  function getPwmaCycleState() {
+    const now = new Date();
+    const calYear = now.getFullYear();
+    const nextReset = new Date(calYear + 1, 0, 1);
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const daysToReset = Math.max(0, Math.round((nextReset - today) / (1000 * 60 * 60 * 24)));
+    const prevYear = calYear - 1;
+    const displayActiveYear = calYear >= 2027 ? calYear : calYear; // auto 2027 on 1 Jan 2027
+    const archiveYear = calYear >= 2027 ? prevYear : calYear;
+
+    // Auto-lock previous year baseline snapshot on 1 Jan
+    try {
+      const lockKey = `pulsewave_pwma_archive_${prevYear}`;
+      if (!localStorage.getItem(lockKey) && window.PULSEWAVE_LIVE_STATS) {
+        localStorage.setItem(lockKey, JSON.stringify({
+          year: prevYear,
+          lockedAt: now.toISOString(),
+          youtubeViews: (window.PULSEWAVE_LIVE_STATS.youtube || {}).totalViews || 0,
+          subscribers: (window.PULSEWAVE_LIVE_STATS.youtube || {}).subscribers || 0,
+        }));
+      }
+    } catch (e) {}
+
+    return {
+      calYear,
+      nextYear: calYear + 1,
+      prevYear,
+      displayActiveYear,
+      archiveYear,
+      daysToReset,
+      isPreReset2026: calYear === 2026,
+    };
+  }
+  window.getPwmaCycleState = getPwmaCycleState;
+
+  function computePwma5Pillars(year) {
+    const info = getPwmaCycleState();
+    const targetYear = Number(year || 2027);
+    const isFutureReset = targetYear > info.calYear;
+
+    const live = window.PULSEWAVE_LIVE_STATS || {};
+    const yt = live.youtube || {};
+    const spEnabled = Boolean(live.spotify && live.spotify.enabled);
+    const songs = (typeof TREASURE_SONGS !== 'undefined' && Array.isArray(TREASURE_SONGS)) ? TREASURE_SONGS : [];
+    const stages = (typeof STAGE_FESTIVAL_CARDS !== 'undefined' && Array.isArray(STAGE_FESTIVAL_CARDS)) ? STAGE_FESTIVAL_CARDS : [];
+    const tours = (typeof TREASURE_TOURS !== 'undefined' && Array.isArray(TREASURE_TOURS)) ? TREASURE_TOURS : [];
+
+    // Helper: count items in targetYear
+    const yearSongs = songs.filter(s => Number(s.year || 0) === targetYear);
+    const yearSongViews = yearSongs.reduce((acc, s) => acc + Number(s.ytViews || 0), 0);
+    const yearStages = stages.filter(st => {
+      const d = String(st.isoDate || st.date || '');
+      return d.includes(String(targetYear));
+    });
+    const yearTours = tours.filter(tr => {
+      const d = String(tr.date || tr.isoDate || tr.year || '');
+      return d.includes(String(targetYear));
+    });
+
+    // Regional Top 5 from Tahun Berjalan
+    const regional = (typeof window.getYearlyRegionalScore === 'function')
+      ? window.getYearlyRegionalScore()
+      : { year: targetYear, totalViews: 0, top5: [] };
+    const top5Sum = (regional.year === targetYear && Array.isArray(regional.top5))
+      ? regional.top5.reduce((acc, c) => acc + Number(c.score || 0), 0)
+      : 0;
+
+    // Pilar scores (0..100 scale, 100% auto from live-stats.json & catalog)
+    let p1Score = 0, p2Score = 0, p3Score = 0, p4Score = 0, p5Score = 0;
+    let p1Detail = '', p2Detail = '', p3Detail = '', p4Detail = '', p5Detail = '';
+
+    if (isFutureReset) {
+      p1Detail = spEnabled
+        ? 'Menunggu penambahan views YT & Spotify mulai 1 Jan ' + targetYear + '.'
+        : 'Spotify "Segera Aktif" → bobot otomatis tergabung 45% ke YouTube. Skor direset ke 0.';
+      p2Detail = 'Menunggu rilis resmi & era album baru pada tahun ' + targetYear + '.';
+      p3Detail = 'Tercatat ' + yearStages.length + ' jadwal Stage & Festival dan ' + yearTours.length + ' kota tur pada ' + targetYear + ' (menunggu pelaksanaan).';
+      p4Detail = 'Menarik otomatis Top 5 dari getYearlyRegionalScore() setelah reset 1 Jan ' + targetYear + '.';
+      p5Detail = 'Menunggu penambahan subscribers baru & tren viral organik sepanjang ' + targetYear + '.';
+    } else {
+      const deltaV = Number(yt.deltaViews || 0);
+      const effectiveViews = Math.max(yearSongViews, deltaV);
+      // Digital 45%: benchmark 500M annual views = 100 pts
+      p1Score = Math.min(100, (effectiveViews / 500000000) * 100);
+      p1Detail = `${spEnabled ? 'YT 30% + Spotify 15%' : 'Spotify Segera Aktif → 45% YT'} • ${effectiveViews.toLocaleString('id-ID')} views katalog ${targetYear}` + (deltaV > 0 ? ` (Δ +${deltaV.toLocaleString('id-ID')})` : '');
+
+      // Album & Era Catalog 20%: benchmark 10 rilis & 400M views
+      const relPart = Math.min(50, (yearSongs.length / 10) * 50);
+      const vPart = Math.min(50, (yearSongViews / 400000000) * 50);
+      p2Score = Math.min(100, relPart + vPart);
+      p2Detail = `${yearSongs.length} rilis resmi (MV/PV/DP) • ${yearSongViews.toLocaleString('id-ID')} total views era ${targetYear}`;
+
+      // World Best Performer & Stage 15%: benchmark 10 panggung/kota
+      p3Score = Math.min(100, ((yearStages.length + yearTours.length) / 10) * 100);
+      p3Detail = `${yearStages.length} Stage & Festival • ${yearTours.length} jadwal kota Peta Tur di ${targetYear}`;
+
+      // Global Regional Market Reach 10%: benchmark 450M Top 5 regional score
+      p4Score = Math.min(100, (top5Sum / 450000000) * 100);
+      const topLabels = (regional.top5 || []).filter(c => c.score > 0).slice(0, 3).map(c => `${c.flag} ${c.name}`).join(', ');
+      p4Detail = top5Sum > 0
+        ? `Top 5 getYearlyRegionalScore(): ${topLabels || 'Aktif'} (skor ${top5Sum.toLocaleString('id-ID')})`
+        : 'Menunggu aktivitas katalog regional tahun ' + targetYear;
+
+      // Global Popularity & Fandom Impact 10%: organic subs growth (no fan voting)
+      const deltaSubs = Number(yt.deltaSubscribers || 0);
+      const subsTotal = Number(yt.subscribers || 0);
+      p5Score = deltaSubs > 0
+        ? Math.min(100, (deltaSubs / 100000) * 100)
+        : Math.min(100, (subsTotal / 10000000) * 100);
+      p5Detail = deltaSubs > 0
+        ? `+${deltaSubs.toLocaleString('id-ID')} subscribers baru • Total ${subsTotal.toLocaleString('id-ID')} subs (100% organik)`
+        : `${subsTotal > 0 ? subsTotal.toLocaleString('id-ID') : 'Memuat'} subscribers @treasure • Tanpa voting manual`;
+    }
+
+    const pillars = [
+      {
+        num: 1, icon: '🎵', title: 'Digital — YouTube & Spotify',
+        weight: 45, score: p1Score, color: 'bg-rose-500',
+        note: spEnabled ? '30% YT + 15% Spotify' : '45% YT (Spotify Segera Aktif)',
+        detail: p1Detail,
+      },
+      {
+        num: 2, icon: '💿', title: 'Album & Era Catalog',
+        weight: 20, score: p2Score, color: 'bg-purple-500',
+        note: 'Rilis Resmi & Views Era',
+        detail: p2Detail,
+      },
+      {
+        num: 3, icon: '🎤', title: 'World Best Performer & Stage',
+        weight: 15, score: p3Score, color: 'bg-sky-500',
+        note: 'Stage & Festival + Peta Tur',
+        detail: p3Detail,
+      },
+      {
+        num: 4, icon: '🌍', title: 'Global Regional Market Reach',
+        weight: 10, score: p4Score, color: 'bg-emerald-500',
+        note: 'Top 5 getYearlyRegionalScore()',
+        detail: p4Detail,
+      },
+      {
+        num: 5, icon: '🚀', title: 'Global Popularity & Fandom Impact',
+        weight: 10, score: p5Score, color: 'bg-amber-500',
+        note: 'Subs Organik & Viral TikTok',
+        detail: p5Detail,
+      },
+    ].map(p => ({ ...p, weighted: (p.score * p.weight) / 100 }));
+
+    const total = pillars.reduce((acc, p) => acc + p.weighted, 0);
+    return { targetYear, isFutureReset, pillars, total };
+  }
+
+  function renderPwmaSummaryCard(selectedYear) {
+    const heading = document.getElementById('pwmaBoardHeading');
+    const badge = document.getElementById('pwmaBoardStatusBadge');
+    const cdEl = document.getElementById('pwmaResetCountdown');
+    const totalEl = document.getElementById('pwmaTotalScore');
+    const grid = document.getElementById('pwmaPillarsGrid');
+    const btn2027 = document.getElementById('pwmaYearBtn2027');
+    const btn2026 = document.getElementById('pwmaYearBtn2026');
+    if (!grid) return;
+
+    const info = getPwmaCycleState();
+    const activeYr = Number(selectedYear || window.__pwmaSelectedYear || (info.calYear >= 2027 ? info.calYear : 2027));
+    window.__pwmaSelectedYear = activeYr;
+
+    if (btn2027 && btn2026) {
+      btn2027.textContent = info.calYear >= 2027 ? `${info.calYear} (Berjalan)` : '2027 (Berjalan)';
+      btn2026.textContent = '2026 (Arsip Terkunci)';
+      [btn2027, btn2026].forEach(b => {
+        const isAct = Number(b.dataset.pwmayear) === activeYr;
+        b.className = 'pwma-year-btn px-3 py-1.5 rounded-lg transition ' + (isAct ? 'pw-gradient text-white shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white');
+        if (!b.dataset.pwmaBound) {
+          b.dataset.pwmaBound = '1';
+          b.addEventListener('click', () => renderPwmaSummaryCard(Number(b.dataset.pwmayear)));
+        }
+      });
+    }
+
+    const res = computePwma5Pillars(activeYr);
+    if (heading) heading.textContent = `🏆 Road to PWMA ${res.targetYear}`;
+    if (badge) {
+      badge.textContent = res.isFutureReset
+        ? `Reset 1 Jan ${res.targetYear} · Skor Awal 0`
+        : (res.targetYear === info.calYear ? `Periode 1 Jan – 31 Des ${res.targetYear}` : `Arsip Terkunci • ${res.targetYear}`);
+      badge.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ' + (
+        res.isFutureReset
+          ? 'bg-sky-500/15 text-sky-400'
+          : (res.targetYear === info.calYear ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400')
+      );
+    }
+    if (cdEl) {
+      cdEl.textContent = `⏳ Hitung mundur reset otomatis PWMA ${info.nextYear} (1 Januari ${info.nextYear}): ${info.daysToReset} hari lagi`;
+    }
+    if (totalEl) {
+      totalEl.textContent = res.total.toFixed(2).replace('.', ',');
+    }
+
+    grid.innerHTML = res.pillars.map(p => `
+      <div class="p-4 rounded-2xl bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800 space-y-2.5 ${p.num === 1 ? 'md:col-span-2' : ''}">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+              <span>${p.icon}</span>
+              <span>${p.num}. ${p.title}</span>
+            </div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${p.note}</div>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-500 dark:text-purple-300 text-[10px] font-extrabold">Bobot ${p.weight}%</span>
+            <div class="text-xs font-mono font-extrabold text-slate-800 dark:text-white mt-1">${p.weighted.toFixed(2).replace('.', ',')} <span class="text-[10px] text-slate-400 font-normal">/ ${p.weight}</span></div>
+          </div>
+        </div>
+        <div class="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+          <div class="h-full rounded-full ${p.color} transition-all duration-500" style="width: ${Math.max(0, Math.min(100, p.score)).toFixed(1)}%;"></div>
+        </div>
+        <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">${p.detail}</div>
+      </div>
+    `).join('');
+  }
+  window.renderPwmaSummaryCard = renderPwmaSummaryCard;
+  renderPwmaSummaryCard(2026);
+
+  // Sub-Tab Switcher: PWMA
+  document.querySelectorAll('.pwma-subtab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.pwmatab;
+      document.querySelectorAll('.pwma-subtab-btn').forEach(b => {
+        const isAct = b.dataset.pwmatab === target;
+        b.className = 'pwma-subtab-btn px-4 py-2 rounded-xl text-xs transition ' + (isAct ? 'font-extrabold pw-gradient text-white shadow-sm' : 'font-bold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10');
+      });
+      document.querySelectorAll('.pwma-tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `pwmaTabPanel-${target}`);
+      });
+    });
+  });
+
+  // Sub-Tab Switcher: Katalog
+  document.querySelectorAll('.katalog-subtab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.kattab;
+      document.querySelectorAll('.katalog-subtab-btn').forEach(b => {
+        const isAct = b.dataset.kattab === target;
+        b.className = 'katalog-subtab-btn px-4 py-2 rounded-xl text-xs transition ' + (isAct ? 'font-extrabold pw-gradient text-white shadow-sm' : 'font-bold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10');
+      });
+      document.querySelectorAll('.katalog-tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `katalogTabPanel-${target}`);
+      });
+    });
+  });
 
   renderReleaseArchive();
   renderAwardsAndStages();
