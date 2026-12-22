@@ -11655,18 +11655,22 @@ function init() {
 
       if (!rows.length) {
         tbodyRows = `<tr><td colspan="7" class="py-8 px-4 text-center text-xs text-slate-400">Belum ada kandidat tercatat untuk kategori ini pada tahun ${data.year}.</td></tr>`;
-        theadCols = `<th class="py-2.5 px-3">Rank</th><th class="py-2.5 px-3">Kandidat</th><th class="py-2.5 px-3 text-right">Total Skor</th>`;
+        theadCols = `<th class="py-2.5 px-3">RANK</th><th class="py-2.5 px-3">NOMINEE</th><th class="py-2.5 px-3 text-right">FINAL SCORE</th>`;
       } else if (isFansChoiceTable) {
         theadCols = `
-          <th class="py-2.5 px-3 text-center w-14">Rank</th>
-          <th class="py-2.5 px-3">Kandidat Lagu</th>
-          <th class="py-2.5 px-3 text-right">Fan Voting<br><span class="text-[9px] font-normal opacity-80">(90%)</span></th>
-          <th class="py-2.5 px-3 text-right">Spotify / Fallback<br><span class="text-[9px] font-normal opacity-80">(10%)</span></th>
-          <th class="py-2.5 px-3 text-right">Total</th>
-          <th class="py-2.5 px-3 text-center">Aksi Vote</th>`;
+          <th class="py-2.5 px-3 text-center w-14">RANK</th>
+          <th class="py-2.5 px-3">NOMINEE</th>
+          <th class="py-2.5 px-3 text-right">FANDOM VOTES</th>
+          <th class="py-2.5 px-3 text-right">FAN VOTING<br><span class="text-[9px] font-normal opacity-80">(90%)</span></th>
+          <th class="py-2.5 px-3 text-right">SPOTIFY DIGITAL<br><span class="text-[9px] font-normal opacity-80">(10%)</span></th>
+          <th class="py-2.5 px-3 text-right">FINAL SCORE<br><span class="text-[9px] font-normal opacity-80">(총점 · 100)</span></th>
+          <th class="py-2.5 px-3 text-center">VOTE</th>`;
         tbodyRows = rows.map((r, i) => {
           const isWin = i === 0;
           const rankCellCls = isWin ? 'bg-pink-500 text-white font-extrabold' : 'text-slate-400 font-bold';
+          const fv90 = Math.min(90, Math.max(0, Number(r.voteScore || 0)));
+          const sp10 = Math.min(10, Math.max(0, Number(r.spScore || 0)));
+          const fin = Math.min(100, fv90 + sp10);
           const btnHtml = r.lockedToday
             ? `<button type="button" disabled class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${r.votedByMe ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/35' : 'bg-slate-200 dark:bg-slate-800 text-slate-400'} cursor-not-allowed whitespace-nowrap">${r.votedByMe ? '✅ Sudah Vote Hari Ini' : 'Terkunci'}</button>`
             : `<button type="button" data-fcvote="${r.id}" class="pwma-fc-vote-btn px-3 py-1 rounded-lg text-[10px] font-extrabold bg-pink-600 hover:bg-pink-500 text-white transition whitespace-nowrap">🗳️ Vote</button>`;
@@ -11680,32 +11684,42 @@ function init() {
                 </div>
                 <div class="text-[10px] text-slate-400 truncate">${r.type || 'MV'} · ${r.era || ''}</div>
               </td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs font-bold text-slate-700 dark:text-slate-200">${r.votes} Votes<div class="text-[9px] text-slate-400">${r.votePct.toFixed(1).replace('.', ',')}%</div></td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs font-semibold text-pink-400">${fv90.toFixed(2).replace('.', ',')}</td>
               <td class="py-2.5 px-3 text-right font-mono text-xs">
-                <div class="font-extrabold text-pink-400">${r.votes} Votes (${r.votePct.toFixed(1).replace('.', ',')}%)</div>
-                <div class="text-[9px] text-slate-400">Skor: ${r.voteScore.toFixed(2).replace('.', ',')}</div>
-              </td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs">
-                <div class="font-semibold text-emerald-400">${r.spScore.toFixed(2).replace('.', ',')}</div>
+                <div class="font-semibold text-emerald-400">${sp10.toFixed(2).replace('.', ',')}</div>
                 <div class="text-[9px] text-slate-400">${r.spSource}</div>
               </td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs sm:text-sm font-extrabold ${isWin ? 'text-pink-400' : 'text-purple-400'}">${r.score.toFixed(2).replace('.', ',')}</td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs sm:text-sm font-extrabold ${isWin ? 'text-pink-400' : 'text-purple-400'}">${fin.toFixed(2).replace('.', ',')}</td>
               <td class="py-2.5 px-3 text-center">${btnHtml}</td>
             </tr>`;
         }).join('');
       } else if (isTrackTable) {
         theadCols = `
-          <th class="py-2.5 px-3 text-center w-14">Rank</th>
-          <th class="py-2.5 px-3">Karya / Kandidat</th>
-          <th class="py-2.5 px-3 text-right">Views YT</th>
-          <th class="py-2.5 px-3 text-right">Digital YT+SP<br><span class="text-[9px] font-normal opacity-80">(Adaptif 60/40)</span></th>
-          <th class="py-2.5 px-3 text-right">Laju Harian<br><span class="text-[9px] font-normal opacity-80">(25%)</span></th>
-          <th class="py-2.5 px-3 text-right">Apresiasi<br><span class="text-[9px] font-normal opacity-80">(Likes÷Views 20%)</span></th>
-          <th class="py-2.5 px-3 text-right">Total</th>`;
+          <th class="py-2.5 px-3 text-center w-14">RANK</th>
+          <th class="py-2.5 px-3">NOMINEE</th>
+          <th class="py-2.5 px-3 text-right">CUMULATIVE STREAMS</th>
+          <th class="py-2.5 px-3 text-right">DIGITAL SONG<br><span class="text-[9px] font-normal opacity-80">(음원 · 55%)</span></th>
+          <th class="py-2.5 px-3 text-right">GLOBAL DIGITAL<br><span class="text-[9px] font-normal opacity-80">(글로벌 · 25%)</span></th>
+          <th class="py-2.5 px-3 text-right">SNS<br><span class="text-[9px] font-normal opacity-80">(소셜 · 20%)</span></th>
+          <th class="py-2.5 px-3 text-right">FINAL SCORE<br><span class="text-[9px] font-normal opacity-80">(총점 · 100)</span></th>`;
+        const maxDigRaw = Math.max(0.01, ...rows.map(x => Number(x.vScore || 0)));
+        const maxGlobRaw = Math.max(0.01, ...rows.map(x => Number(x.dScore || 0)));
+        const maxSnsRaw = Math.max(0.01, ...rows.map(x => Number(x.lScore || 0)));
         tbodyRows = rows.map((r, i) => {
           const isWin = activeCat.type === 'top5' ? i < 5 : i === 0;
           const rankCellCls = i === 0
             ? 'bg-emerald-500 text-slate-950 font-extrabold'
             : (isWin ? 'bg-purple-500/20 text-purple-300 font-extrabold' : 'text-slate-400 font-bold');
+          const dig55 = Math.min(55, Math.max(0, (Number(r.vScore || 0) / maxDigRaw) * 55));
+          const glob25 = Math.min(25, Math.max(0, Number(r.dScore || 0) > 0 ? (Number(r.dScore || 0) / maxGlobRaw) * 25 : 0));
+          const sns20 = Math.min(20, Math.max(0, Number(r.lScore || 0) > 0 ? (Number(r.lScore || 0) / maxSnsRaw) * 20 : 0));
+          const hasOnlyTwo = Number(r.dScore || 0) === 0;
+          const digAdj = hasOnlyTwo ? Math.min(55, (Number(r.vScore || 0) / maxDigRaw) * 55) : dig55;
+          const fin100 = Math.min(100, hasOnlyTwo ? (digAdj + Math.min(45, (Number(r.lScore || 0) / maxSnsRaw) * 45)) : (dig55 + glob25 + sns20));
+          const dispDig = Math.min(55, digAdj);
+          const dispGlob = Math.min(25, glob25);
+          const dispSns = Math.min(20, sns20);
           const likePct = r.views > 0 ? ((r.likes / r.views) * 100).toFixed(2).replace('.', ',') + '%' : '—';
           return `
             <tr class="border-t border-slate-200/70 dark:border-slate-800/80 hover:bg-purple-500/5 transition">
@@ -11718,31 +11732,39 @@ function init() {
                 <div class="text-[10px] text-slate-400 truncate">${r.type || 'MV'} · ${r.era || ''}</div>
               </td>
               <td class="py-2.5 px-3 text-right font-mono text-xs">${Number(r.views || 0).toLocaleString('id-ID')}</td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs text-sky-400 font-semibold">${Number(r.vScore || 0).toFixed(2).replace('.', ',')}</td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs text-sky-400 font-semibold">${dispDig.toFixed(2).replace('.', ',')}</td>
               <td class="py-2.5 px-3 text-right font-mono text-xs">
-                <div class="font-semibold text-amber-400">${Number(r.dScore || 0).toFixed(2).replace('.', ',')}</div>
+                <div class="font-semibold text-amber-400">${dispGlob.toFixed(2).replace('.', ',')}</div>
                 <div class="text-[9px] text-slate-400">+${fmtYtCompact(Math.round(r.daily || 0))}/hr</div>
               </td>
               <td class="py-2.5 px-3 text-right font-mono text-xs">
-                <div class="font-semibold text-pink-400">${Number(r.lScore || 0).toFixed(2).replace('.', ',')}</div>
+                <div class="font-semibold text-pink-400">${dispSns.toFixed(2).replace('.', ',')}</div>
                 <div class="text-[9px] text-slate-400">${likePct}</div>
               </td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs sm:text-sm font-extrabold ${isWin ? 'text-emerald-400' : 'text-purple-400'}">${Number(r.score || 0).toFixed(2).replace('.', ',')}</td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs sm:text-sm font-extrabold ${isWin ? 'text-emerald-400' : 'text-purple-400'}">${fin100.toFixed(2).replace('.', ',')}</td>
             </tr>`;
         }).join('');
       } else if (isStageTable) {
         theadCols = `
-          <th class="py-2.5 px-3 text-center w-14">Rank</th>
-          <th class="py-2.5 px-3">Panggung / Acara</th>
-          <th class="py-2.5 px-3 text-right">Setlist</th>
-          <th class="py-2.5 px-3 text-right">Klip Video</th>
-          <th class="py-2.5 px-3 text-right">Views Klip</th>
-          <th class="py-2.5 px-3 text-right">Total</th>`;
+          <th class="py-2.5 px-3 text-center w-14">RANK</th>
+          <th class="py-2.5 px-3">NOMINEE STAGE</th>
+          <th class="py-2.5 px-3 text-right">SETLIST &amp; CLIPS</th>
+          <th class="py-2.5 px-3 text-right">STAGE SCORE<br><span class="text-[9px] font-normal opacity-80">(45%)</span></th>
+          <th class="py-2.5 px-3 text-right">TOUR &amp; FESTIVAL<br><span class="text-[9px] font-normal opacity-80">(35%)</span></th>
+          <th class="py-2.5 px-3 text-right">SNS REACTION<br><span class="text-[9px] font-normal opacity-80">(20%)</span></th>
+          <th class="py-2.5 px-3 text-right">FINAL SCORE<br><span class="text-[9px] font-normal opacity-80">(총점 · 100)</span></th>`;
+        const maxSet = Math.max(1, ...rows.map(x => Number(x.setlistCount || 0)));
+        const maxClip = Math.max(1, ...rows.map(x => Number(x.clipCount || 0)));
+        const maxStViews = Math.max(1, ...rows.map(x => Number(x.liveStageViews || 0)));
         tbodyRows = rows.map((r, i) => {
           const isWin = activeCat.type === 'top5' ? i < 5 : i === 0;
           const rankCellCls = i === 0
             ? 'bg-emerald-500 text-slate-950 font-extrabold'
             : (isWin ? 'bg-purple-500/20 text-purple-300 font-extrabold' : 'text-slate-400 font-bold');
+          const stage45 = Math.min(45, ((Number(r.clipCount || 0) / maxClip) * 28) + ((Number(r.setlistCount || 0) / maxSet) * 17));
+          const tour35 = Math.min(35, ((Number(r.setlistCount || 0) / maxSet) * 25) + (/festival|festa|kcon|bof|mama|kgma|tma|gayo/i.test(String(r.name || '')) ? 10 : 4));
+          const sns20 = Math.min(20, r.liveStageViews > 0 ? ((Number(r.liveStageViews) / maxStViews) * 20) : Math.min(20, (Number(r.clipCount || 0) / maxClip) * 14));
+          const fin100 = Math.min(100, stage45 + tour35 + sns20);
           return `
             <tr class="border-t border-slate-200/70 dark:border-slate-800/80 hover:bg-purple-500/5 transition">
               <td class="py-2.5 px-2 text-center font-mono text-xs ${rankCellCls}">${i + 1}</td>
@@ -11753,23 +11775,25 @@ function init() {
                 </div>
                 <div class="text-[10px] text-slate-400 truncate">${r.venue || r.date || ''}</div>
               </td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs">${r.setlistCount || 0} lagu</td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs">${r.clipCount || 0} klip</td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs">${r.liveStageViews > 0 ? Number(r.liveStageViews).toLocaleString('id-ID') : '—'}</td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs sm:text-sm font-extrabold ${isWin ? 'text-emerald-400' : 'text-purple-400'}">${Number(r.score || 0).toFixed(2).replace('.', ',')}</td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs">${r.setlistCount || 0} lagu · ${r.clipCount || 0} klip</td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs font-semibold text-sky-400">${stage45.toFixed(2).replace('.', ',')}</td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs font-semibold text-amber-400">${tour35.toFixed(2).replace('.', ',')}</td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs font-semibold text-pink-400">${sns20.toFixed(2).replace('.', ',')}</td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs sm:text-sm font-extrabold ${isWin ? 'text-emerald-400' : 'text-purple-400'}">${fin100.toFixed(2).replace('.', ',')}</td>
             </tr>`;
         }).join('');
       } else {
         theadCols = `
-          <th class="py-2.5 px-3 text-center w-14">Rank</th>
-          <th class="py-2.5 px-3">Kandidat / Karya</th>
-          <th class="py-2.5 px-3">Detail Statistik Pendukung</th>
-          <th class="py-2.5 px-3 text-right">Total</th>`;
+          <th class="py-2.5 px-3 text-center w-14">RANK</th>
+          <th class="py-2.5 px-3">NOMINEE</th>
+          <th class="py-2.5 px-3">DETAIL METRIK PENDUKUNG</th>
+          <th class="py-2.5 px-3 text-right">FINAL SCORE<br><span class="text-[9px] font-normal opacity-80">(총점 · 100)</span></th>`;
         tbodyRows = rows.map((r, i) => {
           const isWin = activeCat.type === 'top5' ? i < 5 : i === 0;
           const rankCellCls = i === 0
             ? 'bg-emerald-500 text-slate-950 font-extrabold'
             : (isWin ? 'bg-purple-500/20 text-purple-300 font-extrabold' : 'text-slate-400 font-bold');
+          const fin100 = Math.min(100, Math.max(0, Number(r.score || 0)));
           return `
             <tr class="border-t border-slate-200/70 dark:border-slate-800/80 hover:bg-purple-500/5 transition">
               <td class="py-2.5 px-2 text-center font-mono text-xs ${rankCellCls}">${i + 1}</td>
@@ -11778,7 +11802,7 @@ function init() {
                 ${isWin ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-emerald-500/15 text-emerald-400">${activeCat.type === 'top5' ? 'WINNER' : '#1'}</span>` : ''}
               </td>
               <td class="py-2.5 px-3 text-[11px] text-slate-500 dark:text-slate-400">${r.statText || ''}</td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs sm:text-sm font-extrabold ${isWin ? 'text-emerald-400' : 'text-purple-400'}">${Number(r.score || 0).toFixed(2).replace('.', ',')}</td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs sm:text-sm font-extrabold ${isWin ? 'text-emerald-400' : 'text-purple-400'}">${fin100.toFixed(2).replace('.', ',')}</td>
             </tr>`;
         }).join('');
       }
