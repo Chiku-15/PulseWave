@@ -857,13 +857,64 @@
           </div>
         </div>
 
+        <!-- TABEL KOMPONEN METRIK PENILAIAN (KRITERIA SKOR RESMI PWMA) -->
+        <div class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-purple-500/35 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">📋 Komponen Metrik Penilaian (Kriteria Skor Resmi PWMA)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Seluruh skor dihitung <strong>100% otomatis</strong> dengan mode adaptif <strong>60% YouTube + 40% Spotify</strong> (otomatis <strong>100% YouTube</strong> sementara bila data Spotify suatu lagu masih <code>0</code> / dalam persiapan).
+              </p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[11px] font-bold shrink-0">Mode Adaptif YT + Spotify</span>
+          </div>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-800">
+            <table class="w-full text-left border-collapse text-xs min-w-[640px]">
+              <thead>
+                <tr class="bg-slate-100 dark:bg-[#161B33] text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-300 font-extrabold">
+                  <th class="py-3 px-4 w-[26%]">Komponen Penilaian</th>
+                  <th class="py-3 px-4 w-[42%]">Sumber Data di PulseWave</th>
+                  <th class="py-3 px-4 w-[32%]">Fokus Kategori</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200/70 dark:divide-slate-800/80 bg-white dark:bg-[#0B0E1A]">
+                <tr class="hover:bg-purple-500/5 transition">
+                  <td class="py-3 px-4 font-extrabold">🎵 Digital Streaming &amp; Views (YT &amp; Spotify)</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Gabungan akumulasi tayangan &amp; laju harian <strong>YouTube (<code>@treasure</code> / <code>live-stats.json</code>)</strong> serta jumlah pemutaran <strong>Spotify Streams</strong> pada katalog lagu.</td>
+                  <td class="py-3 px-4 text-slate-500 dark:text-slate-400 italic">Song of the Year, Digital Bonsang, Best B-Side Song, Best Japanese Release</td>
+                </tr>
+                <tr class="hover:bg-purple-500/5 transition">
+                  <td class="py-3 px-4 font-extrabold">💿 Katalog Era &amp; Album</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Rata-rata performa seluruh <em>tracklist</em> dalam satu era rilisan (otomatis adaptif tanpa penalti untuk <em>Single</em>).</td>
+                  <td class="py-3 px-4 text-slate-500 dark:text-slate-400 italic">Project / Era of the Year, Best Era Concept</td>
+                </tr>
+                <tr class="hover:bg-purple-500/5 transition">
+                  <td class="py-3 px-4 font-extrabold">🎤 Aksi Panggung &amp; Koreografi</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Arsip jadwal konser tur, festival internasional (<code>Events</code>), serta klip <em>Live Stage</em> &amp; <em>Dance Practice</em>.</td>
+                  <td class="py-3 px-4 text-slate-500 dark:text-slate-400 italic">Stage / Performance of the Year, Stage Bonsang, Best Festival, Best Award Show, Best Choreography</td>
+                </tr>
+                <tr class="hover:bg-purple-500/5 transition">
+                  <td class="py-3 px-4 font-extrabold">💖 Data Global &amp; Fan Voting</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Sebaran pendengar lintas negara (<em>Leaderboard Negara</em>), voting interaktif khusus kategori <em>Fans' Choice</em> (<strong>90% Vote + 10% Spotify Streams</strong>), serta dukungan organik (<em>Likes</em>).</td>
+                  <td class="py-3 px-4 text-slate-500 dark:text-slate-400 italic">Global Impact of the Year, Milestone / Moment of the Year, Fans' Choice of the Year</td>
+                </tr>
+                <tr class="hover:bg-purple-500/5 transition">
+                  <td class="py-3 px-4 font-extrabold">🎬 Kualitas Visual &amp; Musikalitas</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Daya tahan pemutaran harian (<em>Replay Value</em>), rasio apresiasi mendalam (<code>Likes ÷ Views</code>), serta produksi visual MV &amp; <em>styling</em>.</td>
+                  <td class="py-3 px-4 text-slate-500 dark:text-slate-400 italic">Best Official Video, Best Vocal, Best Dance, Best Hip-Hop, Best Lyricism, Best Stage Styling</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         <!-- 25 KATEGORI PENGHARGAAN PWMA (100% OTOMATIS) -->
         <div class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">🏅 25 Kategori Penghargaan PWMA <span id="pwmaCatYearBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-400">2026</span></h2>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Auto-scoring &amp; auto-filtering 100% dari <code>live-stats.json</code>, katalog diskografi, Events, dan Peringkat Negara Tahunan — rumus adil <code>55% Views + 25% Laju Harian + 20% Apresiasi (Likes ÷ Views)</code>.
+                Dihitung 100% otomatis berdasarkan <strong>5 Komponen Metrik Resmi PWMA (YT &amp; Spotify)</strong> di atas sesuai fokus masing-masing kategori.
               </p>
             </div>
             <div id="pwmaCatFilterBar" class="flex flex-wrap gap-1.5 text-[11px] font-bold shrink-0">

@@ -11027,6 +11027,7 @@ function init() {
       const views = Number(s.ytViews || 0);
       const daily = Number(s.ytDaily || s.weeklyGain / 7 || 0);
       const likes = Number(s.ytLikes || 0);
+      const spotifyStreams = Number(s.spotifyStreams || 0);
       const comments = Number(s.ytComments || 0);
       const tLow = (String(s.title || '') + ' ' + String(s.shortTitle || '')).toLowerCase();
       const lv = liveVids.find(v => String(v.title || '').toLowerCase().includes(String(s.shortTitle || '').toLowerCase().split('(')[0].trim()));
@@ -11045,6 +11046,7 @@ function init() {
         isTitle: Boolean(s.isTitle),
         year: Number(s.year || 0),
         views: finalViews,
+        spotifyStreams,
         daily,
         likes: finalLikes,
         comments: finalComments,
@@ -11058,6 +11060,7 @@ function init() {
 
     const yearTracks = enrichedTracks.filter(t => t.year === targetYear);
     const maxV = Math.max(1, ...yearTracks.map(t => t.views));
+    const maxSp = Math.max(0, ...yearTracks.map(t => Number(t.spotifyStreams || 0)));
     const maxD = Math.max(1, ...yearTracks.map(t => t.daily));
     const maxLR = Math.max(0.0001, ...yearTracks.map(t => t.likeRatio));
     const maxCR = Math.max(0.0001, ...yearTracks.map(t => t.commentRatio));
@@ -11073,16 +11076,22 @@ function init() {
 
     const scoredTracks = yearTracks
       .map(t => {
-        const vNorm = t.views > 0 ? (t.views / maxV) * 55 : 0;
+        const hasSp = Number(t.spotifyStreams || 0) > 0 && maxSp > 0;
+        const ytPct = t.views > 0 ? (t.views / maxV) : 0;
+        const spPct = hasSp ? (Number(t.spotifyStreams || 0) / maxSp) : 0;
+        const digitalBlend = hasSp ? ((ytPct * 0.60) + (spPct * 0.40)) : ytPct;
+        const vNorm = digitalBlend * 55;
         const dNorm = t.views > 0 ? (t.daily / maxD) * 25 : 0;
         const lNorm = t.views > 0 ? (t.likeRatio / maxLR) * 20 : 0;
+        const modeLabel = hasSp ? '60% YT + 40% Spotify' : '100% YT (adaptif)';
         return {
           ...t,
           vScore: vNorm,
           dScore: dNorm,
           lScore: lNorm,
+          digitalMode: modeLabel,
           score: Math.min(100, vNorm + dNorm + lNorm),
-          statText: `${fmtYtCompact(t.views)} views · +${fmtYtCompact(Math.round(t.daily))}/hr · ${(t.likeRatio * 100).toFixed(2).replace('.', ',')}% likes`,
+          statText: `${fmtYtCompact(t.views)} views · +${fmtYtCompact(Math.round(t.daily))}/hr · ${(t.likeRatio * 100).toFixed(2).replace('.', ',')}% likes · ${modeLabel}`,
         };
       })
       .sort((a, b) => b.score - a.score);
@@ -11571,7 +11580,7 @@ function init() {
           <th class="py-2.5 px-3 text-center w-14">Rank</th>
           <th class="py-2.5 px-3">Karya / Kandidat</th>
           <th class="py-2.5 px-3 text-right">Views YT</th>
-          <th class="py-2.5 px-3 text-right">Skor Views<br><span class="text-[9px] font-normal opacity-80">(55%)</span></th>
+          <th class="py-2.5 px-3 text-right">Digital YT+SP<br><span class="text-[9px] font-normal opacity-80">(Adaptif 60/40)</span></th>
           <th class="py-2.5 px-3 text-right">Laju Harian<br><span class="text-[9px] font-normal opacity-80">(25%)</span></th>
           <th class="py-2.5 px-3 text-right">Apresiasi<br><span class="text-[9px] font-normal opacity-80">(Likes÷Views 20%)</span></th>
           <th class="py-2.5 px-3 text-right">Total</th>`;
@@ -11679,7 +11688,7 @@ function init() {
           </table>
         </div>
         <div class="px-4 py-2.5 bg-purple-500/10 border-t border-purple-500/25 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-          <span class="font-bold text-purple-600 dark:text-purple-300">${isFansChoiceTable ? "Kriteria Khusus #17: 90% Fan Voting (1 suara/hari/perangkat) + 10% Spotify Streams (fallback katalog)" : "Kriteria: 55% Views/Streams + 25% Laju Harian + 20% Apresiasi (Likes ÷ Views)"}</span>
+          <span class="font-bold text-purple-600 dark:text-purple-300">${isFansChoiceTable ? "Kriteria Khusus #17: 90% Fan Voting (1 suara/hari/perangkat) + 10% Spotify Streams (fallback katalog)" : "Dihitung 100% otomatis berdasarkan 5 Komponen Metrik Resmi PWMA (YT & Spotify) di atas sesuai fokus masing-masing kategori."}</span>
           <span class="text-slate-500 dark:text-slate-400 font-semibold">100% Otomatis · Tanpa Voting Manual · @treasure</span>
         </div>
       `;
