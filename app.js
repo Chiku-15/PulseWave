@@ -11020,6 +11020,103 @@ function init() {
   }
   window.castFansChoiceVote = castFansChoiceVote;
 
+  // =========================================================================
+  // SUMBER TUNGGAL BOBOT MATRIKS BIG 4 AWARDS (DIPAKAI LANGSUNG OLEH #01-#25)
+  // =========================================================================
+  const PWMA_MATRIX_WEIGHTS = {
+    1:  { digital: 60, album: 0,  globalStage: 20, curation: 20, fanVote: 0  },
+    2:  { digital: 0,  album: 60, globalStage: 0,  curation: 40, fanVote: 0  },
+    3:  { digital: 0,  album: 0,  globalStage: 60, curation: 40, fanVote: 0  },
+    4:  { digital: 30, album: 0,  globalStage: 50, curation: 20, fanVote: 0  },
+    5:  { digital: 0,  album: 0,  globalStage: 40, curation: 60, fanVote: 0  },
+    6:  { digital: 50, album: 0,  globalStage: 0,  curation: 50, fanVote: 0  },
+    7:  { digital: 40, album: 0,  globalStage: 0,  curation: 60, fanVote: 0  },
+    8:  { digital: 50, album: 0,  globalStage: 0,  curation: 50, fanVote: 0  },
+    9:  { digital: 70, album: 0,  globalStage: 0,  curation: 30, fanVote: 0  },
+    10: { digital: 70, album: 0,  globalStage: 0,  curation: 30, fanVote: 0  },
+    11: { digital: 30, album: 0,  globalStage: 0,  curation: 70, fanVote: 0  },
+    12: { digital: 30, album: 0,  globalStage: 0,  curation: 70, fanVote: 0  },
+    13: { digital: 0,  album: 0,  globalStage: 0,  curation: 100, fanVote: 0 },
+    14: { digital: 0,  album: 0,  globalStage: 0,  curation: 100, fanVote: 0 },
+    15: { digital: 0,  album: 0,  globalStage: 0,  curation: 100, fanVote: 0 },
+    16: { digital: 0,  album: 0,  globalStage: 0,  curation: 100, fanVote: 0 },
+    17: { digital: 10, album: 0,  globalStage: 0,  curation: 0,  fanVote: 90 },
+    18: { digital: 0,  album: 0,  globalStage: 60, curation: 40, fanVote: 0  },
+    19: { digital: 0,  album: 0,  globalStage: 60, curation: 40, fanVote: 0  },
+    20: { digital: 0,  album: 0,  globalStage: 60, curation: 40, fanVote: 0  },
+    21: { digital: 80, album: 0,  globalStage: 20, curation: 0,  fanVote: 0  },
+    22: { digital: 0,  album: 0,  globalStage: 70, curation: 30, fanVote: 0  },
+    23: { digital: 0,  album: 0,  globalStage: 0,  curation: 100, fanVote: 0 },
+    24: { digital: 0,  album: 0,  globalStage: 0,  curation: 100, fanVote: 0 },
+    25: { digital: 80, album: 0,  globalStage: 0,  curation: 20, fanVote: 0  },
+  };
+
+  function applyMatrixWeights(cat) {
+    const w = PWMA_MATRIX_WEIGHTS[cat.num] || { digital: 60, album: 0, globalStage: 20, curation: 20, fanVote: 0 };
+    const list = Array.isArray(cat.items) ? cat.items : [];
+    if (!list.length) return { ...cat, weights: w, items: [] };
+
+    // #17 Fans' Choice already uses exact 90% Fan Vote + 10% Spotify proportional
+    if (cat.isFansChoice) {
+      return {
+        ...cat,
+        weights: w,
+        items: list.map(it => ({
+          ...it,
+          mDigital: Math.min(w.digital, Number(it.spScore || 0)),
+          mAlbum: 0,
+          mGlobalStage: 0,
+          mCuration: 0,
+          mFanVote: Math.min(w.fanVote, Number(it.voteScore || 0)),
+          score: Math.min(100, Number(it.spScore || 0) + Number(it.voteScore || 0)),
+        })),
+      };
+    }
+
+    // Extract raw indicator values per candidate (never negative)
+    const rawArr = list.map(it => {
+      const views = Number(it.views || it.liveStageViews || 0);
+      const sp = Number(it.spotifyStreams || 0);
+      const hasSp = sp > 0;
+      const digRaw = views > 0 || hasSp ? (hasSp ? (views * 0.6 + sp * 0.4) : views) : Number(it.score || 0);
+      const albRaw = views > 0 ? views : Number(it.score || 0);
+      const gsRaw = Number(it.setlistCount || 0) > 0
+        ? (Number(it.setlistCount || 0) * 10 + Number(it.clipCount || 0) * 8 + (Number(it.liveStageViews || 0) / 200000))
+        : (Number(it.dScore || 0) > 0 ? Number(it.dScore) : (Number(it.score || 0) * 0.6 + Number(it.views || 0) / 5000000));
+      const curRaw = Number(it.lScore || 0) > 0
+        ? Number(it.lScore)
+        : (Number(it.likes || 0) > 0 && Number(it.views || 0) > 0
+          ? Math.log1p((Number(it.likes) / Number(it.views)) * 1000) * 10
+          : (Number(it.conceptScore || 0) > 0 ? Number(it.conceptScore) : Number(it.score || 0)));
+      return { it, digRaw, albRaw, gsRaw, curRaw };
+    });
+
+    const maxDig = Math.max(0.0001, ...rawArr.map(x => x.digRaw));
+    const maxAlb = Math.max(0.0001, ...rawArr.map(x => x.albRaw));
+    const maxGS  = Math.max(0.0001, ...rawArr.map(x => x.gsRaw));
+    const maxCur = Math.max(0.0001, ...rawArr.map(x => x.curRaw));
+
+    const scored = rawArr.map(x => {
+      const mDigital = w.digital > 0 ? Math.min(w.digital, (x.digRaw / maxDig) * w.digital) : 0;
+      const mAlbum = w.album > 0 ? Math.min(w.album, (x.albRaw / maxAlb) * w.album) : 0;
+      const mGlobalStage = w.globalStage > 0 ? Math.min(w.globalStage, (x.gsRaw / maxGS) * w.globalStage) : 0;
+      const mCuration = w.curation > 0 ? Math.min(w.curation, (x.curRaw / maxCur) * w.curation) : 0;
+      const mFanVote = 0;
+      const finalScore = Math.min(100, mDigital + mAlbum + mGlobalStage + mCuration + mFanVote);
+      return {
+        ...x.it,
+        mDigital,
+        mAlbum,
+        mGlobalStage,
+        mCuration,
+        mFanVote,
+        score: finalScore,
+      };
+    }).sort((a, b) => b.score - a.score);
+
+    return { ...cat, weights: w, items: scored };
+  }
+
   function runAutoPWMA(year) {
     const targetYear = Number(year || window.__pwmaSelectedYear || 2026);
     const info = getPwmaCycleState();
@@ -11125,10 +11222,16 @@ function init() {
       const typesCount = new Set(e.tracks.map(x => x.type)).size;
       const eraTotalScore = Math.min(100, (avg * 0.50) + ((e.views / maxEraViews) * 40) + Math.min(10, e.tracks.length * 2.5));
       const conceptTotalScore = Math.min(100, (avg * 0.45) + ((e.views / maxEraViews) * 35) + Math.min(20, typesCount * 7));
+      const eraLikes = e.tracks.reduce((a, b) => a + Number(b.likes || 0), 0);
       return {
         name: e.name,
+        views: e.views,
+        likes: eraLikes,
+        type: `${e.tracks.length} rilis · ${typesCount} format`,
+        era: e.name,
         score: eraTotalScore,
         conceptScore: conceptTotalScore,
+        lScore: Math.min(100, (avg * 0.6) + Math.min(40, typesCount * 13)),
         statText: `${e.tracks.length} rilis · ${fmtYtCompact(e.views)} views · ${typesCount} format (rata-rata ${avg.toFixed(1).replace('.', ',')} pts)`,
       };
     }).sort((a, b) => b.score - a.score);
@@ -11418,7 +11521,7 @@ function init() {
       { num: 25, group: 'bonsang', type: 'top5', icon: '🌟', title: 'B-Side Tracks (Top 5)', desc: 'Top 5 B-Side: 100% Digital Streaming + Rasio Likes.', items: bSideItems },
     ];
 
-    return { year: targetYear, isLocked2026, statusLabel, categories };
+    return { year: targetYear, isLocked2026, statusLabel, categories: categories.map(applyMatrixWeights) };
   }
   window.runAutoPWMA = runAutoPWMA;
 
@@ -11653,156 +11756,59 @@ function init() {
       let theadCols = '';
       let tbodyRows = '';
 
+      const w = (activeCat && activeCat.weights) || PWMA_MATRIX_WEIGHTS[activeCat.num] || { digital: 60, album: 0, globalStage: 20, curation: 20, fanVote: 0 };
+      const showViewsCol = rows.some(r => Number(r.views || 0) > 0);
+      const showStageMetaCol = !showViewsCol && rows.some(r => Number(r.setlistCount || 0) > 0);
+      const activeCols = [];
+      if (w.digital > 0) activeCols.push({ key: 'mDigital', label: 'DIGITAL SONG', sub: `음원 · ${w.digital}%`, cls: 'text-sky-400', max: w.digital });
+      if (w.album > 0) activeCols.push({ key: 'mAlbum', label: 'ALBUM & ERA', sub: `앨범 · ${w.album}%`, cls: 'text-emerald-400', max: w.album });
+      if (w.globalStage > 0) activeCols.push({ key: 'mGlobalStage', label: 'GLOBAL / STAGE', sub: `글로벌·무대 · ${w.globalStage}%`, cls: 'text-amber-400', max: w.globalStage });
+      if (w.curation > 0) activeCols.push({ key: 'mCuration', label: 'CURATION / SNS', sub: `심사·소셜 · ${w.curation}%`, cls: 'text-purple-400', max: w.curation });
+      if (w.fanVote > 0) activeCols.push({ key: 'mFanVote', label: 'FAN VOTING', sub: `투표 · ${w.fanVote}%`, cls: 'text-pink-400', max: w.fanVote });
+
       if (!rows.length) {
-        tbodyRows = `<tr><td colspan="7" class="py-8 px-4 text-center text-xs text-slate-400">Belum ada kandidat tercatat untuk kategori ini pada tahun ${data.year}.</td></tr>`;
         theadCols = `<th class="py-2.5 px-3">RANK</th><th class="py-2.5 px-3">NOMINEE</th><th class="py-2.5 px-3 text-right">FINAL SCORE</th>`;
-      } else if (isFansChoiceTable) {
-        theadCols = `
-          <th class="py-2.5 px-3 text-center w-14">RANK</th>
-          <th class="py-2.5 px-3">NOMINEE</th>
-          <th class="py-2.5 px-3 text-right">FANDOM VOTES</th>
-          <th class="py-2.5 px-3 text-right">FAN VOTING<br><span class="text-[9px] font-normal opacity-80">(90%)</span></th>
-          <th class="py-2.5 px-3 text-right">SPOTIFY DIGITAL<br><span class="text-[9px] font-normal opacity-80">(10%)</span></th>
-          <th class="py-2.5 px-3 text-right">FINAL SCORE<br><span class="text-[9px] font-normal opacity-80">(총점 · 100)</span></th>
-          <th class="py-2.5 px-3 text-center">VOTE</th>`;
-        tbodyRows = rows.map((r, i) => {
-          const isWin = i === 0;
-          const rankCellCls = isWin ? 'bg-pink-500 text-white font-extrabold' : 'text-slate-400 font-bold';
-          const fv90 = Math.min(90, Math.max(0, Number(r.voteScore || 0)));
-          const sp10 = Math.min(10, Math.max(0, Number(r.spScore || 0)));
-          const fin = Math.min(100, fv90 + sp10);
-          const btnHtml = r.lockedToday
-            ? `<button type="button" disabled class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${r.votedByMe ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/35' : 'bg-slate-200 dark:bg-slate-800 text-slate-400'} cursor-not-allowed whitespace-nowrap">${r.votedByMe ? '✅ Sudah Vote Hari Ini' : 'Terkunci'}</button>`
-            : `<button type="button" data-fcvote="${r.id}" class="pwma-fc-vote-btn px-3 py-1 rounded-lg text-[10px] font-extrabold bg-pink-600 hover:bg-pink-500 text-white transition whitespace-nowrap">🗳️ Vote</button>`;
-          return `
-            <tr class="border-t border-slate-200/70 dark:border-slate-800/80 hover:bg-pink-500/5 transition">
-              <td class="py-2.5 px-2 text-center font-mono text-xs ${rankCellCls}">${i + 1}</td>
-              <td class="py-2.5 px-3">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="font-extrabold text-xs sm:text-sm truncate">${r.name}</span>
-                  ${isWin ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-pink-500/15 text-pink-400 shrink-0">💖 #1</span>' : ''}
-                </div>
-                <div class="text-[10px] text-slate-400 truncate">${r.type || 'MV'} · ${r.era || ''}</div>
-              </td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs font-bold text-slate-700 dark:text-slate-200">${r.votes} Votes<div class="text-[9px] text-slate-400">${r.votePct.toFixed(1).replace('.', ',')}%</div></td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs font-semibold text-pink-400">${fv90.toFixed(2).replace('.', ',')}</td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs">
-                <div class="font-semibold text-emerald-400">${sp10.toFixed(2).replace('.', ',')}</div>
-                <div class="text-[9px] text-slate-400">${r.spSource}</div>
-              </td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs sm:text-sm font-extrabold ${isWin ? 'text-pink-400' : 'text-purple-400'}">${fin.toFixed(2).replace('.', ',')}</td>
-              <td class="py-2.5 px-3 text-center">${btnHtml}</td>
-            </tr>`;
-        }).join('');
-      } else if (isTrackTable) {
-        theadCols = `
-          <th class="py-2.5 px-3 text-center w-14">RANK</th>
-          <th class="py-2.5 px-3">NOMINEE</th>
-          <th class="py-2.5 px-3 text-right">CUMULATIVE STREAMS</th>
-          <th class="py-2.5 px-3 text-right">DIGITAL SONG<br><span class="text-[9px] font-normal opacity-80">(음원 · YT/SP)</span></th>
-          <th class="py-2.5 px-3 text-right">GLOBAL / STAGE<br><span class="text-[9px] font-normal opacity-80">(글로벌 · 무대)</span></th>
-          <th class="py-2.5 px-3 text-right">CURATION / SNS<br><span class="text-[9px] font-normal opacity-80">(심사 · 소셜)</span></th>
-          <th class="py-2.5 px-3 text-right">FINAL SCORE<br><span class="text-[9px] font-normal opacity-80">(총점 · 100)</span></th>`;
-        const maxDigRaw = Math.max(0.01, ...rows.map(x => Number(x.vScore || 0)));
-        const maxGlobRaw = Math.max(0.01, ...rows.map(x => Number(x.dScore || 0)));
-        const maxSnsRaw = Math.max(0.01, ...rows.map(x => Number(x.lScore || 0)));
-        tbodyRows = rows.map((r, i) => {
-          const isWin = activeCat.type === 'top5' ? i < 5 : i === 0;
-          const rankCellCls = i === 0
-            ? 'bg-emerald-500 text-slate-950 font-extrabold'
-            : (isWin ? 'bg-purple-500/20 text-purple-300 font-extrabold' : 'text-slate-400 font-bold');
-          const dig55 = Math.min(55, Math.max(0, (Number(r.vScore || 0) / maxDigRaw) * 55));
-          const glob25 = Math.min(25, Math.max(0, Number(r.dScore || 0) > 0 ? (Number(r.dScore || 0) / maxGlobRaw) * 25 : 0));
-          const sns20 = Math.min(20, Math.max(0, Number(r.lScore || 0) > 0 ? (Number(r.lScore || 0) / maxSnsRaw) * 20 : 0));
-          const hasOnlyTwo = Number(r.dScore || 0) === 0;
-          const digAdj = hasOnlyTwo ? Math.min(55, (Number(r.vScore || 0) / maxDigRaw) * 55) : dig55;
-          const fin100 = Math.min(100, hasOnlyTwo ? (digAdj + Math.min(45, (Number(r.lScore || 0) / maxSnsRaw) * 45)) : (dig55 + glob25 + sns20));
-          const dispDig = Math.min(55, digAdj);
-          const dispGlob = Math.min(25, glob25);
-          const dispSns = Math.min(20, sns20);
-          const likePct = r.views > 0 ? ((r.likes / r.views) * 100).toFixed(2).replace('.', ',') + '%' : '—';
-          return `
-            <tr class="border-t border-slate-200/70 dark:border-slate-800/80 hover:bg-purple-500/5 transition">
-              <td class="py-2.5 px-2 text-center font-mono text-xs ${rankCellCls}">${i + 1}</td>
-              <td class="py-2.5 px-3">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="font-extrabold text-xs sm:text-sm truncate">${r.name}</span>
-                  ${isWin ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold ${i === 0 ? 'bg-emerald-500/15 text-emerald-400' : 'bg-purple-500/15 text-purple-300'} shrink-0">${activeCat.type === 'top5' ? 'WINNER' : '#1'}</span>` : ''}
-                </div>
-                <div class="text-[10px] text-slate-400 truncate">${r.type || 'MV'} · ${r.era || ''}</div>
-              </td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs">${Number(r.views || 0).toLocaleString('id-ID')}</td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs text-sky-400 font-semibold">${dispDig.toFixed(2).replace('.', ',')}</td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs">
-                <div class="font-semibold text-amber-400">${dispGlob.toFixed(2).replace('.', ',')}</div>
-                <div class="text-[9px] text-slate-400">+${fmtYtCompact(Math.round(r.daily || 0))}/hr</div>
-              </td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs">
-                <div class="font-semibold text-pink-400">${dispSns.toFixed(2).replace('.', ',')}</div>
-                <div class="text-[9px] text-slate-400">${likePct}</div>
-              </td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs sm:text-sm font-extrabold ${isWin ? 'text-emerald-400' : 'text-purple-400'}">${fin100.toFixed(2).replace('.', ',')}</td>
-            </tr>`;
-        }).join('');
-      } else if (isStageTable) {
-        theadCols = `
-          <th class="py-2.5 px-3 text-center w-14">RANK</th>
-          <th class="py-2.5 px-3">NOMINEE STAGE</th>
-          <th class="py-2.5 px-3 text-right">SETLIST &amp; CLIPS</th>
-          <th class="py-2.5 px-3 text-right">STAGE SCORE<br><span class="text-[9px] font-normal opacity-80">(45%)</span></th>
-          <th class="py-2.5 px-3 text-right">TOUR &amp; FESTIVAL<br><span class="text-[9px] font-normal opacity-80">(35%)</span></th>
-          <th class="py-2.5 px-3 text-right">SNS REACTION<br><span class="text-[9px] font-normal opacity-80">(20%)</span></th>
-          <th class="py-2.5 px-3 text-right">FINAL SCORE<br><span class="text-[9px] font-normal opacity-80">(총점 · 100)</span></th>`;
-        const maxSet = Math.max(1, ...rows.map(x => Number(x.setlistCount || 0)));
-        const maxClip = Math.max(1, ...rows.map(x => Number(x.clipCount || 0)));
-        const maxStViews = Math.max(1, ...rows.map(x => Number(x.liveStageViews || 0)));
-        tbodyRows = rows.map((r, i) => {
-          const isWin = activeCat.type === 'top5' ? i < 5 : i === 0;
-          const rankCellCls = i === 0
-            ? 'bg-emerald-500 text-slate-950 font-extrabold'
-            : (isWin ? 'bg-purple-500/20 text-purple-300 font-extrabold' : 'text-slate-400 font-bold');
-          const stage45 = Math.min(45, ((Number(r.clipCount || 0) / maxClip) * 28) + ((Number(r.setlistCount || 0) / maxSet) * 17));
-          const tour35 = Math.min(35, ((Number(r.setlistCount || 0) / maxSet) * 25) + (/festival|festa|kcon|bof|mama|kgma|tma|gayo/i.test(String(r.name || '')) ? 10 : 4));
-          const sns20 = Math.min(20, r.liveStageViews > 0 ? ((Number(r.liveStageViews) / maxStViews) * 20) : Math.min(20, (Number(r.clipCount || 0) / maxClip) * 14));
-          const fin100 = Math.min(100, stage45 + tour35 + sns20);
-          return `
-            <tr class="border-t border-slate-200/70 dark:border-slate-800/80 hover:bg-purple-500/5 transition">
-              <td class="py-2.5 px-2 text-center font-mono text-xs ${rankCellCls}">${i + 1}</td>
-              <td class="py-2.5 px-3">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="font-extrabold text-xs sm:text-sm truncate">${r.name}</span>
-                  ${isWin ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-emerald-500/15 text-emerald-400 shrink-0">${activeCat.type === 'top5' ? 'WINNER' : '#1'}</span>` : ''}
-                </div>
-                <div class="text-[10px] text-slate-400 truncate">${r.venue || r.date || ''}</div>
-              </td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs">${r.setlistCount || 0} lagu · ${r.clipCount || 0} klip</td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs font-semibold text-sky-400">${stage45.toFixed(2).replace('.', ',')}</td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs font-semibold text-amber-400">${tour35.toFixed(2).replace('.', ',')}</td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs font-semibold text-pink-400">${sns20.toFixed(2).replace('.', ',')}</td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs sm:text-sm font-extrabold ${isWin ? 'text-emerald-400' : 'text-purple-400'}">${fin100.toFixed(2).replace('.', ',')}</td>
-            </tr>`;
-        }).join('');
+        tbodyRows = `<tr><td colspan="3" class="py-8 px-4 text-center text-xs text-slate-400">Belum ada kandidat tercatat untuk kategori ini pada tahun ${data.year}.</td></tr>`;
       } else {
         theadCols = `
           <th class="py-2.5 px-3 text-center w-14">RANK</th>
           <th class="py-2.5 px-3">NOMINEE</th>
-          <th class="py-2.5 px-3">DETAIL METRIK PENDUKUNG</th>
-          <th class="py-2.5 px-3 text-right">FINAL SCORE<br><span class="text-[9px] font-normal opacity-80">(총점 · 100)</span></th>`;
+          ${isFansChoiceTable ? `<th class="py-2.5 px-3 text-right">FANDOM VOTES</th>` : (showViewsCol ? `<th class="py-2.5 px-3 text-right">CUMULATIVE STREAMS</th>` : (showStageMetaCol ? `<th class="py-2.5 px-3 text-right">SETLIST &amp; CLIPS</th>` : ''))}
+          ${activeCols.map(c => `<th class="py-2.5 px-3 text-right">${c.label}<br><span class="text-[9px] font-normal opacity-80">(${c.sub})</span></th>`).join('')}
+          <th class="py-2.5 px-3 text-right">FINAL SCORE<br><span class="text-[9px] font-normal opacity-80">(총점 · 100)</span></th>
+          ${isFansChoiceTable ? `<th class="py-2.5 px-3 text-center">VOTE</th>` : ''}`;
+
         tbodyRows = rows.map((r, i) => {
           const isWin = activeCat.type === 'top5' ? i < 5 : i === 0;
           const rankCellCls = i === 0
-            ? 'bg-emerald-500 text-slate-950 font-extrabold'
+            ? (isFansChoiceTable ? 'bg-pink-500 text-white font-extrabold' : 'bg-emerald-500 text-slate-950 font-extrabold')
             : (isWin ? 'bg-purple-500/20 text-purple-300 font-extrabold' : 'text-slate-400 font-bold');
-          const fin100 = Math.min(100, Math.max(0, Number(r.score || 0)));
+          const midCell = isFansChoiceTable
+            ? `<td class="py-2.5 px-3 text-right font-mono text-xs font-bold text-slate-700 dark:text-slate-200">${r.votes} Votes<div class="text-[9px] text-slate-400">${Number(r.votePct || 0).toFixed(1).replace('.', ',')}%</div></td>`
+            : (showViewsCol
+              ? `<td class="py-2.5 px-3 text-right font-mono text-xs">${Number(r.views || 0).toLocaleString('id-ID')}</td>`
+              : (showStageMetaCol
+                ? `<td class="py-2.5 px-3 text-right font-mono text-xs">${r.setlistCount || 0} lagu · ${r.clipCount || 0} klip</td>`
+                : ''));
+          const btnHtml = isFansChoiceTable
+            ? `<td class="py-2.5 px-3 text-center">${r.lockedToday
+                ? `<button type="button" disabled class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${r.votedByMe ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/35' : 'bg-slate-200 dark:bg-slate-800 text-slate-400'} cursor-not-allowed whitespace-nowrap">${r.votedByMe ? '✅ Sudah Vote Hari Ini' : 'Terkunci'}</button>`
+                : `<button type="button" data-fcvote="${r.id}" class="pwma-fc-vote-btn px-3 py-1 rounded-lg text-[10px] font-extrabold bg-pink-600 hover:bg-pink-500 text-white transition whitespace-nowrap">🗳️ Vote</button>`}</td>`
+            : '';
           return `
             <tr class="border-t border-slate-200/70 dark:border-slate-800/80 hover:bg-purple-500/5 transition">
               <td class="py-2.5 px-2 text-center font-mono text-xs ${rankCellCls}">${i + 1}</td>
-              <td class="py-2.5 px-3 font-extrabold text-xs sm:text-sm">
-                ${r.name}
-                ${isWin ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-emerald-500/15 text-emerald-400">${activeCat.type === 'top5' ? 'WINNER' : '#1'}</span>` : ''}
+              <td class="py-2.5 px-3">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="font-extrabold text-xs sm:text-sm truncate">${r.name}</span>
+                  ${isWin ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold ${isFansChoiceTable ? 'bg-pink-500/15 text-pink-400' : (i === 0 ? 'bg-emerald-500/15 text-emerald-400' : 'bg-purple-500/15 text-purple-300')} shrink-0">${activeCat.type === 'top5' ? 'WINNER' : '#1'}</span>` : ''}
+                </div>
+                <div class="text-[10px] text-slate-400 truncate">${r.venue || r.type || ''} ${r.statText ? '· ' + r.statText : ''}</div>
               </td>
-              <td class="py-2.5 px-3 text-[11px] text-slate-500 dark:text-slate-400">${r.statText || ''}</td>
-              <td class="py-2.5 px-3 text-right font-mono text-xs sm:text-sm font-extrabold ${isWin ? 'text-emerald-400' : 'text-purple-400'}">${fin100.toFixed(2).replace('.', ',')}</td>
+              ${midCell}
+              ${activeCols.map(c => `<td class="py-2.5 px-3 text-right font-mono text-xs font-semibold ${c.cls}">${Number(r[c.key] || 0).toFixed(2).replace('.', ',')}</td>`).join('')}
+              <td class="py-2.5 px-3 text-right font-mono text-xs sm:text-sm font-extrabold ${isWin ? (isFansChoiceTable ? 'text-pink-400' : 'text-emerald-400') : 'text-purple-400'}">${Math.min(100, Number(r.score || 0)).toFixed(2).replace('.', ',')}</td>
+              ${btnHtml}
             </tr>`;
         }).join('');
       }
