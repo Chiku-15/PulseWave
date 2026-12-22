@@ -10911,7 +10911,7 @@ function init() {
         b.className = 'pwma-year-btn px-3 py-1.5 rounded-lg transition ' + (isAct ? 'pw-gradient text-white shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white');
         if (!b.dataset.pwmaBound) {
           b.dataset.pwmaBound = '1';
-          b.addEventListener('click', () => renderPwmaSummaryCard(Number(b.dataset.pwmayear)));
+          b.addEventListener('click', () => { const y = Number(b.dataset.pwmayear); renderPwmaSummaryCard(y); if (typeof window.renderPwmaCategories === 'function') window.renderPwmaCategories(window.__pwmaCatGroup || 'all', y); });
         }
       });
     }
@@ -10958,7 +10958,318 @@ function init() {
     `).join('');
   }
   window.renderPwmaSummaryCard = renderPwmaSummaryCard;
+
+  // =========================================================================
+  // MESIN AUTO-SCORING 25 KATEGORI PENGHARGAAN PWMA (100% OTOMATIS)
+  // Rumus Dasar Lagu: 55% Views + 25% Laju Harian + 20% Apresiasi (Likes/Views)
+  // =========================================================================
+  function fmtPwmaPts(n) {
+    return Number(n || 0).toFixed(1).replace('.', ',') + ' pts';
+  }
+
+  function runAutoPWMA(year) {
+    const targetYear = Number(year || window.__pwmaSelectedYear || 2026);
+    const info = getPwmaCycleState();
+    const isLocked2026 = targetYear <= 2026 && targetYear <= info.calYear;
+    const statusLabel = targetYear === 2026 ? '🔒 Pemenang Resmi 2026' : `🟢 Memimpin Sementara ${targetYear}`;
+
+    const live = window.PULSEWAVE_LIVE_STATS || {};
+    const yt = live.youtube || {};
+    const songsRaw = (typeof TREASURE_SONGS !== 'undefined' && Array.isArray(TREASURE_SONGS)) ? TREASURE_SONGS : [];
+    const stagesRaw = (typeof STAGE_FESTIVAL_CARDS !== 'undefined' && Array.isArray(STAGE_FESTIVAL_CARDS)) ? STAGE_FESTIVAL_CARDS : [];
+
+    // Merge live video metrics if present
+    const liveVids = []
+      .concat(Array.isArray(yt.recentVideos) ? yt.recentVideos : [])
+      .concat(Array.isArray(yt.allVideos) ? yt.allVideos : []);
+
+    const enrichedTracks = songsRaw.map(s => {
+      const views = Number(s.ytViews || 0);
+      const daily = Number(s.ytDaily || s.weeklyGain / 7 || 0);
+      const likes = Number(s.ytLikes || 0);
+      const comments = Number(s.ytComments || 0);
+      const tLow = (String(s.title || '') + ' ' + String(s.shortTitle || '')).toLowerCase();
+      const lv = liveVids.find(v => String(v.title || '').toLowerCase().includes(String(s.shortTitle || '').toLowerCase().split('(')[0].trim()));
+      const finalViews = lv && Number(lv.views || 0) > views ? Number(lv.views) : views;
+      const finalLikes = lv && Number(lv.likes || 0) > likes ? Number(lv.likes) : likes;
+      const finalComments = lv && Number(lv.comments || 0) > comments ? Number(lv.comments) : comments;
+      const likeRatio = finalViews > 0 ? finalLikes / finalViews : 0;
+      const commentRatio = finalViews > 0 ? finalComments / finalViews : 0;
+      const stabilityRatio = finalViews > 0 ? (daily / finalViews) : 0;
+      return {
+        id: s.id || s.shortTitle,
+        name: s.shortTitle || s.title,
+        fullTitle: s.title || s.shortTitle,
+        era: s.era || `Era ${s.year}`,
+        type: s.type || 'MV',
+        isTitle: Boolean(s.isTitle),
+        year: Number(s.year || 0),
+        views: finalViews,
+        daily,
+        likes: finalLikes,
+        comments: finalComments,
+        likeRatio,
+        commentRatio,
+        stabilityRatio,
+        searchBlob: (tLow + ' ' + String(s.era || '') + ' ' + String(s.type || '')).toLowerCase(),
+      };
+    });
+
+    const yearTracks = enrichedTracks.filter(t => t.year === targetYear);
+    const maxV = Math.max(1, ...yearTracks.map(t => t.views));
+    const maxD = Math.max(1, ...yearTracks.map(t => t.daily));
+    const maxLR = Math.max(0.0001, ...yearTracks.map(t => t.likeRatio));
+    const maxCR = Math.max(0.0001, ...yearTracks.map(t => t.commentRatio));
+    const maxStab = Math.max(0.00001, ...yearTracks.map(t => t.stabilityRatio));
+
+    function calcTrackScore(t) {
+      if (!t || t.views <= 0) return 0;
+      const vNorm = (t.views / maxV) * 55;
+      const dNorm = (t.daily / maxD) * 25;
+      const lNorm = (t.likeRatio / maxLR) * 20;
+      return Math.min(100, vNorm + dNorm + lNorm);
+    }
+
+    const scoredTracks = yearTracks
+      .map(t => ({
+        ...t,
+        score: calcTrackScore(t),
+        statText: `${fmtYtCompact(t.views)} views · +${fmtYtCompact(Math.round(t.daily))}/hr · ${(t.likeRatio * 100).toFixed(2).replace('.', ',')}% likes`,
+      }))
+      .sort((a, b) => b.score - a.score);
+
+    // Group by Era
+    const eraMap = {};
+    scoredTracks.forEach(t => {
+      const k = t.era.replace(/\s*\([^)]*\)\s*/g, '').trim() || t.era;
+      if (!eraMap[k]) eraMap[k] = { name: k, tracks: [], views: 0, daily: 0 };
+      eraMap[k].tracks.push(t);
+      eraMap[k].views += t.views;
+      eraMap[k].daily += t.daily;
+    });
+    const eraList = Object.values(eraMap).map(e => {
+      const avg = e.tracks.length ? e.tracks.reduce((a, b) => a + b.score, 0) / e.tracks.length : 0;
+      const typesCount = new Set(e.tracks.map(x => x.type)).size;
+      return {
+        name: e.name,
+        score: avg,
+        conceptScore: Math.min(100, avg * 0.85 + Math.min(15, typesCount * 5)),
+        statText: `${e.tracks.length} rilis · ${fmtYtCompact(e.views)} views · rata-rata ${avg.toFixed(1).replace('.', ',')} pts`,
+      };
+    }).sort((a, b) => b.score - a.score);
+
+    // Stage / Events scoring for targetYear
+    const yearStages = stagesRaw.filter(st => String(st.isoDate || st.date || st.year || '').includes(String(targetYear)));
+    const scoredStages = yearStages.map(st => {
+      const liveStageViews = Array.isArray(st.liveStageVideos)
+        ? st.liveStageVideos.reduce((a, v) => a + Number(v.views || 0), 0)
+        : 0;
+      const clipCount = (Array.isArray(st.videos) ? st.videos.length : 0) + (Array.isArray(st.liveStageVideos) ? st.liveStageVideos.length : 0);
+      const setlistCount = Array.isArray(st.setlist) ? st.setlist.length : 0;
+      const blob = (String(st.title || '') + ' ' + String(st.venue || '') + ' ' + (Array.isArray(st.setlist) ? st.setlist.join(' ') : '') + ' ' + String(st.treasureNote || '')).toLowerCase();
+      return {
+        name: st.title,
+        venue: st.venue || '',
+        date: st.isoDate || String(st.year || ''),
+        liveStageViews,
+        clipCount,
+        setlistCount,
+        blob,
+        rawScore: setlistCount * 6 + clipCount * 10 + (liveStageViews > 0 ? Math.min(40, (liveStageViews / 5000000) * 40) : 0),
+      };
+    });
+    const maxStageRaw = Math.max(1, ...scoredStages.map(s => s.rawScore));
+    const stagesNorm = scoredStages
+      .map(s => ({
+        ...s,
+        score: Math.min(100, (s.rawScore / maxStageRaw) * 100),
+        statText: `${s.setlistCount} lagu · ${s.clipCount} klip` + (s.liveStageViews > 0 ? ` · ${fmtYtCompact(s.liveStageViews)} views` : ''),
+      }))
+      .sort((a, b) => b.score - a.score);
+
+    // Regional Impact
+    const regional = (typeof window.getYearlyRegionalScore === 'function')
+      ? window.getYearlyRegionalScore()
+      : { year: targetYear, top5: [] };
+    const regionalCands = (regional.year === targetYear && Array.isArray(regional.top5) ? regional.top5 : [])
+      .map(c => ({
+        name: `${c.flag} ${c.name}`,
+        score: Math.min(100, Number(c.sharePct || 0)),
+        statText: `Skor regional ${fmtYtCompact(c.score)} · pangsa ${Number(c.sharePct || 0).toFixed(1).replace('.', ',')}%`,
+      }));
+
+    // Helper keyword filter
+    const filterTracksKw = (kws) => scoredTracks.filter(t => kws.some(kw => t.searchBlob.includes(kw)));
+    const filterStagesKw = (kws) => stagesNorm.filter(s => kws.some(kw => s.blob.includes(kw)));
+
+    const vocalSorted = scoredTracks.slice().map(t => ({
+      ...t,
+      score: Math.min(100, ((t.likeRatio / maxLR) * 75) + ((t.commentRatio / maxCR) * 25)),
+      statText: `${(t.likeRatio * 100).toFixed(2).replace('.', ',')}% likes/views · ${fmtYtCompact(t.likes)} likes`,
+    })).sort((a, b) => b.score - a.score);
+
+    const stabilitySorted = scoredTracks.slice().map(t => ({
+      ...t,
+      score: Math.min(100, (t.stabilityRatio / maxStab) * 70 + (t.score * 0.3)),
+      statText: `Laju harian +${fmtYtCompact(Math.round(t.daily))}/hr · ${fmtYtCompact(t.views)} views`,
+    })).sort((a, b) => b.score - a.score);
+
+    const milestonePool = []
+      .concat(scoredTracks.map(t => ({ name: `${t.name} (${t.type})`, score: Math.min(100, (t.daily / maxD) * 100), statText: `Laju harian +${fmtYtCompact(Math.round(t.daily))}/hr · ${fmtYtCompact(t.views)} views` })))
+      .concat(stagesNorm.slice(0, 3).map(s => ({ name: s.name, score: s.score * 0.9, statText: s.statText })))
+      .sort((a, b) => b.score - a.score);
+
+    const nonTitle = scoredTracks.filter(t => !t.isTitle);
+    const officialVids = scoredTracks.filter(t => t.type === 'MV' || t.type === 'PV');
+    const danceTracks = filterTracksKw(['dance', 'performance', 'choreography', 'zoom', 'danger']);
+    const rapTracks = filterTracksKw(['rap', 'hip-hop', 'unit', 'hyunhayo', 'nally-na', 'volkno']);
+    const jpItems = filterTracksKw(['japanese', 'jp', 'here i stand', 'beautiful']).concat(filterStagesKw(['fns', 'summer sonic', 'japanese', 'japan']));
+    const stylingStages = filterStagesKw(['m countdown', 'inkigayo', 'music core', 'music bank', 'kcon', 'sbs', 'mbc', 'mnet']);
+    const introItems = filterStagesKw(['intro', 'outro', 'teaser', 'free']).concat(filterTracksKw(['intro', 'outro', 'teaser']));
+    const festStages = filterStagesKw(['festival', 'festa', 'kcon', 'bof', 'summer sonic', 'waterbomb', 'nol']);
+    const awardStages = filterStagesKw(['mama', 'kgma', 'tma', 'gayo', 'gda', 'aaa', 'fns', 'award']);
+    const bandStages = filterStagesKw(['band', 'rock', 'remix', 'live', 'ver.']).concat(filterTracksKw(['band', 'rock', 'remix', 'live']));
+
+    const categories = [
+      // 👑 Daesang (5)
+      { num: 1, group: 'daesang', type: 'single', icon: '👑', title: 'Song of the Year', desc: 'Skor tertinggi dari seluruh rilis lagu tahun aktif.', items: scoredTracks },
+      { num: 2, group: 'daesang', type: 'single', icon: '👑', title: 'Project / Era of the Year', desc: 'Rata-rata calcTrackScore per lagu dalam era/album.', items: eraList },
+      { num: 3, group: 'daesang', type: 'single', icon: '👑', title: 'Stage / Performance of the Year', desc: 'Penampilan panggung terbaik dari tab Events & Stage.', items: stagesNorm },
+      { num: 4, group: 'daesang', type: 'single', icon: '👑', title: 'Global Impact of the Year', desc: 'Skor kumulatif dari Peringkat Negara Tahunan.', items: regionalCands },
+      { num: 5, group: 'daesang', type: 'single', icon: '👑', title: 'Milestone / Moment of the Year', desc: 'Lonjakan harian (dailyGain) atau momen rekor tertinggi.', items: milestonePool },
+
+      // 🏆 Kategori Utama (15)
+      { num: 6, group: 'utama', type: 'single', icon: '💃', title: 'Best Dance', desc: 'Katalog lagu/video dance & performance.', items: danceTracks.length ? danceTracks : scoredTracks },
+      { num: 7, group: 'utama', type: 'single', icon: '🎤', title: 'Best Vocal', desc: 'Rasio apresiasi (likes ÷ views) & engagement tertinggi.', items: vocalSorted },
+      { num: 8, group: 'utama', type: 'single', icon: '🔥', title: 'Best Hip-Hop / Rap Track', desc: 'Lagu unit rap, hip-hop, dan tempo agresif.', items: rapTracks },
+      { num: 9, group: 'utama', type: 'single', icon: '💎', title: 'Best B-Side Song', desc: 'Track non-title / B-Side setara tanpa penalti.', items: nonTitle },
+      { num: 10, group: 'utama', type: 'single', icon: '🇯🇵', title: 'Best Japanese Release / Version', desc: 'Rilisan Jepang & penampilan spesial pasar Jepang.', items: jpItems },
+      { num: 11, group: 'utama', type: 'single', icon: '✍️', title: 'Best Lyricism & Storytelling', desc: 'Rasio kedalaman apresiasi (likes & comments ÷ views).', items: vocalSorted },
+      { num: 12, group: 'utama', type: 'single', icon: '🎛️', title: 'Best Musical Arrangement / Production', desc: 'Konsistensi pertumbuhan harian (dailyGain) paling stabil.', items: stabilitySorted },
+      { num: 13, group: 'utama', type: 'single', icon: '🎬', title: 'Best Official Video', desc: 'Video resmi bertipe MV atau Performance Video.', items: officialVids },
+      { num: 14, group: 'utama', type: 'single', icon: '🩰', title: 'Best Choreography', desc: 'Fokus video Dance Practice & Choreography.', items: danceTracks },
+      { num: 15, group: 'utama', type: 'single', icon: '🎨', title: 'Best Era Concept', desc: 'Rata-rata performa + variasi format MV/PV/DP per era.', items: eraList.map(e => ({ ...e, score: e.conceptScore })).sort((a, b) => b.score - a.score) },
+      { num: 16, group: 'utama', type: 'single', icon: '✨', title: 'Best Stage Styling & Outfit', desc: 'Klip acara musik & panggung siaran tahun aktif.', items: stylingStages },
+      { num: 17, group: 'utama', type: 'single', icon: '🎞️', title: 'Best Intro / Outro Visual Sequence', desc: 'Rangkaian Intro, Outro, Teaser, atau Free sequence.', items: introItems },
+      { num: 18, group: 'utama', type: 'single', icon: '🎪', title: 'Best Festival Performance', desc: 'Events bertipe Festival (NOL, BOF, KCON, MyK Festa).', items: festStages },
+      { num: 19, group: 'utama', type: 'single', icon: '🏛️', title: 'Best Award Show Stage', desc: 'Events bertipe Award Show & Gayo (MAMA, KGMA, TMA, SBS).', items: awardStages },
+      { num: 20, group: 'utama', type: 'single', icon: '🎸', title: 'Best Live Band / Rock Arrangement Stage', desc: 'Aransemen Band, Rock Ver., Remix, atau Live.', items: bandStages },
+
+      // 🌟 Bonsang / Top 5 (5)
+      { num: 21, group: 'bonsang', type: 'top5', icon: '🌟', title: 'Digital Bonsang (Top 5)', desc: '5 lagu terbaik berdasarkan calcTrackScore.', items: scoredTracks },
+      { num: 22, group: 'bonsang', type: 'top5', icon: '🌟', title: 'Stage Bonsang (Top 5)', desc: '5 penampilan panggung terbaik tahun aktif.', items: stagesNorm },
+      { num: 23, group: 'bonsang', type: 'top5', icon: '🌟', title: 'Official Videos of the Year (Top 5)', desc: '5 video resmi MV / PV dengan skor tertinggi.', items: officialVids },
+      { num: 24, group: 'bonsang', type: 'top5', icon: '🌟', title: 'Choreography & Dance Moments (Top 5)', desc: '5 momen dance, choreography, dan performance.', items: danceTracks },
+      { num: 25, group: 'bonsang', type: 'top5', icon: '🌟', title: 'B-Side Tracks (Top 5)', desc: '5 lagu B-Side / non-title dengan skor terbaik.', items: nonTitle },
+    ];
+
+    return { year: targetYear, isLocked2026, statusLabel, categories };
+  }
+  window.runAutoPWMA = runAutoPWMA;
+
+  function openPwmaNomineesModal(cat) {
+    const titleEl = document.getElementById('entityDetailTitle');
+    const bodyEl = document.getElementById('entityDetailBody');
+    const modal = document.getElementById('entityDetailModal');
+    if (!titleEl || !bodyEl || !modal) return;
+    titleEl.textContent = `#${String(cat.num).padStart(2, '0')} ${cat.title}`;
+    const list = Array.isArray(cat.items) ? cat.items : [];
+    bodyEl.innerHTML = `
+      <div class="space-y-3 text-xs">
+        <p class="text-slate-500 dark:text-slate-400">${cat.desc}</p>
+        ${list.length ? `
+          <div class="space-y-2 max-h-[60vh] overflow-y-auto pr-1">
+            ${list.map((it, idx) => `
+              <div class="flex items-center justify-between gap-3 p-3 rounded-xl border ${idx === 0 ? 'border-purple-500/50 bg-purple-500/10' : 'border-slate-200/70 dark:border-slate-800 bg-[#F5F6FA] dark:bg-[#0B0E1A]'}">
+                <div class="min-w-0">
+                  <div class="font-extrabold truncate">#${idx + 1} ${it.name}</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${it.statText || ''}</div>
+                </div>
+                <span class="font-mono font-extrabold text-purple-500 dark:text-purple-300 shrink-0">${fmtPwmaPts(it.score)}</span>
+              </div>`).join('')}
+          </div>
+        ` : '<div class="p-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-slate-400">Belum ada kandidat tercatat untuk tahun ini.</div>'}
+      </div>`;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function renderPwmaCategories(selectedGroup, selectedYear) {
+    const grid = document.getElementById('pwmaCategoriesGrid');
+    const yearBadge = document.getElementById('pwmaCatYearBadge');
+    if (!grid) return;
+
+    const grp = selectedGroup || window.__pwmaCatGroup || 'all';
+    const yr = Number(selectedYear || window.__pwmaSelectedYear || 2026);
+    window.__pwmaCatGroup = grp;
+    if (yearBadge) yearBadge.textContent = String(yr);
+
+    document.querySelectorAll('.pwma-cat-filter-btn').forEach(b => {
+      const isAct = b.dataset.pwmagrp === grp;
+      b.className = 'pwma-cat-filter-btn px-3 py-1.5 rounded-xl transition ' + (isAct ? 'pw-gradient text-white shadow-sm' : 'bg-[#F5F6FA] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-purple-400');
+      if (!b.dataset.pwmaCatBound) {
+        b.dataset.pwmaCatBound = '1';
+        b.addEventListener('click', () => renderPwmaCategories(b.dataset.pwmagrp, window.__pwmaSelectedYear));
+      }
+    });
+
+    const data = runAutoPWMA(yr);
+    const filtered = grp === 'all' ? data.categories : data.categories.filter(c => c.group === grp);
+    const badgeCls = data.year === 2026
+      ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
+      : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+
+    grid.innerHTML = filtered.map(cat => {
+      const hasItems = cat.items && cat.items.length > 0;
+      const top5 = hasItems ? cat.items.slice(0, 5) : [];
+      const winner = hasItems ? cat.items[0] : null;
+      return `
+        <article class="rounded-2xl p-4 bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800 flex flex-col justify-between gap-3 hover:border-purple-500/45 transition">
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <span class="font-mono text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-slate-500 dark:text-slate-400">#${String(cat.num).padStart(2, '0')}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeCls}">${data.statusLabel}</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold leading-snug">${cat.icon} ${cat.title}</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${cat.desc}</p>
+            </div>
+            ${!hasItems
+              ? `<div class="p-3 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-[11px] text-slate-400 text-center">Menunggu data rilis / event ${data.year}</div>`
+              : (cat.type === 'top5'
+                ? `<div class="space-y-1.5 pt-1">
+                    ${top5.map((it, i) => `
+                      <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#121526] border border-slate-200/60 dark:border-slate-800 text-[11px]">
+                        <span class="font-bold truncate"><span class="text-purple-400 font-mono mr-1">#${i + 1}</span>${it.name}</span>
+                        <span class="font-mono font-extrabold text-purple-400 shrink-0">${fmtPwmaPts(it.score)}</span>
+                      </div>`).join('')}
+                  </div>`
+                : `<div class="p-3 rounded-xl bg-white dark:bg-[#121526] border border-purple-500/30 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-extrabold truncate">${winner.name}</span>
+                      <span class="font-mono text-xs font-extrabold text-purple-500 dark:text-purple-300 shrink-0">${fmtPwmaPts(winner.score)}</span>
+                    </div>
+                    <div class="text-[10px] text-slate-500 dark:text-slate-400">${winner.statText || ''}</div>
+                  </div>`)}
+          </div>
+          <button type="button" data-pwmacatnum="${cat.num}" class="pwma-open-nom-btn w-full py-1.5 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/25 text-purple-500 dark:text-purple-300 text-[11px] font-bold transition">
+            Lihat Semua Nominasi (${cat.items.length})
+          </button>
+        </article>`;
+    }).join('');
+
+    grid.querySelectorAll('.pwma-open-nom-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cNum = Number(btn.dataset.pwmacatnum);
+        const found = data.categories.find(x => x.num === cNum);
+        if (found) openPwmaNomineesModal(found);
+      });
+    });
+  }
+  window.renderPwmaCategories = renderPwmaCategories;
+
   renderPwmaSummaryCard(2026);
+  renderPwmaCategories('all', 2026);
 
   // Sub-Tab Switcher: PWMA
   document.querySelectorAll('.pwma-subtab-btn').forEach(btn => {

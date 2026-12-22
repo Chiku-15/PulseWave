@@ -558,6 +558,9 @@
       if (typeof window.renderPwmaSummaryCard === 'function') {
         try { window.renderPwmaSummaryCard(); } catch (e) {}
       }
+      if (typeof window.renderPwmaCategories === 'function') {
+        try { window.renderPwmaCategories(); } catch (e) {}
+      }
 
       const updBadge = document.getElementById('liveUpdatedBadge');
       if (updBadge && (data.updatedAtKst || data.updatedAtWib)) {

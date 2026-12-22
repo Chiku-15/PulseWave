@@ -856,6 +856,26 @@
             <span class="font-bold text-emerald-500">Tanpa Fan Voting Manual</span>
           </div>
         </div>
+
+        <!-- 25 KATEGORI PENGHARGAAN PWMA (100% OTOMATIS) -->
+        <div class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">🏅 25 Kategori Penghargaan PWMA <span id="pwmaCatYearBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-400">2026</span></h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Auto-scoring &amp; auto-filtering 100% dari <code>live-stats.json</code>, katalog diskografi, Events, dan Peringkat Negara Tahunan — rumus adil <code>55% Views + 25% Laju Harian + 20% Apresiasi (Likes ÷ Views)</code>.
+              </p>
+            </div>
+            <div id="pwmaCatFilterBar" class="flex flex-wrap gap-1.5 text-[11px] font-bold shrink-0">
+              <button type="button" data-pwmagrp="all" class="pwma-cat-filter-btn px-3 py-1.5 rounded-xl pw-gradient text-white shadow-sm transition">Semua (25)</button>
+              <button type="button" data-pwmagrp="daesang" class="pwma-cat-filter-btn px-3 py-1.5 rounded-xl bg-[#F5F6FA] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 transition">👑 Daesang (5)</button>
+              <button type="button" data-pwmagrp="utama" class="pwma-cat-filter-btn px-3 py-1.5 rounded-xl bg-[#F5F6FA] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 transition">🏆 Kategori Utama (15)</button>
+              <button type="button" data-pwmagrp="bonsang" class="pwma-cat-filter-btn px-3 py-1.5 rounded-xl bg-[#F5F6FA] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 transition">🌟 Bonsang / Top 5 (5)</button>
+            </div>
+          </div>
+
+          <div id="pwmaCategoriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
       </div>
 
       <!-- Konten Sub-Tab: Profil & Member (Placeholder) -->
