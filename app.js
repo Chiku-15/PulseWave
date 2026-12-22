@@ -11011,6 +11011,7 @@ function init() {
         likeRatio,
         commentRatio,
         stabilityRatio,
+        credits: s.credits || s.lyricist || s.composer || '',
         searchBlob: (tLow + ' ' + String(s.era || '') + ' ' + String(s.type || '')).toLowerCase(),
       };
     });
@@ -11087,25 +11088,65 @@ function init() {
       }))
       .sort((a, b) => b.score - a.score);
 
-    // Regional Impact
+    // 1. Global Impact of the Year — Karya Lagu / Tur Dunia TREASURE (bukan nama negara saja)
     const regional = (typeof window.getYearlyRegionalScore === 'function')
       ? window.getYearlyRegionalScore()
       : { year: targetYear, top5: [] };
-    const regionalCands = (regional.year === targetYear && Array.isArray(regional.top5) ? regional.top5 : [])
-      .map(c => ({
-        name: `${c.flag} ${c.name}`,
-        score: Math.min(100, Number(c.sharePct || 0)),
-        statText: `Skor regional ${fmtYtCompact(c.score)} · pangsa ${Number(c.sharePct || 0).toFixed(1).replace('.', ',')}%`,
-      }));
+    const topCountriesText = (regional.year === targetYear && Array.isArray(regional.top5))
+      ? regional.top5.filter(c => c.score > 0).map(c => `${c.flag} ${c.name}`).join(', ')
+      : '';
+    const regProfiles = (typeof REGIONAL_YT_PROFILES !== 'undefined' && Array.isArray(REGIONAL_YT_PROFILES)) ? REGIONAL_YT_PROFILES : [];
+    const globalTrackCands = scoredTracks.map(t => {
+      const matchedCountries = regProfiles.filter(p => p.keywords.some(kw => t.searchBlob.includes(kw))).map(p => `${p.flag} ${p.name}`);
+      const reachCount = matchedCountries.length || 1;
+      const gScore = Math.min(100, t.score * 0.72 + Math.min(28, reachCount * 7));
+      const cLabel = matchedCountries.length ? matchedCountries.join(', ') : (topCountriesText || 'Global @treasure');
+      return {
+        name: `${t.name} (${t.type})`,
+        score: gScore,
+        statText: `${fmtYtCompact(t.views)} views · Jangkauan: ${cLabel}`,
+      };
+    });
+    // Include World Tour of targetYear as a candidate
+    const toursAll = (typeof TREASURE_TOURS !== 'undefined' && Array.isArray(TREASURE_TOURS)) ? TREASURE_TOURS : [];
+    const yearTours = toursAll.filter(tr => String(tr.date || tr.isoDate || tr.year || '').includes(String(targetYear)));
+    if (yearTours.length > 0) {
+      const tourCountries = Array.from(new Set(yearTours.map(tr => tr.country).filter(Boolean)));
+      globalTrackCands.push({
+        name: `TREASURE World Tour ${targetYear} (${yearTours.length} Kota)`,
+        score: Math.min(100, 58 + Math.min(34, tourCountries.length * 6)),
+        statText: `${yearTours.length} kota · ${tourCountries.join(', ') || 'Tur Internasional'}`,
+      });
+    }
+    const regionalCands = globalTrackCands.sort((a, b) => b.score - a.score);
 
     // Helper keyword filter
     const filterTracksKw = (kws) => scoredTracks.filter(t => kws.some(kw => t.searchBlob.includes(kw)));
     const filterStagesKw = (kws) => stagesNorm.filter(s => kws.some(kw => s.blob.includes(kw)));
 
-    const vocalSorted = scoredTracks.slice().map(t => ({
+    // 2. Best Vocal — Wajib Lagu TREASURE (kecualikan Dance Practice / Rapper Unit murni)
+    const vocalPool = scoredTracks.filter(t =>
+      t.type !== 'DP' &&
+      !/dance\s*practice|choreography|rapper\s*unit/i.test(t.fullTitle + ' ' + t.era)
+    );
+    const vocalKeywords = ['yellow', 'paradise', 'everything', 'beautiful', 'here i stand', 'my treasure', 'last night', 'if i', 'i love you', 'going crazy', 'darari', 'ballad', 'slow'];
+    const vocalSource = vocalPool.length ? vocalPool : scoredTracks;
+    const vocalSorted = vocalSource.map(t => {
+      const isVocalFav = vocalKeywords.some(kw => t.searchBlob.includes(kw));
+      const baseV = ((t.likeRatio / maxLR) * 80) + ((t.commentRatio / maxCR) * 20);
+      return {
+        ...t,
+        score: Math.min(100, isVocalFav ? Math.min(100, baseV * 1.08) : baseV * 0.92),
+        statText: `${(t.likeRatio * 100).toFixed(2).replace('.', ',')}% likes/views · ${fmtYtCompact(t.likes)} likes` + (isVocalFav ? ' · Track Vokal/Melodik' : ''),
+      };
+    }).sort((a, b) => b.score - a.score);
+
+    // 4. Best Lyricism & Storytelling — Wajib Judul Lagu (bukan DP) + kredit jika ada di DB
+    const lyricSource = vocalPool.length ? vocalPool : scoredTracks;
+    const lyricSorted = lyricSource.map(t => ({
       ...t,
       score: Math.min(100, ((t.likeRatio / maxLR) * 75) + ((t.commentRatio / maxCR) * 25)),
-      statText: `${(t.likeRatio * 100).toFixed(2).replace('.', ',')}% likes/views · ${fmtYtCompact(t.likes)} likes`,
+      statText: (t.credits ? `Kredit: ${t.credits} · ` : '') + `${(t.likeRatio * 100).toFixed(2).replace('.', ',')}% likes/views · ${fmtYtCompact(t.views)} views`,
     })).sort((a, b) => b.score - a.score);
 
     const stabilitySorted = scoredTracks.slice().map(t => ({
@@ -11123,7 +11164,20 @@ function init() {
     const officialVids = scoredTracks.filter(t => t.type === 'MV' || t.type === 'PV');
     const danceTracks = filterTracksKw(['dance', 'performance', 'choreography', 'zoom', 'danger']);
     const rapTracks = filterTracksKw(['rap', 'hip-hop', 'unit', 'hyunhayo', 'nally-na', 'volkno']);
-    const jpItems = filterTracksKw(['japanese', 'jp', 'here i stand', 'beautiful']).concat(filterStagesKw(['fns', 'summer sonic', 'japanese', 'japan']));
+    const jpRegexKw = ['japanese', 'jp ver', 'jp.', 'here i stand', 'beautiful'];
+    const jpYearTracks = filterTracksKw(jpRegexKw);
+    let jpItems = jpYearTracks;
+    if (!jpItems.length) {
+      const allJpTracks = enrichedTracks
+        .filter(t => jpRegexKw.some(kw => t.searchBlob.includes(kw)))
+        .sort((a, b) => b.views - a.views);
+      const maxJpV = Math.max(1, ...allJpTracks.map(x => x.views));
+      jpItems = allJpTracks.map(t => ({
+        ...t,
+        score: Math.min(100, (t.views / maxJpV) * 85 + Math.min(15, t.likeRatio * 100)),
+        statText: `${fmtYtCompact(t.views)} views · Rilisan Jepang (Aktivitas Streaming JP ${targetYear})`,
+      }));
+    }
     const stylingStages = filterStagesKw(['m countdown', 'inkigayo', 'music core', 'music bank', 'kcon', 'sbs', 'mbc', 'mnet']);
     const introItems = filterStagesKw(['intro', 'outro', 'teaser', 'free']).concat(filterTracksKw(['intro', 'outro', 'teaser']));
     const festStages = filterStagesKw(['festival', 'festa', 'kcon', 'bof', 'summer sonic', 'waterbomb', 'nol']);
@@ -11135,16 +11189,16 @@ function init() {
       { num: 1, group: 'daesang', type: 'single', icon: '👑', title: 'Song of the Year', desc: 'Skor tertinggi dari seluruh rilis lagu tahun aktif.', items: scoredTracks },
       { num: 2, group: 'daesang', type: 'single', icon: '👑', title: 'Project / Era of the Year', desc: 'Rata-rata calcTrackScore per lagu dalam era/album.', items: eraList },
       { num: 3, group: 'daesang', type: 'single', icon: '👑', title: 'Stage / Performance of the Year', desc: 'Penampilan panggung terbaik dari tab Events & Stage.', items: stagesNorm },
-      { num: 4, group: 'daesang', type: 'single', icon: '👑', title: 'Global Impact of the Year', desc: 'Skor kumulatif dari Peringkat Negara Tahunan.', items: regionalCands },
+      { num: 4, group: 'daesang', type: 'single', icon: '👑', title: 'Global Impact of the Year', desc: 'Lagu atau Tur Dunia TREASURE dengan jangkauan internasional terluas.', items: regionalCands },
       { num: 5, group: 'daesang', type: 'single', icon: '👑', title: 'Milestone / Moment of the Year', desc: 'Lonjakan harian (dailyGain) atau momen rekor tertinggi.', items: milestonePool },
 
       // 🏆 Kategori Utama (15)
       { num: 6, group: 'utama', type: 'single', icon: '💃', title: 'Best Dance', desc: 'Katalog lagu/video dance & performance.', items: danceTracks.length ? danceTracks : scoredTracks },
-      { num: 7, group: 'utama', type: 'single', icon: '🎤', title: 'Best Vocal', desc: 'Rasio apresiasi (likes ÷ views) & engagement tertinggi.', items: vocalSorted },
+      { num: 7, group: 'utama', type: 'single', icon: '🎤', title: 'Best Vocal', desc: 'Lagu vokal/melodik TREASURE dengan rasio (likes ÷ views) tertinggi.', items: vocalSorted },
       { num: 8, group: 'utama', type: 'single', icon: '🔥', title: 'Best Hip-Hop / Rap Track', desc: 'Lagu unit rap, hip-hop, dan tempo agresif.', items: rapTracks },
       { num: 9, group: 'utama', type: 'single', icon: '💎', title: 'Best B-Side Song', desc: 'Track non-title / B-Side setara tanpa penalti.', items: nonTitle },
-      { num: 10, group: 'utama', type: 'single', icon: '🇯🇵', title: 'Best Japanese Release / Version', desc: 'Rilisan Jepang & penampilan spesial pasar Jepang.', items: jpItems },
-      { num: 11, group: 'utama', type: 'single', icon: '✍️', title: 'Best Lyricism & Storytelling', desc: 'Rasio kedalaman apresiasi (likes & comments ÷ views).', items: vocalSorted },
+      { num: 10, group: 'utama', type: 'single', icon: '🇯🇵', title: 'Best Japanese Release / Version', desc: 'Rilisan berbahasa Jepang / JP Ver. dengan aktivitas streaming tertinggi.', items: jpItems },
+      { num: 11, group: 'utama', type: 'single', icon: '✍️', title: 'Best Lyricism & Storytelling', desc: 'Judul lagu TREASURE terbaik beserta kredit penulis/komposer jika tersedia.', items: lyricSorted },
       { num: 12, group: 'utama', type: 'single', icon: '🎛️', title: 'Best Musical Arrangement / Production', desc: 'Konsistensi pertumbuhan harian (dailyGain) paling stabil.', items: stabilitySorted },
       { num: 13, group: 'utama', type: 'single', icon: '🎬', title: 'Best Official Video', desc: 'Video resmi bertipe MV atau Performance Video.', items: officialVids },
       { num: 14, group: 'utama', type: 'single', icon: '🩰', title: 'Best Choreography', desc: 'Fokus video Dance Practice & Choreography.', items: danceTracks },
