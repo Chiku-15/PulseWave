@@ -11572,6 +11572,128 @@ function init() {
   renderPwmaSummaryCard(2026);
   renderPwmaCategories('all', 2026);
 
+  function renderPwmaMembersTab() {
+    const activeGrid = document.getElementById('pwmaMembersActiveGrid');
+    const formerGrid = document.getElementById('pwmaMembersFormerGrid');
+    if (!activeGrid) return;
+
+    const members = (typeof TREASURE_MEMBERS !== 'undefined' && Array.isArray(TREASURE_MEMBERS)) ? TREASURE_MEMBERS : [];
+    const former = (typeof TREASURE_FORMER_MEMBERS !== 'undefined' && Array.isArray(TREASURE_FORMER_MEMBERS)) ? TREASURE_FORMER_MEMBERS : [];
+
+    activeGrid.innerHTML = members.map((m, idx) => {
+      const cd = typeof getBirthdayCountdownText === 'function' ? getBirthdayCountdownText(m.bMonth, m.bDay) : '';
+      const badgeCls = m.badge === 'Hiatus 2026'
+        ? 'bg-amber-500/15 text-amber-500 border border-amber-500/30'
+        : (m.badge === 'Ketua 2026' || m.badge === 'Wakil Ketua'
+          ? 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30'
+          : 'bg-purple-500/15 text-purple-600 dark:text-purple-300');
+      return `
+        <button type="button" data-pwmamemidx="${idx}" class="pwma-mem-card-btn text-left cursor-pointer p-4 rounded-2xl bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800 hover:border-purple-400 transition flex flex-col justify-between gap-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <span class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/25 flex items-center justify-center text-xl shrink-0">${m.emoji || m.name.slice(0, 2).toUpperCase()}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeCls}">${m.badge}</span>
+          </div>
+          <div>
+            <div class="font-extrabold text-sm">${m.name}</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">${m.full}</div>
+          </div>
+          <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 text-[11px] space-y-0.5">
+            <div class="font-semibold text-slate-700 dark:text-slate-200">${m.role}</div>
+            <div class="text-slate-500 dark:text-slate-400">🎂 ${m.born}</div>
+            ${cd ? `<div class="text-[10px] font-bold text-purple-500 dark:text-purple-300 pt-0.5">${cd}</div>` : ''}
+          </div>
+        </button>`;
+    }).join('');
+
+    activeGrid.querySelectorAll('.pwma-mem-card-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (typeof openMemberDetailModal === 'function') openMemberDetailModal(Number(btn.dataset.pwmamemidx));
+      });
+    });
+
+    if (formerGrid) {
+      formerGrid.innerHTML = former.map(m => {
+        const cd = typeof getBirthdayCountdownText === 'function' ? getBirthdayCountdownText(m.bMonth, m.bDay) : '';
+        return `
+          <div class="text-left p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900/40 border border-dashed border-slate-300 dark:border-slate-700 flex flex-col justify-between gap-2.5 opacity-85">
+            <div class="flex items-start justify-between gap-2">
+              <span class="w-10 h-10 rounded-xl bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-xl shrink-0">${m.emoji || '💎'}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${m.badge}</span>
+            </div>
+            <div>
+              <div class="font-extrabold text-sm text-slate-700 dark:text-slate-200">${m.name}</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">${m.full}</div>
+            </div>
+            <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 text-[11px] space-y-0.5">
+              <div class="font-semibold text-slate-600 dark:text-slate-300">${m.role}</div>
+              <div class="text-slate-500 dark:text-slate-400">🎂 ${m.born}</div>
+              ${cd ? `<div class="text-[10px] font-bold text-slate-400 pt-0.5">${cd}</div>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+    }
+  }
+  window.renderPwmaMembersTab = renderPwmaMembersTab;
+
+  function renderPwmaFamilyTreeTab() {
+    const grid = document.getElementById('pwmaFamilyTreeGrid');
+    if (!grid) return;
+
+    const gens = [
+      {
+        gen: 'Gen 2 (2006–2009)',
+        groups: [
+          { name: 'BIGBANG', year: '19 Agu 2006', note: 'Pelopor hip-hop & panggung stadion global YG Entertainment.', active: false },
+          { name: '2NE1', year: '17 Mei 2009', note: 'Ikon girl group generasi ke-2 dengan ciri khas pop/hip-hop.', active: false },
+        ],
+      },
+      {
+        gen: 'Gen 3 (2014–2016)',
+        groups: [
+          { name: 'AKMU', year: '7 Apr 2014', note: 'Duo penulis lagu & vokal orisinal YG Entertainment.', active: false },
+          { name: 'WINNER', year: '17 Agu 2014', note: 'Boy group dengan warna musik pop-rock & self-produced.', active: false },
+          { name: 'iKON', year: '15 Sep 2015', note: 'Boy group hip-hop dengan energi panggung khas YG.', active: false },
+          { name: 'BLACKPINK', year: '8 Agu 2016', note: 'Girl group global pemecah rekor YouTube & panggung festival.', active: false },
+        ],
+      },
+      {
+        gen: 'Gen 4 (2020)',
+        groups: [
+          { name: 'TREASURE', year: '7 Agu 2020', note: '10 Member Aktif Era 2026 (12 Riwayat Debut 2020) • Artis aktif penuh di PulseWave.', active: true },
+        ],
+      },
+      {
+        gen: 'Gen 5 (2023–2024)',
+        groups: [
+          { name: 'BABYMONSTER', year: '27 Nov 2023 / 1 Apr 2024', note: 'Adik seagensi terbaru YG Entertainment generasi ke-5.', active: false },
+        ],
+      },
+    ];
+
+    grid.innerHTML = gens.map(g => `
+      <div class="p-4 rounded-2xl bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/80 dark:border-slate-800 space-y-3">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-purple-400">${g.gen}</div>
+        <div class="space-y-2">
+          ${g.groups.map(gr => `
+            <div class="p-3.5 rounded-xl border ${gr.active ? 'border-purple-500 bg-purple-500/10 shadow-sm' : 'border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900'} flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="font-extrabold text-sm">${gr.active ? '💎 ' : ''}${gr.name} <span class="text-[11px] font-normal text-slate-400">(${gr.year})</span></div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">${gr.note}</div>
+              </div>
+              ${gr.active
+                ? '<span class="px-2.5 py-1 rounded-lg pw-gradient text-white text-[10px] font-extrabold shrink-0">FOKUS UTAMA</span>'
+                : '<span class="px-2 py-0.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[10px] font-bold shrink-0">Informatif</span>'}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+  window.renderPwmaFamilyTreeTab = renderPwmaFamilyTreeTab;
+
+  renderPwmaMembersTab();
+  renderPwmaFamilyTreeTab();
+
   // Sub-Tab Switcher: PWMA
   document.querySelectorAll('.pwma-subtab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
