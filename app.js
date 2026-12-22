@@ -3395,7 +3395,7 @@ function openFandomCardPage(key, targetContainer) {
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h1 class="text-xl sm:text-2xl font-extrabold">💿 Peta Katalog Diskografi TREASURE</h1>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Klik album untuk melihat daftar lagu lengkap; klik lagu bertanda 🎵 untuk membuka statistik YouTube-nya.</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Klik album untuk melihat tracklist lengkap dengan tombol putar <strong>Spotify</strong> &amp; <strong>YouTube</strong> di setiap lagu (klik judul berstatistik untuk detail views).</p>
               </div>
               <div class="flex flex-wrap gap-1.5 text-[11px]">
                 ${fmts.map(f => `<button type="button" data-dfmt="${f}" class="dfmt-btn px-3 py-1 rounded-full font-bold ${fmtFilter === f ? 'pw-gradient text-white' : 'bg-[#F5F6FA] dark:bg-slate-900 text-slate-500 border border-slate-200 dark:border-slate-800'}">${f}</button>`).join('')}
@@ -3426,10 +3426,32 @@ function openFandomCardPage(key, targetContainer) {
                   <div class="space-y-2">
                     <div class="text-[11px] font-extrabold uppercase text-slate-400">Daftar Lagu</div>
                     ${active.tracklist.map((tr, ti) => {
+                      const cleanTr = tr.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
                       const match = TREASURE_SONGS.find(s => s.shortTitle.toLowerCase() === tr.replace(' (T5)', '').toLowerCase());
-                      return match
-                        ? `<button type="button" data-dsong="${match.id}" class="dsong-btn w-full text-left p-2.5 rounded-xl bg-white dark:bg-[#121526] border border-purple-500/30 hover:border-purple-400 flex items-center justify-between text-xs font-bold transition"><span>${ti + 1}. 🎵 ${tr}</span><span class="text-[10px] text-purple-500">${fmtCompactM(match.ytViews)} views →</span></button>`
-                        : `<div class="p-2.5 rounded-xl bg-white/70 dark:bg-[#121526]/60 border border-slate-200/60 dark:border-slate-800 text-xs font-semibold">${ti + 1}. ${tr}</div>`;
+                      const spUrl = (match && match.spotifyUrl) ? match.spotifyUrl : `https://open.spotify.com/search/${encodeURIComponent('TREASURE ' + cleanTr)}`;
+                      const ytUrl = (match && match.ytUrl)
+                        ? match.ytUrl
+                        : ((match && match.ytId)
+                          ? `https://www.youtube.com/watch?v=${match.ytId}`
+                          : `https://www.youtube.com/results?search_query=${encodeURIComponent('TREASURE ' + cleanTr + (match ? ' MV' : ' Official Audio Topic'))}`);
+                      const ytTitle = match ? 'Tonton MV / Performance Video resmi di YouTube' : 'Cari Official Audio / Topic di YouTube';
+                      const leftHtml = match
+                        ? `<button type="button" data-dsong="${match.id}" class="dsong-btn min-w-0 text-left flex-1 group">
+                             <div class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-purple-400 truncate transition">${ti + 1}. ${tr}</div>
+                             <div class="text-[10px] text-purple-500 dark:text-purple-400 font-semibold">${fmtCompactM(match.ytViews)} views • Detail statistik →</div>
+                           </button>`
+                        : `<div class="min-w-0 flex-1">
+                             <div class="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate">${ti + 1}. ${tr}</div>
+                             <div class="text-[10px] text-slate-400">B-Side / Audio Track</div>
+                           </div>`;
+                      return `
+                        <div class="p-2.5 rounded-xl bg-white dark:bg-[#121526] border ${match ? 'border-purple-500/30 hover:border-purple-400' : 'border-slate-200/70 dark:border-slate-800'} flex items-center justify-between gap-2 transition">
+                          ${leftHtml}
+                          <div class="flex items-center gap-1.5 shrink-0">
+                            <a href="${spUrl}" target="_blank" rel="noopener noreferrer" title="Putar ${cleanTr} di Spotify" class="px-2 py-1 rounded-lg text-[10px] font-extrabold bg-emerald-600/20 hover:bg-emerald-500/30 text-emerald-600 dark:text-emerald-400 border border-emerald-500/35 whitespace-nowrap transition">🎵 Spotify</a>
+                            <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" title="${ytTitle}" class="px-2 py-1 rounded-lg text-[10px] font-extrabold bg-rose-600/20 hover:bg-rose-500/30 text-rose-600 dark:text-rose-400 border border-rose-500/35 whitespace-nowrap transition">▶ YouTube</a>
+                          </div>
+                        </div>`;
                     }).join('')}
                   </div>
                 ` : ''}
