@@ -11048,14 +11048,18 @@ function init() {
       eraMap[k].views += t.views;
       eraMap[k].daily += t.daily;
     });
-    const eraList = Object.values(eraMap).map(e => {
+    const eraArrRaw = Object.values(eraMap);
+    const maxEraViews = Math.max(1, ...eraArrRaw.map(e => e.views));
+    const eraList = eraArrRaw.map(e => {
       const avg = e.tracks.length ? e.tracks.reduce((a, b) => a + b.score, 0) / e.tracks.length : 0;
       const typesCount = new Set(e.tracks.map(x => x.type)).size;
+      const eraTotalScore = Math.min(100, (avg * 0.50) + ((e.views / maxEraViews) * 40) + Math.min(10, e.tracks.length * 2.5));
+      const conceptTotalScore = Math.min(100, (avg * 0.45) + ((e.views / maxEraViews) * 35) + Math.min(20, typesCount * 7));
       return {
         name: e.name,
-        score: avg,
-        conceptScore: Math.min(100, avg * 0.85 + Math.min(15, typesCount * 5)),
-        statText: `${e.tracks.length} rilis · ${fmtYtCompact(e.views)} views · rata-rata ${avg.toFixed(1).replace('.', ',')} pts`,
+        score: eraTotalScore,
+        conceptScore: conceptTotalScore,
+        statText: `${e.tracks.length} rilis · ${fmtYtCompact(e.views)} views · ${typesCount} format (rata-rata ${avg.toFixed(1).replace('.', ',')} pts)`,
       };
     }).sort((a, b) => b.score - a.score);
 
@@ -11124,10 +11128,10 @@ function init() {
     const filterTracksKw = (kws) => scoredTracks.filter(t => kws.some(kw => t.searchBlob.includes(kw)));
     const filterStagesKw = (kws) => stagesNorm.filter(s => kws.some(kw => s.blob.includes(kw)));
 
-    // 2. Best Vocal — Wajib Lagu TREASURE (kecualikan Dance Practice / Rapper Unit murni)
+    // 2. Best Vocal & Lyricism — Wajib Lagu MV/Vokal (kecualikan Dance Practice, Dance PV & Rapper Unit murni)
     const vocalPool = scoredTracks.filter(t =>
-      t.type !== 'DP' &&
-      !/dance\s*practice|choreography|rapper\s*unit/i.test(t.fullTitle + ' ' + t.era)
+      t.type === 'MV' &&
+      !/dance\s*practice|dance\s*performance|choreography|rapper\s*unit/i.test(t.fullTitle + ' ' + t.era)
     );
     const vocalKeywords = ['yellow', 'paradise', 'everything', 'beautiful', 'here i stand', 'my treasure', 'last night', 'if i', 'i love you', 'going crazy', 'darari', 'ballad', 'slow'];
     const vocalSource = vocalPool.length ? vocalPool : scoredTracks;
@@ -11178,11 +11182,22 @@ function init() {
         statText: `${fmtYtCompact(t.views)} views · Rilisan Jepang (Aktivitas Streaming JP ${targetYear})`,
       }));
     }
-    const stylingStages = filterStagesKw(['m countdown', 'inkigayo', 'music core', 'music bank', 'kcon', 'sbs', 'mbc', 'mnet']);
+    const stylingStages = filterStagesKw(['inkigayo', 'music core', 'music bank', 'm countdown', 'mama', 'kgma', 'tma', 'sbs gayo', 'mbc gayo', 'kcon']);
     const introItems = filterStagesKw(['intro', 'outro', 'teaser', 'free']).concat(filterTracksKw(['intro', 'outro', 'teaser']));
     const festStages = filterStagesKw(['festival', 'festa', 'kcon', 'bof', 'summer sonic', 'waterbomb', 'nol']);
     const awardStages = filterStagesKw(['mama', 'kgma', 'tma', 'gayo', 'gda', 'aaa', 'fns', 'award']);
-    const bandStages = filterStagesKw(['band', 'rock', 'remix', 'live', 'ver.']).concat(filterTracksKw(['band', 'rock', 'remix', 'live']));
+    const bandStages = stagesNorm
+      .filter(s => /band\s*ver|rock\s*ver|\bband\b|\brock\b/i.test(s.blob))
+      .map(s => {
+        const hasBandVer = /band\s*ver/i.test(s.blob);
+        const hasRockVer = /rock\s*ver/i.test(s.blob);
+        return {
+          ...s,
+          score: Math.min(100, s.score * 0.55 + (hasBandVer ? 42 : 0) + (hasRockVer ? 18 : 0)),
+          statText: s.statText + (hasBandVer ? ' · Band Ver.' : (hasRockVer ? ' · Rock Ver.' : '')),
+        };
+      })
+      .sort((a, b) => b.score - a.score);
 
     const categories = [
       // 👑 Daesang (5)
@@ -11203,7 +11218,7 @@ function init() {
       { num: 13, group: 'utama', type: 'single', icon: '🎬', title: 'Best Official Video', desc: 'Video resmi bertipe MV atau Performance Video.', items: officialVids },
       { num: 14, group: 'utama', type: 'single', icon: '🩰', title: 'Best Choreography', desc: 'Fokus video Dance Practice & Choreography.', items: danceTracks },
       { num: 15, group: 'utama', type: 'single', icon: '🎨', title: 'Best Era Concept', desc: 'Rata-rata performa + variasi format MV/PV/DP per era.', items: eraList.map(e => ({ ...e, score: e.conceptScore })).sort((a, b) => b.score - a.score) },
-      { num: 16, group: 'utama', type: 'single', icon: '✨', title: 'Best Stage Styling & Outfit', desc: 'Klip acara musik & panggung siaran tahun aktif.', items: stylingStages },
+      { num: 16, group: 'utama', type: 'single', icon: '✨', title: 'Best Stage Styling & Outfit', desc: 'Siaran acara musik, award show, dan festival TV tahun aktif.', items: stylingStages },
       { num: 17, group: 'utama', type: 'single', icon: '🎞️', title: 'Best Intro / Outro Visual Sequence', desc: 'Rangkaian Intro, Outro, Teaser, atau Free sequence.', items: introItems },
       { num: 18, group: 'utama', type: 'single', icon: '🎪', title: 'Best Festival Performance', desc: 'Events bertipe Festival (NOL, BOF, KCON, MyK Festa).', items: festStages },
       { num: 19, group: 'utama', type: 'single', icon: '🏛️', title: 'Best Award Show Stage', desc: 'Events bertipe Award Show & Gayo (MAMA, KGMA, TMA, SBS).', items: awardStages },
