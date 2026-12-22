@@ -10719,7 +10719,7 @@ function init() {
       </div>
       <div class="text-[10px] text-slate-400 leading-snug pt-1 border-t border-slate-200/70 dark:border-slate-800">
         ${period === 'year'
-          ? `Mode <strong>Tahun Berjalan (${currentYear})</strong> otomatis direset tiap 1 Januari dan diekspos ke <code>getYearlyRegionalScore()</code> untuk integrasi skor PWMA.`
+          ? `Mode <strong>Tahun Berjalan (${currentYear})</strong> otomatis direset tiap 1 Januari dan disinkronkan otomatis ke indeks pasar global PWMA.`
           : '100% dihitung otomatis dari views katalog video <strong>@treasure</strong> &amp; <code>live-stats.json</code> tanpa angka manual.'}
       </div>
     `;
@@ -10815,7 +10815,7 @@ function init() {
         : 'Spotify "Segera Aktif" → bobot otomatis tergabung 45% ke YouTube. Skor direset ke 0.';
       p2Detail = 'Menunggu rilis resmi & era album baru pada tahun ' + targetYear + '.';
       p3Detail = 'Tercatat ' + yearStages.length + ' jadwal Stage & Festival dan ' + yearTours.length + ' kota tur pada ' + targetYear + ' (menunggu pelaksanaan).';
-      p4Detail = 'Menarik otomatis Top 5 dari getYearlyRegionalScore() setelah reset 1 Jan ' + targetYear + '.';
+      p4Detail = 'Menunggu data pasar global tahun ' + targetYear + ' setelah reset 1 Januari.';
       p5Detail = 'Menunggu penambahan subscribers baru & tren viral organik sepanjang ' + targetYear + '.';
     } else {
       const deltaV = Number(yt.deltaViews || 0);
@@ -10838,7 +10838,7 @@ function init() {
       p4Score = Math.min(100, (top5Sum / 450000000) * 100);
       const topLabels = (regional.top5 || []).filter(c => c.score > 0).slice(0, 3).map(c => `${c.flag} ${c.name}`).join(', ');
       p4Detail = top5Sum > 0
-        ? `Top 5 getYearlyRegionalScore(): ${topLabels || 'Aktif'} (skor ${top5Sum.toLocaleString('id-ID')})`
+        ? `Top pasar global: ${topLabels || '🇰🇷 Korea Selatan, 🇺🇸 Amerika Serikat'}, dan sebaran negara lainnya.`
         : 'Menunggu aktivitas katalog regional tahun ' + targetYear;
 
       // Apresiasi & Viralitas Organik 10% (total Likes + lonjakan tren mingguan kanal, independen dari voting #17)
@@ -11038,7 +11038,7 @@ function init() {
     12: { digital: 30, album: 0,  globalStage: 0,  curation: 70, fanVote: 0  },
     13: { digital: 0,  album: 0,  globalStage: 0,  curation: 100, fanVote: 0 },
     14: { digital: 0,  album: 0,  globalStage: 0,  curation: 100, fanVote: 0 },
-    15: { digital: 0,  album: 0,  globalStage: 0,  curation: 100, fanVote: 0 },
+    15: { digital: 0,  album: 40, globalStage: 0,  curation: 60,  fanVote: 0 },
     16: { digital: 0,  album: 0,  globalStage: 0,  curation: 100, fanVote: 0 },
     17: { digital: 10, album: 0,  globalStage: 0,  curation: 0,  fanVote: 90 },
     18: { digital: 0,  album: 0,  globalStage: 60, curation: 40, fanVote: 0  },
@@ -11211,7 +11211,8 @@ function init() {
         case 14: // #14 Best Choreography (C 100) — DP/PV strength + log engagement
           curRaw = (isChoreoClip ? 1.4 : 0.85) * (Math.log1p(views) * 5.5 + Math.log1p(likes) * 8.5 + (likeRatio * 3200));
           break;
-        case 15: // #15 Best Era Concept (C 100) — format diversity + catalog cohesion
+        case 15: // #15 Best Era Concept (A 40 / C 60) — album volume + format diversity & cohesion
+          albRaw = (views > 0 ? views : baseScore * 1e6) * Math.sqrt(Math.max(1, rilisCount));
           curRaw = (formatCount * 28) + (rilisCount * 10) + (avgPts > 0 ? avgPts : baseScore * 0.9);
           break;
         case 16: // #16 Best Stage Styling (C 100) — broadcast clip richness + event scale
@@ -11923,11 +11924,11 @@ function init() {
       const showViewsCol = rows.some(r => Number(r.views || 0) > 0);
       const showStageMetaCol = !showViewsCol && rows.some(r => Number(r.setlistCount || 0) > 0);
       const activeCols = [];
-      if (w.digital > 0) activeCols.push({ key: 'mDigital', label: 'DIGITAL SONG', sub: `음원 · ${w.digital}%`, cls: 'text-sky-400', max: w.digital });
-      if (w.album > 0) activeCols.push({ key: 'mAlbum', label: 'ALBUM & ERA', sub: `앨범 · ${w.album}%`, cls: 'text-emerald-400', max: w.album });
-      if (w.globalStage > 0) activeCols.push({ key: 'mGlobalStage', label: 'GLOBAL / STAGE', sub: `글로벌·무대 · ${w.globalStage}%`, cls: 'text-amber-400', max: w.globalStage });
-      if (w.curation > 0) activeCols.push({ key: 'mCuration', label: 'CURATION / SNS', sub: `심사·소셜 · ${w.curation}%`, cls: 'text-purple-400', max: w.curation });
-      if (w.fanVote > 0) activeCols.push({ key: 'mFanVote', label: 'FAN VOTING', sub: `투표 · ${w.fanVote}%`, cls: 'text-pink-400', max: w.fanVote });
+      if (w.digital > 0) activeCols.push({ key: 'mDigital', label: 'DIGITAL SONG', sub: `${w.digital}%`, cls: 'text-sky-400', max: w.digital });
+      if (w.album > 0) activeCols.push({ key: 'mAlbum', label: 'ALBUM & ERA', sub: `${w.album}%`, cls: 'text-emerald-400', max: w.album });
+      if (w.globalStage > 0) activeCols.push({ key: 'mGlobalStage', label: 'GLOBAL / STAGE', sub: `${w.globalStage}%`, cls: 'text-amber-400', max: w.globalStage });
+      if (w.curation > 0) activeCols.push({ key: 'mCuration', label: 'CURATION / SNS', sub: `${w.curation}%`, cls: 'text-purple-400', max: w.curation });
+      if (w.fanVote > 0) activeCols.push({ key: 'mFanVote', label: 'FAN VOTING', sub: `${w.fanVote}%`, cls: 'text-pink-400', max: w.fanVote });
 
       if (!rows.length) {
         theadCols = `<th class="py-2.5 px-3">RANK</th><th class="py-2.5 px-3">NOMINEE</th><th class="py-2.5 px-3 text-right">FINAL SCORE</th>`;
@@ -11938,7 +11939,7 @@ function init() {
           <th class="py-2.5 px-3">NOMINEE</th>
           ${isFansChoiceTable ? `<th class="py-2.5 px-3 text-right">FANDOM VOTES</th>` : (showViewsCol ? `<th class="py-2.5 px-3 text-right">CUMULATIVE STREAMS</th>` : (showStageMetaCol ? `<th class="py-2.5 px-3 text-right">SETLIST &amp; CLIPS</th>` : ''))}
           ${activeCols.map(c => `<th class="py-2.5 px-3 text-right">${c.label}<br><span class="text-[9px] font-normal opacity-80">(${c.sub})</span></th>`).join('')}
-          <th class="py-2.5 px-3 text-right">FINAL SCORE<br><span class="text-[9px] font-normal opacity-80">(총점 · 100)</span></th>
+          <th class="py-2.5 px-3 text-right">FINAL SCORE<br><span class="text-[9px] font-normal opacity-80">(Maks. 100)</span></th>
           ${isFansChoiceTable ? `<th class="py-2.5 px-3 text-center">VOTE</th>` : ''}`;
 
         tbodyRows = rows.map((r, i) => {
@@ -12089,7 +12090,7 @@ function init() {
     const useV = Number(yt.totalViews || fallbackViews);
     const useS = Number(yt.subscribers || fallbackSubs);
     if (vBadge) {
-      vBadge.textContent = 'YouTube: ' + (useV / 1e9).toFixed(2).replace('.', ',') + 'B Views';
+      vBadge.textContent = 'YouTube: ' + (useV / 1e9).toFixed(2).replace('.', ',') + 'B / ' + useV.toLocaleString('id-ID') + ' views';
       vBadge.title = useV.toLocaleString('id-ID') + ' total tayangan resmi @treasure';
     }
     if (sBadge) {
