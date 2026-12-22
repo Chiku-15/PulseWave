@@ -10872,10 +10872,10 @@ function init() {
         detail: p3Detail,
       },
       {
-        num: 4, icon: '🌍', title: 'Global Regional Market Reach',
+        num: 4, icon: '💖', title: 'Fan Voting & Data Global',
         weight: 10, score: p4Score, color: 'bg-emerald-500',
-        note: 'Top 5 getYearlyRegionalScore()',
-        detail: p4Detail,
+        note: 'Voting #17 (90% Vote + 10% Spotify) & pasar global',
+        detail: "Voting interaktif khusus kategori Fans' Choice (90% Vote + 10% Spotify Streams) serta distribusi pasar negara global. " + p4Detail,
       },
       {
         num: 5, icon: '🚀', title: 'Global Popularity & Fandom Impact',
@@ -10966,6 +10966,46 @@ function init() {
   function fmtPwmaPts(n) {
     return Number(n || 0).toFixed(1).replace('.', ',') + ' pts';
   }
+
+  function getTodayKeyId() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function getFansChoiceState(year) {
+    const yr = Number(year || 2026);
+    const votesKey = `pulsewave_pwma_fanschoice_votes_${yr}`;
+    const lockKey = `pulsewave_pwma_fanschoice_voted_${yr}_${getTodayKeyId()}`;
+    let votes = {};
+    let votedId = '';
+    try {
+      votes = JSON.parse(localStorage.getItem(votesKey) || '{}') || {};
+      votedId = localStorage.getItem(lockKey) || '';
+    } catch (e) {}
+    return { votes, votedId, votesKey, lockKey };
+  }
+
+  function castFansChoiceVote(trackId, year) {
+    const yr = Number(year || window.__pwmaSelectedYear || 2026);
+    const st = getFansChoiceState(yr);
+    if (st.votedId) {
+      if (typeof showToast === 'function') showToast('Kamu sudah vote hari ini. Coba lagi besok!');
+      return false;
+    }
+    const id = String(trackId || '');
+    if (!id) return false;
+    st.votes[id] = Number(st.votes[id] || 0) + 1;
+    try {
+      localStorage.setItem(st.votesKey, JSON.stringify(st.votes));
+      localStorage.setItem(st.lockKey, id);
+    } catch (e) {}
+    if (typeof showToast === 'function') showToast("✅ Suara berhasil dicatat untuk Fans' Choice!");
+    if (typeof window.renderPwmaCategories === 'function') {
+      window.renderPwmaCategories(window.__pwmaCatGroup || 'all', yr);
+    }
+    return true;
+  }
+  window.castFansChoiceVote = castFansChoiceVote;
 
   function runAutoPWMA(year) {
     const targetYear = Number(year || window.__pwmaSelectedYear || 2026);
@@ -11207,6 +11247,39 @@ function init() {
       })
       .sort((a, b) => b.score - a.score);
 
+    // #17 💖 Fans' Choice of the Year (Teume's Pick): 90% Fan Voting + 10% Spotify Streams
+    const fcState = getFansChoiceState(targetYear);
+    const spActive = Boolean(live.spotify && live.spotify.enabled);
+    const fcBase = scoredTracks.length ? scoredTracks : enrichedTracks.slice(0, 10);
+    const totalFcVotes = fcBase.reduce((acc, t) => acc + Number(fcState.votes[String(t.id)] || 0), 0);
+    const maxFcMetric = Math.max(1, ...fcBase.map(t => Number(t.views || 0)));
+    const fansChoiceItems = fcBase.map(t => {
+      const id = String(t.id);
+      const votes = Number(fcState.votes[id] || 0);
+      const votePct = totalFcVotes > 0 ? (votes / totalFcVotes) * 100 : 0;
+      const voteScore = (votePct / 100) * 90;
+      const spRaw = Number(t.spotifyStreams || 0);
+      const spMetric = spRaw > 0 ? spRaw : Number(t.views || 0);
+      const spScore = maxFcMetric > 0 ? Math.min(10, (spMetric / maxFcMetric) * 10) : 0;
+      const totalScore = Math.min(100, voteScore + spScore);
+      return {
+        id,
+        name: t.name,
+        type: t.type,
+        era: t.era,
+        isFansChoice: true,
+        votes,
+        votePct,
+        voteScore,
+        spScore,
+        spSource: spActive && spRaw > 0 ? 'Spotify Live' : 'Fallback Katalog',
+        votedByMe: fcState.votedId === id,
+        lockedToday: Boolean(fcState.votedId),
+        score: totalScore,
+        statText: `${votes} Votes (${votePct.toFixed(1).replace('.', ',')}%) · 90% Vote (${voteScore.toFixed(1).replace('.', ',')}) + 10% ${spActive && spRaw > 0 ? 'Spotify' : 'Fallback'} (${spScore.toFixed(1).replace('.', ',')})`,
+      };
+    }).sort((a, b) => (b.score - a.score) || (b.votes - a.votes));
+
     const categories = [
       // 👑 Daesang (5)
       { num: 1, group: 'daesang', type: 'single', icon: '👑', title: 'Song of the Year', desc: 'Skor tertinggi dari seluruh rilis lagu tahun aktif.', items: scoredTracks },
@@ -11227,7 +11300,7 @@ function init() {
       { num: 14, group: 'utama', type: 'single', icon: '🩰', title: 'Best Choreography', desc: 'Fokus video Dance Practice & Choreography.', items: danceTracks },
       { num: 15, group: 'utama', type: 'single', icon: '🎨', title: 'Best Era Concept', desc: 'Rata-rata performa + variasi format MV/PV/DP per era.', items: eraList.map(e => ({ ...e, score: e.conceptScore })).sort((a, b) => b.score - a.score) },
       { num: 16, group: 'utama', type: 'single', icon: '✨', title: 'Best Stage Styling & Outfit', desc: 'Siaran acara musik, award show, dan festival TV tahun aktif.', items: stylingStages },
-      { num: 17, group: 'utama', type: 'single', icon: '🎞️', title: 'Best Intro / Outro Visual Sequence', desc: 'Rangkaian Intro, Outro, Teaser, atau Free sequence.', items: introItems },
+      { num: 17, group: 'utama', type: 'single', isFansChoice: true, icon: '💖', title: "Fans' Choice of the Year (Teume's Pick)", desc: '90% Fan Voting (1 vote/hari via perangkat) + 10% Spotify Streams (fallback interaksi katalog saat sinkronisasi).', items: fansChoiceItems },
       { num: 18, group: 'utama', type: 'single', icon: '🎪', title: 'Best Festival Performance', desc: 'Events bertipe Festival (NOL, BOF, KCON, MyK Festa).', items: festStages },
       { num: 19, group: 'utama', type: 'single', icon: '🏛️', title: 'Best Award Show Stage', desc: 'Events bertipe Award Show & Gayo (MAMA, KGMA, TMA, SBS).', items: awardStages },
       { num: 20, group: 'utama', type: 'single', icon: '🎸', title: 'Best Live Band / Rock Arrangement Stage', desc: 'Aransemen Band, Rock Ver., Remix, atau Live.', items: bandStages },
@@ -11262,11 +11335,26 @@ function init() {
                   <div class="font-extrabold truncate">#${idx + 1} ${it.name}</div>
                   <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${it.statText || ''}</div>
                 </div>
-                <span class="font-mono font-extrabold text-purple-500 dark:text-purple-300 shrink-0">${fmtPwmaPts(it.score)}</span>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="font-mono font-extrabold text-purple-500 dark:text-purple-300">${fmtPwmaPts(it.score)}</span>
+                  ${cat.isFansChoice
+                    ? (it.lockedToday
+                      ? `<span class="px-2 py-1 rounded-lg text-[10px] font-bold ${it.votedByMe ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-200 dark:bg-slate-800 text-slate-400'}">${it.votedByMe ? '✅ Voted' : 'Terkunci'}</span>`
+                      : `<button type="button" data-mfcvote="${it.id}" class="pwma-mfc-vote-btn px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-pink-600 hover:bg-pink-500 text-white">🗳️ Vote</button>`)
+                    : ''}
+                </div>
               </div>`).join('')}
           </div>
         ` : '<div class="p-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-slate-400">Belum ada kandidat tercatat untuk tahun ini.</div>'}
       </div>`;
+    bodyEl.querySelectorAll('.pwma-mfc-vote-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        if (castFansChoiceVote(b.dataset.mfcvote, window.__pwmaSelectedYear || 2026)) {
+          const updated = runAutoPWMA(window.__pwmaSelectedYear || 2026).categories.find(x => x.num === 17);
+          if (updated) openPwmaNomineesModal(updated);
+        }
+      });
+    });
     modal.classList.remove('hidden');
     modal.classList.add('flex');
   }
@@ -11431,8 +11519,9 @@ function init() {
 
       const activeCat = filtered.find(c => c.num === activeCatNum) || filtered[0];
       const rows = activeCat && Array.isArray(activeCat.items) ? activeCat.items : [];
-      const isTrackTable = rows.some(r => typeof r.vScore === 'number');
-      const isStageTable = !isTrackTable && rows.some(r => typeof r.setlistCount === 'number');
+      const isFansChoiceTable = Boolean(activeCat && activeCat.isFansChoice);
+      const isTrackTable = !isFansChoiceTable && rows.some(r => typeof r.vScore === 'number');
+      const isStageTable = !isFansChoiceTable && !isTrackTable && rows.some(r => typeof r.setlistCount === 'number');
 
       const headerSub = activeCat.type === 'top5' ? 'Top 5 Pemenang Setara (Bonsang)' : 'Rincian Skor Otomatis • Pemimpin #1';
       let theadCols = '';
@@ -11441,6 +11530,42 @@ function init() {
       if (!rows.length) {
         tbodyRows = `<tr><td colspan="7" class="py-8 px-4 text-center text-xs text-slate-400">Belum ada kandidat tercatat untuk kategori ini pada tahun ${data.year}.</td></tr>`;
         theadCols = `<th class="py-2.5 px-3">Rank</th><th class="py-2.5 px-3">Kandidat</th><th class="py-2.5 px-3 text-right">Total Skor</th>`;
+      } else if (isFansChoiceTable) {
+        theadCols = `
+          <th class="py-2.5 px-3 text-center w-14">Rank</th>
+          <th class="py-2.5 px-3">Kandidat Lagu</th>
+          <th class="py-2.5 px-3 text-right">Fan Voting<br><span class="text-[9px] font-normal opacity-80">(90%)</span></th>
+          <th class="py-2.5 px-3 text-right">Spotify / Fallback<br><span class="text-[9px] font-normal opacity-80">(10%)</span></th>
+          <th class="py-2.5 px-3 text-right">Total</th>
+          <th class="py-2.5 px-3 text-center">Aksi Vote</th>`;
+        tbodyRows = rows.map((r, i) => {
+          const isWin = i === 0;
+          const rankCellCls = isWin ? 'bg-pink-500 text-white font-extrabold' : 'text-slate-400 font-bold';
+          const btnHtml = r.lockedToday
+            ? `<button type="button" disabled class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${r.votedByMe ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/35' : 'bg-slate-200 dark:bg-slate-800 text-slate-400'} cursor-not-allowed whitespace-nowrap">${r.votedByMe ? '✅ Sudah Vote Hari Ini' : 'Terkunci'}</button>`
+            : `<button type="button" data-fcvote="${r.id}" class="pwma-fc-vote-btn px-3 py-1 rounded-lg text-[10px] font-extrabold bg-pink-600 hover:bg-pink-500 text-white transition whitespace-nowrap">🗳️ Vote</button>`;
+          return `
+            <tr class="border-t border-slate-200/70 dark:border-slate-800/80 hover:bg-pink-500/5 transition">
+              <td class="py-2.5 px-2 text-center font-mono text-xs ${rankCellCls}">${i + 1}</td>
+              <td class="py-2.5 px-3">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="font-extrabold text-xs sm:text-sm truncate">${r.name}</span>
+                  ${isWin ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-pink-500/15 text-pink-400 shrink-0">💖 #1</span>' : ''}
+                </div>
+                <div class="text-[10px] text-slate-400 truncate">${r.type || 'MV'} · ${r.era || ''}</div>
+              </td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs">
+                <div class="font-extrabold text-pink-400">${r.votes} Votes (${r.votePct.toFixed(1).replace('.', ',')}%)</div>
+                <div class="text-[9px] text-slate-400">Skor: ${r.voteScore.toFixed(2).replace('.', ',')}</div>
+              </td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs">
+                <div class="font-semibold text-emerald-400">${r.spScore.toFixed(2).replace('.', ',')}</div>
+                <div class="text-[9px] text-slate-400">${r.spSource}</div>
+              </td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs sm:text-sm font-extrabold ${isWin ? 'text-pink-400' : 'text-purple-400'}">${r.score.toFixed(2).replace('.', ',')}</td>
+              <td class="py-2.5 px-3 text-center">${btnHtml}</td>
+            </tr>`;
+        }).join('');
       } else if (isTrackTable) {
         theadCols = `
           <th class="py-2.5 px-3 text-center w-14">Rank</th>
@@ -11554,11 +11679,14 @@ function init() {
           </table>
         </div>
         <div class="px-4 py-2.5 bg-purple-500/10 border-t border-purple-500/25 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-          <span class="font-bold text-purple-600 dark:text-purple-300">Kriteria: 55% Views/Streams + 25% Laju Harian + 20% Apresiasi (Likes ÷ Views)</span>
+          <span class="font-bold text-purple-600 dark:text-purple-300">${isFansChoiceTable ? "Kriteria Khusus #17: 90% Fan Voting (1 suara/hari/perangkat) + 10% Spotify Streams (fallback katalog)" : "Kriteria: 55% Views/Streams + 25% Laju Harian + 20% Apresiasi (Likes ÷ Views)"}</span>
           <span class="text-slate-500 dark:text-slate-400 font-semibold">100% Otomatis · Tanpa Voting Manual · @treasure</span>
         </div>
       `;
 
+      mountEl.querySelectorAll('.pwma-fc-vote-btn').forEach(vb => {
+        vb.addEventListener('click', () => castFansChoiceVote(vb.dataset.fcvote, data.year));
+      });
       pillsEl.querySelectorAll('.pwma-tcat-pill').forEach(pBtn => {
         pBtn.addEventListener('click', () => {
           window.__pwmaActiveTableCat = Number(pBtn.dataset.ptcat);
