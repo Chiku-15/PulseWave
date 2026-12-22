@@ -2477,7 +2477,7 @@ function openFandomCardPage(key, targetContainer) {
     discography: '💿 Peta Katalog Diskografi TREASURE',
     varietyArchive: '🎬 Arsip Lengkap Konten Variety & Drama TREASURE',
     pcBinder: '🃏 Koleksi Photocard Virtual (PC Binder)',
-    fanchant: '📣 Papan Fanchant & Mode Latihan (18 Lagu)',
+    fanchant: '📣 Papan Fanchant & Mode Latihan (47 Lagu)',
     worldCup: '🏆 Bracket Turnamen Lagu (Song World Cup)',
     lineDistribution: '📊 Line Distribution Visualizer (18 Lagu)',
     eraTimeline: '🎨 Timeline Era & On This Day',
@@ -9275,7 +9275,1921 @@ function openFandomCardPage(key, targetContainer) {
         "chant": true
       }
     ]
-  }
+  },
+{
+  "id": "zoomzoom",
+  "title": "ZOOM ZOOM",
+  "era": "2026 · New Wav",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — ZOOM ZOOM]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! KANEMOTO YOSHI! KIM JUNKYU! YOON JAEHYUK! HAMADA ASAHI! KIM DOYOUNG! WATANABE HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(ZOOM ZOOM! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "nallyna",
+  "title": "NALLY-NA (난리나)",
+  "era": "2026 · New Wav",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — NALLY-NA (난리나)]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! KANEMOTO YOSHI! KIM JUNKYU! YOON JAEHYUK! HAMADA ASAHI! KIM DOYOUNG! WATANABE HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(NALLY-NA! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "danger",
+  "title": "DANGER",
+  "era": "2026 · New Wav",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — DANGER]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! KANEMOTO YOSHI! KIM JUNKYU! YOON JAEHYUK! HAMADA ASAHI! KIM DOYOUNG! WATANABE HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(DANGER! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "nowforever",
+  "title": "NOW FOREVER",
+  "era": "2025 · Love Pulse",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — NOW FOREVER]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! KANEMOTO YOSHI! KIM JUNKYU! YOON JAEHYUK! HAMADA ASAHI! KIM DOYOUNG! WATANABE HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(NOW FOREVER! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "betterthanme",
+  "title": "BETTER THAN ME",
+  "era": "2025 · Love Pulse",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — BETTER THAN ME]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! KANEMOTO YOSHI! KIM JUNKYU! YOON JAEHYUK! HAMADA ASAHI! KIM DOYOUNG! WATANABE HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(BETTER THAN ME! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "whateverwhenever",
+  "title": "WHATEVER, WHENEVER",
+  "era": "2025 · Pleasure",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — WHATEVER, WHENEVER]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! KANEMOTO YOSHI! KIM JUNKYU! YOON JAEHYUK! HAMADA ASAHI! KIM DOYOUNG! WATANABE HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(WHATEVER, WHENEVER! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "iwantyourlove",
+  "title": "I WANT YOUR LOVE",
+  "era": "2023 · REBOOT",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — I WANT YOUR LOVE]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! KANEMOTO YOSHI! KIM JUNKYU! YOON JAEHYUK! HAMADA ASAHI! KIM DOYOUNG! WATANABE HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(I WANT YOUR LOVE! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "run",
+  "title": "RUN",
+  "era": "2023 · REBOOT",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — RUN]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! KANEMOTO YOSHI! KIM JUNKYU! YOON JAEHYUK! HAMADA ASAHI! KIM DOYOUNG! WATANABE HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(RUN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "goat",
+  "title": "G.O.A.T",
+  "era": "2023 · REBOOT",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — G.O.A.T]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! KANEMOTO YOSHI! KIM JUNKYU! YOON JAEHYUK! HAMADA ASAHI! KIM DOYOUNG! WATANABE HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(G.O.A.T! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "stupid",
+  "title": "STUPID (멍청이)",
+  "era": "2023 · REBOOT",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — STUPID (멍청이)]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! KANEMOTO YOSHI! KIM JUNKYU! YOON JAEHYUK! HAMADA ASAHI! KIM DOYOUNG! WATANABE HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(STUPID! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "thewayto",
+  "title": "THE WAY TO (어른)",
+  "era": "2023 · REBOOT",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — THE WAY TO (어른)]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! KANEMOTO YOSHI! KIM JUNKYU! YOON JAEHYUK! HAMADA ASAHI! KIM DOYOUNG! WATANABE HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(THE WAY TO! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "wonderland",
+  "title": "WONDERLAND",
+  "era": "2023 · REBOOT",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — WONDERLAND]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! KANEMOTO YOSHI! KIM JUNKYU! YOON JAEHYUK! HAMADA ASAHI! KIM DOYOUNG! WATANABE HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(WONDERLAND! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "bomb",
+  "title": "B.O.M.B",
+  "era": "2023 · REBOOT",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — B.O.M.B]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! KANEMOTO YOSHI! KIM JUNKYU! YOON JAEHYUK! HAMADA ASAHI! KIM DOYOUNG! WATANABE HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(B.O.M.B! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "lovesick",
+  "title": "LOVESICK (병)",
+  "era": "2023 · REBOOT",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — LOVESICK (병)]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! KANEMOTO YOSHI! KIM JUNKYU! YOON JAEHYUK! HAMADA ASAHI! KIM DOYOUNG! WATANABE HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(LOVESICK! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "volkno",
+  "title": "VOLKNO",
+  "era": "2022 · Chapter Two",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — VOLKNO]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! KANEMOTO YOSHI! KIM JUNKYU! YOON JAEHYUK! HAMADA ASAHI! KIM DOYOUNG! WATANABE HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(VOLKNO! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "clap",
+  "title": "CLAP!",
+  "era": "2022 · Chapter Two",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — CLAP!]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! KANEMOTO YOSHI! KIM JUNKYU! YOON JAEHYUK! HAMADA ASAHI! KIM DOYOUNG! WATANABE HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(CLAP!! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "thankyou",
+  "title": "THANK YOU (고마워)",
+  "era": "2022 · Chapter Two",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — THANK YOU (고마워)]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! KANEMOTO YOSHI! KIM JUNKYU! YOON JAEHYUK! HAMADA ASAHI! KIM DOYOUNG! WATANABE HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(THANK YOU! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "holditin",
+  "title": "HOLD IT IN (묻어둔다)",
+  "era": "2022 · Chapter Two",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — HOLD IT IN (묻어둔다)]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! KANEMOTO YOSHI! KIM JUNKYU! YOON JAEHYUK! HAMADA ASAHI! KIM DOYOUNG! WATANABE HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(HOLD IT IN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "u_song",
+  "title": "U",
+  "era": "2022 · Chapter One",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — U]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! YOSHI! JUNKYU! MASHIHO! YOON JAEHYUK! ASAHI! BANG YEDAM! DOYOUNG! HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(U! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "itsokay",
+  "title": "IT'S OKAY",
+  "era": "2022 · Chapter One",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — IT'S OKAY]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! YOSHI! JUNKYU! MASHIHO! YOON JAEHYUK! ASAHI! BANG YEDAM! DOYOUNG! HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(IT'S OKAY! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "bff",
+  "title": "BFF",
+  "era": "2022 · Chapter One",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — BFF]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! YOSHI! JUNKYU! MASHIHO! YOON JAEHYUK! ASAHI! BANG YEDAM! DOYOUNG! HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(BFF! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "gonnabefine",
+  "title": "GONNA BE FINE",
+  "era": "2022 · Chapter One",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — GONNA BE FINE]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! YOSHI! JUNKYU! MASHIHO! YOON JAEHYUK! ASAHI! BANG YEDAM! DOYOUNG! HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(GONNA BE FINE! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "bewithme",
+  "title": "BE WITH ME (나랑 있자)",
+  "era": "2021 · Treasure Effect",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — BE WITH ME (나랑 있자)]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! YOSHI! JUNKYU! MASHIHO! YOON JAEHYUK! ASAHI! BANG YEDAM! DOYOUNG! HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(BE WITH ME! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "slowmotion",
+  "title": "SLOWMOTION",
+  "era": "2021 · Treasure Effect",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — SLOWMOTION]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! YOSHI! JUNKYU! MASHIHO! YOON JAEHYUK! ASAHI! BANG YEDAM! DOYOUNG! HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(SLOWMOTION! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "everyday",
+  "title": "EVERYDAY",
+  "era": "2021 · Treasure Effect",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — EVERYDAY]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! YOSHI! JUNKYU! MASHIHO! YOON JAEHYUK! ASAHI! BANG YEDAM! DOYOUNG! HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(EVERYDAY! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "beautiful",
+  "title": "BEAUTIFUL",
+  "era": "2021 · Treasure Effect",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — BEAUTIFUL]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! YOSHI! JUNKYU! MASHIHO! YOON JAEHYUK! ASAHI! BANG YEDAM! DOYOUNG! HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(BEAUTIFUL! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "orange",
+  "title": "ORANGE (오렌지)",
+  "era": "2020 · Chapter Three",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — ORANGE (오렌지)]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! YOSHI! JUNKYU! MASHIHO! YOON JAEHYUK! ASAHI! BANG YEDAM! DOYOUNG! HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(ORANGE! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "blt",
+  "title": "B.L.T (BLING LIKE THIS)",
+  "era": "2020 · Chapter Two",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — B.L.T (BLING LIKE THIS)]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! YOSHI! JUNKYU! MASHIHO! YOON JAEHYUK! ASAHI! BANG YEDAM! DOYOUNG! HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(B.L.T! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+},
+{
+  "id": "cometome",
+  "title": "COME TO ME (들어와)",
+  "era": "2020 · Chapter One",
+  "bpm": "—",
+  "yt": "",
+  "src": "",
+  "lines": [
+    {
+      "text": "[Panduan Konser — COME TO ME (들어와)]",
+      "chant": false
+    },
+    {
+      "text": "Catatan: Lirik lengkap berhak cipta belum disertakan di arsip lokal. Gunakan cue fanchant resmi di bawah atau cek panduan Weverse.",
+      "chant": false
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Intro · Fanchant Nama Member]",
+      "chant": false
+    },
+    {
+      "text": "(CHOI HYUNSUK! PARK JIHOON! YOSHI! JUNKYU! MASHIHO! YOON JAEHYUK! ASAHI! BANG YEDAM! DOYOUNG! HARUTO! PARK JEONGWOO! SO JUNGHWAN! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Verse 1 / Pre-Chorus]",
+      "chant": false
+    },
+    {
+      "text": "(Ikuti ketukan lightstick TEULIGHT bersama barisan depan)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Chorus · Sorakan Utama]",
+      "chant": false
+    },
+    {
+      "text": "(COME TO ME! TREASURE!)",
+      "chant": true
+    },
+    {
+      "text": "",
+      "chant": false
+    },
+    {
+      "text": "[Bridge / Outro]",
+      "chant": false
+    },
+    {
+      "text": "(TEU-ME! TREASURE!)",
+      "chant": true
+    }
+  ]
+}
 ];
       let activeFc = fanchants[0].id;
       let onlyChant = false;
@@ -9350,7 +11264,7 @@ function openFandomCardPage(key, targetContainer) {
           <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h1 class="text-xl sm:text-2xl font-extrabold">📣 Treasure Fanchant Index &amp; Lirik (18 Lagu)</h1>
+                <h1 class="text-xl sm:text-2xl font-extrabold">📣 Treasure Fanchant Index &amp; Lirik (47 Lagu)</h1>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Tampilan bersih bergaya KpopChords: teks putih untuk lirik, hijau untuk nyanyi/chant bersama, dan kuning untuk fanchant tambahan &amp; nama member.</p>
               </div>
               <div class="flex flex-wrap gap-2">
@@ -9369,7 +11283,7 @@ function openFandomCardPage(key, targetContainer) {
             ${showIndex ? `
               <div class="rounded-2xl p-4 bg-[#F5F6FA] dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 space-y-3">
                 <div class="flex items-center justify-between text-xs">
-                  <span class="font-extrabold text-slate-700 dark:text-slate-200">📚 Indeks Fanchant TREASURE (2026 → 2019 · 18 Lagu)</span>
+                  <span class="font-extrabold text-slate-700 dark:text-slate-200">📚 Indeks Fanchant TREASURE (2026 → 2019 · 47 Lagu)</span>
                   <a href="https://www.kpopchords.com/chant/treasure-fanchant-index" target="_blank" rel="noopener noreferrer" class="text-indigo-500 font-bold hover:underline">Referensi KpopChords ↗</a>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
@@ -9397,7 +11311,7 @@ function openFandomCardPage(key, targetContainer) {
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
-                <label class="font-bold block mb-1 text-slate-500 dark:text-slate-400">Pilih Cepat Lagu (18 Lagu)</label>
+                <label class="font-bold block mb-1 text-slate-500 dark:text-slate-400">Pilih Cepat Lagu (47 Lagu)</label>
                 <select id="fcSongSel" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6FA] dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold focus:outline-none">
                   ${fanchants.map(f => `<option value="${f.id}" ${f.id === activeFc ? 'selected' : ''}>${f.title} (${f.era})</option>`).join('')}
                 </select>
