@@ -2459,7 +2459,7 @@ function openMemberDetailModal(memberIdx) {
   modal.classList.remove('hidden');
 }
 
-function openFandomCardPage(key) {
+function openFandomCardPage(key, targetContainer) {
   const titles = {
     weekly: '🗳️ Polling Fandom Mingguan (100% Suara Fans)',
     monthly: '📅 Polling Fandom Bulanan (100% Suara Fans)',
@@ -2488,7 +2488,7 @@ function openFandomCardPage(key) {
   const retPage = exploreKeys.includes(key) ? 'eksplorasi' : 'fandom';
   const retLabel = exploreKeys.includes(key) ? 'Katalog' : 'PWMA';
 
-  openDetailPage(retPage, retLabel, retLabel + ' / ' + (titles[key] || key), (container) => {
+  const runRenderer = (container) => {
     // =====================================================
     // FANDOM: POLLING MINGGUAN, BULANAN & TAHUNAN 2027
     // =====================================================
@@ -10153,7 +10153,13 @@ function openFandomCardPage(key) {
       renderCat();
       return;
     }
-  });
+  };
+  if (targetContainer) {
+    targetContainer.innerHTML = '';
+    runRenderer(targetContainer);
+    return;
+  }
+  openDetailPage(retPage, retLabel, retLabel + ' / ' + (titles[key] || key), runRenderer);
 }
 
 function initFandomSixFeatures() {
@@ -12220,7 +12226,28 @@ function init() {
     });
   });
 
-  // Sub-Tab Switcher: Katalog
+  // Sub-Tab Switcher: Katalog (Mount existing full Discography, Line Distribution, & untouched Fanchant modules inline)
+  const KATALOG_KEY_MAP = {
+    discography: 'discography',
+    linedist: 'lineDistribution',
+    fanchant: 'fanchant',
+  };
+  const mountedKatalogTabs = new Set();
+  function mountKatalogTab(tabKey) {
+    const panel = document.getElementById(`katalogTabPanel-${tabKey}`);
+    const featureKey = KATALOG_KEY_MAP[tabKey];
+    if (!panel || !featureKey || mountedKatalogTabs.has(tabKey)) return;
+    if (typeof openFandomCardPage === 'function') {
+      try {
+        openFandomCardPage(featureKey, panel);
+        mountedKatalogTabs.add(tabKey);
+      } catch (err) {
+        panel.innerHTML = `<div class="rounded-2xl p-6 bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300">Gagal memuat tab ${tabKey}: ${err.message}</div>`;
+      }
+    }
+  }
+  mountKatalogTab('discography');
+
   document.querySelectorAll('.katalog-subtab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.kattab;
@@ -12231,6 +12258,7 @@ function init() {
       document.querySelectorAll('.katalog-tab-panel').forEach(panel => {
         panel.classList.toggle('hidden', panel.id !== `katalogTabPanel-${target}`);
       });
+      mountKatalogTab(target);
     });
   });
 
