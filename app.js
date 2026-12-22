@@ -11289,15 +11289,28 @@ function init() {
       : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
 
     grid.innerHTML = filtered.map(cat => {
-      const hasItems = cat.items && cat.items.length > 0;
-      const top5 = hasItems ? cat.items.slice(0, 5) : [];
-      const winner = hasItems ? cat.items[0] : null;
+      const items = Array.isArray(cat.items) ? cat.items : [];
+      const hasItems = items.length > 0;
+      const top5 = hasItems ? items.slice(0, 5) : [];
+      const winner = hasItems ? items[0] : null;
+      const runnersUp = hasItems ? items.slice(1, 5) : [];
+      const maxScore = hasItems ? Math.max(1, Number(winner.score || 1)) : 1;
+      const leadIcon = cat.group === 'daesang' ? '👑' : '🏆';
+      const barClr = cat.group === 'daesang' ? 'bg-amber-400' : (cat.group === 'bonsang' ? 'bg-emerald-400' : 'bg-purple-500');
+      const remCount = Math.max(0, items.length - 5);
+      const bottomLabel = cat.type === 'top5'
+        ? (remCount > 0 ? `Lihat Nominasi Lainnya (#6–#${Math.min(10, items.length)})` : `Lihat Semua Nominasi (${items.length})`)
+        : `Lihat Semua Nominasi (${items.length})`;
+
       return `
         <article class="rounded-2xl p-4 bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800 flex flex-col justify-between gap-3 hover:border-purple-500/45 transition">
           <div class="space-y-2.5">
             <div class="flex items-start justify-between gap-2">
-              <span class="font-mono text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-slate-500 dark:text-slate-400">#${String(cat.num).padStart(2, '0')}</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeCls}">${data.statusLabel}</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-mono text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300">#${String(cat.num).padStart(2, '0')}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-500 dark:text-sky-300 border border-sky-500/25">${items.length} Nominasi</span>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${badgeCls}">${data.statusLabel}</span>
             </div>
             <div>
               <h3 class="text-sm font-extrabold leading-snug">${cat.icon} ${cat.title}</h3>
@@ -11307,22 +11320,61 @@ function init() {
               ? `<div class="p-3 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-[11px] text-slate-400 text-center">Menunggu data rilis / event ${data.year}</div>`
               : (cat.type === 'top5'
                 ? `<div class="space-y-1.5 pt-1">
-                    ${top5.map((it, i) => `
-                      <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#121526] border border-slate-200/60 dark:border-slate-800 text-[11px]">
-                        <span class="font-bold truncate"><span class="text-purple-400 font-mono mr-1">#${i + 1}</span>${it.name}</span>
-                        <span class="font-mono font-extrabold text-purple-400 shrink-0">${fmtPwmaPts(it.score)}</span>
-                      </div>`).join('')}
+                    ${top5.map((it, i) => {
+                      const wp = Math.max(8, Math.min(100, (Number(it.score || 0) / maxScore) * 100)).toFixed(1);
+                      return `
+                      <div class="px-2.5 py-2 rounded-xl bg-white dark:bg-[#121526] border border-emerald-500/25 space-y-1">
+                        <div class="flex items-center justify-between gap-2 text-[11px]">
+                          <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="font-mono font-extrabold text-emerald-400">#${i + 1}</span>
+                            <span class="font-extrabold truncate">${it.name}</span>
+                            <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[9px] font-extrabold shrink-0">WINNER</span>
+                          </div>
+                          <span class="font-mono font-extrabold text-emerald-400 shrink-0">${fmtPwmaPts(it.score)}</span>
+                        </div>
+                        <div class="h-1 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                          <div class="h-full rounded-full ${barClr}" style="width: ${wp}%;"></div>
+                        </div>
+                      </div>`;
+                    }).join('')}
                   </div>`
-                : `<div class="p-3 rounded-xl bg-white dark:bg-[#121526] border border-purple-500/30 space-y-1">
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="text-xs font-extrabold truncate">${winner.name}</span>
-                      <span class="font-mono text-xs font-extrabold text-purple-500 dark:text-purple-300 shrink-0">${fmtPwmaPts(winner.score)}</span>
+                : `<div class="space-y-2">
+                    <!-- Pemenang / Pemimpin #1 -->
+                    <div class="p-3 rounded-xl bg-white dark:bg-[#121526] border border-purple-500/45 shadow-sm space-y-1.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                          <span class="text-sm shrink-0">${leadIcon}</span>
+                          <span class="font-mono text-[10px] font-extrabold text-amber-400">#1</span>
+                          <span class="text-xs font-extrabold truncate">${winner.name}</span>
+                        </div>
+                        <span class="font-mono text-xs font-extrabold text-purple-500 dark:text-purple-300 shrink-0">${fmtPwmaPts(winner.score)}</span>
+                      </div>
+                      <div class="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                        <div class="h-full rounded-full ${barClr}" style="width: 100%;"></div>
+                      </div>
+                      <div class="text-[10px] text-slate-500 dark:text-slate-400 leading-snug">${winner.statText || ''}</div>
                     </div>
-                    <div class="text-[10px] text-slate-500 dark:text-slate-400">${winner.statText || ''}</div>
+                    <!-- Daftar Nominasi #2 - #5 -->
+                    ${runnersUp.length ? `
+                    <div class="space-y-1.5 pt-0.5">
+                      ${runnersUp.map((it, idx) => {
+                        const wp = Math.max(6, Math.min(100, (Number(it.score || 0) / maxScore) * 100)).toFixed(1);
+                        return `
+                        <div class="px-2.5 py-1.5 rounded-lg bg-white/75 dark:bg-[#121526]/75 border border-slate-200/60 dark:border-slate-800 space-y-1">
+                          <div class="flex items-center justify-between gap-2 text-[11px]">
+                            <span class="font-semibold text-slate-700 dark:text-slate-200 truncate"><span class="font-mono font-bold text-slate-400 mr-1.5">#${idx + 2}</span>${it.name}</span>
+                            <span class="font-mono font-bold text-slate-500 dark:text-slate-300 shrink-0">${fmtPwmaPts(it.score)}</span>
+                          </div>
+                          <div class="h-1 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                            <div class="h-full rounded-full bg-purple-400/70" style="width: ${wp}%;"></div>
+                          </div>
+                        </div>`;
+                      }).join('')}
+                    </div>` : ''}
                   </div>`)}
           </div>
           <button type="button" data-pwmacatnum="${cat.num}" class="pwma-open-nom-btn w-full py-1.5 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/25 text-purple-500 dark:text-purple-300 text-[11px] font-bold transition">
-            Lihat Semua Nominasi (${cat.items.length})
+            ${bottomLabel}
           </button>
         </article>`;
     }).join('');
