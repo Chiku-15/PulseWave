@@ -11032,11 +11032,19 @@ function init() {
     }
 
     const scoredTracks = yearTracks
-      .map(t => ({
-        ...t,
-        score: calcTrackScore(t),
-        statText: `${fmtYtCompact(t.views)} views · +${fmtYtCompact(Math.round(t.daily))}/hr · ${(t.likeRatio * 100).toFixed(2).replace('.', ',')}% likes`,
-      }))
+      .map(t => {
+        const vNorm = t.views > 0 ? (t.views / maxV) * 55 : 0;
+        const dNorm = t.views > 0 ? (t.daily / maxD) * 25 : 0;
+        const lNorm = t.views > 0 ? (t.likeRatio / maxLR) * 20 : 0;
+        return {
+          ...t,
+          vScore: vNorm,
+          dScore: dNorm,
+          lScore: lNorm,
+          score: Math.min(100, vNorm + dNorm + lNorm),
+          statText: `${fmtYtCompact(t.views)} views · +${fmtYtCompact(Math.round(t.daily))}/hr · ${(t.likeRatio * 100).toFixed(2).replace('.', ',')}% likes`,
+        };
+      })
       .sort((a, b) => b.score - a.score);
 
     // Group by Era
@@ -11386,6 +11394,178 @@ function init() {
         if (found) openPwmaNomineesModal(found);
       });
     });
+
+    // ---- TABEL RINCIAN SKOR (ALA PREDIKSI AWARD DARK MODE) ----
+    const tableWrap = document.getElementById('pwmaScoreboardWrap');
+    const pillsEl = document.getElementById('pwmaScoreboardCatPills');
+    const mountEl = document.getElementById('pwmaScoreboardTableMount');
+    const viewMode = window.__pwmaViewMode || 'table';
+    window.__pwmaViewMode = viewMode;
+
+    document.querySelectorAll('.pwma-view-btn').forEach(vb => {
+      const isAct = vb.dataset.pwmaview === viewMode;
+      vb.className = 'pwma-view-btn px-3 py-1 rounded-lg transition ' + (isAct ? 'pw-gradient text-white shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white');
+      if (!vb.dataset.pwmaViewBound) {
+        vb.dataset.pwmaViewBound = '1';
+        vb.addEventListener('click', () => {
+          window.__pwmaViewMode = vb.dataset.pwmaview;
+          renderPwmaCategories(window.__pwmaCatGroup || 'all', window.__pwmaSelectedYear);
+        });
+      }
+    });
+
+    if (tableWrap) tableWrap.classList.toggle('hidden', viewMode !== 'table');
+    grid.classList.toggle('hidden', viewMode !== 'grid');
+
+    if (pillsEl && mountEl && viewMode === 'table') {
+      let activeCatNum = Number(window.__pwmaActiveTableCat || (filtered[0] ? filtered[0].num : 1));
+      if (!filtered.some(c => c.num === activeCatNum)) {
+        activeCatNum = filtered[0] ? filtered[0].num : 1;
+      }
+      window.__pwmaActiveTableCat = activeCatNum;
+
+      pillsEl.innerHTML = filtered.map(c => {
+        const isSel = c.num === activeCatNum;
+        return `<button type="button" data-ptcat="${c.num}" class="pwma-tcat-pill px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${isSel ? 'pw-gradient text-white border-transparent shadow-sm' : 'bg-[#F5F6FA] dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-purple-400'}">#${String(c.num).padStart(2, '0')} ${c.title}</button>`;
+      }).join('');
+
+      const activeCat = filtered.find(c => c.num === activeCatNum) || filtered[0];
+      const rows = activeCat && Array.isArray(activeCat.items) ? activeCat.items : [];
+      const isTrackTable = rows.some(r => typeof r.vScore === 'number');
+      const isStageTable = !isTrackTable && rows.some(r => typeof r.setlistCount === 'number');
+
+      const headerSub = activeCat.type === 'top5' ? 'Top 5 Pemenang Setara (Bonsang)' : 'Rincian Skor Otomatis • Pemimpin #1';
+      let theadCols = '';
+      let tbodyRows = '';
+
+      if (!rows.length) {
+        tbodyRows = `<tr><td colspan="7" class="py-8 px-4 text-center text-xs text-slate-400">Belum ada kandidat tercatat untuk kategori ini pada tahun ${data.year}.</td></tr>`;
+        theadCols = `<th class="py-2.5 px-3">Rank</th><th class="py-2.5 px-3">Kandidat</th><th class="py-2.5 px-3 text-right">Total Skor</th>`;
+      } else if (isTrackTable) {
+        theadCols = `
+          <th class="py-2.5 px-3 text-center w-14">Rank</th>
+          <th class="py-2.5 px-3">Karya / Kandidat</th>
+          <th class="py-2.5 px-3 text-right">Views YT</th>
+          <th class="py-2.5 px-3 text-right">Skor Views<br><span class="text-[9px] font-normal opacity-80">(55%)</span></th>
+          <th class="py-2.5 px-3 text-right">Laju Harian<br><span class="text-[9px] font-normal opacity-80">(25%)</span></th>
+          <th class="py-2.5 px-3 text-right">Apresiasi<br><span class="text-[9px] font-normal opacity-80">(Likes÷Views 20%)</span></th>
+          <th class="py-2.5 px-3 text-right">Total</th>`;
+        tbodyRows = rows.map((r, i) => {
+          const isWin = activeCat.type === 'top5' ? i < 5 : i === 0;
+          const rankCellCls = i === 0
+            ? 'bg-emerald-500 text-slate-950 font-extrabold'
+            : (isWin ? 'bg-purple-500/20 text-purple-300 font-extrabold' : 'text-slate-400 font-bold');
+          const likePct = r.views > 0 ? ((r.likes / r.views) * 100).toFixed(2).replace('.', ',') + '%' : '—';
+          return `
+            <tr class="border-t border-slate-200/70 dark:border-slate-800/80 hover:bg-purple-500/5 transition">
+              <td class="py-2.5 px-2 text-center font-mono text-xs ${rankCellCls}">${i + 1}</td>
+              <td class="py-2.5 px-3">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="font-extrabold text-xs sm:text-sm truncate">${r.name}</span>
+                  ${isWin ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold ${i === 0 ? 'bg-emerald-500/15 text-emerald-400' : 'bg-purple-500/15 text-purple-300'} shrink-0">${activeCat.type === 'top5' ? 'WINNER' : '#1'}</span>` : ''}
+                </div>
+                <div class="text-[10px] text-slate-400 truncate">${r.type || 'MV'} · ${r.era || ''}</div>
+              </td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs">${Number(r.views || 0).toLocaleString('id-ID')}</td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs text-sky-400 font-semibold">${Number(r.vScore || 0).toFixed(2).replace('.', ',')}</td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs">
+                <div class="font-semibold text-amber-400">${Number(r.dScore || 0).toFixed(2).replace('.', ',')}</div>
+                <div class="text-[9px] text-slate-400">+${fmtYtCompact(Math.round(r.daily || 0))}/hr</div>
+              </td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs">
+                <div class="font-semibold text-pink-400">${Number(r.lScore || 0).toFixed(2).replace('.', ',')}</div>
+                <div class="text-[9px] text-slate-400">${likePct}</div>
+              </td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs sm:text-sm font-extrabold ${isWin ? 'text-emerald-400' : 'text-purple-400'}">${Number(r.score || 0).toFixed(2).replace('.', ',')}</td>
+            </tr>`;
+        }).join('');
+      } else if (isStageTable) {
+        theadCols = `
+          <th class="py-2.5 px-3 text-center w-14">Rank</th>
+          <th class="py-2.5 px-3">Panggung / Acara</th>
+          <th class="py-2.5 px-3 text-right">Setlist</th>
+          <th class="py-2.5 px-3 text-right">Klip Video</th>
+          <th class="py-2.5 px-3 text-right">Views Klip</th>
+          <th class="py-2.5 px-3 text-right">Total</th>`;
+        tbodyRows = rows.map((r, i) => {
+          const isWin = activeCat.type === 'top5' ? i < 5 : i === 0;
+          const rankCellCls = i === 0
+            ? 'bg-emerald-500 text-slate-950 font-extrabold'
+            : (isWin ? 'bg-purple-500/20 text-purple-300 font-extrabold' : 'text-slate-400 font-bold');
+          return `
+            <tr class="border-t border-slate-200/70 dark:border-slate-800/80 hover:bg-purple-500/5 transition">
+              <td class="py-2.5 px-2 text-center font-mono text-xs ${rankCellCls}">${i + 1}</td>
+              <td class="py-2.5 px-3">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="font-extrabold text-xs sm:text-sm truncate">${r.name}</span>
+                  ${isWin ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-emerald-500/15 text-emerald-400 shrink-0">${activeCat.type === 'top5' ? 'WINNER' : '#1'}</span>` : ''}
+                </div>
+                <div class="text-[10px] text-slate-400 truncate">${r.venue || r.date || ''}</div>
+              </td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs">${r.setlistCount || 0} lagu</td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs">${r.clipCount || 0} klip</td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs">${r.liveStageViews > 0 ? Number(r.liveStageViews).toLocaleString('id-ID') : '—'}</td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs sm:text-sm font-extrabold ${isWin ? 'text-emerald-400' : 'text-purple-400'}">${Number(r.score || 0).toFixed(2).replace('.', ',')}</td>
+            </tr>`;
+        }).join('');
+      } else {
+        theadCols = `
+          <th class="py-2.5 px-3 text-center w-14">Rank</th>
+          <th class="py-2.5 px-3">Kandidat / Karya</th>
+          <th class="py-2.5 px-3">Detail Statistik Pendukung</th>
+          <th class="py-2.5 px-3 text-right">Total</th>`;
+        tbodyRows = rows.map((r, i) => {
+          const isWin = activeCat.type === 'top5' ? i < 5 : i === 0;
+          const rankCellCls = i === 0
+            ? 'bg-emerald-500 text-slate-950 font-extrabold'
+            : (isWin ? 'bg-purple-500/20 text-purple-300 font-extrabold' : 'text-slate-400 font-bold');
+          return `
+            <tr class="border-t border-slate-200/70 dark:border-slate-800/80 hover:bg-purple-500/5 transition">
+              <td class="py-2.5 px-2 text-center font-mono text-xs ${rankCellCls}">${i + 1}</td>
+              <td class="py-2.5 px-3 font-extrabold text-xs sm:text-sm">
+                ${r.name}
+                ${isWin ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-emerald-500/15 text-emerald-400">${activeCat.type === 'top5' ? 'WINNER' : '#1'}</span>` : ''}
+              </td>
+              <td class="py-2.5 px-3 text-[11px] text-slate-500 dark:text-slate-400">${r.statText || ''}</td>
+              <td class="py-2.5 px-3 text-right font-mono text-xs sm:text-sm font-extrabold ${isWin ? 'text-emerald-400' : 'text-purple-400'}">${Number(r.score || 0).toFixed(2).replace('.', ',')}</td>
+            </tr>`;
+        }).join('');
+      }
+
+      mountEl.innerHTML = `
+        <div class="px-4 py-3 pw-gradient text-white flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-white/80">PWMA ${data.year} · #${String(activeCat.num).padStart(2, '0')} · ${headerSub}</div>
+            <h3 class="text-sm sm:text-base font-extrabold">${activeCat.icon} ${activeCat.title}</h3>
+          </div>
+          <div class="flex items-center gap-2 text-[10px] font-extrabold">
+            <span class="px-2.5 py-1 rounded-full bg-white/15 border border-white/25">${rows.length} Nominasi</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-950/35 border border-white/20">${data.statusLabel}</span>
+          </div>
+        </div>
+        <div class="overflow-x-auto bg-white dark:bg-[#0B0E1A]">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-[#161B33] text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-300 font-extrabold">
+                ${theadCols}
+              </tr>
+            </thead>
+            <tbody>${tbodyRows}</tbody>
+          </table>
+        </div>
+        <div class="px-4 py-2.5 bg-purple-500/10 border-t border-purple-500/25 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <span class="font-bold text-purple-600 dark:text-purple-300">Kriteria: 55% Views/Streams + 25% Laju Harian + 20% Apresiasi (Likes ÷ Views)</span>
+          <span class="text-slate-500 dark:text-slate-400 font-semibold">100% Otomatis · Tanpa Voting Manual · @treasure</span>
+        </div>
+      `;
+
+      pillsEl.querySelectorAll('.pwma-tcat-pill').forEach(pBtn => {
+        pBtn.addEventListener('click', () => {
+          window.__pwmaActiveTableCat = Number(pBtn.dataset.ptcat);
+          renderPwmaCategories(window.__pwmaCatGroup || 'all', window.__pwmaSelectedYear);
+        });
+      });
+    }
   }
   window.renderPwmaCategories = renderPwmaCategories;
 

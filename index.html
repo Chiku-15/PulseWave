@@ -874,7 +874,25 @@
             </div>
           </div>
 
-          <div id="pwmaCategoriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          <!-- Switcher Tampilan: Tabel Rincian Skor (ala Prediksi Award) vs Grid 25 Kartu -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200/60 dark:border-slate-800/80">
+            <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+              Pilih kategori di bawah untuk melihat rincian kolom skor seperti tabel prediksi resmi.
+            </div>
+            <div class="inline-flex rounded-xl p-0.5 bg-[#F5F6FA] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-bold">
+              <button type="button" data-pwmaview="table" class="pwma-view-btn px-3 py-1 rounded-lg pw-gradient text-white shadow-sm transition">📊 Tabel Rincian Skor</button>
+              <button type="button" data-pwmaview="grid" class="pwma-view-btn px-3 py-1 rounded-lg text-slate-500 dark:text-slate-400 transition">🗂 Grid 25 Kartu</button>
+            </div>
+          </div>
+
+          <!-- TAMPILAN 1: TABEL RINCIAN SKOR (ALA PREDIKSI AWARD DARK MODE) -->
+          <div id="pwmaScoreboardWrap" class="space-y-4">
+            <div id="pwmaScoreboardCatPills" class="flex flex-wrap gap-1.5"></div>
+            <div id="pwmaScoreboardTableMount" class="rounded-2xl overflow-hidden border border-purple-500/35 bg-[#F5F6FA] dark:bg-[#0B0E1A]"></div>
+          </div>
+
+          <!-- TAMPILAN 2: GRID 25 KARTU -->
+          <div id="pwmaCategoriesGrid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
       </div>
 
