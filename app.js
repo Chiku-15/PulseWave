@@ -10841,15 +10841,26 @@ function init() {
         ? `Top 5 getYearlyRegionalScore(): ${topLabels || 'Aktif'} (skor ${top5Sum.toLocaleString('id-ID')})`
         : 'Menunggu aktivitas katalog regional tahun ' + targetYear;
 
-      // Global Popularity & Fandom Impact 10%: organic subs growth (no fan voting)
-      const deltaSubs = Number(yt.deltaSubscribers || 0);
-      const subsTotal = Number(yt.subscribers || 0);
-      p5Score = deltaSubs > 0
-        ? Math.min(100, (deltaSubs / 100000) * 100)
-        : Math.min(100, (subsTotal / 10000000) * 100);
-      p5Detail = deltaSubs > 0
-        ? `+${deltaSubs.toLocaleString('id-ID')} subscribers baru • Total ${subsTotal.toLocaleString('id-ID')} subs (100% organik)`
-        : `${subsTotal > 0 ? subsTotal.toLocaleString('id-ID') : 'Memuat'} subscribers @treasure • Tanpa voting manual`;
+      // Apresiasi & Viralitas Organik 10% (total Likes + lonjakan tren mingguan kanal, independen dari voting #17)
+      const totalLikesYr = yearSongs.reduce((acc, s) => acc + Number(s.ytLikes || 0), 0);
+      const parseCompactGain = (val, fallbackDaily) => {
+        if (typeof val === 'number' && !isNaN(val)) return val;
+        const m = String(val || '').match(/([0-9]+(?:\.[0-9]+)?)\s*([kKmMbB]?)/);
+        if (m) {
+          const num = parseFloat(m[1]);
+          const u = m[2].toUpperCase();
+          if (u === 'B') return Math.round(num * 1e9);
+          if (u === 'M') return Math.round(num * 1e6);
+          if (u === 'K') return Math.round(num * 1e3);
+          return Math.round(num);
+        }
+        return Math.round(Number(fallbackDaily || 0) * 7);
+      };
+      const totalWeeklyYr = yearSongs.reduce((acc, s) => acc + parseCompactGain(s.weeklyGain, s.ytDaily), 0);
+      const likesPart = Math.min(55, (totalLikesYr / 3000000) * 55);
+      const trendPart = Math.min(45, (totalWeeklyYr / 5000000) * 45);
+      p5Score = Math.min(100, likesPart + trendPart);
+      p5Detail = `${totalLikesYr.toLocaleString('id-ID')} total likes • +${totalWeeklyYr.toLocaleString('id-ID')} tren mingguan (${targetYear}) · independen dari voting #17`;
     }
 
     const pillars = [
@@ -10878,9 +10889,9 @@ function init() {
         detail: "Voting interaktif khusus kategori Fans' Choice (90% Vote + 10% Spotify Streams) serta distribusi pasar negara global. " + p4Detail,
       },
       {
-        num: 5, icon: '🚀', title: 'Global Popularity & Fandom Impact',
+        num: 5, icon: '🚀', title: 'Apresiasi & Viralitas Organik',
         weight: 10, score: p5Score, color: 'bg-amber-500',
-        note: 'Subs Organik & Viral TikTok',
+        note: 'Total Likes & Tren Mingguan (Independen dari Voting #17)',
         detail: p5Detail,
       },
     ].map(p => ({ ...p, weighted: (p.score * p.weight) / 100 }));
@@ -10934,6 +10945,8 @@ function init() {
     if (totalEl) {
       totalEl.textContent = res.total.toFixed(2).replace('.', ',');
     }
+    const cYearBadge = document.getElementById('pwmaCatYearBadge');
+    if (cYearBadge) cYearBadge.textContent = String(res.targetYear);
 
     grid.innerHTML = res.pillars.map(p => `
       <div class="p-4 rounded-2xl bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800 space-y-2.5 ${p.num === 1 ? 'md:col-span-2' : ''}">
@@ -11185,30 +11198,113 @@ function init() {
     const filterTracksKw = (kws) => scoredTracks.filter(t => kws.some(kw => t.searchBlob.includes(kw)));
     const filterStagesKw = (kws) => stagesNorm.filter(s => kws.some(kw => s.blob.includes(kw)));
 
-    // 2. Best Vocal & Lyricism — Wajib Lagu MV/Vokal (kecualikan Dance Practice, Dance PV & Rapper Unit murni)
-    const vocalPool = scoredTracks.filter(t =>
-      t.type === 'MV' &&
-      !/dance\s*practice|dance\s*performance|choreography|rapper\s*unit/i.test(t.fullTitle + ' ' + t.era)
-    );
-    const vocalKeywords = ['yellow', 'paradise', 'everything', 'beautiful', 'here i stand', 'my treasure', 'last night', 'if i', 'i love you', 'going crazy', 'darari', 'ballad', 'slow'];
-    const vocalSource = vocalPool.length ? vocalPool : scoredTracks;
-    const vocalSorted = vocalSource.map(t => {
-      const isVocalFav = vocalKeywords.some(kw => t.searchBlob.includes(kw));
-      const baseV = ((t.likeRatio / maxLR) * 80) + ((t.commentRatio / maxCR) * 20);
+    // A. MERGED MAIN SONGS (#01 Song of the Year & #21 Digital Bonsang):
+    // Gabungkan MV + PV + DP berdasarkan judul dasar lagu agar tidak ganda!
+    // Formula: 45% Digital (60% YT + 40% Spotify adaptif) · 20% Album Index · 20% Global Index · 15% SNS & Stage
+    const mergedMap = {};
+    scoredTracks.forEach(t => {
+      const baseKey = String(t.name || '').replace(/\s*\([^)]*\)\s*/g, '').trim().toUpperCase();
+      if (!mergedMap[baseKey]) {
+        mergedMap[baseKey] = {
+          id: t.id, name: String(t.name || '').replace(/\s*\([^)]*\)\s*/g, '').trim(),
+          era: t.era, type: 'MV+PV+DP', views: 0, spotifyStreams: 0, daily: 0, likes: 0, formats: [], isTitle: t.isTitle, searchBlob: '',
+        };
+      }
+      const m = mergedMap[baseKey];
+      m.views += Number(t.views || 0);
+      m.spotifyStreams += Number(t.spotifyStreams || 0);
+      m.daily += Number(t.daily || 0);
+      m.likes += Number(t.likes || 0);
+      if (!m.formats.includes(t.type)) m.formats.push(t.type);
+      m.searchBlob += ' ' + t.searchBlob;
+      if (t.isTitle) m.isTitle = true;
+    });
+    const mergedArr = Object.values(mergedMap);
+    const maxMV = Math.max(1, ...mergedArr.map(m => m.views));
+    const maxMSp = Math.max(0, ...mergedArr.map(m => m.spotifyStreams));
+    const maxML = Math.max(1, ...mergedArr.map(m => m.likes));
+    const mainSongItems = mergedArr.map(m => {
+      const hasSp = m.spotifyStreams > 0 && maxMSp > 0;
+      const digBlend = hasSp ? ((m.views / maxMV) * 0.60 + (m.spotifyStreams / maxMSp) * 0.40) : (m.views / maxMV);
+      const dig45 = digBlend * 45;
+      const alb20 = Math.min(20, (m.formats.length >= 2 ? 18 : 15) + (m.isTitle ? 2 : 0)); // adaptif tanpa penalti Single
+      const reachCount = regProfiles.filter(p => p.keywords.some(kw => m.searchBlob.includes(kw))).length;
+      const glob20 = Math.min(20, 8 + reachCount * 4);
+      const stageMentions = stagesNorm.filter(s => s.blob.includes(m.name.toLowerCase())).length;
+      const snsStage15 = Math.min(15, ((m.likes / maxML) * 9) + Math.min(6, stageMentions * 2));
+      const total = Math.min(100, dig45 + alb20 + glob20 + snsStage15);
       return {
-        ...t,
-        score: Math.min(100, isVocalFav ? Math.min(100, baseV * 1.08) : baseV * 0.92),
-        statText: `${(t.likeRatio * 100).toFixed(2).replace('.', ',')}% likes/views · ${fmtYtCompact(t.likes)} likes` + (isVocalFav ? ' · Track Vokal/Melodik' : ''),
+        ...m,
+        type: m.formats.join('+'),
+        vScore: dig45,
+        dScore: alb20 + glob20,
+        lScore: snsStage15,
+        score: total,
+        statText: `${fmtYtCompact(m.views)} views (${m.formats.join('+')}) · Dig ${dig45.toFixed(1)} · Alb ${alb20.toFixed(1)} · Glob ${glob20.toFixed(1)} · SNS/Stage ${snsStage15.toFixed(1)}`,
       };
     }).sort((a, b) => b.score - a.score);
 
-    // 4. Best Lyricism & Storytelling — Wajib Judul Lagu (bukan DP) + kredit jika ada di DB
-    const lyricSource = vocalPool.length ? vocalPool : scoredTracks;
-    const lyricSorted = lyricSource.map(t => ({
+    // B. KOREOGRAFI & DANCE (#06, #14, #24): 60% performa video DP/PV + 40% rasio apresiasi Likes
+    const dancePool = scoredTracks.filter(t => t.type === 'DP' || t.type === 'PV' || /dance|performance|choreography|zoom|danger/i.test(t.searchBlob));
+    const maxDPV = Math.max(1, ...dancePool.map(t => t.views));
+    const maxDLR = Math.max(0.0001, ...dancePool.map(t => t.likeRatio));
+    const danceFormulaItems = dancePool.map(t => {
+      const perf60 = (t.views / maxDPV) * 60;
+      const like40 = (t.likeRatio / maxDLR) * 40;
+      return {
+        ...t,
+        vScore: perf60, dScore: 0, lScore: like40,
+        score: Math.min(100, perf60 + like40),
+        statText: `${fmtYtCompact(t.views)} views (${t.type}) · 60% Perf (${perf60.toFixed(1)}) + 40% Likes ${(t.likeRatio * 100).toFixed(2).replace('.', ',')}% (${like40.toFixed(1)})`,
+      };
+    }).sort((a, b) => b.score - a.score);
+
+    // C. VOKAL, LIRIK & ARANSEMEN (#07, #11, #12):
+    // 50% Rasio Apresiasi Mendalam (logaritmik) + 30% Konsistensi Laju Harian + 20% Digital Streaming
+    const logVals = scoredTracks.map(t => Math.log1p(t.likeRatio * 1000));
+    const maxLog = Math.max(0.001, ...logVals);
+    const vocalBaseCalc = (t) => {
+      const lLog50 = (Math.log1p(t.likeRatio * 1000) / maxLog) * 50;
+      const rep30 = (t.stabilityRatio / maxStab) * 30;
+      const dig20 = (t.views / maxV) * 20;
+      return { total: Math.min(100, lLog50 + rep30 + dig20), lLog50, rep30, dig20 };
+    };
+    const vocalPool = scoredTracks.filter(t => t.type === 'MV' && !/dance\s*practice|dance\s*performance|choreography|rapper\s*unit/i.test(t.fullTitle + ' ' + t.era));
+    const vocalSource = vocalPool.length ? vocalPool : scoredTracks;
+    const vocalSorted = vocalSource.map(t => {
+      const c = vocalBaseCalc(t);
+      return {
+        ...t, vScore: c.dig20, dScore: c.rep30, lScore: c.lLog50,
+        score: c.total,
+        statText: `Log Likes ${(t.likeRatio * 100).toFixed(2).replace('.', ',')}% (${c.lLog50.toFixed(1)}) · Replay ${c.rep30.toFixed(1)} · Dig ${c.dig20.toFixed(1)}`,
+      };
+    }).sort((a, b) => b.score - a.score);
+    const lyricSorted = vocalSorted.map(t => ({
       ...t,
-      score: Math.min(100, ((t.likeRatio / maxLR) * 75) + ((t.commentRatio / maxCR) * 25)),
-      statText: (t.credits ? `Kredit: ${t.credits} · ` : '') + `${(t.likeRatio * 100).toFixed(2).replace('.', ',')}% likes/views · ${fmtYtCompact(t.views)} views`,
-    })).sort((a, b) => b.score - a.score);
+      statText: (t.credits ? `Kredit: ${t.credits} · ` : '') + t.statText,
+    }));
+    const arrangementSorted = scoredTracks.map(t => {
+      const c = vocalBaseCalc(t);
+      return {
+        ...t, vScore: c.dig20, dScore: c.rep30, lScore: c.lLog50,
+        score: c.total,
+        statText: `Log Likes ${(t.likeRatio * 100).toFixed(2).replace('.', ',')}% (${c.lLog50.toFixed(1)}) · Replay ${c.rep30.toFixed(1)} · Dig ${c.dig20.toFixed(1)}`,
+      };
+    }).sort((a, b) => b.score - a.score);
+
+    // D. B-SIDE (#09, #25): non-title tracks only, 100% Digital Streaming + Rasio Likes (tanpa penalti MV/panggung)
+    const bSideRaw = scoredTracks.filter(t => !t.isTitle);
+    const maxBV = Math.max(1, ...bSideRaw.map(t => t.views));
+    const maxBLR = Math.max(0.0001, ...bSideRaw.map(t => t.likeRatio));
+    const bSideItems = bSideRaw.map(t => {
+      const dig65 = (t.views / maxBV) * 65;
+      const likes35 = (t.likeRatio / maxBLR) * 35;
+      return {
+        ...t, vScore: dig65, dScore: 0, lScore: likes35,
+        score: Math.min(100, dig65 + likes35),
+        statText: `${fmtYtCompact(t.views)} views · ${(t.likeRatio * 100).toFixed(2).replace('.', ',')}% likes (tanpa penalti MV/panggung)`,
+      };
+    }).sort((a, b) => b.score - a.score);
 
     const stabilitySorted = scoredTracks.slice().map(t => ({
       ...t,
@@ -11291,22 +11387,22 @@ function init() {
 
     const categories = [
       // 👑 Daesang (5)
-      { num: 1, group: 'daesang', type: 'single', icon: '👑', title: 'Song of the Year', desc: 'Skor tertinggi dari seluruh rilis lagu tahun aktif.', items: scoredTracks },
+      { num: 1, group: 'daesang', type: 'single', icon: '👑', title: 'Song of the Year', desc: 'MV+PV+DP digabung per judul lagu: 45% Digital · 20% Album · 20% Global · 15% SNS/Stage.', items: mainSongItems },
       { num: 2, group: 'daesang', type: 'single', icon: '👑', title: 'Project / Era of the Year', desc: 'Rata-rata calcTrackScore per lagu dalam era/album.', items: eraList },
       { num: 3, group: 'daesang', type: 'single', icon: '👑', title: 'Stage / Performance of the Year', desc: 'Penampilan panggung terbaik dari tab Events & Stage.', items: stagesNorm },
       { num: 4, group: 'daesang', type: 'single', icon: '👑', title: 'Global Impact of the Year', desc: 'Lagu atau Tur Dunia TREASURE dengan jangkauan internasional terluas.', items: regionalCands },
       { num: 5, group: 'daesang', type: 'single', icon: '👑', title: 'Milestone / Moment of the Year', desc: 'Lonjakan harian (dailyGain) atau momen rekor tertinggi.', items: milestonePool },
 
       // 🏆 Kategori Utama (15)
-      { num: 6, group: 'utama', type: 'single', icon: '💃', title: 'Best Dance', desc: 'Katalog lagu/video dance & performance.', items: danceTracks.length ? danceTracks : scoredTracks },
+      { num: 6, group: 'utama', type: 'single', icon: '💃', title: 'Best Dance', desc: '60% performa video koreografi (DP/PV) + 40% rasio apresiasi Likes.', items: danceFormulaItems },
       { num: 7, group: 'utama', type: 'single', icon: '🎤', title: 'Best Vocal', desc: 'Lagu vokal/melodik TREASURE dengan rasio (likes ÷ views) tertinggi.', items: vocalSorted },
       { num: 8, group: 'utama', type: 'single', icon: '🔥', title: 'Best Hip-Hop / Rap Track', desc: 'Lagu unit rap, hip-hop, dan tempo agresif.', items: rapTracks },
-      { num: 9, group: 'utama', type: 'single', icon: '💎', title: 'Best B-Side Song', desc: 'Track non-title / B-Side setara tanpa penalti.', items: nonTitle },
+      { num: 9, group: 'utama', type: 'single', icon: '💎', title: 'Best B-Side Song', desc: 'Non-title track: 100% Digital Streaming + Rasio Likes (tanpa penalti MV/panggung).', items: bSideItems },
       { num: 10, group: 'utama', type: 'single', icon: '🇯🇵', title: 'Best Japanese Release / Version', desc: 'Rilisan berbahasa Jepang / JP Ver. dengan aktivitas streaming tertinggi.', items: jpItems },
       { num: 11, group: 'utama', type: 'single', icon: '✍️', title: 'Best Lyricism & Storytelling', desc: 'Judul lagu TREASURE terbaik beserta kredit penulis/komposer jika tersedia.', items: lyricSorted },
-      { num: 12, group: 'utama', type: 'single', icon: '🎛️', title: 'Best Musical Arrangement / Production', desc: 'Konsistensi pertumbuhan harian (dailyGain) paling stabil.', items: stabilitySorted },
+      { num: 12, group: 'utama', type: 'single', icon: '🎛️', title: 'Best Musical Arrangement / Production', desc: '50% Log Apresiasi + 30% Replay Value harian + 20% Digital Streaming.', items: arrangementSorted },
       { num: 13, group: 'utama', type: 'single', icon: '🎬', title: 'Best Official Video', desc: 'Video resmi bertipe MV atau Performance Video.', items: officialVids },
-      { num: 14, group: 'utama', type: 'single', icon: '🩰', title: 'Best Choreography', desc: 'Fokus video Dance Practice & Choreography.', items: danceTracks },
+      { num: 14, group: 'utama', type: 'single', icon: '🩰', title: 'Best Choreography', desc: '60% performa video koreografi (DP/PV) + 40% rasio apresiasi Likes.', items: danceFormulaItems },
       { num: 15, group: 'utama', type: 'single', icon: '🎨', title: 'Best Era Concept', desc: 'Rata-rata performa + variasi format MV/PV/DP per era.', items: eraList.map(e => ({ ...e, score: e.conceptScore })).sort((a, b) => b.score - a.score) },
       { num: 16, group: 'utama', type: 'single', icon: '✨', title: 'Best Stage Styling & Outfit', desc: 'Siaran acara musik, award show, dan festival TV tahun aktif.', items: stylingStages },
       { num: 17, group: 'utama', type: 'single', isFansChoice: true, icon: '💖', title: "Fans' Choice of the Year (Teume's Pick)", desc: '90% Fan Voting (1 vote/hari via perangkat) + 10% Spotify Streams (fallback interaksi katalog saat sinkronisasi).', items: fansChoiceItems },
@@ -11315,11 +11411,11 @@ function init() {
       { num: 20, group: 'utama', type: 'single', icon: '🎸', title: 'Best Live Band / Rock Arrangement Stage', desc: 'Aransemen Band, Rock Ver., Remix, atau Live.', items: bandStages },
 
       // 🌟 Bonsang / Top 5 (5)
-      { num: 21, group: 'bonsang', type: 'top5', icon: '🌟', title: 'Digital Bonsang (Top 5)', desc: '5 lagu terbaik berdasarkan calcTrackScore.', items: scoredTracks },
+      { num: 21, group: 'bonsang', type: 'top5', icon: '🌟', title: 'Digital Bonsang (Top 5)', desc: 'Top 5 lagu (MV+PV+DP digabung): 45% Digital · 20% Album · 20% Global · 15% SNS/Stage.', items: mainSongItems },
       { num: 22, group: 'bonsang', type: 'top5', icon: '🌟', title: 'Stage Bonsang (Top 5)', desc: '5 penampilan panggung terbaik tahun aktif.', items: stagesNorm },
       { num: 23, group: 'bonsang', type: 'top5', icon: '🌟', title: 'Official Videos of the Year (Top 5)', desc: '5 video resmi MV / PV dengan skor tertinggi.', items: officialVids },
-      { num: 24, group: 'bonsang', type: 'top5', icon: '🌟', title: 'Choreography & Dance Moments (Top 5)', desc: '5 momen dance, choreography, dan performance.', items: danceTracks },
-      { num: 25, group: 'bonsang', type: 'top5', icon: '🌟', title: 'B-Side Tracks (Top 5)', desc: '5 lagu B-Side / non-title dengan skor terbaik.', items: nonTitle },
+      { num: 24, group: 'bonsang', type: 'top5', icon: '🌟', title: 'Choreography & Dance Moments (Top 5)', desc: 'Top 5 video koreografi (DP/PV): 60% performa + 40% rasio Likes.', items: danceFormulaItems },
+      { num: 25, group: 'bonsang', type: 'top5', icon: '🌟', title: 'B-Side Tracks (Top 5)', desc: 'Top 5 B-Side: 100% Digital Streaming + Rasio Likes.', items: bSideItems },
     ];
 
     return { year: targetYear, isLocked2026, statusLabel, categories };
@@ -11521,10 +11617,31 @@ function init() {
       }
       window.__pwmaActiveTableCat = activeCatNum;
 
-      pillsEl.innerHTML = filtered.map(c => {
-        const isSel = c.num === activeCatNum;
-        return `<button type="button" data-ptcat="${c.num}" class="pwma-tcat-pill px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${isSel ? 'pw-gradient text-white border-transparent shadow-sm' : 'bg-[#F5F6FA] dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-purple-400'}">#${String(c.num).padStart(2, '0')} ${c.title}</button>`;
-      }).join('');
+      const renderGroupGrid = (heading, accentCls, list) => {
+        if (!list.length) return '';
+        return `
+          <div class="space-y-2">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider ${accentCls}">${heading}</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+              ${list.map(c => {
+                const isSel = c.num === activeCatNum;
+                const cleanTitle = c.title.replace(/\s*\(Top 5\)\s*/g, '').replace(/\s*\(Teume's Pick\)\s*/g, '');
+                return `
+                  <button type="button" data-ptcat="${c.num}" class="pwma-tcat-pill min-h-[46px] px-3 py-2 rounded-xl text-left border transition flex items-center ${isSel ? 'pw-gradient text-white border-transparent shadow-md' : 'bg-[#F5F6FA] dark:bg-[#0B0E1A] border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-purple-400'}">
+                    <span class="line-clamp-2 text-xs font-medium leading-tight"><strong class="font-mono font-extrabold ${isSel ? 'text-white' : 'text-purple-400'} mr-1">#${String(c.num).padStart(2, '0')}</strong>${cleanTitle}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+          </div>`;
+      };
+      const grpDaesang = filtered.filter(c => c.group === 'daesang');
+      const grpUtama = filtered.filter(c => c.group === 'utama');
+      const grpBonsang = filtered.filter(c => c.group === 'bonsang');
+      pillsEl.innerHTML = [
+        renderGroupGrid('👑 DAESANG (1 Pemenang)', 'text-amber-400', grpDaesang),
+        renderGroupGrid('🏆 KATEGORI UTAMA (1 Pemenang)', 'text-sky-400', grpUtama),
+        renderGroupGrid('🌟 BONSANG / TOP 5 (5 Pemenang Setara)', 'text-pink-400', grpBonsang),
+      ].join('');
 
       const activeCat = filtered.find(c => c.num === activeCatNum) || filtered[0];
       const rows = activeCat && Array.isArray(activeCat.items) ? activeCat.items : [];
@@ -11768,6 +11885,23 @@ function init() {
             </div>
           </div>`;
       }).join('');
+    }
+    // Sync banner Views & Subs immediately from live-stats.json / PULSEWAVE_LIVE_STATS
+    const live = window.PULSEWAVE_LIVE_STATS || {};
+    const yt = live.youtube || {};
+    const vBadge = document.getElementById('arsipLiveViewsBadge');
+    const sBadge = document.getElementById('arsipLiveSubsBadge');
+    const fallbackViews = 4351851291;
+    const fallbackSubs = 8090000;
+    const useV = Number(yt.totalViews || fallbackViews);
+    const useS = Number(yt.subscribers || fallbackSubs);
+    if (vBadge) {
+      vBadge.textContent = 'YouTube: ' + (useV / 1e9).toFixed(2).replace('.', ',') + 'B Views';
+      vBadge.title = useV.toLocaleString('id-ID') + ' total tayangan resmi @treasure';
+    }
+    if (sBadge) {
+      sBadge.textContent = 'Subs: ' + (useS / 1e6).toFixed(2).replace('.', ',') + ' jt';
+      sBadge.title = useS.toLocaleString('id-ID') + ' pelanggan resmi @treasure';
     }
   }
   window.renderPwmaMembersTab = renderPwmaMembersTab;
