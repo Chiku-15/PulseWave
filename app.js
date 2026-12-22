@@ -11200,36 +11200,32 @@ function openFandomCardPage(key, targetContainer) {
       let practiceSpeed = 1;
       let practiceTimer = null;
 
-      const fcGroups = [
-        { year: '2026', items: [
-          { album: 'Shock (2 Nov 2026)', ids: ['shock'] },
-          { album: 'New Wav (1 Jun 2026)', ids: ['ifi'] }
-        ]},
-        { year: '2025', items: [
-          { album: 'Love Pulse (1 Sep 2025)', ids: ['everything', 'paradise'] },
-          { album: 'Pleasure (7 Mar 2025)', ids: ['yellow', 'saruru', 'lastnight'] }
-        ]},
-        { year: '2024', items: [
-          { album: 'King Kong (28 May 2024)', ids: ['kingkong'] }
-        ]},
-        { year: '2023', items: [
-          { album: 'REBOOT (28 Jul 2023)', ids: ['bonabona'] },
-          { album: 'Move – T5 (28 Jun 2023)', ids: ['move'] }
-        ]},
-        { year: '2022', items: [
-          { album: 'The Second Step: Chapter Two (4 Okt 2022)', ids: ['hello'] },
-          { album: 'The Second Step: Chapter One (15 Feb 2022)', ids: ['jikjin', 'darari'] }
-        ]},
-        { year: '2021', items: [
-          { album: 'The First Step: Treasure Effect (11 Jan 2021)', ids: ['mytreasure'] }
-        ]},
-        { year: '2020 & 2019', items: [
-          { album: 'The First Step: Chapter Three (6 Nov 2020)', ids: ['mmm'] },
-          { album: 'The First Step: Chapter Two (18 Sep 2020)', ids: ['iloveyou'] },
-          { album: 'The First Step: Chapter One (7 Agu 2020)', ids: ['boy'] },
-          { album: 'YG Treasure Box (2019)', ids: ['goingcrazy'] }
-        ]}
-      ];
+      const fcGroups = (() => {
+        const yearOrder = ['2026', '2025', '2024', '2023', '2022', '2021', '2020 & 2019'];
+        const byYear = {};
+        for (const f of fanchants) {
+          const parts = String(f.era || '').split('·').map(s => s.trim());
+          const yrRaw = (parts[0] || '').match(/\d{4}/);
+          const yrNum = yrRaw ? yrRaw[0] : 'Lainnya';
+          const yrKey = (yrNum === '2020' || yrNum === '2019') ? '2020 & 2019' : yrNum;
+          const albName = parts.slice(1).join(' · ') || 'Rilisan';
+          if (!byYear[yrKey]) byYear[yrKey] = {};
+          if (!byYear[yrKey][albName]) byYear[yrKey][albName] = [];
+          byYear[yrKey][albName].push(f.id);
+        }
+        const keys = Object.keys(byYear).sort((a, b) => {
+          const ia = yearOrder.indexOf(a);
+          const ib = yearOrder.indexOf(b);
+          if (ia !== -1 && ib !== -1) return ia - ib;
+          if (ia !== -1) return -1;
+          if (ib !== -1) return 1;
+          return b.localeCompare(a);
+        });
+        return keys.map(yr => ({
+          year: yr,
+          items: Object.entries(byYear[yr]).map(([album, ids]) => ({ album, ids })),
+        }));
+      })();
 
       function formatChantInline(str, isChant) {
         const esc = String(str)
