@@ -11964,11 +11964,12 @@ function init() {
       let theadCols = '';
       let tbodyRows = '';
 
-      const w = (activeCat && activeCat.weights) || PWMA_MATRIX_WEIGHTS[activeCat.num] || { digital: 60, album: 0, globalStage: 20, curation: 20, fanVote: 0 };
+      const w = (activeCat && activeCat.weights) || (activeCat && PWMA_MATRIX_WEIGHTS[activeCat.num]) || { digital: 50, album: 0, global: 20, stage: 15, sns: 15, fanVote: 0 };
       const showViewsCol = rows.some(r => Number(r.views || 0) > 0);
       const showStageMetaCol = !showViewsCol && rows.some(r => Number(r.setlistCount || 0) > 0);
       const activeCols = [];
-      const digSrcLabel = [9, 10, 17, 25].includes(cat.num) ? 'Spotify' : ([13, 14, 16, 23, 24].includes(cat.num) ? 'YouTube' : 'YT &amp; SP');
+      const cNum = activeCat ? Number(activeCat.num) : 1;
+      const digSrcLabel = [9, 10, 17, 25].includes(cNum) ? 'Spotify' : ([13, 14, 16, 23, 24].includes(cNum) ? 'YouTube' : 'YT &amp; SP');
       if (w.digital > 0) activeCols.push({ key: 'mDigital', label: 'DIGITAL SONG', sub: `${digSrcLabel} · ${w.digital}%`, cls: 'text-sky-400', max: w.digital });
       if (w.album > 0) activeCols.push({ key: 'mAlbum', label: 'ALBUM &amp; ERA', sub: `${w.album}%`, cls: 'text-emerald-400', max: w.album });
       if (w.global > 0) activeCols.push({ key: 'mGlobal', label: 'GLOBAL REACH', sub: `${w.global}%`, cls: 'text-amber-400', max: w.global });
