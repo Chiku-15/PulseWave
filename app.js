@@ -11131,9 +11131,22 @@ function init() {
       const metaText = `${it.name || ''} ${it.title || ''} ${it.subtitle || ''} ${it.detail || ''} ${it.meta || ''} ${it.note || ''} ${it.badge || ''} ${it.type || ''}`;
       const lowMeta = metaText.toLowerCase();
 
-      const digitalAdaptive = (views > 0 || hasSp)
-        ? (hasSp ? (views * 0.6 + sp * 0.4) : views)
-        : baseScore;
+      // 3 distinct Digital Song source modes aligned with Matrix Table
+      const SPOTIFY_ONLY_CATS = new Set([9, 10, 17, 25]);
+      const YOUTUBE_ONLY_CATS = new Set([13, 14, 16, 23, 24]);
+      let digitalAdaptive;
+      if (YOUTUBE_ONLY_CATS.has(cat.num)) {
+        // Pure YouTube visual/video focus (never blended with Spotify)
+        digitalAdaptive = views > 0 ? views : baseScore;
+      } else if (SPOTIFY_ONLY_CATS.has(cat.num)) {
+        // Spotify audio focus (adaptive fallback to YT audio/views while Spotify data is empty)
+        digitalAdaptive = hasSp ? sp : (views > 0 ? views : baseScore);
+      } else {
+        // Hybrid 60% YT + 40% Spotify (adaptive 100% YT while Spotify data is empty)
+        digitalAdaptive = (views > 0 || hasSp)
+          ? (hasSp ? (views * 0.6 + sp * 0.4) : views)
+          : baseScore;
+      }
       const likeRatio = views > 0 ? (likes / views) : 0;
       const logLikeRatio = likeRatio > 0 ? Math.log1p(likeRatio * 1000) : 0;
       const replayRatio = views > 0 ? (daily / views) : 0;
@@ -11955,7 +11968,8 @@ function init() {
       const showViewsCol = rows.some(r => Number(r.views || 0) > 0);
       const showStageMetaCol = !showViewsCol && rows.some(r => Number(r.setlistCount || 0) > 0);
       const activeCols = [];
-      if (w.digital > 0) activeCols.push({ key: 'mDigital', label: 'DIGITAL SONG', sub: `${w.digital}%`, cls: 'text-sky-400', max: w.digital });
+      const digSrcLabel = [9, 10, 17, 25].includes(cat.num) ? 'Spotify' : ([13, 14, 16, 23, 24].includes(cat.num) ? 'YouTube' : 'YT &amp; SP');
+      if (w.digital > 0) activeCols.push({ key: 'mDigital', label: 'DIGITAL SONG', sub: `${digSrcLabel} · ${w.digital}%`, cls: 'text-sky-400', max: w.digital });
       if (w.album > 0) activeCols.push({ key: 'mAlbum', label: 'ALBUM &amp; ERA', sub: `${w.album}%`, cls: 'text-emerald-400', max: w.album });
       if (w.global > 0) activeCols.push({ key: 'mGlobal', label: 'GLOBAL REACH', sub: `${w.global}%`, cls: 'text-amber-400', max: w.global });
       if (w.stage > 0) activeCols.push({ key: 'mStage', label: 'STAGE IMPACT', sub: `${w.stage}%`, cls: 'text-rose-400', max: w.stage });
