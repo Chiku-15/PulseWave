@@ -11024,35 +11024,35 @@ function init() {
   // SUMBER TUNGGAL BOBOT MATRIKS BIG 4 AWARDS (DIPAKAI LANGSUNG OLEH #01-#25)
   // =========================================================================
   const PWMA_MATRIX_WEIGHTS = {
-    1:  { digital: 60, album: 0,  globalStage: 20, curation: 20, fanVote: 0  },
-    2:  { digital: 0,  album: 60, globalStage: 0,  curation: 40, fanVote: 0  },
-    3:  { digital: 0,  album: 0,  globalStage: 60, curation: 40, fanVote: 0  },
-    4:  { digital: 30, album: 0,  globalStage: 50, curation: 20, fanVote: 0  },
-    5:  { digital: 0,  album: 0,  globalStage: 40, curation: 60, fanVote: 0  },
-    6:  { digital: 50, album: 0,  globalStage: 0,  curation: 50, fanVote: 0  },
-    7:  { digital: 40, album: 0,  globalStage: 0,  curation: 60, fanVote: 0  },
-    8:  { digital: 50, album: 0,  globalStage: 0,  curation: 50, fanVote: 0  },
-    9:  { digital: 70, album: 0,  globalStage: 0,  curation: 30, fanVote: 0  },
-    10: { digital: 70, album: 0,  globalStage: 0,  curation: 30, fanVote: 0  },
-    11: { digital: 30, album: 0,  globalStage: 0,  curation: 70, fanVote: 0  },
-    12: { digital: 30, album: 0,  globalStage: 0,  curation: 70, fanVote: 0  },
-    13: { digital: 0,  album: 0,  globalStage: 0,  curation: 100, fanVote: 0 },
-    14: { digital: 0,  album: 0,  globalStage: 0,  curation: 100, fanVote: 0 },
-    15: { digital: 0,  album: 40, globalStage: 0,  curation: 60,  fanVote: 0 },
-    16: { digital: 0,  album: 0,  globalStage: 0,  curation: 100, fanVote: 0 },
-    17: { digital: 10, album: 0,  globalStage: 0,  curation: 0,  fanVote: 90 },
-    18: { digital: 0,  album: 0,  globalStage: 60, curation: 40, fanVote: 0  },
-    19: { digital: 0,  album: 0,  globalStage: 60, curation: 40, fanVote: 0  },
-    20: { digital: 0,  album: 0,  globalStage: 60, curation: 40, fanVote: 0  },
-    21: { digital: 80, album: 0,  globalStage: 20, curation: 0,  fanVote: 0  },
-    22: { digital: 0,  album: 0,  globalStage: 70, curation: 30, fanVote: 0  },
-    23: { digital: 0,  album: 0,  globalStage: 0,  curation: 100, fanVote: 0 },
-    24: { digital: 0,  album: 0,  globalStage: 0,  curation: 100, fanVote: 0 },
-    25: { digital: 80, album: 0,  globalStage: 0,  curation: 20, fanVote: 0  },
+    1:  { digital: 50, album: 0,  global: 20, stage: 15, sns: 15, fanVote: 0  },
+    2:  { digital: 25, album: 50, global: 15, stage: 0,  sns: 10, fanVote: 0  },
+    3:  { digital: 0,  album: 0,  global: 25, stage: 60, sns: 15, fanVote: 0  },
+    4:  { digital: 30, album: 0,  global: 50, stage: 20, sns: 0,  fanVote: 0  },
+    5:  { digital: 25, album: 0,  global: 25, stage: 30, sns: 20, fanVote: 0  },
+    6:  { digital: 50, album: 0,  global: 0,  stage: 30, sns: 20, fanVote: 0  },
+    7:  { digital: 55, album: 0,  global: 15, stage: 0,  sns: 30, fanVote: 0  },
+    8:  { digital: 50, album: 0,  global: 0,  stage: 30, sns: 20, fanVote: 0  },
+    9:  { digital: 70, album: 0,  global: 15, stage: 0,  sns: 15, fanVote: 0  },
+    10: { digital: 70, album: 0,  global: 15, stage: 0,  sns: 15, fanVote: 0  },
+    11: { digital: 50, album: 20, global: 0,  stage: 0,  sns: 30, fanVote: 0  },
+    12: { digital: 50, album: 20, global: 0,  stage: 0,  sns: 30, fanVote: 0  },
+    13: { digital: 40, album: 0,  global: 0,  stage: 30, sns: 30, fanVote: 0  },
+    14: { digital: 40, album: 0,  global: 0,  stage: 30, sns: 30, fanVote: 0  },
+    15: { digital: 0,  album: 50, global: 0,  stage: 25, sns: 25, fanVote: 0  },
+    16: { digital: 40, album: 0,  global: 0,  stage: 30, sns: 30, fanVote: 0  },
+    17: { digital: 10, album: 0,  global: 0,  stage: 0,  sns: 0,  fanVote: 90 },
+    18: { digital: 0,  album: 0,  global: 20, stage: 65, sns: 15, fanVote: 0  },
+    19: { digital: 0,  album: 0,  global: 20, stage: 65, sns: 15, fanVote: 0  },
+    20: { digital: 0,  album: 0,  global: 20, stage: 65, sns: 15, fanVote: 0  },
+    21: { digital: 65, album: 0,  global: 20, stage: 0,  sns: 15, fanVote: 0  },
+    22: { digital: 0,  album: 0,  global: 20, stage: 65, sns: 15, fanVote: 0  },
+    23: { digital: 50, album: 0,  global: 0,  stage: 25, sns: 25, fanVote: 0  },
+    24: { digital: 50, album: 0,  global: 0,  stage: 25, sns: 25, fanVote: 0  },
+    25: { digital: 75, album: 0,  global: 0,  stage: 0,  sns: 25, fanVote: 0  },
   };
 
   function applyMatrixWeights(cat) {
-    const w = PWMA_MATRIX_WEIGHTS[cat.num] || { digital: 60, album: 0, globalStage: 20, curation: 20, fanVote: 0 };
+    const w = PWMA_MATRIX_WEIGHTS[cat.num] || { digital: 50, album: 0, global: 20, stage: 15, sns: 15, fanVote: 0 };
     const list = Array.isArray(cat.items) ? cat.items : [];
     if (!list.length) return { ...cat, weights: w, items: [] };
 
@@ -11065,15 +11065,15 @@ function init() {
           ...it,
           mDigital: Math.min(w.digital, Number(it.spScore || 0)),
           mAlbum: 0,
-          mGlobalStage: 0,
-          mCuration: 0,
+          mGlobal: 0,
+          mStage: 0,
+          mSns: 0,
           mFanVote: Math.min(w.fanVote, Number(it.voteScore || 0)),
           score: Math.min(100, Number(it.spScore || 0) + Number(it.voteScore || 0)),
         })),
       };
     }
 
-    // Category-faithful, genuinely distinct raw indicator extractors for #01-#25
     const KNOWN_COUNTRIES = [
       'korea', 'jepang', 'japan', 'indonesia', 'thailand', 'filipina', 'philippines',
       'malaysia', 'singapura', 'singapore', 'tiongkok', 'china', 'hong kong', 'taiwan',
@@ -11139,140 +11139,171 @@ function init() {
       const replayRatio = views > 0 ? (daily / views) : 0;
       const isChoreoClip = lowMeta.includes('dance practice') || lowMeta.includes('performance video') || String(it.type || '').toUpperCase() === 'DP' || String(it.type || '').toUpperCase() === 'PV';
       const isMV = String(it.type || '').toUpperCase() === 'MV' || lowMeta.includes('official mv') || lowMeta.includes('music video');
-      const isRapFocused = lowMeta.includes('hyunsuk') || lowMeta.includes('hyunsuk') || lowMeta.includes('hyunhayo') || lowMeta.includes('yoshi') || lowMeta.includes('haruto') || lowMeta.includes('rap') || lowMeta.includes('hip-hop') || lowMeta.includes('hip hop') || lowMeta.includes('shock') || lowMeta.includes('nally-na');
+      const isRapFocused = lowMeta.includes('hyunsuk') || lowMeta.includes('hyunhayo') || lowMeta.includes('yoshi') || lowMeta.includes('haruto') || lowMeta.includes('rap') || lowMeta.includes('hip-hop') || lowMeta.includes('hip hop') || lowMeta.includes('shock') || lowMeta.includes('nally-na');
 
       const { rilisCount, formatCount, avgPts } = parseMetaNums(metaText);
       const geoHits = countGeoReach(metaText);
       const prestige = awardPrestigeBonus(metaText);
       const bandBonus = bandArrangeBonus(metaText);
 
+      // 5 distinct, category-faithful raw pillar scores
       let digRaw = digitalAdaptive;
-      let albRaw = views > 0 ? views : baseScore;
-      let gsRaw = setlist > 0
-        ? (setlist * 10 + clips * 8 + views / 250000)
-        : (daily > 0 ? daily : baseScore);
-      let curRaw = logLikeRatio > 0 ? logLikeRatio * 10 : baseScore;
+      let albRaw = (views > 0 ? views : baseScore * 1e6) * Math.sqrt(Math.max(1, rilisCount));
+      let globalRaw = Math.max(1, geoHits) * 20 + (daily / 10000) + (views / 15000000);
+      let stageRaw = (setlist * 12) + (clips * 10) + prestige * 0.8;
+      let snsRaw = (logLikeRatio * 14) + (replayRatio * 1800) + Math.log1p(likes) * 1.5;
 
       switch (cat.num) {
-        case 1: // #01 Song of the Year (D 60 / GS 20 / C 20) — balanced mega-hit + momentum + quality
+        case 1: // #01 Song of the Year: D 50 / G 20 / S 15 / SNS 15
           digRaw = digitalAdaptive;
-          gsRaw = (daily * 1.0) + (likes * 0.18) + (views / 5000);
-          curRaw = (logLikeRatio * 16) + (replayRatio * 1800) + Math.log1p(views) * 1.2;
+          globalRaw = (daily * 1.0) + (views / 4000) + (geoHits * 15);
+          stageRaw = (isMV ? 26 : 16) + (isChoreoClip ? 12 : 8) + Math.log1p(views) * 1.4;
+          snsRaw = (logLikeRatio * 18) + Math.log1p(likes) * 2.2;
           break;
-        case 2: // #02 Project / Era of the Year (A 60 / C 40) — era depth & format diversity
+        case 2: // #02 Project / Era of the Year: D 25 / A 50 / G 15 / SNS 10
+          digRaw = digitalAdaptive;
           albRaw = (views > 0 ? views : baseScore * 1e6) * Math.sqrt(Math.max(1, rilisCount));
-          curRaw = (formatCount * 22) + (avgPts > 0 ? avgPts * 0.9 : baseScore * 0.8) + (rilisCount * 5);
+          globalRaw = (rilisCount * 14) + (views / 10000000) + (avgPts * 0.6);
+          snsRaw = (formatCount * 20) + (avgPts > 0 ? avgPts : baseScore * 0.8);
           break;
-        case 3: // #03 Stage / Performance of the Year (GS 60 / C 40) — setlist breadth + prestige
-          gsRaw = (setlist * 14) + (clips * 12) + Math.log1p(views) * 4;
-          curRaw = prestige + (clips * 4) + (setlist * 1.8);
+        case 3: // #03 Stage / Performance of the Year: G 25 / S 60 / SNS 15
+          globalRaw = Math.max(1, geoHits) * 22 + Math.log1p(views) * 3.5;
+          stageRaw = (setlist * 14) + (clips * 12) + prestige;
+          snsRaw = Math.log1p(views) * 4 + (clips * 5) + prestige * 0.5;
           break;
-        case 4: // #04 Global Impact of the Year (D 30 / GS 50 / C 20) — international reach count
+        case 4: // #04 Global Impact: D 30 / G 50 / S 20
           digRaw = digitalAdaptive;
-          gsRaw = Math.max(1, geoHits) * 28 + (setlist * 4) + (views / 12000000);
-          curRaw = prestige * 0.8 + Math.log1p(views + likes) * 2.5 + (geoHits * 8);
+          globalRaw = Math.max(1, geoHits) * 30 + (setlist * 4) + (views / 10000000);
+          stageRaw = prestige + (setlist * 3) + Math.log1p(views) * 2;
           break;
-        case 5: // #05 Milestone / Moment of the Year (GS 40 / C 60) — velocity & historic weight
-          gsRaw = Math.max(baseScore * 0.6, (views / 1000000) * 1.1 + (setlist * 5) + (geoHits * 6));
-          curRaw = daily > 0 ? (daily / 1000) + Math.log1p(likes) * 4 : (baseScore * 1.2 + prestige);
+        case 5: // #05 Milestone / Moment: D 25 / G 25 / S 30 / SNS 20
+          digRaw = digitalAdaptive;
+          globalRaw = Math.max(baseScore * 0.6, (views / 1000000) + (geoHits * 8) + (setlist * 4));
+          stageRaw = daily > 0 ? (daily / 1000) + prestige * 0.6 : (prestige + setlist * 6 + baseScore * 0.6);
+          snsRaw = Math.log1p(likes) * 5 + (logLikeRatio * 12) + baseScore * 0.4;
           break;
-        case 6: // #06 Best Dance (D 50 / C 50) — choreography DP/PV weight + like appreciation
+        case 6: // #06 Best Dance: D 50 / S 30 / SNS 20
           digRaw = digitalAdaptive * (isChoreoClip ? 1.35 : 0.88);
-          curRaw = (logLikeRatio * 20) * (isChoreoClip ? 1.3 : 0.9) + Math.log1p(likes) * 1.5;
+          stageRaw = (isChoreoClip ? 42 : 18) + (Math.log1p(views) * 3.2);
+          snsRaw = (logLikeRatio * 20) * (isChoreoClip ? 1.25 : 0.9) + Math.log1p(likes) * 1.4;
           break;
-        case 7: // #07 Best Vocal (D 40 / C 60) — soulful appreciation ratio without dance bias
-          digRaw = digitalAdaptive * (isChoreoClip ? 0.8 : 1.15);
-          curRaw = (logLikeRatio * 24) + (Math.log1p(likes) * 2.2) - (isChoreoClip ? 6 : 0);
-          curRaw = Math.max(0.1, curRaw);
+        case 7: // #07 Best Vocal: D 55 / G 15 / SNS 30
+          digRaw = digitalAdaptive * (isChoreoClip ? 0.82 : 1.15);
+          globalRaw = (daily * 0.9) + (views / 8000);
+          snsRaw = Math.max(0.1, (logLikeRatio * 24) + Math.log1p(likes) * 2.2 - (isChoreoClip ? 5 : 0));
           break;
-        case 8: // #08 Best Hip-Hop / Rap (D 50 / C 50) — replay energy + rap-unit character
+        case 8: // #08 Best Hip-Hop / Rap: D 50 / S 30 / SNS 20
           digRaw = digitalAdaptive * (isRapFocused ? 1.25 : 0.92);
-          curRaw = (replayRatio * 3200) * (isRapFocused ? 1.25 : 0.95) + (logLikeRatio * 12);
+          stageRaw = (isRapFocused ? 38 : 18) + (replayRatio * 2400);
+          snsRaw = (replayRatio * 2600) * (isRapFocused ? 1.2 : 0.95) + (logLikeRatio * 12);
           break;
-        case 9: // #09 Best B-Side Song (D 70 / C 30) — pure non-title streaming + organic likes
+        case 9: // #09 Best B-Side Song: D 70 / G 15 / SNS 15
           digRaw = digitalAdaptive;
-          curRaw = (likeRatio * 12000) + (replayRatio * 1500);
+          globalRaw = (daily * 1.0) + (views / 6000);
+          snsRaw = (likeRatio * 12000) + (replayRatio * 1400);
           break;
-        case 10: // #10 Best Japanese Release (D 70 / C 30) — Japanese retention & steady streams
+        case 10: // #10 Best Japanese Release: D 70 / G 15 / SNS 15
           digRaw = digitalAdaptive;
-          curRaw = (replayRatio * 2500) + (logLikeRatio * 14) + Math.log1p(likes);
+          globalRaw = (replayRatio * 2400) + (daily / 1000) + 12;
+          snsRaw = (logLikeRatio * 15) + Math.log1p(likes);
           break;
-        case 11: // #11 Best Lyricism & Storytelling (D 30 / C 70) — deep listener appreciation
+        case 11: // #11 Best Lyricism: D 50 / A 20 / SNS 30
           digRaw = digitalAdaptive;
-          curRaw = (likeRatio * 18000) + (logLikeRatio * 15);
+          albRaw = (replayRatio * 3000) + Math.log1p(views) * 4;
+          snsRaw = (likeRatio * 18000) + (logLikeRatio * 14);
           break;
-        case 12: // #12 Best Musical Arrangement (D 30 / C 70) — replay value durability
+        case 12: // #12 Best Arrangement: D 50 / A 20 / SNS 30
           digRaw = digitalAdaptive;
-          curRaw = (replayRatio * 4200) + (logLikeRatio * 10);
+          albRaw = (replayRatio * 4200) + Math.log1p(views) * 3;
+          snsRaw = (replayRatio * 3200) + (logLikeRatio * 11);
           break;
-        case 13: // #13 Best Official Video / MV (C 100) — visual production & MV scale
-          curRaw = (views * 0.45 + likes * 35) * (isMV ? 1.25 : 0.85);
+        case 13: // #13 Best MV: D 40 / S 30 / SNS 30
+          digRaw = digitalAdaptive;
+          stageRaw = (isMV ? 45 : 18) + (views / 8000000);
+          snsRaw = (views * 0.4 + likes * 35) * (isMV ? 1.2 : 0.85);
           break;
-        case 14: // #14 Best Choreography (C 100) — DP/PV strength + log engagement
-          curRaw = (isChoreoClip ? 1.4 : 0.85) * (Math.log1p(views) * 5.5 + Math.log1p(likes) * 8.5 + (likeRatio * 3200));
+        case 14: // #14 Choreography: D 40 / S 30 / SNS 30
+          digRaw = digitalAdaptive * (isChoreoClip ? 1.3 : 0.9);
+          stageRaw = (isChoreoClip ? 1.45 : 0.85) * (Math.log1p(views) * 5 + 20);
+          snsRaw = (logLikeRatio * 18) + Math.log1p(likes) * 3.5;
           break;
-        case 15: // #15 Best Era Concept (A 40 / C 60) — album volume + format diversity & cohesion
+        case 15: // #15 Best Era Concept: A 50 / S 25 / SNS 25
           albRaw = (views > 0 ? views : baseScore * 1e6) * Math.sqrt(Math.max(1, rilisCount));
-          curRaw = (formatCount * 28) + (rilisCount * 10) + (avgPts > 0 ? avgPts : baseScore * 0.9);
+          stageRaw = (formatCount * 28) + (rilisCount * 10);
+          snsRaw = (avgPts > 0 ? avgPts : baseScore * 0.9) + (formatCount * 12);
           break;
-        case 16: // #16 Best Stage Styling (C 100) — broadcast clip richness + event scale
-          curRaw = (clips * 16) + (prestige * 1.3) + (setlist * 2.5) + Math.log1p(views) * 2;
+        case 16: // #16 Styling: D 40 / S 30 / SNS 30
+          digRaw = views > 0 ? views : (clips * 25 + setlist * 8 + prestige);
+          stageRaw = (clips * 16) + prestige * 1.2;
+          snsRaw = (prestige * 1.3) + (setlist * 2.5) + Math.log1p(views) * 2.5;
           break;
-        case 18: // #18 Best Festival Performance (GS 60 / C 40) — festival marathon setlist
-          gsRaw = (setlist * 16) + (clips * 10) + (lowMeta.includes('festival') ? 18 : 0);
-          curRaw = Math.log1p(views) * 5 + (clips * 6) + prestige * 0.6;
+        case 18: // #18 Best Festival: G 20 / S 65 / SNS 15
+          globalRaw = (lowMeta.includes('festival') ? 26 : 12) + Math.max(1, geoHits) * 16;
+          stageRaw = (setlist * 16) + (clips * 10) + Math.log1p(views) * 3;
+          snsRaw = Math.log1p(views) * 4 + (clips * 5) + prestige * 0.5;
           break;
-        case 19: // #19 Best Award Show Stage (GS 60 / C 40) — award show prestige tier
-          gsRaw = (clips * 14) + (setlist * 9) + Math.log1p(views) * 3;
-          curRaw = (prestige * 1.6) + (clips * 5);
+        case 19: // #19 Award Show: G 20 / S 65 / SNS 15
+          globalRaw = prestige * 0.9 + Math.max(1, geoHits) * 12;
+          stageRaw = (prestige * 1.6) + (clips * 12) + (setlist * 8);
+          snsRaw = (clips * 8) + Math.log1p(views) * 3 + prestige * 0.5;
           break;
-        case 20: // #20 Best Live Band Stage (GS 60 / C 40) — explicit Band Ver. / Rock Ver. priority
-          gsRaw = (setlist * 10) + (clips * 10) + (bandBonus * 0.8);
-          curRaw = (bandBonus * 2.1) + (clips * 4) + Math.log1p(views) * 2;
+        case 20: // #20 Live Band: G 20 / S 65 / SNS 15
+          globalRaw = Math.max(1, geoHits) * 14 + (bandBonus * 0.7);
+          stageRaw = (bandBonus * 2.1) + (setlist * 10) + (clips * 9);
+          snsRaw = (bandBonus * 1.2) + (clips * 4) + Math.log1p(views) * 2.5;
           break;
-        case 21: // #21 Digital Bonsang (D 80 / GS 20) — dominant digital volume + daily momentum
+        case 21: // #21 Digital Bonsang: D 65 / G 20 / SNS 15
           digRaw = digitalAdaptive;
-          gsRaw = (daily * 1.2) + (likes * 0.12);
+          globalRaw = (daily * 1.15) + (views / 5000);
+          snsRaw = (logLikeRatio * 15) + Math.log1p(likes) * 2;
           break;
-        case 22: // #22 Stage Bonsang (GS 70 / C 30) — live stage output + prestige
-          gsRaw = (setlist * 12) + (clips * 10) + (views / 300000);
-          curRaw = prestige + (clips * 5);
+        case 22: // #22 Stage Bonsang: G 20 / S 65 / SNS 15
+          globalRaw = Math.max(1, geoHits) * 16 + Math.log1p(views) * 2.5;
+          stageRaw = (setlist * 12) + (clips * 10) + (views / 300000) + prestige * 0.6;
+          snsRaw = prestige + (clips * 5);
           break;
-        case 23: // #23 Official Videos of the Year (C 100) — MV visual reach & appreciation
-          curRaw = (views * 0.5 + likes * 30) * (isMV ? 1.2 : 0.85);
-          break;
-        case 24: // #24 Choreography & Dance Moments (C 100) — DP/PV focus + replay + log likes
-          curRaw = (isChoreoClip ? 1.38 : 0.85) * (Math.log1p(views) * 5 + Math.log1p(likes) * 8 + replayRatio * 1800);
-          break;
-        case 25: // #25 B-Side Tracks (D 80 / C 20) — pure non-title streaming + like ratio
+        case 23: // #23 Official Videos: D 50 / S 25 / SNS 25
           digRaw = digitalAdaptive;
-          curRaw = (likeRatio * 15000) + (replayRatio * 1200);
+          stageRaw = (isMV ? 42 : 18) + (views / 9000000);
+          snsRaw = (views * 0.45 + likes * 32) * (isMV ? 1.18 : 0.85);
+          break;
+        case 24: // #24 Choreography Moments: D 50 / S 25 / SNS 25
+          digRaw = digitalAdaptive * (isChoreoClip ? 1.25 : 0.9);
+          stageRaw = (isChoreoClip ? 1.4 : 0.85) * (Math.log1p(views) * 5 + 18);
+          snsRaw = (logLikeRatio * 16) + (replayRatio * 1800) + Math.log1p(likes) * 2.5;
+          break;
+        case 25: // #25 B-Side Tracks: D 75 / SNS 25
+          digRaw = digitalAdaptive;
+          snsRaw = (likeRatio * 15000) + (replayRatio * 1200);
           break;
         default:
           break;
       }
 
-      return { it, digRaw, albRaw, gsRaw, curRaw };
+      return { it, digRaw, albRaw, globalRaw, stageRaw, snsRaw };
     });
 
-    const maxDig = Math.max(0.0001, ...rawArr.map(x => x.digRaw));
-    const maxAlb = Math.max(0.0001, ...rawArr.map(x => x.albRaw));
-    const maxGS  = Math.max(0.0001, ...rawArr.map(x => x.gsRaw));
-    const maxCur = Math.max(0.0001, ...rawArr.map(x => x.curRaw));
+    const maxDig    = Math.max(0.0001, ...rawArr.map(x => x.digRaw));
+    const maxAlb    = Math.max(0.0001, ...rawArr.map(x => x.albRaw));
+    const maxGlobal = Math.max(0.0001, ...rawArr.map(x => x.globalRaw));
+    const maxStage  = Math.max(0.0001, ...rawArr.map(x => x.stageRaw));
+    const maxSns    = Math.max(0.0001, ...rawArr.map(x => x.snsRaw));
 
     const scored = rawArr.map(x => {
       const mDigital = w.digital > 0 ? Math.min(w.digital, (x.digRaw / maxDig) * w.digital) : 0;
-      const mAlbum = w.album > 0 ? Math.min(w.album, (x.albRaw / maxAlb) * w.album) : 0;
-      const mGlobalStage = w.globalStage > 0 ? Math.min(w.globalStage, (x.gsRaw / maxGS) * w.globalStage) : 0;
-      const mCuration = w.curation > 0 ? Math.min(w.curation, (x.curRaw / maxCur) * w.curation) : 0;
+      const mAlbum   = w.album > 0   ? Math.min(w.album,   (x.albRaw / maxAlb) * w.album)   : 0;
+      const mGlobal  = w.global > 0  ? Math.min(w.global,  (x.globalRaw / maxGlobal) * w.global) : 0;
+      const mStage   = w.stage > 0   ? Math.min(w.stage,   (x.stageRaw / maxStage) * w.stage) : 0;
+      const mSns     = w.sns > 0     ? Math.min(w.sns,     (x.snsRaw / maxSns) * w.sns)     : 0;
       const mFanVote = 0;
-      const finalScore = Math.min(100, mDigital + mAlbum + mGlobalStage + mCuration + mFanVote);
+      const finalScore = Math.min(100, mDigital + mAlbum + mGlobal + mStage + mSns + mFanVote);
       return {
         ...x.it,
         mDigital,
         mAlbum,
-        mGlobalStage,
-        mCuration,
+        mGlobal,
+        mStage,
+        mSns,
         mFanVote,
         score: finalScore,
       };
@@ -11925,9 +11956,10 @@ function init() {
       const showStageMetaCol = !showViewsCol && rows.some(r => Number(r.setlistCount || 0) > 0);
       const activeCols = [];
       if (w.digital > 0) activeCols.push({ key: 'mDigital', label: 'DIGITAL SONG', sub: `${w.digital}%`, cls: 'text-sky-400', max: w.digital });
-      if (w.album > 0) activeCols.push({ key: 'mAlbum', label: 'ALBUM & ERA', sub: `${w.album}%`, cls: 'text-emerald-400', max: w.album });
-      if (w.globalStage > 0) activeCols.push({ key: 'mGlobalStage', label: 'GLOBAL / STAGE', sub: `${w.globalStage}%`, cls: 'text-amber-400', max: w.globalStage });
-      if (w.curation > 0) activeCols.push({ key: 'mCuration', label: 'CURATION / SNS', sub: `${w.curation}%`, cls: 'text-purple-400', max: w.curation });
+      if (w.album > 0) activeCols.push({ key: 'mAlbum', label: 'ALBUM &amp; ERA', sub: `${w.album}%`, cls: 'text-emerald-400', max: w.album });
+      if (w.global > 0) activeCols.push({ key: 'mGlobal', label: 'GLOBAL REACH', sub: `${w.global}%`, cls: 'text-amber-400', max: w.global });
+      if (w.stage > 0) activeCols.push({ key: 'mStage', label: 'STAGE IMPACT', sub: `${w.stage}%`, cls: 'text-rose-400', max: w.stage });
+      if (w.sns > 0) activeCols.push({ key: 'mSns', label: 'SNS', sub: `${w.sns}%`, cls: 'text-purple-400', max: w.sns });
       if (w.fanVote > 0) activeCols.push({ key: 'mFanVote', label: 'FAN VOTING', sub: `${w.fanVote}%`, cls: 'text-pink-400', max: w.fanVote });
 
       if (!rows.length) {
