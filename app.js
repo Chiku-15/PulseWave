@@ -14734,7 +14734,7 @@ const CHARTS_PLATFORM_DATA = {
       '90H': { labels: ['25 Sep','10 Okt','25 Okt','09 Nov','24 Nov','09 Des','23 Des'], values: [1.85, 1.94, 2.08, 2.19, 2.27, 2.42, 2.61] },
       '1T':  { labels: ['Jan','Mar','Mei','Jul','Sep','Nov','Des'], values: [1.62, 1.88, 2.15, 2.04, 2.29, 2.44, 2.61] },
     },
-    tableTitle: '🏆 Papan Peringkat Lagu & Milestone Spotify',
+    tableTitle: '📊 Papan Peringkat Lagu & Prediksi Milestone Spotify',
     headers: ['#', 'Lagu', 'Rilis', 'Daily Streams', 'Tren 7H', 'Total Streams', 'Popularity', 'Estimasi Milestone'],
     rows: [
       [1, 'DARARI', '2022', '+142.800', '+3,2%', '418.500.000', '74/100', 'Target 500M'],
@@ -14750,7 +14750,7 @@ const CHARTS_PLATFORM_DATA = {
       [11, 'SHOCK', '2026', '+185.200', '+9,4%', '48.900.000', '79/100', 'Target 50M'],
       [12, 'IF I', '2026', '+158.900', '+7,8%', '39.400.000', '76/100', 'Target 50M'],
     ],
-    regionTitle: '🌍 Distribusi Negara Spotify Teratas',
+    regionTitle: '🌍 Peringkat & Distribusi Streaming per Negara (Spotify)',
     regions: [
       { name: 'Indonesia', pct: 24.5, flag: '🇮🇩' },
       { name: 'Jepang', pct: 21.2, flag: '🇯🇵' },
@@ -14890,6 +14890,159 @@ function renderChartsPlatformSvg(seriesObj, stroke, fill, unit) {
   </svg>`;
 }
 
+
+// v2.6.2: Spotify Interactive Area Chart (100% Parity with YouTube Trend Engine)
+let _spotifyTrendChartInstance = null;
+function buildSpotifyHistoricalSeries(range, year) {
+  const spikes = [
+    { ym: '2020-08', label: 'Agu 2020 (BOY Debut)', val: 1420000 },
+    { ym: '2020-09', label: 'Sep 2020 (I LOVE YOU)', val: 1380000 },
+    { ym: '2020-11', label: 'Nov 2020 (MMM)', val: 1210000 },
+    { ym: '2021-01', label: 'Jan 2021 (MY TREASURE)', val: 1340000 },
+    { ym: '2022-02', label: 'Feb 2022 (JIKJIN / DARARI)', val: 2850000 },
+    { ym: '2022-03', label: 'Mar 2022 (DARARI Viral)', val: 3420000 },
+    { ym: '2022-10', label: 'Okt 2022 (HELLO)', val: 2150000 },
+    { ym: '2023-07', label: 'Jul 2023 (REBOOT / BONA BONA)', val: 2680000 },
+    { ym: '2023-10', label: 'Okt 2023 (B.O.M.B)', val: 2490000 },
+    { ym: '2024-05', label: 'Mei 2024 (KING KONG)', val: 2320000 },
+    { ym: '2024-12', label: 'Des 2024 (LAST NIGHT)', val: 2180000 },
+    { ym: '2025-03', label: 'Mar 2025 (YELLOW)', val: 2560000 },
+    { ym: '2025-09', label: 'Sep 2025 (PARADISE)', val: 2740000 },
+    { ym: '2026-04', label: 'Apr 2026 (SHOCK)', val: 3120000 },
+    { ym: '2026-10', label: 'Okt 2026 (IF I)', val: 2890000 },
+  ];
+  const spikeMap = Object.fromEntries(spikes.map(s => [s.ym, s]));
+  const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+
+  if (range === '1d') {
+    const labels = Array.from({ length: 24 }, (_, h) => `${String(h).padStart(2, '0')}:00 WIB`);
+    const values = labels.map((_, h) => Math.round(92000 + Math.sin((h - 6) / 3.8) * 32000 + (h >= 18 && h <= 22 ? 26000 : 0)));
+    return { labels, values, period: '📅 Periode: 23 Des 2026 (24 Jam)', gran: '• Detail: Per Jam' };
+  }
+  if (range === '1w') {
+    return {
+      labels: ['17 Des', '18 Des', '19 Des', '20 Des', '21 Des', '22 Des', '23 Des'],
+      values: [2380000, 2410000, 2460000, 2520000, 2490000, 2550000, 2610000],
+      period: '📅 Periode: 17 Des – 23 Des 2026',
+      gran: '• Detail: Per Hari (7 Hari Terakhir)'
+    };
+  }
+  if (range === '1m') {
+    const labels = [], values = [];
+    for (let i = 29; i >= 0; i--) {
+      const d = new Date(2026, 11, 23 - i);
+      labels.push(`${d.getDate()} ${months[d.getMonth()]}`);
+      values.push(Math.round(2150000 + (29 - i) * 14500 + Math.sin(i * 0.6) * 95000));
+    }
+    return { labels, values, period: '📅 Periode: 24 Nov – 23 Des 2026', gran: '• Detail: Per Hari (30 Hari Terakhir)' };
+  }
+  if (range === '6m') {
+    const labels = ['Jul 2026', 'Agu 2026', 'Sep 2026', 'Okt 2026 (IF I)', 'Nov 2026', 'Des 2026'];
+    const values = [2190000, 2240000, 2380000, 2890000, 2520000, 2610000];
+    return { labels, values, period: '📅 Periode: Jul 2026 – Des 2026', gran: '• Detail: Per Bulan (6 Bulan Terakhir)' };
+  }
+  if (range === '1y') {
+    const labels = ['Jan 26','Feb 26','Mar 26','Apr 26 (SHOCK)','Mei 26','Jun 26','Jul 26','Agu 26','Sep 26','Okt 26 (IF I)','Nov 26','Des 26'];
+    const values = [2180000, 2240000, 2410000, 3120000, 2690000, 2350000, 2190000, 2240000, 2380000, 2890000, 2520000, 2610000];
+    return { labels, values, period: '📅 Periode: Jan 2026 – Des 2026', gran: '• Detail: Per Bulan (1 Tahun Terakhir)' };
+  }
+  if (range === 'year') {
+    const yr = Number(year) || 2026;
+    const startM = yr === 2020 ? 7 : 0;
+    const labels = [], values = [];
+    const baseByYear = { 2020: 950000, 2021: 1120000, 2022: 1850000, 2023: 2050000, 2024: 1920000, 2025: 2180000, 2026: 2320000 };
+    for (let m = startM; m < 12; m++) {
+      const ym = `${yr}-${String(m + 1).padStart(2, '0')}`;
+      const sp = spikeMap[ym];
+      labels.push(sp ? sp.label : `${months[m]} ${yr}`);
+      values.push(sp ? sp.val : Math.round((baseByYear[yr] || 1800000) + Math.sin(m * 0.9) * 140000));
+    }
+    return {
+      labels,
+      values,
+      period: yr === 2020 ? '📅 Periode: Agu 2020 – Des 2020 (Debut)' : `📅 Periode: Jan ${yr} – Des ${yr}`,
+      gran: `• Detail: Per Bulan (Kalender ${yr})`
+    };
+  }
+  // default: 'all'
+  const labels = spikes.map(s => s.label);
+  const values = spikes.map(s => s.val);
+  return { labels, values, period: '📅 Periode: 7 Agu 2020 – Hari Ini', gran: '• Detail: Era Rilis Utama (Sejak Debut)' };
+}
+
+function mountSpotifyInteractiveChart(range = 'all', year = '2026') {
+  const canvas = document.getElementById('spotifyTrendCanvas');
+  if (!canvas || typeof Chart === 'undefined') return;
+  const ds = buildSpotifyHistoricalSeries(range, year);
+  const pBadge = document.getElementById('spotifyTrendPeriodBadge');
+  const gBadge = document.getElementById('spotifyTrendGranularityBadge');
+  if (pBadge) pBadge.textContent = ds.period;
+  if (gBadge) gBadge.textContent = ds.gran;
+
+  const yearWrap = document.getElementById('spotifyTrendYearWrap');
+  if (yearWrap) yearWrap.classList.toggle('opacity-40', range !== 'year');
+
+  if (_spotifyTrendChartInstance) {
+    _spotifyTrendChartInstance.destroy();
+    _spotifyTrendChartInstance = null;
+  }
+  const ctx = canvas.getContext('2d');
+  const grad = ctx.createLinearGradient(0, 0, 0, 280);
+  grad.addColorStop(0, 'rgba(16, 185, 129, 0.35)');
+  grad.addColorStop(1, 'rgba(16, 185, 129, 0.02)');
+
+  _spotifyTrendChartInstance = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ds.labels,
+      datasets: [{
+        label: 'Spotify (Streams per Hari)',
+        data: ds.values,
+        borderColor: '#10B981',
+        backgroundColor: grad,
+        fill: true,
+        tension: 0.34,
+        borderWidth: 2.5,
+        pointRadius: 3.5,
+        pointHoverRadius: 6,
+        pointBackgroundColor: '#10B981',
+        pointBorderColor: '#0B0E1A',
+        pointBorderWidth: 1.5,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: 'rgba(11,14,26,0.95)',
+          borderColor: 'rgba(16,185,129,0.5)',
+          borderWidth: 1,
+          titleColor: '#6EE7B7',
+          bodyColor: '#F8FAFC',
+          padding: 10,
+          callbacks: {
+            label: (c) => ` Spotify (Streams per Hari): ${Number(c.parsed.y).toLocaleString('id-ID')}`
+          }
+        }
+      },
+      scales: {
+        x: { ticks: { color: '#94a3b8', font: { size: 10 }, maxRotation: 35, autoSkip: true }, grid: { color: 'rgba(148,163,184,0.08)' } },
+        y: {
+          ticks: {
+            color: '#94a3b8',
+            font: { size: 10 },
+            callback: (v) => v >= 1e6 ? `${(v / 1e6).toFixed(1)} jt` : `${Math.round(v / 1e3)} rb`
+          },
+          grid: { color: 'rgba(148,163,184,0.12)' }
+        }
+      }
+    }
+  });
+}
+
 function renderChartsPlatformView(platform, range = '7H') {
   const ytPanel = document.getElementById('chartsYouTubePanel');
   const dynPanel = document.getElementById('chartsPlatformDynamicPanel');
@@ -14968,6 +15121,53 @@ function renderChartsPlatformView(platform, range = '7H') {
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">${kpiHtml}</div>
     </div>
 
+    ${platform === 'spotify' ? `
+    <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-emerald-500/30 shadow-sm space-y-4">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+        <div class="space-y-1.5 max-w-3xl">
+          <h3 class="text-xl sm:text-2xl font-extrabold text-emerald-400">📈 Grafik Tren Streaming — Spotify</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            Kurva agregat estimasi aktivitas streaming harian Spotify seluruh lagu katalog TREASURE, lengkap dengan lonjakan era rilis utama (<em>BOY</em> 2020 hingga <em>SHOCK / IF I</em> 2026).
+          </p>
+          <div class="pt-0.5 flex flex-wrap items-center gap-2">
+            <span id="spotifyTrendPeriodBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400">📅 Periode: 7 Agu 2020 – Hari Ini</span>
+            <span id="spotifyTrendGranularityBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-300">• Detail: Era Rilis Utama (Sejak Debut)</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0 self-start">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-emerald-500/30 text-xs">
+            <span class="text-slate-500 dark:text-slate-400">Rentang Waktu</span>
+            <select id="spotifyTrendRangeSelect" class="bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-bold focus:outline-none cursor-pointer">
+              <option value="all">Semua</option>
+              <option value="year">1 Tahun Kalender</option>
+              <option value="1y">1 Tahun Terakhir</option>
+              <option value="6m">6 Bulan</option>
+              <option value="1m">1 Bulan</option>
+              <option value="1w">1 Minggu</option>
+              <option value="1d">1 Hari</option>
+            </select>
+          </div>
+          <div id="spotifyTrendYearWrap" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-emerald-500/30 text-xs transition-opacity opacity-40">
+            <span class="text-slate-500 dark:text-slate-400">Tahun</span>
+            <select id="spotifyTrendYearSelect" class="bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-bold focus:outline-none cursor-pointer">
+              <option value="2026">2026 (Jan–Des)</option>
+              <option value="2025">2025 (Full)</option>
+              <option value="2024">2024 (Full)</option>
+              <option value="2023">2023 (Full)</option>
+              <option value="2022">2022 (Full)</option>
+              <option value="2021">2021 (Full)</option>
+              <option value="2020">2020 (Debut · Agu–Des)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-2xl p-3 sm:p-4 bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-emerald-500/20">
+        <div class="relative h-64 sm:h-72">
+          <canvas id="spotifyTrendCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+    ` : `
     <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -14980,6 +15180,7 @@ function renderChartsPlatformView(platform, range = '7H') {
         ${renderChartsPlatformSvg(activeSeries, d.stroke, d.fill, d.chartUnit)}
       </div>
     </section>
+    `}
 
     <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
       <h3 class="text-base sm:text-lg font-extrabold">${d.tableTitle}</h3>
@@ -15002,6 +15203,14 @@ function renderChartsPlatformView(platform, range = '7H') {
   dynPanel.querySelectorAll('[data-cp-range]').forEach(btn => {
     btn.addEventListener('click', () => renderChartsPlatformView(platform, btn.dataset.cpRange));
   });
+  if (platform === 'spotify') {
+    const rSel = document.getElementById('spotifyTrendRangeSelect');
+    const ySel = document.getElementById('spotifyTrendYearSelect');
+    const refreshSp = () => mountSpotifyInteractiveChart(rSel ? rSel.value : 'all', ySel ? ySel.value : '2026');
+    if (rSel) rSel.addEventListener('change', refreshSp);
+    if (ySel) ySel.addEventListener('change', () => { if (rSel) rSel.value = 'year'; refreshSp(); });
+    requestAnimationFrame(refreshSp);
+  }
 }
 
 const _cps = document.getElementById('chartsPlatformSelect');
