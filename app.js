@@ -11829,6 +11829,10 @@ function openFandomCardPage(key, targetContainer) {
     }
 
     if (key === 'lineDistribution') {
+      const LD_STORAGE_KEY = 'pw_ld_custom_v1';
+      let customDistMap = {};
+      try { customDistMap = JSON.parse(localStorage.getItem(LD_STORAGE_KEY) || '{}') || {}; } catch (e) { customDistMap = {}; }
+
       const memberMeta = {
         Hyunsuk:  { name: 'Choi Hyunsuk', role: 'Rap · Ex-Leader', color: '#10B981' },
         Jihoon:   { name: 'Jihoon', role: 'Vocal · Ex-Leader', color: '#8B5CF6' },
@@ -11845,11 +11849,15 @@ function openFandomCardPage(key, targetContainer) {
       };
 
       const MEMBERS_10 = ['Hyunsuk', 'Jihoon', 'Yoshi', 'Junkyu', 'Jaehyuk', 'Asahi', 'Doyoung', 'Haruto', 'Jeongwoo', 'Junghwan'];
+      const MEMBERS_9_NO_JUNKYU = ['Hyunsuk', 'Jihoon', 'Yoshi', 'Jaehyuk', 'Asahi', 'Doyoung', 'Haruto', 'Jeongwoo', 'Junghwan'];
       const MEMBERS_12 = ['Hyunsuk', 'Jihoon', 'Yoshi', 'Junkyu', 'Mashiho', 'Jaehyuk', 'Asahi', 'Yedam', 'Doyoung', 'Haruto', 'Jeongwoo', 'Junghwan'];
+      const UNIT_T5 = ['Jihoon', 'Junkyu', 'Jaehyuk', 'Doyoung', 'Junghwan'];
+      const UNIT_VOLKNO = ['Hyunsuk', 'Yoshi', 'Haruto'];
+      const UNIT_ASAHARU = ['Asahi', 'Haruto'];
 
-      // Exact user-provided Era 10 Member (2023-2026) distributions (seconds)
+      // Exact distributions (seconds)
       const EXACT_DIST = {
-        shock:     { Jeongwoo: 23.4, Junkyu: 21.2, Hyunsuk: 18.6, Jihoon: 17.5, Haruto: 16.4, Yoshi: 15.2, Asahi: 13.8, Junghwan: 11.5, Doyoung: 10.6, Jaehyuk: 9.8 },
+        shock:     { Jeongwoo: 24.8, Jihoon: 21.5, Hyunsuk: 19.2, Haruto: 17.6, Yoshi: 15.8, Asahi: 14.2, Junghwan: 12.6, Doyoung: 11.4, Jaehyuk: 10.9 },
         ifi:       { Jeongwoo: 25.8, Asahi: 22.6, Junkyu: 21.4, Jihoon: 18.9, Hyunsuk: 16.8, Yoshi: 15.1, Haruto: 14.5, Doyoung: 12.4, Junghwan: 11.8, Jaehyuk: 10.7 },
         zoomzoom:  { Hyunsuk: 22.5, Haruto: 20.8, Yoshi: 19.4, Jeongwoo: 18.1, Jihoon: 16.9, Junkyu: 15.7, Doyoung: 13.2, Junghwan: 12.6, Asahi: 11.8, Jaehyuk: 11.0 },
         paradise:  { Jeongwoo: 26.4, Jihoon: 22.1, Asahi: 20.5, Junkyu: 19.2, Junghwan: 16.8, Doyoung: 15.4, Hyunsuk: 14.2, Yoshi: 13.1, Haruto: 12.3, Jaehyuk: 11.3 },
@@ -11859,11 +11867,14 @@ function openFandomCardPage(key, targetContainer) {
         bonabona:  { Jeongwoo: 25.2, Junkyu: 22.4, Jihoon: 19.9, Hyunsuk: 18.1, Haruto: 15.8, Asahi: 14.7, Yoshi: 13.9, Junghwan: 13.2, Doyoung: 12.5, Jaehyuk: 11.4 },
         bomb:      { Junkyu: 23.5, Jeongwoo: 21.8, Jihoon: 19.4, Asahi: 17.6, Hyunsuk: 15.2, Haruto: 14.6, Junghwan: 13.8, Yoshi: 13.1, Doyoung: 12.0, Jaehyuk: 11.2 },
         lovesick:  { Jeongwoo: 26.8, Junkyu: 23.4, Asahi: 21.2, Jihoon: 19.5, Doyoung: 15.6, Junghwan: 14.8, Jaehyuk: 13.9, Hyunsuk: 13.1, Haruto: 12.2, Yoshi: 11.5 },
+        move:      { Junkyu: 38.4, Jihoon: 35.2, Doyoung: 30.8, Jaehyuk: 28.6, Junghwan: 26.4 },
+        volkno:    { Hyunsuk: 64.5, Haruto: 59.2, Yoshi: 55.3 },
+        thankyou:  { Asahi: 76.4, Haruto: 71.2 },
       };
 
       const ldSongs = [
-        // Era 10 Member (2023–2026 — 28 Lagu)
-        { id: 'shock', title: 'SHOCK', year: 2026, era: '2026 · Single', lineup: 10 },
+        // Era 10 Member (2023–2026 — 28 Lagu; SHOCK = 9 Member tanpa Junkyu; MOVE = Sub-Unit T5)
+        { id: 'shock', title: 'SHOCK', year: 2026, era: '2026 · Single (Tanpa Junkyu)', lineup: 9, badge: 'Era 9 Member', members: MEMBERS_9_NO_JUNKYU },
         { id: 'ifi', title: 'IF I', year: 2026, era: '2026 · Mini Album [NEW WAV]', lineup: 10 },
         { id: 'zoomzoom', title: 'ZOOM ZOOM', year: 2026, era: '2026 · Mini Album [NEW WAV]', lineup: 10 },
         { id: 'nallyna', title: 'NALLY-NA (난리나)', year: 2026, era: '2026 · Mini Album [NEW WAV]', lineup: 10 },
@@ -11888,15 +11899,15 @@ function openFandomCardPage(key, targetContainer) {
         { id: 'wonderland', title: 'WONDERLAND', year: 2023, era: '2023 · 2nd Full Album [REBOOT]', lineup: 10 },
         { id: 'bomb', title: 'B.O.M.B', year: 2023, era: '2023 · 2nd Full Album [REBOOT]', lineup: 10 },
         { id: 'lovesick', title: 'LOVESICK (병)', year: 2023, era: '2023 · 2nd Full Album [REBOOT]', lineup: 10 },
-        { id: 'move', title: 'MOVE (T5)', year: 2023, era: '2023 · Unit T5', lineup: 10 },
+        { id: 'move', title: 'MOVE (T5)', year: 2023, era: '2023 · Sub-Unit T5', lineup: 5, badge: 'Sub-Unit T5 (5 Member)', members: UNIT_T5 },
         { id: 'hereistand', title: 'Here I Stand', year: 2023, era: '2023 · Japanese OST', lineup: 10 },
         { id: 'yamai', title: 'Yamai (病)', year: 2023, era: '2023 · Japanese Ver.', lineup: 10 },
-        // Era 12 Member (2019–2022 — 23 Lagu)
-        { id: 'hello', title: 'HELLO', year: 2022, era: '2022 · The Second Step: Ch.2', lineup: 12 },
-        { id: 'volkno', title: 'VOLKNO', year: 2022, era: '2022 · The Second Step: Ch.2', lineup: 12 },
-        { id: 'clap', title: 'CLAP!', year: 2022, era: '2022 · The Second Step: Ch.2', lineup: 12 },
-        { id: 'thankyou', title: 'THANK YOU (고마워)', year: 2022, era: '2022 · The Second Step: Ch.2', lineup: 12 },
-        { id: 'holditin', title: 'HOLD IT IN (묻어둔다)', year: 2022, era: '2022 · The Second Step: Ch.2', lineup: 12 },
+        // Era 12 Member & Sub-Units (2019–2022 — 23 Lagu)
+        { id: 'hello', title: 'HELLO', year: 2022, era: '2022 · The Second Step: Ch.2', lineup: 10 },
+        { id: 'volkno', title: 'VOLKNO', year: 2022, era: '2022 · Rap Unit (Hyunsuk, Yoshi, Haruto)', lineup: 3, badge: 'Rap Unit (3 Member)', members: UNIT_VOLKNO },
+        { id: 'clap', title: 'CLAP!', year: 2022, era: '2022 · The Second Step: Ch.2', lineup: 10 },
+        { id: 'thankyou', title: 'THANK YOU (고마워)', year: 2022, era: '2022 · Unit (Asahi, Haruto)', lineup: 2, badge: 'Unit (2 Member)', members: UNIT_ASAHARU },
+        { id: 'holditin', title: 'HOLD IT IN (묻어둔다)', year: 2022, era: '2022 · The Second Step: Ch.2', lineup: 10 },
         { id: 'jikjin', title: 'JIKJIN (직진)', year: 2022, era: '2022 · The Second Step: Ch.1', lineup: 12 },
         { id: 'u_song', title: 'U', year: 2022, era: '2022 · The Second Step: Ch.1', lineup: 12 },
         { id: 'darari', title: 'DARARI (다라리)', year: 2022, era: '2022 · The Second Step: Ch.1', lineup: 12 },
@@ -11917,32 +11928,44 @@ function openFandomCardPage(key, targetContainer) {
         { id: 'goingcrazy', title: 'GOING CRAZY (미쳐가네)', year: 2019, era: '2019 · YG Treasure Box', lineup: 12 },
       ];
 
+      function getLineupPool(song) {
+        if (Array.isArray(song.members) && song.members.length) return song.members;
+        if (song.lineup === 12) return MEMBERS_12;
+        if (song.lineup === 9) return MEMBERS_9_NO_JUNKYU;
+        return MEMBERS_10;
+      }
+
       function buildProportionalDist(song) {
-        if (EXACT_DIST[song.id]) return { dist: EXACT_DIST[song.id], isEst: false };
-        const pool = song.lineup === 12 ? MEMBERS_12 : MEMBERS_10;
+        if (customDistMap[song.id] && typeof customDistMap[song.id] === 'object') {
+          return { dist: customDistMap[song.id], isEst: false, isCustom: true };
+        }
+        if (EXACT_DIST[song.id]) return { dist: EXACT_DIST[song.id], isEst: false, isCustom: false };
+        const pool = getLineupPool(song);
         let h = 0;
-        for (let i = 0; i < song.id.length; i++) h = ((h * 31) + song.id.charCodeAt(i)) >>> 0;
+        for (let i = 0; i < song.id.length; i++) h = ((h * 37) + song.id.charCodeAt(i)) >>> 0;
         const baseWeights = {
-          Jeongwoo: 22.5, Junkyu: 21.0, Yedam: 23.0, Jihoon: 18.8, Asahi: 17.5,
-          Hyunsuk: 16.5, Haruto: 15.8, Yoshi: 14.9, Mashiho: 14.6, Doyoung: 13.4,
-          Junghwan: 12.6, Jaehyuk: 11.4
+          Jeongwoo: 21.5, Junkyu: 20.5, Yedam: 22.0, Jihoon: 18.8, Asahi: 17.4,
+          Hyunsuk: 16.5, Haruto: 15.8, Yoshi: 15.2, Mashiho: 14.6, Doyoung: 13.6,
+          Junghwan: 12.8, Jaehyuk: 11.6
         };
         const out = {};
         pool.forEach((m, idx) => {
-          const jitter = (((h + idx * 17) % 50) - 25) / 10; // -2.5s .. +2.4s deterministic
-          out[m] = Math.max(8.5, Number(((baseWeights[m] || 14.0) + jitter).toFixed(1)));
+          const wave = (((h + idx * 53) % 90) - 45) / 10; // wider per-song variation so ranks differ per song
+          out[m] = Math.max(8.0, Number(((baseWeights[m] || 14.0) + wave).toFixed(1)));
         });
-        return { dist: out, isEst: true };
+        return { dist: out, isEst: true, isCustom: false };
       }
 
       let activeLdId = 'shock';
       let highlightMember = null;
+      let isEditing = false;
 
       function renderLD() {
         const song = ldSongs.find(s => s.id === activeLdId) || ldSongs[0];
-        const { dist, isEst } = buildProportionalDist(song);
-        const entries = Object.entries(dist)
-          .map(([key, sec]) => ({ key, sec: Number(sec), meta: memberMeta[key] }))
+        const pool = getLineupPool(song);
+        const { dist, isEst, isCustom } = buildProportionalDist(song);
+        const entries = pool
+          .map(key => ({ key, sec: Math.max(0, Number(dist[key] ?? 0)), meta: memberMeta[key] }))
           .filter(x => x.meta)
           .sort((a, b) => b.sec - a.sec);
         const totalSec = entries.reduce((a, b) => a + b.sec, 0) || 1;
@@ -11954,24 +11977,24 @@ function openFandomCardPage(key, targetContainer) {
         const maxPct = rows[0] ? rows[0].pct : 0;
         const minPct = rows[rows.length - 1] ? rows[rows.length - 1].pct : 0;
         const diffPct = Math.max(0, maxPct - minPct);
-        // Fairness score (100% = perfectly equal share across lineup)
         const ideal = 100 / Math.max(1, rows.length);
         const meanAbsDev = rows.reduce((a, r) => a + Math.abs(r.pct - ideal), 0) / Math.max(1, rows.length);
         const fairness = Math.max(0, Math.min(100, 100 - (meanAbsDev / ideal) * 55));
 
-        const group10 = ldSongs.filter(s => s.lineup === 10);
-        const group12 = ldSongs.filter(s => s.lineup === 12);
-        const ytAllUrl = 'https://www.youtube.com/results?search_query=TREASURE+All+Songs+Line+Distribution+2020+2026';
-        const ytSongUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent('TREASURE ' + song.title + ' Line Distribution Color Coded')}`;
+        const groupModern = ldSongs.filter(s => s.year >= 2023);
+        const groupClassic = ldSongs.filter(s => s.year <= 2022);
+        const badgeText = song.badge || (song.lineup === 12 ? 'Era 12 Member' : (song.lineup === 9 ? 'Era 9 Member' : `Era ${pool.length} Member`));
+        const badgeCls = song.lineup <= 5
+          ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/35'
+          : (song.lineup === 12 ? 'bg-amber-500/15 text-amber-400 border border-amber-500/35' : 'bg-purple-500/15 text-purple-400 border border-purple-500/35');
 
-        // Color coded cue structure (non-copyrighted structure tags per member)
         const cues = [
           { part: '[Intro / Opening]', member: rows[0] },
           { part: '[Verse 1]', member: rows[1] || rows[0] },
-          { part: '[Rap Part 1]', member: rows.find(r => ['Hyunsuk', 'Haruto', 'Yoshi'].includes(r.key)) || rows[2] || rows[0] },
-          { part: '[Pre-Chorus]', member: rows.find(r => ['Asahi', 'Jihoon', 'Doyoung'].includes(r.key)) || rows[3] || rows[0] },
-          { part: '[Chorus]', member: rows.find(r => ['Jeongwoo', 'Junkyu', 'Yedam'].includes(r.key)) || rows[0] },
-          { part: '[Verse 2]', member: rows.find(r => ['Jaehyuk', 'Junghwan', 'Mashiho'].includes(r.key)) || rows[4] || rows[0] },
+          { part: '[Rap Part 1]', member: rows.find(r => ['Hyunsuk', 'Haruto', 'Yoshi'].includes(r.key)) || rows[0] },
+          { part: '[Pre-Chorus]', member: rows.find(r => ['Asahi', 'Jihoon', 'Doyoung'].includes(r.key)) || rows[0] },
+          { part: '[Chorus]', member: rows.find(r => ['Jeongwoo', 'Junkyu', 'Yedam', 'Jihoon'].includes(r.key)) || rows[0] },
+          { part: '[Verse 2]', member: rows.find(r => ['Jaehyuk', 'Junghwan', 'Mashiho'].includes(r.key)) || rows[0] },
           { part: '[Bridge & High Note]', member: rows[0] },
           { part: '[Outro]', member: rows[rows.length - 1] || rows[0] },
         ];
@@ -11983,29 +12006,55 @@ function openFandomCardPage(key, targetContainer) {
               <div>
                 <div class="flex flex-wrap items-center gap-2">
                   <h1 class="text-xl sm:text-2xl font-extrabold">📊 Line Distribution Visualizer (${ldSongs.length} Lagu)</h1>
-                  <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${song.lineup === 12 ? 'bg-amber-500/15 text-amber-400 border border-amber-500/35' : 'bg-purple-500/15 text-purple-400 border border-purple-500/35'}">
-                    ${song.lineup === 12 ? 'Era 12 Member' : 'Era 10 Member'}
-                  </span>
+                  <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${badgeCls}">${badgeText}</span>
+                  ${isCustom ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 border border-sky-500/30">Custom</span>' : ''}
                 </div>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  ${song.era} • ${isEst ? 'Distribusi proporsional (est. katalog)' : 'Rincian detik &amp; persentase spesifik'} • Klik nama member untuk menyorot part.
+                  ${song.era} • ${isCustom ? 'Diedit manual (tersimpan lokal)' : (isEst ? 'Distribusi proporsional (est. katalog)' : 'Rincian detik &amp; persentase spesifik')} • Klik nama member untuk menyorot part.
                 </p>
               </div>
               <div class="flex flex-wrap gap-2">
-                <a href="${ytAllUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-rose-600/15 hover:bg-rose-600/25 text-rose-400 border border-rose-500/30 text-[11px] font-bold transition">▶ All Songs 2020–2026</a>
-                <a href="${ytSongUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-purple-600/15 hover:bg-purple-600/25 text-purple-300 border border-purple-500/30 text-[11px] font-bold transition">▶ ${song.title.split(' (')[0]} Ref</a>
+                <button type="button" id="ldToggleEditBtn" class="px-3.5 py-1.5 rounded-xl text-[11px] font-extrabold transition ${isEditing ? 'bg-purple-600 text-white' : 'bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border border-purple-500/35'}">
+                  ${isEditing ? '✕ Tutup Editor' : '✏️ Edit Angka Line'}
+                </button>
               </div>
             </div>
+
+            ${isEditing ? `
+              <div class="rounded-2xl p-4 bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-purple-500/40 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="text-xs font-extrabold text-purple-300">Editor Durasi Detik — ${song.title} (${pool.length} Member)</div>
+                  <div class="flex gap-2">
+                    <button type="button" id="ldResetEditBtn" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/15 transition">↺ Reset</button>
+                    <button type="button" id="ldSaveEditBtn" class="px-3 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition">💾 Simpan Perubahan</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+                  ${pool.map(k => {
+                    const m = memberMeta[k];
+                    const val = Number(dist[k] ?? 0).toFixed(1);
+                    return `
+                      <label class="p-2 rounded-xl bg-white dark:bg-[#121526] border border-slate-200/70 dark:border-slate-800 space-y-1">
+                        <div class="flex items-center gap-1.5 text-[11px] font-bold">
+                          <span class="w-2 h-2 rounded-full" style="background:${m.color}"></span>
+                          <span class="truncate">${k}</span>
+                        </div>
+                        <input type="number" step="0.1" min="0" data-ld-inp="${k}" value="${val}" class="w-full px-2 py-1 rounded-lg bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-300 dark:border-slate-700 font-mono text-xs font-bold focus:outline-none focus:border-purple-400">
+                      </label>`;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
 
             <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
               <div class="md:col-span-6">
                 <label class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1">Pilih Lagu (51 Lagu · 2019–2026)</label>
                 <select id="ldSongSel" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F6FA] dark:bg-[#0B0E1A] border border-slate-200 dark:border-slate-700 text-xs font-bold focus:outline-none">
-                  <optgroup label="Era 10 Member (2023–2026 · ${group10.length} Lagu)">
-                    ${group10.map(s => `<option value="${s.id}" ${s.id === activeLdId ? 'selected' : ''}>${s.title} (${s.year})</option>`).join('')}
+                  <optgroup label="Era Modern (2023–2026 · ${groupModern.length} Lagu)">
+                    ${groupModern.map(s => `<option value="${s.id}" ${s.id === activeLdId ? 'selected' : ''}>${s.title} (${s.year}${s.badge ? ' · ' + s.badge : ''})</option>`).join('')}
                   </optgroup>
-                  <optgroup label="Era 12 Member (2019–2022 · ${group12.length} Lagu)">
-                    ${group12.map(s => `<option value="${s.id}" ${s.id === activeLdId ? 'selected' : ''}>${s.title} (${s.year})</option>`).join('')}
+                  <optgroup label="Era 2019–2022 &amp; Sub-Unit (${groupClassic.length} Lagu)">
+                    ${groupClassic.map(s => `<option value="${s.id}" ${s.id === activeLdId ? 'selected' : ''}>${s.title} (${s.year}${s.badge ? ' · ' + s.badge : ''})</option>`).join('')}
                   </optgroup>
                 </select>
               </div>
@@ -12082,7 +12131,27 @@ function openFandomCardPage(key, targetContainer) {
         `;
 
         const sel = container.querySelector('#ldSongSel');
-        if (sel) sel.onchange = () => { activeLdId = sel.value; highlightMember = null; renderLD(); };
+        if (sel) sel.onchange = () => { activeLdId = sel.value; highlightMember = null; isEditing = false; renderLD(); };
+        const toggleBtn = container.querySelector('#ldToggleEditBtn');
+        if (toggleBtn) toggleBtn.onclick = () => { isEditing = !isEditing; renderLD(); };
+        const saveBtn = container.querySelector('#ldSaveEditBtn');
+        if (saveBtn) saveBtn.onclick = () => {
+          const next = {};
+          container.querySelectorAll('[data-ld-inp]').forEach(inp => {
+            next[inp.dataset.ldInp] = Math.max(0, Number(inp.value || 0));
+          });
+          customDistMap[song.id] = next;
+          try { localStorage.setItem(LD_STORAGE_KEY, JSON.stringify(customDistMap)); } catch (e) {}
+          isEditing = false;
+          renderLD();
+        };
+        const resetBtn = container.querySelector('#ldResetEditBtn');
+        if (resetBtn) resetBtn.onclick = () => {
+          delete customDistMap[song.id];
+          try { localStorage.setItem(LD_STORAGE_KEY, JSON.stringify(customDistMap)); } catch (e) {}
+          isEditing = false;
+          renderLD();
+        };
         container.querySelectorAll('.ld-mem-btn').forEach(btn => {
           btn.onclick = () => {
             const v = btn.dataset.ldMem || null;
