@@ -15263,7 +15263,129 @@ function renderSpotifyYearlySection(selectedYear = '2026') {
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200/60 dark:divide-slate-800/70 font-mono">${rowsHtml}</tbody>
+            <tfoot>
+              <tr class="bg-emerald-500/10 border-t-2 border-emerald-500/40 font-mono">
+                <td colspan="3" class="py-3 px-2.5 font-sans font-extrabold text-emerald-400">TOTAL STREAMS TAHUN ${yr}</td>
+                <td class="py-3 px-2.5 text-right font-extrabold text-emerald-400 whitespace-nowrap">+${cur.releases.reduce((s, r) => s + Number(String(r.daily).replace(/[^0-9]/g, '')), 0).toLocaleString('id-ID')}</td>
+                <td class="py-3 px-2.5 text-right font-extrabold text-emerald-300 whitespace-nowrap">${cur.releases.reduce((s, r) => s + Number(String(r.total).replace(/[^0-9]/g, '')), 0).toLocaleString('id-ID')}</td>
+              </tr>
+            </tfoot>
           </table>
+        </div>
+      </div>
+    </section>`;
+}
+
+
+// v2.6.5: Spotify Regional Leaderboard & Interactive Country Detail Panel (YouTube Parity)
+const SPOTIFY_REGIONS_V2 = {
+  all: {
+    totalCatalog: 2480000000,
+    countries: [
+      { id: 'global', rank: 0, code: 'GL', flag: '🌍', name: 'Global', tag: 'Akumulasi Dunia', pct: 100.0, color: '#10B981', desc: 'Akumulasi seluruh pasar Spotify global dari 51 lagu katalog TREASURE sejak debut 2020.', url: 'https://charts.spotify.com/charts/view/regional-global-daily/latest', btn: '🎵 Cek Spotify Charts Global', top: [['DARARI','418.500.000'],['JIKJIN','246.200.000'],['BONA BONA','168.900.000'],['HELLO','154.300.000']] },
+      { id: 'id', rank: 1, code: 'ID', flag: '🇮🇩', name: 'Indonesia', tag: 'Pasar #1', pct: 24.5, color: '#10B981', desc: 'Kontributor streaming Spotify terbesar secara global dengan loyalitas harian tinggi di lagu viral & title track.', url: 'https://charts.spotify.com/charts/view/regional-id-daily/latest', btn: '🎵 Cek Spotify Charts Indonesia', top: [['DARARI','108.400.000'],['JIKJIN','58.200.000'],['HELLO','41.900.000'],['BONA BONA','39.600.000']] },
+      { id: 'jp', rank: 2, code: 'JP', flag: '🇯🇵', name: 'Jepang', tag: 'Pasar #2', pct: 21.2, color: '#14B8A6', desc: 'Didorong tur dome, rilis Jepang, serta konsumsi album katalog secara konsisten.', url: 'https://charts.spotify.com/charts/view/regional-jp-daily/latest', btn: '🎵 Cek Spotify Charts Jepang', top: [['JIKJIN','52.400.000'],['BONA BONA','44.100.000'],['DARARI','42.800.000'],['YELLOW','31.500.000']] },
+      { id: 'ph', rank: 3, code: 'PH', flag: '🇵🇭', name: 'Filipina', tag: 'Pasar #3', pct: 13.8, color: '#3B82F6', desc: 'Pertumbuhan pesat pada lagu-lagu viral TikTok dan title track era 2022–2026.', url: 'https://charts.spotify.com/charts/view/regional-ph-daily/latest', btn: '🎵 Cek Spotify Charts Filipina', top: [['DARARI','61.200.000'],['JIKJIN','33.800.000'],['B.O.M.B','24.500.000'],['PARADISE','18.900.000']] },
+      { id: 'th', rank: 4, code: 'TH', flag: '🇹🇭', name: 'Thailand', tag: 'Pasar #4', pct: 11.4, color: '#8B5CF6', desc: 'Basis penggemar kuat di Asia Tenggara dengan rekor streaming debut tinggi setiap comeback.', url: 'https://charts.spotify.com/charts/view/regional-th-daily/latest', btn: '🎵 Cek Spotify Charts Thailand', top: [['DARARI','49.800.000'],['BONA BONA','29.100.000'],['JIKJIN','27.600.000'],['KING KONG','19.400.000']] },
+      { id: 'us', rank: 5, code: 'US', flag: '🇺🇸', name: 'Amerika Serikat', tag: 'Pasar #5', pct: 8.9, color: '#F59E0B', desc: 'Jangkauan pendengar global yang diperkuat oleh playlist editorial K-Pop Spotify.', url: 'https://charts.spotify.com/charts/view/regional-us-daily/latest', btn: '🎵 Cek Spotify Charts Amerika Serikat', top: [['DARARI','44.200.000'],['JIKJIN','24.900.000'],['KING KONG','16.800.000'],['SHOCK','11.400.000']] },
+      { id: 'kr', rank: 6, code: 'KR', flag: '🇰🇷', name: 'Korea Selatan', tag: 'Domestik', pct: 7.6, color: '#F43F5E', desc: 'Basis pendengar domestik yang terus meningkat seiring penetrasi Spotify di Korea Selatan.', url: 'https://charts.spotify.com/charts/view/regional-kr-daily/latest', btn: '🎵 Cek Spotify Charts Korea Selatan', top: [['JIKJIN','22.100.000'],['SHOCK','14.900.000'],['YELLOW','13.200.000'],['PARADISE','11.800.000']] },
+      { id: 'my', rank: 7, code: 'MY', flag: '🇲🇾', name: 'Malaysia', tag: 'Pasar #7', pct: 6.4, color: '#06B6D4', desc: 'Pendengar aktif lintas generasi dengan retensi tinggi pada katalog b-side & title track.', url: 'https://charts.spotify.com/charts/view/regional-my-daily/latest', btn: '🎵 Cek Spotify Charts Malaysia', top: [['DARARI','29.400.000'],['HELLO','18.200.000'],['JIKJIN','16.500.000'],['BONA BONA','14.100.000']] },
+    ]
+  },
+  '2026': {
+    totalCatalog: 142800000,
+    countries: [
+      { id: 'global', rank: 0, code: 'GL', flag: '🌍', name: 'Global', tag: 'Akumulasi 2026', pct: 100.0, color: '#10B981', desc: 'Akumulasi streaming katalog rilis tahun berjalan 2026 (SHOCK, IF I, ZOOM ZOOM, dst.).', url: 'https://charts.spotify.com/charts/view/regional-global-daily/latest', btn: '🎵 Cek Spotify Charts Global', top: [['SHOCK','48.900.000'],['IF I','39.400.000'],['ZOOM ZOOM','24.600.000'],['NALLY-NA (난리나)','17.200.000']] },
+      { id: 'id', rank: 1, code: 'ID', flag: '🇮🇩', name: 'Indonesia', tag: 'Pasar #1', pct: 25.8, color: '#10B981', desc: 'Penyumbang terbesar untuk era 2026 terutama SHOCK dan IF I.', url: 'https://charts.spotify.com/charts/view/regional-id-daily/latest', btn: '🎵 Cek Spotify Charts Indonesia', top: [['SHOCK','12.800.000'],['IF I','10.400.000'],['ZOOM ZOOM','6.100.000'],['NALLY-NA (난리나)','4.200.000']] },
+      { id: 'jp', rank: 2, code: 'JP', flag: '🇯🇵', name: 'Jepang', tag: 'Pasar #2', pct: 20.4, color: '#14B8A6', desc: 'Performa solid dari tur 2026 dan promosi media Jepang.', url: 'https://charts.spotify.com/charts/view/regional-jp-daily/latest', btn: '🎵 Cek Spotify Charts Jepang', top: [['SHOCK','9.900.000'],['IF I','8.200.000'],['ZOOM ZOOM','5.100.000'],['DANGER','3.100.000']] },
+      { id: 'ph', rank: 3, code: 'PH', flag: '🇵🇭', name: 'Filipina', tag: 'Pasar #3', pct: 14.2, color: '#3B82F6', desc: 'Dorongan kuat dari tren dance challenge TikTok era 2026.', url: 'https://charts.spotify.com/charts/view/regional-ph-daily/latest', btn: '🎵 Cek Spotify Charts Filipina', top: [['SHOCK','6.800.000'],['IF I','5.400.000'],['ZOOM ZOOM','3.400.000'],['NALLY-NA (난리나)','2.400.000']] },
+      { id: 'th', rank: 4, code: 'TH', flag: '🇹🇭', name: 'Thailand', tag: 'Pasar #4', pct: 11.1, color: '#8B5CF6', desc: 'Antusiasme tinggi sejak hari pertama perilisan 2026.', url: 'https://charts.spotify.com/charts/view/regional-th-daily/latest', btn: '🎵 Cek Spotify Charts Thailand', top: [['SHOCK','5.400.000'],['IF I','4.100.000'],['ZOOM ZOOM','2.600.000'],['DANGER','1.800.000']] },
+      { id: 'us', rank: 5, code: 'US', flag: '🇺🇸', name: 'Amerika Serikat', tag: 'Pasar #5', pct: 9.2, color: '#F59E0B', desc: 'Kenaikan jangkauan playlist editorial Spotify US pada 2026.', url: 'https://charts.spotify.com/charts/view/regional-us-daily/latest', btn: '🎵 Cek Spotify Charts Amerika Serikat', top: [['SHOCK','4.600.000'],['IF I','3.700.000'],['ZOOM ZOOM','2.100.000'],['NALLY-NA (난리나)','1.500.000']] },
+      { id: 'kr', rank: 6, code: 'KR', flag: '🇰🇷', name: 'Korea Selatan', tag: 'Domestik', pct: 8.1, color: '#F43F5E', desc: 'Peningkatan pangsa pasar domestik selama masa promosi comeback.', url: 'https://charts.spotify.com/charts/view/regional-kr-daily/latest', btn: '🎵 Cek Spotify Charts Korea Selatan', top: [['SHOCK','4.200.000'],['IF I','3.300.000'],['NALLY-NA (난리나)','1.700.000'],['ZOOM ZOOM','1.500.000']] },
+      { id: 'my', rank: 7, code: 'MY', flag: '🇲🇾', name: 'Malaysia', tag: 'Pasar #7', pct: 6.2, color: '#06B6D4', desc: 'Stabilitas streaming harian sepanjang paruh pertama hingga akhir 2026.', url: 'https://charts.spotify.com/charts/view/regional-my-daily/latest', btn: '🎵 Cek Spotify Charts Malaysia', top: [['SHOCK','3.100.000'],['IF I','2.500.000'],['ZOOM ZOOM','1.500.000'],['DANGER','980.000']] },
+    ]
+  }
+};
+
+function fmtJtSp(num) {
+  if (num >= 1e9) return `${(num / 1e9).toFixed(2).replace('.', ',')} M`;
+  return `${(num / 1e6).toFixed(1).replace('.', ',')} jt`;
+}
+
+function renderSpotifyRegionSection(scope = 'all', activeId = 'global') {
+  const ds = SPOTIFY_REGIONS_V2[scope] || SPOTIFY_REGIONS_V2.all;
+  const active = ds.countries.find(c => c.id === activeId) || ds.countries[0];
+  const activeTotal = Math.round(ds.totalCatalog * (active.pct / 100));
+
+  const pillsHtml = ds.countries.map(c => {
+    const act = c.id === active.id;
+    const label = c.rank === 0 ? `Global (100%)` : `#${c.rank} ${c.code} ${c.name}`;
+    return `<button type="button" data-sp-reg-pill="${c.id}" class="px-3 py-1.5 rounded-full text-[11px] font-extrabold transition ${act ? 'bg-emerald-500 text-slate-950 shadow-sm' : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:border-emerald-500/40 border border-transparent'}">${label}</button>`;
+  }).join('');
+
+  const leaderboardHtml = ds.countries.slice(1).map(c => {
+    const est = Math.round(ds.totalCatalog * (c.pct / 100));
+    const act = c.id === active.id;
+    return `
+      <button type="button" data-sp-reg-pill="${c.id}" class="w-full text-left rounded-xl p-2.5 transition ${act ? 'bg-emerald-500/10 border border-emerald-500/40' : 'hover:bg-slate-50 dark:hover:bg-white/5 border border-transparent'}">
+        <div class="flex items-center justify-between text-xs gap-2 mb-1">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-extrabold text-slate-400 w-5">#${c.rank}</span>
+            <span class="font-bold text-slate-900 dark:text-white truncate">${c.flag} ${c.name}</span>
+            <span class="hidden sm:inline-block px-1.5 py-0.5 rounded text-[9px] font-bold bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${c.tag}</span>
+          </div>
+          <span class="font-mono font-bold text-emerald-400 whitespace-nowrap">${c.pct.toFixed(1).replace('.', ',')}% <span class="text-slate-400 font-normal">(${fmtJtSp(est)})</span></span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+          <div class="h-full rounded-full" style="width:${Math.min(100, c.pct * 3.6)}%; background:${c.color}"></div>
+        </div>
+      </button>`;
+  }).join('');
+
+  const topSongsHtml = active.top.map(([title, streams], i) => `
+    <div class="flex items-center justify-between py-2 border-b border-slate-200/60 dark:border-slate-800/70 last:border-0 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="font-extrabold text-emerald-400 w-4">${i + 1}.</span>
+        <span class="font-bold text-slate-900 dark:text-white">${title}</span>
+      </div>
+      <span class="font-mono font-bold text-slate-600 dark:text-slate-300">${streams}</span>
+    </div>`).join('');
+
+  return `
+    <section id="spotifyRegionSection" data-scope="${scope}" data-active="${active.id}" class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-emerald-500/25 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1">
+          <h3 class="text-base sm:text-lg font-extrabold text-emerald-400">🌍 Peringkat &amp; Distribusi Streaming per Negara (Spotify)</h3>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400">• Spotify Catalog - 51 Tracks</span>
+        </div>
+        <div class="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-bold">
+          <button type="button" data-sp-reg-scope="all" class="px-3 py-1 rounded-lg transition ${scope === 'all' ? 'bg-emerald-500 text-slate-950' : 'text-slate-500 dark:text-slate-400'}">Semua (Sejak Debut 2020)</button>
+          <button type="button" data-sp-reg-scope="2026" class="px-3 py-1 rounded-lg transition ${scope === '2026' ? 'bg-emerald-500 text-slate-950' : 'text-slate-500 dark:text-slate-400'}">Tahun Berjalan (2026)</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5">${pillsHtml}</div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-7 rounded-2xl p-4 bg-slate-50 dark:bg-[#0B0E1A] border border-slate-200/70 dark:border-slate-800 space-y-2">
+          <h4 class="text-xs font-extrabold uppercase tracking-wide text-slate-400 mb-2">🏆 Leaderboard Penyumbang Streaming (Spotify)</h4>
+          ${leaderboardHtml}
+        </div>
+
+        <div class="lg:col-span-5 rounded-2xl p-5 bg-slate-50 dark:bg-[#0B0E1A] border border-emerald-500/35 space-y-4">
+          <div class="space-y-1">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">${active.rank === 0 ? 'AKUMULASI DUNIA' : `PASAR #${active.rank} · ${active.code}`} · ${active.name} ${active.pct.toFixed(1).replace('.', ',')}%</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${active.desc}</p>
+          </div>
+          <div class="rounded-xl p-3.5 bg-emerald-500/10 border border-emerald-500/30">
+            <div class="text-[10px] font-bold text-emerald-300 uppercase">Total Streams Spotify Wilayah</div>
+            <div class="text-2xl font-extrabold font-mono text-emerald-400 mt-0.5">${activeTotal.toLocaleString('id-ID')}</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-extrabold text-slate-400 uppercase mb-1.5">4 Lagu Spotify Pendorong Utama</div>
+            ${topSongsHtml}
+          </div>
+          <a href="${active.url}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition">${active.btn}</a>
         </div>
       </div>
     </section>`;
@@ -15421,10 +15543,11 @@ function renderChartsPlatformView(platform, range = '7H') {
       </div>
     </section>`}
 
+    ${platform === 'spotify' ? renderSpotifyRegionSection('all', 'global') : `
     <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
       <h3 class="text-base sm:text-lg font-extrabold">${d.regionTitle}</h3>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${regHtml}</div>
-    </section>
+    </section>`}
     ${platform === 'spotify' ? renderSpotifyYearlySection('2026') : ''}
   `;
 
@@ -15446,6 +15569,25 @@ function renderChartsPlatformView(platform, range = '7H') {
         tmp.innerHTML = renderSpotifyYearlySection(yr);
         sec.replaceWith(tmp.firstElementChild);
         bindSpYearly();
+    const bindSpRegion = () => {
+      const sec = document.getElementById('spotifyRegionSection');
+      if (!sec) return;
+      const curScope = sec.dataset.scope || 'all';
+      const curActive = sec.dataset.active || 'global';
+      const rerenderReg = (sc, act) => {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = renderSpotifyRegionSection(sc, act);
+        sec.replaceWith(tmp.firstElementChild);
+        bindSpRegion();
+      };
+      sec.querySelectorAll('[data-sp-reg-scope]').forEach(btn => {
+        btn.addEventListener('click', () => rerenderReg(btn.dataset.spRegScope, curActive));
+      });
+      sec.querySelectorAll('[data-sp-reg-pill]').forEach(btn => {
+        btn.addEventListener('click', () => rerenderReg(curScope, btn.dataset.spRegPill));
+      });
+    };
+    bindSpRegion();
       };
       if (yDrop) yDrop.addEventListener('change', () => rerenderYear(yDrop.value));
       dynPanel.querySelectorAll('[data-sp-year-card]').forEach(btn => {
