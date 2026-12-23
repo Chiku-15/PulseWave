@@ -14405,24 +14405,6 @@ function init() {
   mountKatalogTab('fanchant');
   window.__mountKatalogTab = mountKatalogTab;
 
-  // v2.6: 4-Platform Charts Tab Switcher (YouTube, Spotify, Melon, TikTok)
-  document.querySelectorAll('.pw-plat-tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.platTab;
-      const ttCard = document.getElementById('tiktokViralSummaryCard');
-      if (ttCard) ttCard.classList.toggle('hidden', target !== 'tiktok');
-      document.querySelectorAll('.pw-plat-tab').forEach(b => {
-        b.classList.toggle('ring-2', b.dataset.platTab === target);
-        b.classList.toggle('ring-white/40', b.dataset.platTab === target);
-      });
-      const sel = document.getElementById('chartsPlatformSelect');
-      if (sel && ['youtube', 'spotify', 'melon', 'tiktok'].includes(target)) {
-        const opt = Array.from(sel.options).find(o => o.value.toLowerCase().includes(target));
-        if (opt) { sel.value = opt.value; sel.dispatchEvent(new Event('change')); }
-      }
-    });
-  });
-
 
   document.querySelectorAll('.katalog-subtab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -14727,15 +14709,306 @@ window.addEventListener('DOMContentLoaded', () => {
     void 0;
   }
 });
+// v2.6.1: Unified Single-Dropdown 4-Platform Charts Renderer (YouTube, Spotify, Melon, TikTok)
+const CHARTS_PLATFORM_DATA = {
+  spotify: {
+    name: 'Spotify',
+    icon: '🎵',
+    accentBorder: 'border-emerald-500/40',
+    accentText: 'text-emerald-400',
+    accentBg: 'bg-emerald-500/15',
+    stroke: '#10B981',
+    fill: 'rgba(16,185,129,0.16)',
+    subtitle: 'Data referensi estimasi katalog Spotify TREASURE (hingga integrasi live Spotify API diaktifkan).',
+    kpis: [
+      { label: 'Total Streams Katalog', value: '2,48B+', sub: 'Seluruh rilis 2019–2026' },
+      { label: 'Monthly Listeners', value: '4,85 jt', sub: 'Pendengar bulanan global' },
+      { label: 'Followers Spotify', value: '4,12 jt', sub: 'Akun resmi TREASURE' },
+      { label: 'Total Lagu Katalog', value: '51 Tracks', sub: 'Single, Mini & Full Album' },
+    ],
+    chartTitle: '📈 Grafik Tren Streaming — Spotify (Daily Streams)',
+    chartUnit: 'jt streams/hari',
+    series: {
+      '7H':  { labels: ['17 Des','18 Des','19 Des','20 Des','21 Des','22 Des','23 Des'], values: [2.38, 2.41, 2.46, 2.52, 2.49, 2.55, 2.61] },
+      '30H': { labels: ['25 Nov','30 Nov','05 Des','10 Des','15 Des','20 Des','23 Des'], values: [2.12, 2.18, 2.25, 2.31, 2.39, 2.48, 2.61] },
+      '90H': { labels: ['25 Sep','10 Okt','25 Okt','09 Nov','24 Nov','09 Des','23 Des'], values: [1.85, 1.94, 2.08, 2.19, 2.27, 2.42, 2.61] },
+      '1T':  { labels: ['Jan','Mar','Mei','Jul','Sep','Nov','Des'], values: [1.62, 1.88, 2.15, 2.04, 2.29, 2.44, 2.61] },
+    },
+    tableTitle: '🏆 Papan Peringkat Lagu & Milestone Spotify',
+    headers: ['#', 'Lagu', 'Rilis', 'Daily Streams', 'Tren 7H', 'Total Streams', 'Popularity', 'Estimasi Milestone'],
+    rows: [
+      [1, 'DARARI', '2022', '+142.800', '+3,2%', '418.500.000', '74/100', 'Target 500M'],
+      [2, 'JIKJIN', '2022', '+68.400', '+1,8%', '246.200.000', '66/100', 'Target 250M'],
+      [3, 'BONA BONA', '2023', '+54.100', '+2,1%', '168.900.000', '65/100', 'Target 200M'],
+      [4, 'HELLO', '2022', '+41.900', '+1,4%', '154.300.000', '62/100', 'Target 200M'],
+      [5, 'BOY', '2020', '+32.500', '+0,9%', '148.700.000', '59/100', 'Target 150M'],
+      [6, 'I LOVE YOU', '2020', '+31.200', '+1,1%', '142.100.000', '58/100', 'Target 150M'],
+      [7, 'KING KONG', '2024', '+76.300', '+3,5%', '112.400.000', '68/100', 'Target 150M'],
+      [8, 'B.O.M.B', '2023', '+64.500', '+2,8%', '108.600.000', '67/100', 'Target 150M'],
+      [9, 'YELLOW', '2025', '+95.400', '+4,6%', '84.200.000', '71/100', 'Target 100M'],
+      [10, 'PARADISE', '2025', '+112.600', '+5,2%', '71.800.000', '73/100', 'Target 100M'],
+      [11, 'SHOCK', '2026', '+185.200', '+9,4%', '48.900.000', '79/100', 'Target 50M'],
+      [12, 'IF I', '2026', '+158.900', '+7,8%', '39.400.000', '76/100', 'Target 50M'],
+    ],
+    regionTitle: '🌍 Distribusi Negara Spotify Teratas',
+    regions: [
+      { name: 'Indonesia', pct: 24.5, flag: '🇮🇩' },
+      { name: 'Jepang', pct: 21.2, flag: '🇯🇵' },
+      { name: 'Filipina', pct: 13.8, flag: '🇵🇭' },
+      { name: 'Thailand', pct: 11.4, flag: '🇹🇭' },
+      { name: 'Amerika Serikat', pct: 8.9, flag: '🇺🇸' },
+      { name: 'Korea Selatan', pct: 7.6, flag: '🇰🇷' },
+      { name: 'Malaysia', pct: 6.4, flag: '🇲🇾' },
+      { name: 'Taiwan', pct: 6.2, flag: '🇹🇼' },
+    ],
+  },
+  melon: {
+    name: 'Melon',
+    icon: '🍈',
+    accentBorder: 'border-lime-500/40',
+    accentText: 'text-lime-400',
+    accentBg: 'bg-lime-500/15',
+    stroke: '#84CC16',
+    fill: 'rgba(132,204,22,0.16)',
+    subtitle: 'Ringkasan performa domestik Korea Selatan (referensi estimasi katalog Melon).',
+    kpis: [
+      { label: 'Total Akumulasi Streams', value: '312,4 jt+', sub: 'Akumulasi katalog Melon' },
+      { label: 'Total Unique Listeners', value: '14,8 jt+', sub: 'Pendengar unik (ULs)' },
+      { label: 'Followers / Fan Channel', value: '98.400+', sub: 'Channel resmi Melon' },
+      { label: 'Lagu > 10M Streams', value: '9 Lagu', sub: 'Sertifikasi katalog domestik' },
+    ],
+    chartTitle: '📈 Grafik Tren Aktivitas — Melon (Daily ULs & Streams)',
+    chartUnit: 'rb ULs/hari',
+    series: {
+      '7H':  { labels: ['17 Des','18 Des','19 Des','20 Des','21 Des','22 Des','23 Des'], values: [42.1, 43.4, 44.8, 46.2, 45.5, 47.0, 48.3] },
+      '30H': { labels: ['25 Nov','30 Nov','05 Des','10 Des','15 Des','20 Des','23 Des'], values: [37.6, 38.9, 40.2, 41.5, 43.0, 45.4, 48.3] },
+      '90H': { labels: ['25 Sep','10 Okt','25 Okt','09 Nov','24 Nov','09 Des','23 Des'], values: [31.2, 33.8, 36.1, 38.4, 40.8, 44.2, 48.3] },
+      '1T':  { labels: ['Jan','Mar','Mei','Jul','Sep','Nov','Des'], values: [28.5, 34.0, 39.2, 36.8, 41.4, 44.9, 48.3] },
+    },
+    tableTitle: '🏆 Papan Peringkat Lagu & Sertifikasi Melon',
+    headers: ['#', 'Lagu', 'Rilis', 'Daily ULs', 'Peak Chart', 'Total Streams', 'Hearts (♥)', 'Status Milestone'],
+    rows: [
+      [1, 'JIKJIN', '2022', '+18.400', '#19 HOT100 / #54 TOP100', '48.600.000', '64.200', '40M+ Tercapai'],
+      [2, 'DARARI', '2022', '+16.900', '#24 HOT100 / #68 TOP100', '44.900.000', '71.800', '40M+ Tercapai'],
+      [3, 'HELLO', '2022', '+11.200', '#31 HOT100', '31.200.000', '45.900', '30M+ Tercapai'],
+      [4, 'BOY', '2020', '+8.900', '#42 Realtime', '26.800.000', '52.100', '20M+ Tercapai'],
+      [5, 'I LOVE YOU', '2020', '+8.400', '#38 Realtime', '24.500.000', '46.400', '20M+ Tercapai'],
+      [6, 'BONA BONA', '2023', '+9.600', '#18 HOT100', '22.900.000', '38.700', '20M+ Tercapai'],
+      [7, 'YELLOW', '2025', '+14.100', '#14 HOT100', '19.400.000', '41.200', 'Target 20M'],
+      [8, 'KING KONG', '2024', '+12.300', '#21 HOT100', '17.800.000', '34.600', 'Target 20M'],
+      [9, 'PARADISE', '2025', '+15.800', '#12 HOT100', '15.200.000', '37.900', 'Target 20M'],
+      [10, 'SHOCK', '2026', '+24.600', '#11 HOT100', '11.600.000', '33.400', 'Target 15M'],
+    ],
+    regionTitle: '👥 Distribusi Demografi Pendengar Melon (Korea Selatan)',
+    regions: [
+      { name: 'Wanita', pct: 78, flag: '👩' },
+      { name: 'Pria', pct: 22, flag: '👨' },
+      { name: 'Usia 20-an', pct: 46, flag: '🎧' },
+      { name: 'Usia 10-an', pct: 34, flag: '✨' },
+      { name: 'Usia 30-an', pct: 14, flag: '🎵' },
+      { name: 'Usia 40+', pct: 6, flag: '💿' },
+    ],
+  },
+  tiktok: {
+    name: 'TikTok',
+    icon: '🎬',
+    accentBorder: 'border-cyan-500/40',
+    accentText: 'text-cyan-300',
+    accentBg: 'bg-cyan-500/15',
+    stroke: '#06B6D4',
+    fill: 'rgba(6,182,212,0.16)',
+    subtitle: 'Akun resmi @yg_treasure_tiktok — metrik viralitas sound & tagar (est. katalog).',
+    kpis: [
+      { label: 'Pengikut Resmi', value: '8,7M+', sub: '@yg_treasure_tiktok' },
+      { label: 'Total Likes Akun', value: '345M+', sub: 'Akumulasi likes video' },
+      { label: 'Video Pakai Sound', value: '6,8M+ video', sub: 'Total sound katalog' },
+      { label: 'Views Tagar #TREASURE', value: '18,4B+', sub: 'Tayangan tagar global' },
+    ],
+    chartTitle: '📈 Grafik Tren Viralitas — TikTok (Daily Sound Creations)',
+    chartUnit: 'rb video/hari',
+    series: {
+      '7H':  { labels: ['17 Des','18 Des','19 Des','20 Des','21 Des','22 Des','23 Des'], values: [8.4, 8.9, 9.2, 9.8, 10.1, 10.6, 11.1] },
+      '30H': { labels: ['25 Nov','30 Nov','05 Des','10 Des','15 Des','20 Des','23 Des'], values: [7.1, 7.6, 8.0, 8.7, 9.3, 10.2, 11.1] },
+      '90H': { labels: ['25 Sep','10 Okt','25 Okt','09 Nov','24 Nov','09 Des','23 Des'], values: [5.9, 6.4, 7.0, 7.5, 8.4, 9.7, 11.1] },
+      '1T':  { labels: ['Jan','Mar','Mei','Jul','Sep','Nov','Des'], values: [4.8, 5.6, 6.9, 6.5, 7.8, 9.4, 11.1] },
+    },
+    tableTitle: '🔥 Papan Peringkat Lagu Viral & Sound TikTok',
+    headers: ['#', 'Lagu / Official Sound', 'Rilis', 'Video / Hari', 'Tren 7H', 'Total Video Sound', 'Views Tagar', 'Target Milestone'],
+    rows: [
+      [1, 'DARARI (Official & Sped Up Sound)', '2022', '+1.850', '+2,4%', '2.450.000 video', '3,8B+', 'Target 2,5M video'],
+      [2, 'JIKJIN', '2022', '+620', '+1,1%', '1.120.000 video', '1,6B+', 'Target 1,2M video'],
+      [3, 'B.O.M.B (Kaboom ver.)', '2023', '+940', '+3,1%', '840.000 video', '940M+', 'Target 1M video'],
+      [4, 'KING KONG', '2024', '+780', '+2,8%', '625.000 video', '780M+', 'Target 750K video'],
+      [5, 'YELLOW', '2025', '+1.120', '+4,5%', '510.000 video', '610M+', 'Target 600K video'],
+      [6, 'PARADISE', '2025', '+1.340', '+5,6%', '435.000 video', '520M+', 'Target 500K video'],
+      [7, 'SHOCK', '2026', '+2.150', '+11,2%', '395.000 video', '470M+', 'Target 500K video'],
+      [8, 'HELLO', '2022', '+410', '+0,8%', '360.000 video', '580M+', 'Target 400K video'],
+      [9, 'IF I', '2026', '+1.920', '+9,8%', '285.000 video', '340M+', 'Target 300K video'],
+    ],
+    regionTitle: '🌍 Distribusi Negara Viralitas TikTok',
+    regions: [
+      { name: 'Indonesia', pct: 28.4, flag: '🇮🇩' },
+      { name: 'Filipina', pct: 16.2, flag: '🇵🇭' },
+      { name: 'Thailand', pct: 13.5, flag: '🇹🇭' },
+      { name: 'Vietnam', pct: 10.8, flag: '🇻🇳' },
+      { name: 'Malaysia', pct: 9.4, flag: '🇲🇾' },
+      { name: 'Amerika Serikat', pct: 8.1, flag: '🇺🇸' },
+      { name: 'Jepang', pct: 7.4, flag: '🇯🇵' },
+      { name: 'Brasil', pct: 6.2, flag: '🇧🇷' },
+    ],
+  },
+};
 
-  const _cps = document.getElementById('chartsPlatformSelect');
-  if (_cps && !_cps._pwBound) {
-    _cps._pwBound = true;
-    _cps.addEventListener('change', () => {
-      const note = document.getElementById('chartsSpotifySoonNote');
-      if (note) note.classList.toggle('hidden', _cps.value !== 'spotify');
-    });
+function renderChartsPlatformSvg(seriesObj, stroke, fill, unit) {
+  const labels = seriesObj.labels;
+  const values = seriesObj.values;
+  const w = 720, h = 210, padL = 42, padR = 18, padT = 18, padB = 34;
+  const minV = Math.min(...values) * 0.9;
+  const maxV = Math.max(...values) * 1.06;
+  const range = (maxV - minV) || 1;
+  const pts = values.map((v, i) => {
+    const x = padL + (i / (values.length - 1)) * (w - padL - padR);
+    const y = padT + (1 - (v - minV) / range) * (h - padT - padB);
+    return [x, y, v, labels[i]];
+  });
+  const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+  const areaD = `${lineD} L${pts[pts.length - 1][0].toFixed(1)},${(h - padB).toFixed(1)} L${pts[0][0].toFixed(1)},${(h - padB).toFixed(1)} Z`;
+  const grid = [0, 0.5, 1].map(t => {
+    const gy = padT + t * (h - padT - padB);
+    const gv = (maxV - t * range).toFixed(1);
+    return `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${w - padR}" y2="${gy.toFixed(1)}" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4 4"/>
+            <text x="${padL - 8}" y="${(gy + 3.5).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="10">${gv}</text>`;
+  }).join('');
+  const dots = pts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="${stroke}" stroke="#0f172a" stroke-width="1.5"/>`).join('');
+  const xLabels = pts.map(p => `<text x="${p[0].toFixed(1)}" y="${h - 10}" text-anchor="middle" fill="#94a3b8" font-size="10">${p[3]}</text>`).join('');
+  return `<svg viewBox="0 0 ${w} ${h}" class="w-full h-auto" role="img" aria-label="Grafik tren ${unit}">
+    ${grid}
+    <path d="${areaD}" fill="${fill}"/>
+    <path d="${lineD}" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    ${dots}
+    ${xLabels}
+  </svg>`;
+}
+
+function renderChartsPlatformView(platform, range = '7H') {
+  const ytPanel = document.getElementById('chartsYouTubePanel');
+  const dynPanel = document.getElementById('chartsPlatformDynamicPanel');
+  const card = document.getElementById('chartsPlatformSwitcherCard');
+  const badge = document.getElementById('chartsPlatformScopeBadge');
+  const sel = document.getElementById('chartsPlatformSelect');
+
+  const styles = {
+    youtube: { card: 'border-rose-500/30', sel: 'border-rose-500/40 focus:ring-rose-500/50', badge: 'bg-rose-500/10 text-rose-400' },
+    spotify: { card: 'border-emerald-500/40', sel: 'border-emerald-500/50 focus:ring-emerald-500/50', badge: 'bg-emerald-500/15 text-emerald-400' },
+    melon:   { card: 'border-lime-500/40', sel: 'border-lime-500/50 focus:ring-lime-500/50', badge: 'bg-lime-500/15 text-lime-400' },
+    tiktok:  { card: 'border-cyan-500/40', sel: 'border-cyan-500/50 focus:ring-cyan-500/50', badge: 'bg-cyan-500/15 text-cyan-300' },
+  };
+  const st = styles[platform] || styles.youtube;
+  if (card) card.className = `rounded-2xl p-3.5 sm:px-5 bg-white dark:bg-[#121526] border ${st.card} shadow-sm flex flex-wrap items-center justify-between gap-3 transition-colors`;
+  if (sel) sel.className = `px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-900 border ${st.sel} text-slate-900 dark:text-white focus:outline-none focus:ring-2 transition-colors`;
+  if (badge) badge.className = `text-[10px] font-semibold px-2 py-0.5 rounded-full ${st.badge}`;
+
+  if (platform === 'youtube' || !CHARTS_PLATFORM_DATA[platform]) {
+    if (ytPanel) ytPanel.classList.remove('hidden');
+    if (dynPanel) { dynPanel.classList.add('hidden'); dynPanel.innerHTML = ''; }
+    return;
   }
+
+  const d = CHARTS_PLATFORM_DATA[platform];
+  const activeSeries = d.series[range] || d.series['7H'];
+  if (ytPanel) ytPanel.classList.add('hidden');
+  if (!dynPanel) return;
+  dynPanel.classList.remove('hidden');
+
+  const kpiHtml = d.kpis.map(k => `
+    <div class="rounded-2xl p-4 bg-white dark:bg-[#0B0E1A] border ${d.accentBorder} shadow-sm">
+      <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${k.label}</div>
+      <div class="text-xl sm:text-2xl font-extrabold mt-1 ${d.accentText}">${k.value}</div>
+      <div class="text-[10px] text-slate-400 mt-1">${k.sub}</div>
+    </div>
+  `).join('');
+
+  const rangeBtns = ['7H','30H','90H','1T'].map(r => `
+    <button type="button" data-cp-range="${r}" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition ${r === range ? `${d.accentBg} ${d.accentText} border ${d.accentBorder}` : 'bg-slate-100 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400 hover:text-white'}">${r}</button>
+  `).join('');
+
+  const headHtml = d.headers.map((h, i) => `<th class="py-2.5 px-2.5 whitespace-nowrap ${i >= 3 ? 'text-right' : ''}">${h}</th>`).join('');
+  const bodyHtml = d.rows.map(row => `
+    <tr class="hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+      ${row.map((cell, i) => {
+        if (i === 0) return `<td class="py-2.5 px-2.5 font-extrabold text-slate-400">${cell}</td>`;
+        if (i === 1) return `<td class="py-2.5 px-2.5 font-sans font-bold text-slate-900 dark:text-white whitespace-nowrap">${cell}</td>`;
+        if (i === 3) return `<td class="py-2.5 px-2.5 text-right font-bold ${d.accentText} whitespace-nowrap">${cell}</td>`;
+        return `<td class="py-2.5 px-2.5 ${i >= 3 ? 'text-right' : ''} text-slate-600 dark:text-slate-300 whitespace-nowrap">${cell}</td>`;
+      }).join('')}
+    </tr>
+  `).join('');
+
+  const regHtml = d.regions.map(rg => `
+    <div class="space-y-1">
+      <div class="flex items-center justify-between text-xs font-bold">
+        <span class="text-slate-700 dark:text-slate-200">${rg.flag} ${rg.name}</span>
+        <span class="${d.accentText}">${rg.pct}%</span>
+      </div>
+      <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+        <div class="h-full rounded-full" style="width:${Math.min(100, rg.pct)}%; background:${d.stroke}"></div>
+      </div>
+    </div>
+  `).join('');
+
+  dynPanel.innerHTML = `
+    <div class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border ${d.accentBorder} shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold ${d.accentText}">${d.icon} ${d.name} — Ringkasan Katalog TREASURE</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${d.subtitle}</p>
+        </div>
+        <span class="px-3 py-1 rounded-full ${d.accentBg} ${d.accentText} border ${d.accentBorder} text-[11px] font-extrabold">Sumber Aktif: ${d.name}</span>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">${kpiHtml}</div>
+    </div>
+
+    <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold">${d.chartTitle}</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Satuan: ${d.chartUnit} · Rentang: ${range}</p>
+        </div>
+        <div class="flex items-center gap-1.5">${rangeBtns}</div>
+      </div>
+      <div class="rounded-2xl p-3 bg-slate-50 dark:bg-[#0B0E1A] border border-slate-200/60 dark:border-slate-800">
+        ${renderChartsPlatformSvg(activeSeries, d.stroke, d.fill, d.chartUnit)}
+      </div>
+    </section>
+
+    <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+      <h3 class="text-base sm:text-lg font-extrabold">${d.tableTitle}</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="text-[10px] uppercase text-slate-400 border-b border-slate-200 dark:border-slate-800">${headHtml}</tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200/60 dark:divide-slate-800/70 font-mono">${bodyHtml}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+      <h3 class="text-base sm:text-lg font-extrabold">${d.regionTitle}</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${regHtml}</div>
+    </section>
+  `;
+
+  dynPanel.querySelectorAll('[data-cp-range]').forEach(btn => {
+    btn.addEventListener('click', () => renderChartsPlatformView(platform, btn.dataset.cpRange));
+  });
+}
+
+const _cps = document.getElementById('chartsPlatformSelect');
+if (_cps && !_cps._pwBound) {
+  _cps._pwBound = true;
+  _cps.addEventListener('change', () => renderChartsPlatformView(_cps.value, '7H'));
+}
 
 
 // Events compact sub-tabs (Agenda & Trofi | Stage & Festival | Peta Tur)

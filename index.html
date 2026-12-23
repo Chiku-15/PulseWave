@@ -412,56 +412,21 @@
     <!--            ARSIP RILIS PER TAHUN & HALL OF RECORDS)       -->
     <!-- ========================================================= -->
     <div id="page-charts" class="page-section hidden space-y-8">
-      <!-- Master Platform Switcher untuk Seluruh Halaman Charts -->
-      <div class="rounded-2xl p-3.5 sm:px-5 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
+      <!-- Master Platform Switcher untuk Seluruh Halaman Charts (1 Dropdown Tunggal) -->
+      <div id="chartsPlatformSwitcherCard" class="rounded-2xl p-3.5 sm:px-5 bg-white dark:bg-[#121526] border border-rose-500/30 shadow-sm flex flex-wrap items-center justify-between gap-3 transition-colors">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
           <span>🎛️ Sumber Data Charts:</span>
-          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400">Berlaku untuk seluruh grafik &amp; tabel</span>
+          <span id="chartsPlatformScopeBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-400">Berlaku untuk seluruh grafik &amp; tabel</span>
         </div>
-        <select id="chartsPlatformSelect" aria-label="Pilih Platform Data Charts" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none">
+        <select id="chartsPlatformSelect" aria-label="Pilih Platform Data Charts" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-900 border border-rose-500/40 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500/50 transition-colors">
           <option value="youtube">▶ YouTube (Live Aktif)</option>
-          <option value="spotify">🎵 Spotify (Segera Aktif)</option>
+          <option value="spotify">🎵 Spotify</option>
+          <option value="melon">🍈 Melon</option>
+          <option value="tiktok">🎬 TikTok (Viralitas &amp; Sound)</option>
         </select>
-        <div id="charts4PlatformTabs" class="flex flex-wrap gap-1.5 pt-2 w-full">
-          <button type="button" data-plat-tab="youtube" class="pw-plat-tab px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-rose-600/20 text-rose-400 border border-rose-500/40">▶ YouTube (Live Aktif)</button>
-          <button type="button" data-plat-tab="spotify" class="pw-plat-tab px-3 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-600/15 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-600/25">🎵 Spotify</button>
-          <button type="button" data-plat-tab="melon" class="pw-plat-tab px-3 py-1.5 rounded-xl text-[11px] font-bold bg-lime-600/15 text-lime-400 border border-lime-500/30 hover:bg-lime-600/25">🍈 Melon</button>
-          <button type="button" data-plat-tab="tiktok" class="pw-plat-tab px-3 py-1.5 rounded-xl text-[11px] font-bold bg-cyan-600/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-600/25">🎬 TikTok (Viralitas &amp; Sound)</button>
-        </div>
-        <div id="tiktokViralSummaryCard" class="hidden w-full mt-3 rounded-2xl p-4 bg-[#0B0E1A] border border-cyan-500/30 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-extrabold text-cyan-300">🎬 TikTok — Viralitas &amp; Sound TREASURE</h3>
-              <p class="text-[11px] text-slate-400">Metrik referensi (est. katalog) hingga koneksi live API TikTok diaktifkan.</p>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-[11px] font-extrabold">Pengikut Resmi: 8,7M+</span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs border-collapse">
-              <thead>
-                <tr class="text-[10px] uppercase text-slate-400 border-b border-slate-800">
-                  <th class="py-2 px-2">Lagu Viral</th>
-                  <th class="py-2 px-2 text-right">Sound Creations (est.)</th>
-                  <th class="py-2 px-2 text-right">Views Tagar (est.)</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-800/70 font-mono">
-                <tr><td class="py-2 px-2 font-sans font-bold text-white">DARARI</td><td class="py-2 px-2 text-right text-cyan-300">2,4M+ video</td><td class="py-2 px-2 text-right text-slate-300">3,8B+</td></tr>
-                <tr><td class="py-2 px-2 font-sans font-bold text-white">JIKJIN</td><td class="py-2 px-2 text-right text-cyan-300">1,1M+ video</td><td class="py-2 px-2 text-right text-slate-300">1,6B+</td></tr>
-                <tr><td class="py-2 px-2 font-sans font-bold text-white">B.O.M.B</td><td class="py-2 px-2 text-right text-cyan-300">820K+ video</td><td class="py-2 px-2 text-right text-slate-300">940M+</td></tr>
-                <tr><td class="py-2 px-2 font-sans font-bold text-white">KING KONG</td><td class="py-2 px-2 text-right text-cyan-300">610K+ video</td><td class="py-2 px-2 text-right text-slate-300">780M+</td></tr>
-                <tr><td class="py-2 px-2 font-sans font-bold text-white">YELLOW</td><td class="py-2 px-2 text-right text-cyan-300">490K+ video</td><td class="py-2 px-2 text-right text-slate-300">610M+</td></tr>
-                <tr><td class="py-2 px-2 font-sans font-bold text-white">PARADISE</td><td class="py-2 px-2 text-right text-cyan-300">420K+ video</td><td class="py-2 px-2 text-right text-slate-300">520M+</td></tr>
-                <tr><td class="py-2 px-2 font-sans font-bold text-white">SHOCK</td><td class="py-2 px-2 text-right text-cyan-300">380K+ video</td><td class="py-2 px-2 text-right text-slate-300">470M+</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
       </div>
-      <div id="chartsSpotifySoonNote" class="hidden rounded-2xl p-4 bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-700 dark:text-emerald-300">
-        Integrasi data streaming Spotify sedang dipersiapkan dan akan segera hadir. Sementara itu, tabel di bawah masih menampilkan data <strong>YouTube</strong>.
-      </div>
-
+      <div id="chartsPlatformDynamicPanel" class="hidden space-y-6"></div>
+      <div id="chartsYouTubePanel" class="space-y-8">
       <!-- 1. Grafik Tren Streaming — YouTube (Detail Per Hari s/d Per Jam) -->
       <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
         <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
@@ -684,6 +649,7 @@
         </div>
       </section>
 
+          </div>
     </div>
 
     <!-- ========================================================= -->
