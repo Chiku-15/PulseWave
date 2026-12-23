@@ -125,7 +125,6 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
     uploads_id = (ch.get("contentDetails") or {}).get("relatedPlaylists", {}).get("uploads", "")
     recent_videos = []
     if uploads_id:
-        # Ambil hingga 4 halaman (200 upload terbaru) supaya tetap dapat video full di sela Shorts/clip
         video_ids = []
         page_token = ""
         for _ in range(50):
@@ -182,7 +181,6 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
         recent_videos.sort(key=lambda x: x.get("publishedAt") or "", reverse=True)
         thumb_map = {}
         GENERIC_PARENS = {"performance video", "dance practice", "dance performance", "mv", "pv", "dp", "pf", "m/v", "p/v", "live"}
-        # Urutkan views tertinggi dulu agar versi resmi utama diprioritaskan di tiap kategori
         ordered_for_map = sorted(recent_videos, key=lambda x: (x.get("views") or 0), reverse=True)
         for rv in ordered_for_map:
             t_low = (rv.get("title") or "").lower().strip()
@@ -190,7 +188,6 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
             cat = rv.get("category") or ""
             if not vid or not t_low:
                 continue
-            # Simpan judul lengkap persis
             thumb_map[t_low] = vid
             if cat:
                 thumb_map[f"{cat}|{t_low}"] = vid
@@ -277,8 +274,6 @@ def load_existing() -> dict:
     return {}
 
 
-
-
 def update_daily_history(payload: dict, now_kst: dt.datetime) -> int:
     yt = payload.get("youtube") or {}
     if not yt.get("totalViews"):
@@ -300,7 +295,6 @@ def update_daily_history(payload: dict, now_kst: dt.datetime) -> int:
     vid_count = int(yt.get("videoCount", 0))
     sp_followers = int(sp["followers"]) if sp.get("enabled") and sp.get("followers") is not None else None
 
-    # Cari hari sebelumnya untuk hitung dailyGainViews
     prev_entry = None
     for row in reversed(history):
         if row.get("date") != date_key and row.get("totalViews"):
@@ -313,8 +307,6 @@ def update_daily_history(payload: dict, now_kst: dt.datetime) -> int:
         if diff > 0:
             daily_gain = diff
         elif diff == 0:
-            # Fallback: jumlahkan selisih kenaikan views per video katalog (MV/PV/DP)
-            # saat YouTube menahan update viewCount induk kanal
             prev_vid_map = {}
             for pv in (prev_entry.get("videoViewsSnapshot") or []):
                 vid_id = pv.get("id")
@@ -357,10 +349,9 @@ def update_daily_history(payload: dict, now_kst: dt.datetime) -> int:
         history.append(new_row)
 
     history.sort(key=lambda r: r.get("date") or "")
-    history = history[-730:]  # simpan maksimal 2 tahun terakhir
+    history = history[-730:]
     HISTORY_FILE.write_text(json.dumps(history, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return len(history)
-
 
 
 def fetch_official_stages(api_key: str) -> dict:
@@ -441,6 +432,7 @@ def fetch_official_stages(api_key: str) -> dict:
             "videos": vids[:4],
         }
     return out
+
 
 def main() -> int:
     payload = load_existing()
