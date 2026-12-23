@@ -303,6 +303,7 @@ def update_daily_history(payload: dict, now_kst: dt.datetime) -> int:
     cur_vids = yt.get("allVideos") or yt.get("recentVideos") or []
     total_catalog_views_now = sum(int(v.get("views") or v.get("viewCount") or 0) for v in cur_vids)
     yt["totalCatalogViews"] = total_catalog_views_now
+    yt["catalogViews"] = total_catalog_views_now
 
     prev_entry = None
     for row in reversed(history):
@@ -319,7 +320,10 @@ def update_daily_history(payload: dict, now_kst: dt.datetime) -> int:
             new_cumulative = channel_views_api
             daily_gain = channel_views_api - prev_cum
         else:
+            same_day_row = next((r for r in history if r.get("date") == date_key), None)
             prev_cat = int(prev_entry.get("totalCatalogViews") or 0)
+            if prev_cat <= 0 and same_day_row:
+                prev_cat = int(same_day_row.get("totalCatalogViews") or 0)
             catalog_delta = max(0, total_catalog_views_now - prev_cat) if prev_cat > 0 else 0
             if catalog_delta == 0:
                 prev_vid_map = {
