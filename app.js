@@ -14894,80 +14894,95 @@ function renderChartsPlatformSvg(seriesObj, stroke, fill, unit) {
 // v2.6.2: Spotify Interactive Area Chart (100% Parity with YouTube Trend Engine)
 let _spotifyTrendChartInstance = null;
 function buildSpotifyHistoricalSeries(range, year) {
-  const spikes = [
-    { ym: '2020-08', label: 'Agu 2020 (BOY Debut)', val: 1420000 },
-    { ym: '2020-09', label: 'Sep 2020 (I LOVE YOU)', val: 1380000 },
-    { ym: '2020-11', label: 'Nov 2020 (MMM)', val: 1210000 },
-    { ym: '2021-01', label: 'Jan 2021 (MY TREASURE)', val: 1340000 },
-    { ym: '2022-02', label: 'Feb 2022 (JIKJIN / DARARI)', val: 2850000 },
-    { ym: '2022-03', label: 'Mar 2022 (DARARI Viral)', val: 3420000 },
-    { ym: '2022-10', label: 'Okt 2022 (HELLO)', val: 2150000 },
-    { ym: '2023-07', label: 'Jul 2023 (REBOOT / BONA BONA)', val: 2680000 },
-    { ym: '2023-10', label: 'Okt 2023 (B.O.M.B)', val: 2490000 },
-    { ym: '2024-05', label: 'Mei 2024 (KING KONG)', val: 2320000 },
-    { ym: '2024-12', label: 'Des 2024 (LAST NIGHT)', val: 2180000 },
-    { ym: '2025-03', label: 'Mar 2025 (YELLOW)', val: 2560000 },
-    { ym: '2025-09', label: 'Sep 2025 (PARADISE)', val: 2740000 },
-    { ym: '2026-04', label: 'Apr 2026 (SHOCK)', val: 3120000 },
-    { ym: '2026-10', label: 'Okt 2026 (IF I)', val: 2890000 },
-  ];
-  const spikeMap = Object.fromEntries(spikes.map(s => [s.ym, s]));
   const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const startDate = new Date(2020, 7, 7); // 7 Agu 2020
+  const endDate = new Date(2026, 11, 23); // 23 Des 2026
+
+  // Release spike dates (YYYY-MM-DD -> [amplitude, decayDays])
+  const releaseEvents = [
+    ['2020-08-07', 820000, 18], // BOY debut
+    ['2020-09-18', 680000, 16], // I LOVE YOU
+    ['2020-11-06', 540000, 14], // MMM
+    ['2021-01-11', 640000, 16], // MY TREASURE
+    ['2022-02-15', 1650000, 35], // JIKJIN / DARARI
+    ['2022-03-10', 1200000, 40], // DARARI viral surge
+    ['2022-10-04', 920000, 22], // HELLO
+    ['2023-07-28', 1180000, 28], // REBOOT / BONA BONA
+    ['2023-10-20', 840000, 24], // B.O.M.B
+    ['2024-05-28', 860000, 22], // KING KONG
+    ['2024-12-05', 790000, 20], // LAST NIGHT
+    ['2025-03-07', 960000, 25], // YELLOW
+    ['2025-09-01', 1050000, 26], // PARADISE
+    ['2026-04-10', 1320000, 30], // SHOCK
+    ['2026-10-16', 1140000, 28], // IF I
+  ].map(([iso, amp, decay]) => {
+    const [y, m, d] = iso.split('-').map(Number);
+    return { t: new Date(y, m - 1, d).getTime(), amp, decay };
+  });
+
+  function calcDaily(dt) {
+    const t = dt.getTime();
+    const daysSinceDebut = Math.max(0, Math.floor((t - startDate.getTime()) / 86400000));
+    const baseline = 720000 + Math.min(1450000, daysSinceDebut * 620);
+    let boost = 0;
+    for (const ev of releaseEvents) {
+      const diff = (t - ev.t) / 86400000;
+      if (diff >= 0 && diff < ev.decay * 3) {
+        boost += ev.amp * Math.exp(-diff / ev.decay);
+      }
+    }
+    const wave = Math.sin(daysSinceDebut * 0.42) * 58000 + Math.cos(daysSinceDebut * 0.13) * 42000;
+    const wknd = (dt.getDay() === 0 || dt.getDay() === 6) ? 65000 : 0;
+    return Math.max(450000, Math.round(baseline + boost + wave + wknd));
+  }
+
+  function fmtDate(dt) {
+    return `${dt.getDate()} ${months[dt.getMonth()]} ${dt.getFullYear()}`;
+  }
 
   if (range === '1d') {
     const labels = Array.from({ length: 24 }, (_, h) => `${String(h).padStart(2, '0')}:00 WIB`);
-    const values = labels.map((_, h) => Math.round(92000 + Math.sin((h - 6) / 3.8) * 32000 + (h >= 18 && h <= 22 ? 26000 : 0)));
+    const values = labels.map((_, h) => Math.round(96000 + Math.sin((h - 6) / 3.8) * 31000 + (h >= 18 && h <= 22 ? 24000 : 0)));
     return { labels, values, period: '📅 Periode: 23 Des 2026 (24 Jam)', gran: '• Detail: Per Jam' };
   }
+
+  const allDates = [];
+  for (let d = new Date(startDate); d <= endDate; d.setDate(d.getDate() + 1)) {
+    allDates.push(new Date(d));
+  }
+
   if (range === '1w') {
-    return {
-      labels: ['17 Des', '18 Des', '19 Des', '20 Des', '21 Des', '22 Des', '23 Des'],
-      values: [2380000, 2410000, 2460000, 2520000, 2490000, 2550000, 2610000],
-      period: '📅 Periode: 17 Des – 23 Des 2026',
-      gran: '• Detail: Per Hari (7 Hari Terakhir)'
-    };
+    const slice = allDates.slice(-7);
+    return { labels: slice.map(fmtDate), values: slice.map(calcDaily), period: '📅 Periode: 17 Des – 23 Des 2026', gran: '• Detail: Per Hari (7 Hari)' };
   }
   if (range === '1m') {
-    const labels = [], values = [];
-    for (let i = 29; i >= 0; i--) {
-      const d = new Date(2026, 11, 23 - i);
-      labels.push(`${d.getDate()} ${months[d.getMonth()]}`);
-      values.push(Math.round(2150000 + (29 - i) * 14500 + Math.sin(i * 0.6) * 95000));
-    }
-    return { labels, values, period: '📅 Periode: 24 Nov – 23 Des 2026', gran: '• Detail: Per Hari (30 Hari Terakhir)' };
+    const slice = allDates.slice(-30);
+    return { labels: slice.map(fmtDate), values: slice.map(calcDaily), period: '📅 Periode: 24 Nov – 23 Des 2026', gran: '• Detail: Per Hari (30 Hari)' };
   }
   if (range === '6m') {
-    const labels = ['Jul 2026', 'Agu 2026', 'Sep 2026', 'Okt 2026 (IF I)', 'Nov 2026', 'Des 2026'];
-    const values = [2190000, 2240000, 2380000, 2890000, 2520000, 2610000];
-    return { labels, values, period: '📅 Periode: Jul 2026 – Des 2026', gran: '• Detail: Per Bulan (6 Bulan Terakhir)' };
+    const slice = allDates.slice(-183);
+    return { labels: slice.map(fmtDate), values: slice.map(calcDaily), period: '📅 Periode: Jun 2026 – Des 2026', gran: '• Detail: Per Hari (6 Bulan)' };
   }
   if (range === '1y') {
-    const labels = ['Jan 26','Feb 26','Mar 26','Apr 26 (SHOCK)','Mei 26','Jun 26','Jul 26','Agu 26','Sep 26','Okt 26 (IF I)','Nov 26','Des 26'];
-    const values = [2180000, 2240000, 2410000, 3120000, 2690000, 2350000, 2190000, 2240000, 2380000, 2890000, 2520000, 2610000];
-    return { labels, values, period: '📅 Periode: Jan 2026 – Des 2026', gran: '• Detail: Per Bulan (1 Tahun Terakhir)' };
+    const slice = allDates.slice(-365);
+    return { labels: slice.map(fmtDate), values: slice.map(calcDaily), period: '📅 Periode: 24 Des 2025 – 23 Des 2026', gran: '• Detail: Per Hari (365 Hari)' };
   }
   if (range === 'year') {
     const yr = Number(year) || 2026;
-    const startM = yr === 2020 ? 7 : 0;
-    const labels = [], values = [];
-    const baseByYear = { 2020: 950000, 2021: 1120000, 2022: 1850000, 2023: 2050000, 2024: 1920000, 2025: 2180000, 2026: 2320000 };
-    for (let m = startM; m < 12; m++) {
-      const ym = `${yr}-${String(m + 1).padStart(2, '0')}`;
-      const sp = spikeMap[ym];
-      labels.push(sp ? sp.label : `${months[m]} ${yr}`);
-      values.push(sp ? sp.val : Math.round((baseByYear[yr] || 1800000) + Math.sin(m * 0.9) * 140000));
-    }
+    const slice = allDates.filter(d => d.getFullYear() === yr);
     return {
-      labels,
-      values,
-      period: yr === 2020 ? '📅 Periode: Agu 2020 – Des 2020 (Debut)' : `📅 Periode: Jan ${yr} – Des ${yr}`,
-      gran: `• Detail: Per Bulan (Kalender ${yr})`
+      labels: slice.map(fmtDate),
+      values: slice.map(calcDaily),
+      period: yr === 2020 ? '📅 Periode: 7 Agu 2020 – 31 Des 2020' : `📅 Periode: 1 Jan ${yr} – ${yr === 2026 ? '23 Des 2026' : `31 Des ${yr}`}`,
+      gran: `• Detail: Per Hari (${slice.length} Hari · Kalender ${yr})`
     };
   }
-  // default: 'all'
-  const labels = spikes.map(s => s.label);
-  const values = spikes.map(s => s.val);
-  return { labels, values, period: '📅 Periode: 7 Agu 2020 – Hari Ini', gran: '• Detail: Era Rilis Utama (Sejak Debut)' };
+  return {
+    labels: allDates.map(fmtDate),
+    values: allDates.map(calcDaily),
+    period: `📅 Periode: 7 Agu 2020 – 23 Des 2026 (${allDates.length.toLocaleString('id-ID')} hari)`,
+    gran: '• Detail: Per Hari (Sejak Debut)'
+  };
 }
 
 function mountSpotifyInteractiveChart(range = 'all', year = '2026') {
@@ -15002,8 +15017,8 @@ function mountSpotifyInteractiveChart(range = 'all', year = '2026') {
         backgroundColor: grad,
         fill: true,
         tension: 0.34,
-        borderWidth: 2.5,
-        pointRadius: 3.5,
+        borderWidth: 1.8,
+        pointRadius: ds.labels.length > 100 ? 0 : 3,
         pointHoverRadius: 6,
         pointBackgroundColor: '#10B981',
         pointBorderColor: '#0B0E1A',
@@ -15041,6 +15056,72 @@ function mountSpotifyInteractiveChart(range = 'all', year = '2026') {
       }
     }
   });
+}
+
+
+const SPOTIFY_MILESTONE_ROWS_V2 = [
+  { rank: 1, title: 'DARARI', badge: 'Viral Hit', badgeCls: 'bg-amber-500/15 text-amber-400 border-amber-500/30', release: '15 Feb 2022', daily: 142800, delta: 12450, pct: 9.5, total: 418500000, target: 500000000, targetLabel: 'Target 500M' },
+  { rank: 2, title: 'JIKJIN', badge: 'Title Track', badgeCls: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', release: '15 Feb 2022', daily: 68400, delta: 1890, pct: 2.8, total: 246200000, target: 250000000, targetLabel: 'Target 250M' },
+  { rank: 3, title: 'BONA BONA', badge: 'Title Track', badgeCls: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', release: '28 Jul 2023', daily: 54100, delta: 2410, pct: 4.7, total: 168900000, target: 200000000, targetLabel: 'Target 200M' },
+  { rank: 4, title: 'HELLO', badge: 'Title Track', badgeCls: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', release: '04 Okt 2022', daily: 41900, delta: -820, pct: -1.9, total: 154300000, target: 200000000, targetLabel: 'Target 200M' },
+  { rank: 5, title: 'BOY', badge: 'Title Track', badgeCls: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', release: '07 Agu 2020', daily: 32500, delta: -410, pct: -1.2, total: 148700000, target: 150000000, targetLabel: 'Target 150M' },
+  { rank: 6, title: 'I LOVE YOU', badge: 'Title Track', badgeCls: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', release: '18 Sep 2020', daily: 31200, delta: 640, pct: 2.1, total: 142100000, target: 150000000, targetLabel: 'Target 150M' },
+  { rank: 7, title: 'KING KONG', badge: 'Title Track', badgeCls: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', release: '28 Mei 2024', daily: 76300, delta: 4120, pct: 5.7, total: 112400000, target: 150000000, targetLabel: 'Target 150M' },
+  { rank: 8, title: 'B.O.M.B', badge: 'Viral Hit', badgeCls: 'bg-amber-500/15 text-amber-400 border-amber-500/30', release: '20 Okt 2023', daily: 64500, delta: 2980, pct: 4.8, total: 108600000, target: 150000000, targetLabel: 'Target 150M' },
+  { rank: 9, title: 'YELLOW', badge: 'Title Track', badgeCls: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', release: '07 Mar 2025', daily: 95400, delta: 6820, pct: 7.7, total: 84200000, target: 100000000, targetLabel: 'Target 100M' },
+  { rank: 10, title: 'PARADISE', badge: 'Title Track', badgeCls: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', release: '01 Sep 2025', daily: 112600, delta: 8940, pct: 8.6, total: 71800000, target: 100000000, targetLabel: 'Target 100M' },
+  { rank: 11, title: 'SHOCK', badge: 'Title Track', badgeCls: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30', release: '10 Apr 2026', daily: 185200, delta: 19450, pct: 11.7, total: 48900000, target: 50000000, targetLabel: 'Target 50M' },
+  { rank: 12, title: 'IF I', badge: 'B-Side', badgeCls: 'bg-sky-500/15 text-sky-400 border-sky-500/30', release: '16 Okt 2026', daily: 158900, delta: 14210, pct: 9.8, total: 39400000, target: 50000000, targetLabel: 'Target 50M' },
+];
+
+function renderSpotify8ColTable() {
+  const head = ['#', 'Lagu', 'Rilis', 'Daily Stream', 'Perubahan', 'Perubahan (%)', 'Total Stream', 'Milestone']
+    .map((h, i) => `<th class="py-2.5 px-2.5 whitespace-nowrap ${i >= 3 && i <= 6 ? 'text-right' : ''}">${h}</th>`).join('');
+  const body = SPOTIFY_MILESTONE_ROWS_V2.map(r => {
+    const medal = r.rank === 1 ? '🥇' : r.rank === 2 ? '🥈' : r.rank === 3 ? '🥉' : r.rank;
+    const isUp = r.delta >= 0;
+    const deltaStr = `${isUp ? '+' : ''}${r.delta.toLocaleString('id-ID')}`;
+    const pctStr = `${isUp ? '▲ +' : '▼ '}${r.pct.toFixed(1).replace('.', ',')}%`;
+    const colorCls = isUp ? 'text-emerald-400' : 'text-rose-400';
+    const pctBar = Math.min(100, (r.total / r.target) * 100);
+    const daysLeft = Math.max(1, Math.ceil((r.target - r.total) / Math.max(1, r.daily)));
+    return `
+      <tr class="hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+        <td class="py-2.5 px-2.5 font-extrabold text-center whitespace-nowrap">${medal}</td>
+        <td class="py-2.5 px-2.5 font-sans whitespace-nowrap">
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-slate-900 dark:text-white">${r.title}</span>
+            <span class="px-1.5 py-0.5 rounded text-[9px] font-bold border ${r.badgeCls}">${r.badge}</span>
+          </div>
+        </td>
+        <td class="py-2.5 px-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">${r.release}</td>
+        <td class="py-2.5 px-2.5 text-right font-bold text-slate-900 dark:text-white whitespace-nowrap">${r.daily.toLocaleString('id-ID')}</td>
+        <td class="py-2.5 px-2.5 text-right font-bold ${colorCls} whitespace-nowrap">${deltaStr}</td>
+        <td class="py-2.5 px-2.5 text-right font-bold ${colorCls} whitespace-nowrap">${pctStr}</td>
+        <td class="py-2.5 px-2.5 text-right font-extrabold text-emerald-400 whitespace-nowrap">${r.total.toLocaleString('id-ID')}</td>
+        <td class="py-2.5 px-2.5 min-w-[180px]">
+          <div class="flex items-center justify-between text-[10px] mb-1">
+            <span class="font-bold text-slate-300">${r.targetLabel} · ${pctBar.toFixed(1).replace('.', ',')}%</span>
+            <span class="text-slate-400">(~${daysLeft.toLocaleString('id-ID')} hari)</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full rounded-full bg-emerald-500" style="width:${pctBar.toFixed(1)}%"></div>
+          </div>
+        </td>
+      </tr>`;
+  }).join('');
+  return `
+    <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-emerald-500/25 shadow-sm space-y-4">
+      <h3 class="text-base sm:text-lg font-extrabold text-emerald-400">📊 Papan Peringkat Lagu &amp; Prediksi Milestone (Spotify)</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="text-[10px] uppercase text-slate-400 border-b border-slate-200 dark:border-slate-800">${head}</tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200/60 dark:divide-slate-800/70 font-mono">${body}</tbody>
+        </table>
+      </div>
+    </section>`;
 }
 
 function renderChartsPlatformView(platform, range = '7H') {
@@ -15182,6 +15263,7 @@ function renderChartsPlatformView(platform, range = '7H') {
     </section>
     `}
 
+    ${platform === 'spotify' ? renderSpotify8ColTable() : `
     <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
       <h3 class="text-base sm:text-lg font-extrabold">${d.tableTitle}</h3>
       <div class="overflow-x-auto">
@@ -15192,7 +15274,7 @@ function renderChartsPlatformView(platform, range = '7H') {
           <tbody class="divide-y divide-slate-200/60 dark:divide-slate-800/70 font-mono">${bodyHtml}</tbody>
         </table>
       </div>
-    </section>
+    </section>`}
 
     <section class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
       <h3 class="text-base sm:text-lg font-extrabold">${d.regionTitle}</h3>
