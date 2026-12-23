@@ -1225,7 +1225,12 @@ function renderReleaseArchive() {
       <td class="py-3 px-2 text-xs text-slate-400 whitespace-nowrap">${s.releaseDate}</td>
       <td class="py-3 px-2 text-right font-mono font-bold whitespace-nowrap">${fmtNum(s.ytViews)}</td>
     </tr>
-  `).join('');
+  `).join('') + `
+    <tr class="bg-rose-500/10 border-t-2 border-rose-500/40 font-mono">
+      <td colspan="3" class="py-3 px-2 font-sans font-extrabold text-rose-400">${state.archiveYear === 'all' ? 'TOTAL VIEWS (2020–2026)' : `TOTAL VIEWS TAHUN ${state.archiveYear}`}</td>
+      <td class="py-3 px-2 text-right font-extrabold text-rose-300 whitespace-nowrap">${fmtNum(songsInYear.reduce((sum, x) => sum + (Number(x.ytViews) || 0), 0))}</td>
+    </tr>
+  `;
   archBodyEl.querySelectorAll('.song-detail-trigger').forEach(el => {
     el.addEventListener('click', () => openSongDetailModal(el.dataset.songId));
   });
@@ -15627,3 +15632,63 @@ document.querySelectorAll('.events-tab-btn').forEach(btn => {
     }
   });
 });
+
+
+// v2.6.6: Beranda Hero Chart Platform Switcher (YouTube vs Spotify)
+(function initHomePlatformSwitcher() {
+  const sel = document.getElementById('homePlatformSelect');
+  if (!sel || sel._pwHomeBound) return;
+  sel._pwHomeBound = true;
+  let _origYT = null;
+  sel.addEventListener('change', () => {
+    const hero = document.getElementById('liveTotalViewsHero');
+    const delta = document.getElementById('liveViewsDeltaBadge');
+    const sub = document.getElementById('liveRangeSubtitle');
+    const vShort = document.getElementById('liveTotalViewsShort');
+    const vExact = document.getElementById('liveTotalViewsExact');
+    const sShort = document.getElementById('liveSubsShort');
+    const sExact = document.getElementById('liveSubsExact');
+    const vidCnt = document.getElementById('liveVideoCount');
+    if (!_origYT && hero) {
+      _origYT = {
+        hero: hero.textContent,
+        delta: delta ? delta.textContent : '',
+        sub: sub ? sub.textContent : '',
+        vShort: vShort ? vShort.textContent : '',
+        vExact: vExact ? vExact.textContent : '',
+        sShort: sShort ? sShort.textContent : '',
+        sExact: sExact ? sExact.textContent : '',
+        vidCnt: vidCnt ? vidCnt.textContent : '',
+      };
+    }
+    if (sel.value === 'spotify') {
+      if (hero) { hero.textContent = '2.480.000.000'; hero.classList.add('text-emerald-400'); }
+      if (delta) delta.textContent = '↑ +42,5 jt / bulan';
+      if (sub) sub.textContent = 'Total akumulasi streams Spotify TREASURE · 51 lagu katalog (2020–Des 2026)';
+      if (vShort) vShort.textContent = '2,48B';
+      if (vExact) vExact.textContent = '2.480.000.000 pemutaran';
+      if (sShort) sShort.textContent = '4,85 jt';
+      if (sExact) sExact.textContent = '4.850.000 pendengar bulanan';
+      if (vidCnt) vidCnt.textContent = '4,12 jt';
+      if (typeof liveChartInstance !== 'undefined' && liveChartInstance) {
+        const ds = liveChartInstance.data.datasets[0];
+        if (ds) {
+          ds.label = 'Total Streams Spotify (TREASURE)';
+          ds.borderColor = '#10B981';
+          ds.backgroundColor = 'rgba(16, 185, 129, 0.16)';
+          liveChartInstance.update();
+        }
+      }
+    } else if (_origYT) {
+      if (hero) { hero.textContent = _origYT.hero; hero.classList.remove('text-emerald-400'); }
+      if (delta) delta.textContent = _origYT.delta;
+      if (sub) sub.textContent = _origYT.sub;
+      if (vShort) vShort.textContent = _origYT.vShort;
+      if (vExact) vExact.textContent = _origYT.vExact;
+      if (sShort) sShort.textContent = _origYT.sShort;
+      if (sExact) sExact.textContent = _origYT.sExact;
+      if (vidCnt) vidCnt.textContent = _origYT.vidCnt;
+      if (typeof renderLiveChart === 'function') renderLiveChart();
+    }
+  });
+})();
