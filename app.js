@@ -15124,6 +15124,151 @@ function renderSpotify8ColTable() {
     </section>`;
 }
 
+
+// v2.6.4: Spotify Yearly Discography & Top Releases (2020–2026)
+const SPOTIFY_YEARLY_ARCHIVE = {
+  '2026': {
+    tracks: 5,
+    totalStreams: '142.800.000',
+    releases: [
+      { title: 'SHOCK', album: 'SHOCK (Single)', date: '10 Apr 2026', daily: '+185.200', total: '48.900.000' },
+      { title: 'IF I', album: 'SHOCK (Single)', date: '16 Okt 2026', daily: '+158.900', total: '39.400.000' },
+      { title: 'ZOOM ZOOM', album: 'LOVE PULSE', date: '10 Apr 2026', daily: '+62.400', total: '24.600.000' },
+      { title: 'NALLY-NA (난리나)', album: 'LOVE PULSE', date: '16 Okt 2026', daily: '+48.100', total: '17.200.000' },
+      { title: 'DANGER', album: 'LOVE PULSE', date: '16 Okt 2026', daily: '+35.800', total: '12.700.000' },
+    ]
+  },
+  '2025': {
+    tracks: 8,
+    totalStreams: '286.400.000',
+    releases: [
+      { title: 'YELLOW', album: 'PLEASURE', date: '07 Mar 2025', daily: '+95.400', total: '84.200.000' },
+      { title: 'PARADISE', album: 'PLEASURE', date: '01 Sep 2025', daily: '+112.600', total: '71.800.000' },
+      { title: 'EVERYTHING', album: 'PLEASURE', date: '07 Mar 2025', daily: '+38.200', total: '31.500.000' },
+      { title: 'NOW FOREVER', album: 'PLEASURE', date: '01 Sep 2025', daily: '+34.700', total: '28.900.000' },
+      { title: 'BETTER THAN ME', album: 'PLEASURE', date: '01 Sep 2025', daily: '+29.100', total: '24.300.000' },
+      { title: 'SARURU (사르르)', album: 'PLEASURE', date: '07 Mar 2025', daily: '+26.400', total: '21.100.000' },
+      { title: 'WHATEVER, WHENEVER', album: 'PLEASURE', date: '07 Mar 2025', daily: '+18.900', total: '14.200.000' },
+      { title: 'LAST NIGHT (Special)', album: 'PLEASURE', date: '01 Sep 2025', daily: '+14.600', total: '10.400.000' },
+    ]
+  },
+  '2024': {
+    tracks: 3,
+    totalStreams: '198.600.000',
+    releases: [
+      { title: 'KING KONG', album: 'KING KONG (Single)', date: '28 Mei 2024', daily: '+76.300', total: '112.400.000' },
+      { title: 'LAST NIGHT', album: 'LAST NIGHT (Single)', date: '05 Des 2024', daily: '+48.900', total: '54.800.000' },
+      { title: 'LET IT BURN', album: 'Japanese Single', date: '03 Jul 2024', daily: '+22.100', total: '31.400.000' },
+    ]
+  },
+  '2023': {
+    tracks: 12,
+    totalStreams: '482.300.000',
+    releases: [
+      { title: 'BONA BONA', album: 'REBOOT', date: '28 Jul 2023', daily: '+54.100', total: '168.900.000' },
+      { title: 'B.O.M.B', album: 'REBOOT', date: '20 Okt 2023', daily: '+64.500', total: '108.600.000' },
+      { title: 'MOVE (T5)', album: 'REBOOT (T5 Unit)', date: '28 Jun 2023', daily: '+24.800', total: '52.400.000' },
+      { title: 'I WANT YOUR LOVE', album: 'REBOOT', date: '28 Jul 2023', daily: '+18.200', total: '38.700.000' },
+      { title: 'RUN', album: 'REBOOT', date: '28 Jul 2023', daily: '+14.600', total: '29.300.000' },
+      { title: 'G.O.A.T', album: 'REBOOT (Rap Unit)', date: '28 Jul 2023', daily: '+11.400', total: '24.800.000' },
+    ]
+  },
+  '2022': {
+    tracks: 11,
+    totalStreams: '954.200.000',
+    releases: [
+      { title: 'DARARI (다라리)', album: 'THE SECOND STEP: CH.1', date: '15 Feb 2022', daily: '+142.800', total: '418.500.000' },
+      { title: 'JIKJIN (직진)', album: 'THE SECOND STEP: CH.1', date: '15 Feb 2022', daily: '+68.400', total: '246.200.000' },
+      { title: 'HELLO', album: 'THE SECOND STEP: CH.2', date: '04 Okt 2022', daily: '+41.900', total: '154.300.000' },
+      { title: 'VOLKNO', album: 'THE SECOND STEP: CH.2', date: '04 Okt 2022', daily: '+14.200', total: '39.600.000' },
+      { title: 'U', album: 'THE SECOND STEP: CH.1', date: '15 Feb 2022', daily: '+12.800', total: '36.400.000' },
+      { title: 'THANK YOU (고마워)', album: 'THE SECOND STEP: CH.2', date: '04 Okt 2022', daily: '+11.900', total: '31.200.000' },
+    ]
+  },
+  '2021': {
+    tracks: 4,
+    totalStreams: '148.900.000',
+    releases: [
+      { title: 'MY TREASURE', album: 'THE FIRST STEP: TREASURE EFFECT', date: '11 Jan 2021', daily: '+19.400', total: '84.600.000' },
+      { title: 'SLOWMOTION', album: 'THE FIRST STEP: TREASURE EFFECT', date: '11 Jan 2021', daily: '+9.800', total: '28.900.000' },
+      { title: 'BE WITH ME (나랑 있자)', album: 'THE FIRST STEP: TREASURE EFFECT', date: '11 Jan 2021', daily: '+8.200', total: '22.400.000' },
+      { title: 'EVERYDAY', album: 'Fan Song', date: '07 Agu 2021', daily: '+5.100', total: '13.000.000' },
+    ]
+  },
+  '2020': {
+    tracks: 8,
+    totalStreams: '412.500.000',
+    releases: [
+      { title: 'BOY', album: 'THE FIRST STEP: CH.1', date: '07 Agu 2020', daily: '+32.500', total: '148.700.000' },
+      { title: 'I LOVE YOU (사랑해)', album: 'THE FIRST STEP: CH.2', date: '18 Sep 2020', daily: '+31.200', total: '142.100.000' },
+      { title: 'MMM (음)', album: 'THE FIRST STEP: CH.3', date: '06 Nov 2020', daily: '+16.400', total: '64.200.000' },
+      { title: 'ORANGE (오렌지)', album: 'THE FIRST STEP: CH.3', date: '06 Nov 2020', daily: '+9.600', total: '29.800.000' },
+      { title: 'GOING CRAZY (미쳐가네)', album: 'YG Treasure Box', date: '07 Agu 2020', daily: '+8.100', total: '27.700.000' },
+    ]
+  },
+};
+
+function renderSpotifyYearlySection(selectedYear = '2026') {
+  const years = ['2026', '2025', '2024', '2023', '2022', '2021', '2020'];
+  const yr = SPOTIFY_YEARLY_ARCHIVE[selectedYear] ? selectedYear : '2026';
+  const cur = SPOTIFY_YEARLY_ARCHIVE[yr];
+
+  const cardsHtml = years.map(y => {
+    const info = SPOTIFY_YEARLY_ARCHIVE[y];
+    const act = y === yr;
+    return `
+      <button type="button" data-sp-year-card="${y}" class="text-left rounded-2xl p-3 border transition ${act ? 'bg-emerald-500/15 border-emerald-500/60 ring-1 ring-emerald-500/40' : 'bg-slate-50 dark:bg-[#0B0E1A] border-slate-200/70 dark:border-slate-800 hover:border-emerald-500/40'}">
+        <div class="text-xs font-extrabold ${act ? 'text-emerald-400' : 'text-slate-700 dark:text-slate-200'}">${y}</div>
+        <div class="text-[10px] text-slate-400 mt-0.5">${info.tracks} Lagu Rilis</div>
+        <div class="text-[11px] font-bold text-emerald-400 mt-1">${info.totalStreams}</div>
+      </button>`;
+  }).join('');
+
+  const optionsHtml = years.map(y => `<option value="${y}" ${y === yr ? 'selected' : ''}>Tahun ${y}</option>`).join('');
+  const rowsHtml = cur.releases.map((r, i) => `
+    <tr class="hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+      <td class="py-2.5 px-2.5 font-extrabold text-slate-400">${i + 1}</td>
+      <td class="py-2.5 px-2.5 font-sans">
+        <div class="font-bold text-slate-900 dark:text-white">${r.title}</div>
+        <div class="text-[10px] text-slate-400">${r.album}</div>
+      </td>
+      <td class="py-2.5 px-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">${r.date}</td>
+      <td class="py-2.5 px-2.5 text-right font-bold text-emerald-400 whitespace-nowrap">${r.daily}</td>
+      <td class="py-2.5 px-2.5 text-right font-extrabold text-slate-900 dark:text-white whitespace-nowrap">${r.total}</td>
+    </tr>`).join('');
+
+  return `
+    <section id="spotifyYearlySection" class="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#121526] border border-emerald-500/25 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-emerald-400">🗂️ Diskografi &amp; Rilis per Tahun (2020–2026) — Spotify</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Jumlah lagu &amp; total akumulasi streams Spotify per tahun rilis.</p>
+        </div>
+        <select id="spotifyYearlySelect" aria-label="Pilih Tahun Rilis Spotify" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-900 border border-emerald-500/40 text-slate-900 dark:text-white focus:outline-none">
+          ${optionsHtml}
+        </select>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">${cardsHtml}</div>
+      <div class="pt-2 space-y-3">
+        <h4 class="text-sm font-extrabold text-slate-800 dark:text-white">📌 Top Rilisan Spotify Tahun ${yr}</h4>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="text-[10px] uppercase text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                <th class="py-2 px-2.5">#</th>
+                <th class="py-2 px-2.5">Judul Lagu / Album</th>
+                <th class="py-2 px-2.5">Rilis</th>
+                <th class="py-2 px-2.5 text-right">Daily Streams</th>
+                <th class="py-2 px-2.5 text-right">Total Streams Spotify</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200/60 dark:divide-slate-800/70 font-mono">${rowsHtml}</tbody>
+          </table>
+        </div>
+      </div>
+    </section>`;
+}
+
 function renderChartsPlatformView(platform, range = '7H') {
   const ytPanel = document.getElementById('chartsYouTubePanel');
   const dynPanel = document.getElementById('chartsPlatformDynamicPanel');
@@ -15280,6 +15425,7 @@ function renderChartsPlatformView(platform, range = '7H') {
       <h3 class="text-base sm:text-lg font-extrabold">${d.regionTitle}</h3>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${regHtml}</div>
     </section>
+    ${platform === 'spotify' ? renderSpotifyYearlySection('2026') : ''}
   `;
 
   dynPanel.querySelectorAll('[data-cp-range]').forEach(btn => {
@@ -15291,6 +15437,22 @@ function renderChartsPlatformView(platform, range = '7H') {
     const refreshSp = () => mountSpotifyInteractiveChart(rSel ? rSel.value : 'all', ySel ? ySel.value : '2026');
     if (rSel) rSel.addEventListener('change', refreshSp);
     if (ySel) ySel.addEventListener('change', () => { if (rSel) rSel.value = 'year'; refreshSp(); });
+    const bindSpYearly = () => {
+      const yDrop = document.getElementById('spotifyYearlySelect');
+      const sec = document.getElementById('spotifyYearlySection');
+      const rerenderYear = (yr) => {
+        if (!sec) return;
+        const tmp = document.createElement('div');
+        tmp.innerHTML = renderSpotifyYearlySection(yr);
+        sec.replaceWith(tmp.firstElementChild);
+        bindSpYearly();
+      };
+      if (yDrop) yDrop.addEventListener('change', () => rerenderYear(yDrop.value));
+      dynPanel.querySelectorAll('[data-sp-year-card]').forEach(btn => {
+        btn.addEventListener('click', () => rerenderYear(btn.dataset.spYearCard));
+      });
+    };
+    bindSpYearly();
     requestAnimationFrame(refreshSp);
   }
 }
