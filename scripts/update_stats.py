@@ -125,6 +125,7 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
     uploads_id = (ch.get("contentDetails") or {}).get("relatedPlaylists", {}).get("uploads", "")
     recent_videos = []
     if uploads_id:
+        # Ambil hingga 4 halaman (200 upload terbaru) supaya tetap dapat video full di sela Shorts/clip
         video_ids = []
         page_token = ""
         for _ in range(50):
@@ -181,6 +182,7 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
         recent_videos.sort(key=lambda x: x.get("publishedAt") or "", reverse=True)
         thumb_map = {}
         GENERIC_PARENS = {"performance video", "dance practice", "dance performance", "mv", "pv", "dp", "pf", "m/v", "p/v", "live"}
+        # Urutkan views tertinggi dulu agar versi resmi utama diprioritaskan di tiap kategori
         ordered_for_map = sorted(recent_videos, key=lambda x: (x.get("views") or 0), reverse=True)
         for rv in ordered_for_map:
             t_low = (rv.get("title") or "").lower().strip()
@@ -188,6 +190,7 @@ def fetch_youtube(api_key: str, handle: str, prev_yt: dict | None, prev_updated_
             cat = rv.get("category") or ""
             if not vid or not t_low:
                 continue
+            # Simpan judul lengkap persis
             thumb_map[t_low] = vid
             if cat:
                 thumb_map[f"{cat}|{t_low}"] = vid
@@ -274,6 +277,8 @@ def load_existing() -> dict:
     return {}
 
 
+
+
 def update_daily_history(payload: dict, now_kst: dt.datetime) -> int:
     yt = payload.get("youtube") or {}
     if not yt.get("totalViews"):
@@ -290,51 +295,62 @@ def update_daily_history(payload: dict, now_kst: dt.datetime) -> int:
             history = []
 
     date_key = now_kst.strftime("%Y-%m-%d")
-    total_views = int(yt.get("totalViews", 0))
+    channel_views_api = int(yt.get("totalViews", 0))
     subs = int(yt.get("subscribers", 0))
     vid_count = int(yt.get("videoCount", 0))
     sp_followers = int(sp["followers"]) if sp.get("enabled") and sp.get("followers") is not None else None
+
+    cur_vids = yt.get("allVideos") or yt.get("recentVideos") or []
+    total_catalog_views_now = sum(int(v.get("views") or v.get("viewCount") or 0) for v in cur_vids)
+    yt["totalCatalogViews"] = total_catalog_views_now
 
     prev_entry = None
     for row in reversed(history):
         if row.get("date") != date_key and row.get("totalViews"):
             prev_entry = row
             break
+
+    new_cumulative = channel_views_api
     daily_gain = None
     gain_source = "channel"
     if prev_entry:
-        diff = total_views - int(prev_entry["totalViews"])
-        if diff > 0:
-            daily_gain = diff
-        elif diff == 0:
-            prev_vid_map = {}
-            for pv in (prev_entry.get("videoViewsSnapshot") or []):
-                vid_id = pv.get("id")
-                if vid_id:
-                    prev_vid_map[vid_id] = int(pv.get("views") or 0)
-            cur_vids = (payload.get("youtube") or {}).get("allVideos") or (payload.get("youtube") or {}).get("recentVideos") or []
-            cat_sum_gain = 0
-            for cv in cur_vids:
-                cid = cv.get("id") or cv.get("videoId")
-                cviews = int(cv.get("views") or cv.get("viewCount") or 0)
-                if cid and cid in prev_vid_map and cviews > prev_vid_map[cid]:
-                    cat_sum_gain += (cviews - prev_vid_map[cid])
-            if cat_sum_gain > 0:
-                daily_gain = cat_sum_gain
-                total_views = int(prev_entry["totalViews"]) + cat_sum_gain
+        prev_cum = int(prev_entry["totalViews"])
+        if channel_views_api > prev_cum:
+            new_cumulative = channel_views_api
+            daily_gain = channel_views_api - prev_cum
+        else:
+            prev_cat = int(prev_entry.get("totalCatalogViews") or 0)
+            catalog_delta = max(0, total_catalog_views_now - prev_cat) if prev_cat > 0 else 0
+            if catalog_delta == 0:
+                prev_vid_map = {
+                    pv.get("id"): int(pv.get("views") or 0)
+                    for pv in (prev_entry.get("videoViewsSnapshot") or [])
+                    if pv.get("id")
+                }
+                for cv in cur_vids:
+                    cid = cv.get("id") or cv.get("videoId")
+                    cviews = int(cv.get("views") or cv.get("viewCount") or 0)
+                    if cid and cid in prev_vid_map and cviews > prev_vid_map[cid]:
+                        catalog_delta += (cviews - prev_vid_map[cid])
+            if catalog_delta > 0:
+                new_cumulative = prev_cum + catalog_delta
+                daily_gain = catalog_delta
                 gain_source = "catalog_video_sum"
             else:
+                new_cumulative = prev_cum
                 daily_gain = 0
 
     new_row = {
         "date": date_key,
         "updatedAtKst": payload.get("updatedAtKst"),
-        "totalViews": total_views,
+        "lastUpdated": payload.get("lastUpdated"),
+        "totalViews": new_cumulative,
+        "totalCatalogViews": total_catalog_views_now,
         "dailyGainViews": daily_gain,
         "gainSource": gain_source,
         "videoViewsSnapshot": [
             {"id": (v.get("id") or v.get("videoId")), "views": int(v.get("views") or v.get("viewCount") or 0)}
-            for v in ((payload.get("youtube") or {}).get("allVideos") or (payload.get("youtube") or {}).get("recentVideos") or [])
+            for v in cur_vids
             if (v.get("id") or v.get("videoId"))
         ][:100],
         "subscribers": subs,
@@ -349,9 +365,10 @@ def update_daily_history(payload: dict, now_kst: dt.datetime) -> int:
         history.append(new_row)
 
     history.sort(key=lambda r: r.get("date") or "")
-    history = history[-730:]
+    history = history[-730:]  # simpan maksimal 2 tahun terakhir
     HISTORY_FILE.write_text(json.dumps(history, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return len(history)
+
 
 
 def fetch_official_stages(api_key: str) -> dict:
@@ -433,7 +450,6 @@ def fetch_official_stages(api_key: str) -> dict:
         }
     return out
 
-
 def main() -> int:
     payload = load_existing()
     prev_updated_utc = payload.get("updatedAtUtc")
@@ -479,6 +495,7 @@ def main() -> int:
 
     payload["updatedAtUtc"] = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
     payload["updatedAtWib"] = now_wib.strftime("%d %b %Y, %H:%M WIB")
+    payload["lastUpdated"] = payload["updatedAtWib"]
     payload["updatedAtKst"] = now_kst.strftime("%d %b %Y, %H:%M KST")
 
     # Anti-macet: sinkronkan totalViews induk kanal dengan selisih video katalog bila YouTube menahan update induk kanal

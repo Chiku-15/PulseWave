@@ -462,8 +462,8 @@
       if (syncEl) {
         const _ls = (typeof window !== 'undefined' && window.PULSEWAVE_LIVE_STATS) ? window.PULSEWAVE_LIVE_STATS : null;
         let label = 'Terakhir diperbarui: —';
-        if (_ls && _ls.updatedAtWib) {
-          label = `Terakhir diperbarui: ${_ls.updatedAtWib}`;
+        if (_ls && (_ls.lastUpdated || _ls.updatedAtWib)) {
+          label = `Terakhir diperbarui: ${_ls.lastUpdated || _ls.updatedAtWib}`;
         } else if (_ls && _ls.updatedAtUtc) {
           const parsed = new Date(_ls.updatedAtUtc);
           if (!Number.isNaN(parsed.getTime())) {
