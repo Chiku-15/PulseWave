@@ -461,19 +461,20 @@
       const syncEl = document.getElementById('liveHistoryLastSynced');
       if (syncEl) {
         const _ls = (typeof window !== 'undefined' && window.PULSEWAVE_LIVE_STATS) ? window.PULSEWAVE_LIVE_STATS : null;
-        const rawTs = (_ls && (_ls.updatedAt || _ls.updatedAtKst)) || (r && r.updatedAtKst) || '';
         let label = 'Terakhir diperbarui: —';
-        if (rawTs) {
-          const parsed = new Date(rawTs);
+        if (_ls && _ls.updatedAtWib) {
+          label = `Terakhir diperbarui: ${_ls.updatedAtWib}`;
+        } else if (_ls && _ls.updatedAtUtc) {
+          const parsed = new Date(_ls.updatedAtUtc);
           if (!Number.isNaN(parsed.getTime())) {
-            const wib = new Date(parsed.getTime() + 7 * 3600 * 1000);
-            const hh = String(wib.getUTCHours()).padStart(2, '0');
-            const mm = String(wib.getUTCMinutes()).padStart(2, '0');
-            label = `Terakhir diperbarui: ${hh}:${mm} WIB`;
-          } else {
-            const m = String(rawTs).match(/(\d{1,2}):(\d{2})/);
-            if (m) label = `Terakhir diperbarui: ${m[1].padStart(2, '0')}:${m[2]} WIB`;
+            const fmtWib = new Intl.DateTimeFormat('id-ID', {
+              timeZone: 'Asia/Jakarta', day: '2-digit', month: 'short', year: 'numeric',
+              hour: '2-digit', minute: '2-digit', hour12: false
+            }).format(parsed);
+            label = `Terakhir diperbarui: ${fmtWib} WIB`;
           }
+        } else if ((_ls && _ls.updatedAtKst) || (r && r.updatedAtKst)) {
+          label = `Terakhir diperbarui: ${(_ls && _ls.updatedAtKst) || r.updatedAtKst}`;
         }
         syncEl.textContent = label;
       }

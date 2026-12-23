@@ -489,10 +489,26 @@ def main() -> int:
     payload["updatedAtWib"] = now_wib.strftime("%d %b %Y, %H:%M WIB")
     payload["updatedAtKst"] = now_kst.strftime("%d %b %Y, %H:%M KST")
 
+    # Anti-macet: sinkronkan totalViews induk kanal dengan selisih video katalog bila YouTube menahan update induk kanal
+    n_hist = update_daily_history(payload, now_kst)
+    try:
+        _hist_rows = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
+        if isinstance(_hist_rows, list) and _hist_rows:
+            _latest_row = _hist_rows[-1]
+            _yt = payload.setdefault("youtube", {})
+            _ch_api = int(_yt.get("totalViews") or 0)
+            _hist_total = int(_latest_row.get("totalViews") or 0)
+            if _hist_total > _ch_api:
+                _yt["channelViewsRawApi"] = _ch_api
+                _yt["totalViews"] = _hist_total
+                _yt["gainSource"] = _latest_row.get("gainSource", "catalog_video_sum")
+                print(f"[YT Anti-Macet] Induk kanal tertahan ({_ch_api:,}); totalViews diperbarui via selisih katalog -> {_hist_total:,}")
+    except Exception as _exc:
+        print(f"[YT Anti-Macet] SKIP sync: {_exc}", file=sys.stderr)
+
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Saved -> {OUT_FILE}")
-    n_hist = update_daily_history(payload, now_kst)
     print(f"Saved -> {HISTORY_FILE} ({n_hist} days)")
     return 0
 
