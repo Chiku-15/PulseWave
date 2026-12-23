@@ -3459,6 +3459,12 @@ function openFandomCardPage(key, targetContainer) {
                       <span class="opacity-50">·</span>
                       <span class="text-emerald-600 dark:text-emerald-400">🎵 ${fmtDiscoM(sumSp)} Spotify${anyEst ? ' (est.)' : ''}</span>
                     </div>
+                    <div class="flex flex-wrap gap-1 mt-2 text-[9px] font-bold">
+                      <span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-400">YT</span>
+                      <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400">Spotify</span>
+                      <span class="px-1.5 py-0.5 rounded bg-lime-500/15 text-lime-400">Melon</span>
+                      <span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300">TikTok</span>
+                    </div>
                   </button>`;
                 }).join('')}
               </div>
@@ -14398,6 +14404,25 @@ function init() {
   mountKatalogTab('linedist');
   mountKatalogTab('fanchant');
   window.__mountKatalogTab = mountKatalogTab;
+
+  // v2.6: 4-Platform Charts Tab Switcher (YouTube, Spotify, Melon, TikTok)
+  document.querySelectorAll('.pw-plat-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.platTab;
+      const ttCard = document.getElementById('tiktokViralSummaryCard');
+      if (ttCard) ttCard.classList.toggle('hidden', target !== 'tiktok');
+      document.querySelectorAll('.pw-plat-tab').forEach(b => {
+        b.classList.toggle('ring-2', b.dataset.platTab === target);
+        b.classList.toggle('ring-white/40', b.dataset.platTab === target);
+      });
+      const sel = document.getElementById('chartsPlatformSelect');
+      if (sel && ['youtube', 'spotify', 'melon', 'tiktok'].includes(target)) {
+        const opt = Array.from(sel.options).find(o => o.value.toLowerCase().includes(target));
+        if (opt) { sel.value = opt.value; sel.dispatchEvent(new Event('change')); }
+      }
+    });
+  });
+
 
   document.querySelectorAll('.katalog-subtab-btn').forEach(btn => {
     btn.addEventListener('click', () => {

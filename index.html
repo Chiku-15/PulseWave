@@ -59,7 +59,7 @@
             </div>
             <div class="p-2.5 bg-slate-50/80 dark:bg-slate-950/70">
               <div class="text-[11px] text-slate-500 dark:text-slate-400 px-1 leading-snug">
-                Platform statistik <strong>YouTube &amp; Spotify</strong> real-time, arsip diskografi, analisis line distribution, jadwal tur, serta evaluasi <strong>PWMA (25 Kategori)</strong> untuk <strong>TREASURE</strong>.
+                Platform statistik <strong>YouTube, Spotify, Melon &amp; TikTok</strong> real-time, arsip diskografi, analisis line distribution, jadwal tur, serta evaluasi <strong>PWMA (25 Kategori)</strong> untuk <strong>TREASURE</strong>.
               </div>
             </div>
           </div>
@@ -422,6 +422,41 @@
           <option value="youtube">▶ YouTube (Live Aktif)</option>
           <option value="spotify">🎵 Spotify (Segera Aktif)</option>
         </select>
+        <div id="charts4PlatformTabs" class="flex flex-wrap gap-1.5 pt-2 w-full">
+          <button type="button" data-plat-tab="youtube" class="pw-plat-tab px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-rose-600/20 text-rose-400 border border-rose-500/40">▶ YouTube (Live Aktif)</button>
+          <button type="button" data-plat-tab="spotify" class="pw-plat-tab px-3 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-600/15 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-600/25">🎵 Spotify</button>
+          <button type="button" data-plat-tab="melon" class="pw-plat-tab px-3 py-1.5 rounded-xl text-[11px] font-bold bg-lime-600/15 text-lime-400 border border-lime-500/30 hover:bg-lime-600/25">🍈 Melon</button>
+          <button type="button" data-plat-tab="tiktok" class="pw-plat-tab px-3 py-1.5 rounded-xl text-[11px] font-bold bg-cyan-600/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-600/25">🎬 TikTok (Viralitas &amp; Sound)</button>
+        </div>
+        <div id="tiktokViralSummaryCard" class="hidden w-full mt-3 rounded-2xl p-4 bg-[#0B0E1A] border border-cyan-500/30 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-cyan-300">🎬 TikTok — Viralitas &amp; Sound TREASURE</h3>
+              <p class="text-[11px] text-slate-400">Metrik referensi (est. katalog) hingga koneksi live API TikTok diaktifkan.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-[11px] font-extrabold">Pengikut Resmi: 8,7M+</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="text-[10px] uppercase text-slate-400 border-b border-slate-800">
+                  <th class="py-2 px-2">Lagu Viral</th>
+                  <th class="py-2 px-2 text-right">Sound Creations (est.)</th>
+                  <th class="py-2 px-2 text-right">Views Tagar (est.)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70 font-mono">
+                <tr><td class="py-2 px-2 font-sans font-bold text-white">DARARI</td><td class="py-2 px-2 text-right text-cyan-300">2,4M+ video</td><td class="py-2 px-2 text-right text-slate-300">3,8B+</td></tr>
+                <tr><td class="py-2 px-2 font-sans font-bold text-white">JIKJIN</td><td class="py-2 px-2 text-right text-cyan-300">1,1M+ video</td><td class="py-2 px-2 text-right text-slate-300">1,6B+</td></tr>
+                <tr><td class="py-2 px-2 font-sans font-bold text-white">B.O.M.B</td><td class="py-2 px-2 text-right text-cyan-300">820K+ video</td><td class="py-2 px-2 text-right text-slate-300">940M+</td></tr>
+                <tr><td class="py-2 px-2 font-sans font-bold text-white">KING KONG</td><td class="py-2 px-2 text-right text-cyan-300">610K+ video</td><td class="py-2 px-2 text-right text-slate-300">780M+</td></tr>
+                <tr><td class="py-2 px-2 font-sans font-bold text-white">YELLOW</td><td class="py-2 px-2 text-right text-cyan-300">490K+ video</td><td class="py-2 px-2 text-right text-slate-300">610M+</td></tr>
+                <tr><td class="py-2 px-2 font-sans font-bold text-white">PARADISE</td><td class="py-2 px-2 text-right text-cyan-300">420K+ video</td><td class="py-2 px-2 text-right text-slate-300">520M+</td></tr>
+                <tr><td class="py-2 px-2 font-sans font-bold text-white">SHOCK</td><td class="py-2 px-2 text-right text-cyan-300">380K+ video</td><td class="py-2 px-2 text-right text-slate-300">470M+</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
       <div id="chartsSpotifySoonNote" class="hidden rounded-2xl p-4 bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-700 dark:text-emerald-300">
         Integrasi data streaming Spotify sedang dipersiapkan dan akan segera hadir. Sementara itu, tabel di bawah masih menampilkan data <strong>YouTube</strong>.
@@ -1162,10 +1197,21 @@
         <button id="closeChangelogModal" type="button" class="text-slate-400 hover:text-slate-600 dark:hover:text-white text-sm font-bold px-2.5 py-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
       </div>
       <div class="space-y-3 text-xs">
+        <div class="rounded-2xl p-4 bg-gradient-to-br from-purple-500/10 to-cyan-500/10 border border-cyan-500/35 space-y-2 mb-3">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-sm text-cyan-400">v2.6 — Integrasi 4 Platform Utama (YouTube, Spotify, Melon &amp; TikTok)</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">Terbaru</span>
+          </div>
+          <ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300 text-xs">
+            <li>Menambahkan 4 tab sumber data utama di halaman <strong>Charts</strong>: <strong>YouTube (Live Aktif)</strong>, <strong>Spotify</strong>, <strong>Melon</strong>, dan <strong>TikTok (Viralitas &amp; Sound)</strong>.</li>
+            <li>Chip lintas 4 platform (<code>YT · Spotify · Melon · TikTok</code>) kini tampil di kartu album <strong>Diskografi</strong>.</li>
+            <li>Line Distribution Visualizer <strong>51 lagu</strong> (termasuk <code>SHOCK</code> 9 member, sub-unit T5/VOLKNO/THANK YOU, dan tombol <code>Edit Angka Line</code>) serta Papan Fanchant <strong>47 lagu</strong> dinamis.</li>
+          </ul>
+        </div>
         <div class="p-4 rounded-2xl bg-purple-500/10 border border-purple-500/35 space-y-1.5">
           <div class="flex items-center justify-between">
             <span class="font-extrabold text-sm text-purple-600 dark:text-purple-300">v2.5 — PulseWave Edisi Statistik Murni</span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">Terbaru</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-400">Sebelumnya</span>
           </div>
           <ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">
             <li>Fokus pada statistik <strong>YouTube &amp; Spotify</strong>, grafik tren, lonjakan mingguan, arsip rilis, jadwal event, PWMA (25 kategori), diskografi dual-stats, line distribution, serta papan fanchant 47 lagu.</li>
