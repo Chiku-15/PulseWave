@@ -14395,6 +14395,9 @@ function init() {
     }
   }
   mountKatalogTab('discography');
+  mountKatalogTab('linedist');
+  mountKatalogTab('fanchant');
+  window.__mountKatalogTab = mountKatalogTab;
 
   document.querySelectorAll('.katalog-subtab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
