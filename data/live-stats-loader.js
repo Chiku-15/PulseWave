@@ -460,7 +460,8 @@
       // Update label Terakhir diperbarui: HH:MM WIB di samping tombol Salin Laporan Harian
       const syncEl = document.getElementById('liveHistoryLastSynced');
       if (syncEl) {
-        const rawTs = (live && (live.updatedAt || live.updatedAtKst)) || (history && history.length ? history[history.length - 1].updatedAtKst : '');
+        const _ls = (typeof window !== 'undefined' && window.PULSEWAVE_LIVE_STATS) ? window.PULSEWAVE_LIVE_STATS : null;
+        const rawTs = (_ls && (_ls.updatedAt || _ls.updatedAtKst)) || (r && r.updatedAtKst) || '';
         let label = 'Terakhir diperbarui: —';
         if (rawTs) {
           const parsed = new Date(rawTs);
