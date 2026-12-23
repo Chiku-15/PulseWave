@@ -460,8 +460,8 @@
         <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/40 transition">
           <td class="py-2.5 px-2 font-mono font-bold whitespace-nowrap">${escHtml(r.date || '')}</td>
           <td class="py-2.5 px-2 text-right font-mono text-slate-700 dark:text-slate-200 whitespace-nowrap">${fmtId(r.totalViews)}</td>
-          <td class="py-2.5 px-2 text-right font-mono whitespace-nowrap ${dailyGain !== null ? 'text-emerald-500 font-extrabold' : 'text-slate-400'}">
-            ${dailyGain !== null ? '+' + fmtId(dailyGain) : 'Hari dasar'}
+          <td class="py-2.5 px-2 text-right font-mono whitespace-nowrap ${dailyGain === null ? 'text-slate-400' : (dailyGain > 0 ? 'text-emerald-500 font-extrabold' : 'text-amber-500 dark:text-amber-400 font-semibold text-[11px]')}">
+            ${dailyGain === null ? 'Hari dasar' : (dailyGain > 0 ? '+' + fmtId(dailyGain) : 'Menunggu pembaruan API')}
           </td>
           <td class="py-2.5 px-2 text-right font-mono whitespace-nowrap">${deltaHtml}</td>
           <td class="py-2.5 px-2 text-right font-mono whitespace-nowrap">${fmtShort(r.subscribers)}</td>
