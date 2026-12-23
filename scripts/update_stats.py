@@ -307,16 +307,44 @@ def update_daily_history(payload: dict, now_kst: dt.datetime) -> int:
             prev_entry = row
             break
     daily_gain = None
+    gain_source = "channel"
     if prev_entry:
         diff = total_views - int(prev_entry["totalViews"])
-        if diff >= 0:
+        if diff > 0:
             daily_gain = diff
+        elif diff == 0:
+            # Fallback: jumlahkan selisih kenaikan views per video katalog (MV/PV/DP)
+            # saat YouTube menahan update viewCount induk kanal
+            prev_vid_map = {}
+            for pv in (prev_entry.get("videoViewsSnapshot") or []):
+                vid_id = pv.get("id")
+                if vid_id:
+                    prev_vid_map[vid_id] = int(pv.get("views") or 0)
+            cur_vids = (payload.get("youtube") or {}).get("allVideos") or (payload.get("youtube") or {}).get("recentVideos") or []
+            cat_sum_gain = 0
+            for cv in cur_vids:
+                cid = cv.get("id") or cv.get("videoId")
+                cviews = int(cv.get("views") or cv.get("viewCount") or 0)
+                if cid and cid in prev_vid_map and cviews > prev_vid_map[cid]:
+                    cat_sum_gain += (cviews - prev_vid_map[cid])
+            if cat_sum_gain > 0:
+                daily_gain = cat_sum_gain
+                total_views = int(prev_entry["totalViews"]) + cat_sum_gain
+                gain_source = "catalog_video_sum"
+            else:
+                daily_gain = 0
 
     new_row = {
         "date": date_key,
         "updatedAtKst": payload.get("updatedAtKst"),
         "totalViews": total_views,
         "dailyGainViews": daily_gain,
+        "gainSource": gain_source,
+        "videoViewsSnapshot": [
+            {"id": (v.get("id") or v.get("videoId")), "views": int(v.get("views") or v.get("viewCount") or 0)}
+            for v in ((payload.get("youtube") or {}).get("allVideos") or (payload.get("youtube") or {}).get("recentVideos") or [])
+            if (v.get("id") or v.get("videoId"))
+        ][:100],
         "subscribers": subs,
         "videoCount": vid_count,
         "spotifyFollowers": sp_followers,
@@ -350,7 +378,7 @@ def fetch_official_stages(api_key: str) -> dict:
         "mama22":        {"q": "2022 MAMA TREASURE", "channels": ("mnet k-pop", "mnet")},
         "gayo20":        {"q": "2020 SBS Gayo Daejeon TREASURE", "channels": ("sbskpop", "sbs", "kocowa")},
         "mama20":        {"q": "2020 MAMA TREASURE", "channels": ("mnet k-pop", "mnet")},
-        "inki20":        {"q": "TREASURE BOY Inkigayo 20200809", "channels": ("sbskpop", "inkigayo", "sbs")},
+        "mcdc_france23": {"q": "M COUNTDOWN IN FRANCE TREASURE", "channels": ("mnet k-pop", "mnet")},
     }
     found_map = {}
     all_ids = []

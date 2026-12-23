@@ -456,6 +456,27 @@
               ? `<span class="text-emerald-500 font-bold">↑ +${fmtId(deltaMomentum)}</span>`
               : `<span class="text-rose-400 font-bold">↓ ${fmtId(deltaMomentum)}</span>`);
 
+        
+      // Update label Terakhir diperbarui: HH:MM WIB di samping tombol Salin Laporan Harian
+      const syncEl = document.getElementById('liveHistoryLastSynced');
+      if (syncEl) {
+        const rawTs = (live && (live.updatedAt || live.updatedAtKst)) || (history && history.length ? history[history.length - 1].updatedAtKst : '');
+        let label = 'Terakhir diperbarui: —';
+        if (rawTs) {
+          const parsed = new Date(rawTs);
+          if (!Number.isNaN(parsed.getTime())) {
+            const wib = new Date(parsed.getTime() + 7 * 3600 * 1000);
+            const hh = String(wib.getUTCHours()).padStart(2, '0');
+            const mm = String(wib.getUTCMinutes()).padStart(2, '0');
+            label = `Terakhir diperbarui: ${hh}:${mm} WIB`;
+          } else {
+            const m = String(rawTs).match(/(\d{1,2}):(\d{2})/);
+            if (m) label = `Terakhir diperbarui: ${m[1].padStart(2, '0')}:${m[2]} WIB`;
+          }
+        }
+        syncEl.textContent = label;
+      }
+
         return `
         <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/40 transition">
           <td class="py-2.5 px-2 font-mono font-bold whitespace-nowrap">${escHtml(r.date || '')}</td>
