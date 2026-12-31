@@ -592,5 +592,67 @@
     "subscribers": 8110000,
     "videoCount": 2018,
     "spotifyFollowers": null
+  },
+  {
+    "date": "2027-01-01",
+    "updatedAtKst": "01 Jan 2027, 06:12 KST",
+    "lastUpdated": "01 Jan 2027, 04:12 WIB",
+    "totalViews": 4375982180,
+    "totalCatalogViews": 627496985,
+    "dailyGainViews": 2532454,
+    "gainSource": "channel",
+    "videoViewsSnapshot": [
+      {
+        "id": "u_hpZueWI9g",
+        "views": 114335097
+      },
+      {
+        "id": "DIxRlfHq9Fo",
+        "views": 31069294
+      },
+      {
+        "id": "vW-FVdrv_8Q",
+        "views": 29177490
+      },
+      {
+        "id": "GCedXwbwMfQ",
+        "views": 58277400
+      },
+      {
+        "id": "nSKPJ2UmnqU",
+        "views": 31940992
+      },
+      {
+        "id": "WL5PnZkZ7oM",
+        "views": 42811547
+      },
+      {
+        "id": "QERKD90hG98",
+        "views": 128076487
+      },
+      {
+        "id": "-3NRu9GB8zs",
+        "views": 32611116
+      },
+      {
+        "id": "KcW1_wI6rsc",
+        "views": 33486830
+      },
+      {
+        "id": "9v32bIz4WGs",
+        "views": 29622293
+      },
+      {
+        "id": "gZNQs3jA7aE",
+        "views": 78546232
+      },
+      {
+        "id": "zjJs3I4hsCg",
+        "views": 17542207
+      }
+    ],
+    "subscribers": 8110000,
+    "videoCount": 2019,
+    "spotifyFollowers": null
   }
 ]
