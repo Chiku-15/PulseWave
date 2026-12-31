@@ -530,5 +530,67 @@
     "subscribers": 8110000,
     "videoCount": 2018,
     "spotifyFollowers": null
+  },
+  {
+    "date": "2026-12-31",
+    "updatedAtKst": "31 Dec 2026, 19:11 KST",
+    "lastUpdated": "31 Dec 2026, 17:11 WIB",
+    "totalViews": 4373449726,
+    "totalCatalogViews": 627438066,
+    "dailyGainViews": 127078,
+    "gainSource": "catalog_video_sum",
+    "videoViewsSnapshot": [
+      {
+        "id": "u_hpZueWI9g",
+        "views": 114318610
+      },
+      {
+        "id": "DIxRlfHq9Fo",
+        "views": 31066508
+      },
+      {
+        "id": "vW-FVdrv_8Q",
+        "views": 29176288
+      },
+      {
+        "id": "GCedXwbwMfQ",
+        "views": 58270763
+      },
+      {
+        "id": "nSKPJ2UmnqU",
+        "views": 31936471
+      },
+      {
+        "id": "WL5PnZkZ7oM",
+        "views": 42808969
+      },
+      {
+        "id": "QERKD90hG98",
+        "views": 128062474
+      },
+      {
+        "id": "-3NRu9GB8zs",
+        "views": 32608824
+      },
+      {
+        "id": "KcW1_wI6rsc",
+        "views": 33485405
+      },
+      {
+        "id": "9v32bIz4WGs",
+        "views": 29620222
+      },
+      {
+        "id": "gZNQs3jA7aE",
+        "views": 78542819
+      },
+      {
+        "id": "zjJs3I4hsCg",
+        "views": 17540713
+      }
+    ],
+    "subscribers": 8110000,
+    "videoCount": 2018,
+    "spotifyFollowers": null
   }
 ]

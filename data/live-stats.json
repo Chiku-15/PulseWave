@@ -1,20 +1,20 @@
 {
-  "updatedAtUtc": "2026-12-30T10:18:12Z",
-  "updatedAtWib": "30 Dec 2026, 17:18 WIB",
+  "updatedAtUtc": "2026-12-31T10:11:11Z",
+  "updatedAtWib": "31 Dec 2026, 17:11 WIB",
   "youtube": {
     "enabled": true,
     "handle": "@treasure",
     "channelId": "UCx9hXYOCvUYwrprEqe4ZQHA",
     "title": "TREASURE (트레저)",
     "avatarUrl": "https://yt3.ggpht.com/aUvewrJGTcI4ANkUkWnnwkDr0esbtIrWntgvCb1GWGnRAEKHePNCirzbC2YdoIdKSA0_c63XBQ=s800-c-k-c0x00ffffff-no-rj",
-    "totalViews": 4373322648,
+    "totalViews": 4373449726,
     "subscribers": 8110000,
     "videoCount": 2018,
-    "prevTotalViews": 4373254457,
-    "prevSubscribers": 8100000,
+    "prevTotalViews": 4373322648,
+    "prevSubscribers": 8110000,
     "deltaViews": 0,
-    "deltaSubscribers": 10000,
-    "deltaHours": 12.6,
+    "deltaSubscribers": 0,
+    "deltaHours": 23.9,
     "recentVideos": [
       {
         "id": "u_hpZueWI9g",
@@ -22,9 +22,9 @@
         "category": "MV",
         "durationSec": 173,
         "publishedAt": "2026-11-02T09:10:03Z",
-        "views": 114282964,
-        "likes": 278426,
-        "comments": 60661
+        "views": 114318610,
+        "likes": 278752,
+        "comments": 60681
       },
       {
         "id": "DIxRlfHq9Fo",
@@ -32,8 +32,8 @@
         "category": "PV",
         "durationSec": 169,
         "publishedAt": "2026-08-23T15:00:04Z",
-        "views": 31060362,
-        "likes": 114749,
+        "views": 31066508,
+        "likes": 114782,
         "comments": 6197
       },
       {
@@ -42,8 +42,8 @@
         "category": "PV",
         "durationSec": 176,
         "publishedAt": "2026-06-24T09:00:02Z",
-        "views": 29173618,
-        "likes": 64491,
+        "views": 29176288,
+        "likes": 64519,
         "comments": 2405
       },
       {
@@ -52,9 +52,9 @@
         "category": "MV",
         "durationSec": 184,
         "publishedAt": "2026-06-22T09:00:06Z",
-        "views": 58258287,
-        "likes": 191937,
-        "comments": 18490
+        "views": 58270763,
+        "likes": 192084,
+        "comments": 18504
       },
       {
         "id": "nSKPJ2UmnqU",
@@ -62,9 +62,9 @@
         "category": "DP",
         "durationSec": 195,
         "publishedAt": "2026-06-16T09:00:01Z",
-        "views": 31926271,
-        "likes": 160841,
-        "comments": 10501
+        "views": 31936471,
+        "likes": 160921,
+        "comments": 10504
       },
       {
         "id": "WL5PnZkZ7oM",
@@ -72,8 +72,8 @@
         "category": "PV",
         "durationSec": 195,
         "publishedAt": "2026-06-02T15:00:04Z",
-        "views": 42802734,
-        "likes": 152560,
+        "views": 42808969,
+        "likes": 152606,
         "comments": 6924
       },
       {
@@ -82,9 +82,9 @@
         "category": "MV",
         "durationSec": 188,
         "publishedAt": "2026-06-01T09:00:03Z",
-        "views": 128033320,
-        "likes": 539906,
-        "comments": 190081
+        "views": 128062474,
+        "likes": 540027,
+        "comments": 190088
       },
       {
         "id": "-3NRu9GB8zs",
@@ -92,8 +92,8 @@
         "category": "PV",
         "durationSec": 197,
         "publishedAt": "2025-09-25T15:00:03Z",
-        "views": 32603345,
-        "likes": 125639,
+        "views": 32608824,
+        "likes": 125662,
         "comments": 8094
       },
       {
@@ -102,9 +102,9 @@
         "category": "MV",
         "durationSec": 232,
         "publishedAt": "2025-09-18T15:00:07Z",
-        "views": 33482090,
-        "likes": 199687,
-        "comments": 19262
+        "views": 33485405,
+        "likes": 199722,
+        "comments": 19263
       },
       {
         "id": "9v32bIz4WGs",
@@ -112,9 +112,9 @@
         "category": "PV",
         "durationSec": 182,
         "publishedAt": "2025-09-03T09:00:02Z",
-        "views": 29615542,
-        "likes": 117556,
-        "comments": 4767
+        "views": 29620222,
+        "likes": 117574,
+        "comments": 4769
       },
       {
         "id": "gZNQs3jA7aE",
@@ -122,8 +122,8 @@
         "category": "MV",
         "durationSec": 184,
         "publishedAt": "2025-09-01T09:00:07Z",
-        "views": 78535344,
-        "likes": 375607,
+        "views": 78542819,
+        "likes": 375648,
         "comments": 195168
       },
       {
@@ -132,8 +132,8 @@
         "category": "DP",
         "durationSec": 173,
         "publishedAt": "2025-08-18T15:00:26Z",
-        "views": 17537111,
-        "likes": 141094,
+        "views": 17540713,
+        "likes": 141108,
         "comments": 20179
       }
     ],
@@ -277,8 +277,8 @@
       "treasure japan debut special program ～congrats on japandebut & cowntdown beautiful m/v ～": "DnyYN8ZkBNw",
       "MV|treasure japan debut special program ～congrats on japandebut & cowntdown beautiful m/v ～": "DnyYN8ZkBNw"
     },
-    "totalCatalogViews": 627310988,
-    "catalogViews": 627310988,
+    "totalCatalogViews": 627438066,
+    "catalogViews": 627438066,
     "channelViewsRawApi": 4373194159,
     "gainSource": "catalog_video_sum"
   },
@@ -286,113 +286,107 @@
     "enabled": false,
     "note": "Siap diaktifkan: tambahkan SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, dan SPOTIFY_ARTIST_ID di GitHub Secrets."
   },
-  "updatedAtKst": "30 Dec 2026, 19:18 KST",
+  "updatedAtKst": "31 Dec 2026, 19:11 KST",
   "stages": {
     "mama26": {
-      "totalViews": 5281450,
-      "videoCount": 4,
+      "totalViews": 5140737,
+      "videoCount": 3,
       "videos": [
         {
           "id": "3D8IjUemw1c",
           "title": "[#2026MAMA] TREASURE (트레저) - IF I (MAMA Ver.) + FREE YØUR MIND + SHOCK (Band Ver.) | Mnet 261120 방송",
           "channel": "Mnet K-POP",
-          "views": 2692423
+          "views": 2706992
         },
         {
           "id": "mYjA50Wy-Nc",
           "title": "[4K] [#2026MAMA] TREASURE (트레저) - IF I (MAMA Ver.) + FREE YØUR MIND + SHOCK (Band Ver.)",
           "channel": "Mnet K-POP",
-          "views": 1300490
+          "views": 1303946
         },
         {
           "id": "5jnLmnb7dZk",
           "title": "[#2026MAMA] TREASURE (트레저) - IF I (MAMA Ver.) | Mnet 261120 방송",
           "channel": "Mnet K-POP",
-          "views": 1129680
-        },
-        {
-          "id": "ms_ZtVtXYns",
-          "title": "[#2026MAMA] CHAPTER 1 PERFORMING ARTIST #TREASURE #트레저",
-          "channel": "Mnet K-POP",
-          "views": 158857
+          "views": 1129799
         }
       ]
     },
     "kgma26": {
-      "totalViews": 107055,
+      "totalViews": 108330,
       "videoCount": 1,
       "videos": [
         {
           "id": "GBZyclrNlQM",
           "title": "[2026 KGMA] TREASURE (트레저) - Intro + SHOCK + IF I (Band Ver.) | ARTIST DAY",
           "channel": "KGMA_OFFICIAL",
-          "views": 107055
+          "views": 108330
         }
       ]
     },
     "tma26": {
-      "totalViews": 14659,
+      "totalViews": 14985,
       "videoCount": 1,
       "videos": [
         {
           "id": "vcklwzLxzgg",
           "title": "[2026 더팩트 뮤직 어워즈] TREASURE (트레저) 'INTRO + IF I' + 'ZOOM ZOOM' @TMA",
           "channel": " THE FACT MUSIC AWARDS (TMA)",
-          "views": 14659
+          "views": 14985
         }
       ]
     },
     "kcon26": {
-      "totalViews": 468179,
+      "totalViews": 468758,
       "videoCount": 3,
       "videos": [
         {
           "id": "YwgcSpWYD_8",
           "title": "[KCON LA 2026] TREASURE (트레저) - IF I | Mnet 260904 방송",
           "channel": "KCON official",
-          "views": 359373
+          "views": 359825
         },
         {
           "id": "NqHwcYXWPWs",
           "title": "TREASURE (트레저) - RUN | ARTIST STAGE | KCON LA 2026",
           "channel": "KCON official",
-          "views": 80807
+          "views": 80925
         },
         {
           "id": "pRV3CLSgYk4",
           "title": "TREASURE (트레저) 's 1min. ⏱🍀 | KCON LA 2026",
           "channel": "KCON official",
-          "views": 27999
+          "views": 28008
         }
       ]
     },
     "gayo25": {
-      "totalViews": 1295289,
+      "totalViews": 1329098,
       "videoCount": 4,
       "videos": [
         {
           "id": "HzW3eBDg1hc",
           "title": "TREASURE(트레저) - ZOOM ZOOM + SHOCK (Band Ver.)🎵",
           "channel": "SBS Entertainment",
-          "views": 587492
+          "views": 620155
         },
         {
           "id": "gXODpHH5Hb8",
           "title": "TREASURE(트레저) - PARADISE (REMIX) + RUN (Band Ver.) @SBS GayoDaejeon",
           "channel": "SBSKPOP X INKIGAYO",
-          "views": 487335
+          "views": 488032
         },
         {
           "id": "1e8UPSJdaH0",
           "title": "TREASURE (트레저) - INTRO + LAST NIGHT @가요대전 GayoDaejeon 20241225",
           "channel": "SBSKPOP X INKIGAYO",
-          "views": 198311
+          "views": 198750
         },
         {
           "id": "Osrn7zJ6hxE",
           "title": "[2025 가요대전 4K] 트레저 'PARADISE (REMIX) + RUN (Band Ver.)' (TREASURE FullCam) @SBS GayoDaejeon 251225",
           "channel": "SBSKPOP X INKIGAYO",
-          "views": 22151
+          "views": 22161
         }
       ]
     },
@@ -402,149 +396,167 @@
       "videos": []
     },
     "mama24": {
-      "totalViews": 19123320,
+      "totalViews": 19128613,
       "videoCount": 3,
       "videos": [
         {
           "id": "kR98d_VHG-M",
           "title": "[2022 MAMA] TREASURE - VolKno+JIKJIN+HELLO | Mnet 221130 방송",
           "channel": "Mnet K-POP",
-          "views": 11936614
+          "views": 11938212
         },
         {
           "id": "62q9vtyvbRg",
           "title": "[#2024MAMA] TREASURE (트레저) - INTRO + KING KONG + RUN | Mnet 241122 방송",
           "channel": "Mnet K-POP",
-          "views": 5771214
+          "views": 5774101
         },
         {
           "id": "dR9h5xqu_7s",
           "title": "[#2024MAMA] TREASURE REACTION CAM ♬ Nice Guy (MAMA ver.)",
           "channel": "Mnet K-POP",
-          "views": 1415492
+          "views": 1416300
         }
       ]
     },
     "gayo24": {
-      "totalViews": 198311,
-      "videoCount": 1,
+      "totalViews": 1306937,
+      "videoCount": 3,
       "videos": [
+        {
+          "id": "HzW3eBDg1hc",
+          "title": "TREASURE(트레저) - ZOOM ZOOM + SHOCK (Band Ver.)🎵",
+          "channel": "SBS Entertainment",
+          "views": 620155
+        },
+        {
+          "id": "gXODpHH5Hb8",
+          "title": "TREASURE(트레저) - PARADISE (REMIX) + RUN (Band Ver.) @SBS GayoDaejeon",
+          "channel": "SBSKPOP X INKIGAYO",
+          "views": 488032
+        },
         {
           "id": "1e8UPSJdaH0",
           "title": "TREASURE (트레저) - INTRO + LAST NIGHT @가요대전 GayoDaejeon 20241225",
           "channel": "SBSKPOP X INKIGAYO",
-          "views": 198311
+          "views": 198750
         }
       ]
     },
     "tma23": {
-      "totalViews": 13426,
+      "totalViews": 13439,
       "videoCount": 1,
       "videos": [
         {
           "id": "4a6q2P3leGQ",
           "title": "[2023 더팩트 뮤직 어워즈] TREASURE (트레저) 'INTRO + BONA BONA' @TMA",
           "channel": " THE FACT MUSIC AWARDS (TMA)",
-          "views": 13426
+          "views": 13439
         }
       ]
     },
     "mama22": {
-      "totalViews": 19042401,
+      "totalViews": 19046969,
       "videoCount": 5,
       "videos": [
         {
           "id": "kR98d_VHG-M",
           "title": "[2022 MAMA] TREASURE - VolKno+JIKJIN+HELLO | Mnet 221130 방송",
           "channel": "Mnet K-POP",
-          "views": 11936614
+          "views": 11938212
         },
         {
           "id": "62q9vtyvbRg",
           "title": "[#2024MAMA] TREASURE (트레저) - INTRO + KING KONG + RUN | Mnet 241122 방송",
           "channel": "Mnet K-POP",
-          "views": 5771214
+          "views": 5774101
         },
         {
           "id": "2WcyVmsaFOw",
           "title": "[#2022MAMA] TREASURE (트레저) | All Moments",
           "channel": "Mnet K-POP",
-          "views": 1056573
+          "views": 1056609
         },
         {
           "id": "vtIL88a9CR0",
           "title": "[Plus Cam] TREASURE (트레저) - JIKJIN+HELLO (4K)│@2022 MAMA AWARDS",
           "channel": "Mnet Plus",
-          "views": 156090
+          "views": 156099
         }
       ]
     },
     "gayo20": {
-      "totalViews": 4244714,
+      "totalViews": 4244801,
       "videoCount": 2,
       "videos": [
         {
           "id": "MPQlvmgfLkA",
           "title": "TREASURE - I Love You + Boy + MMM [2020 SBS Gayo Daejeon in Daegu Ep 1]",
           "channel": "KOCOWA TV",
-          "views": 2529462
+          "views": 2529496
         },
         {
           "id": "e65c9PQnP6c",
           "title": "ENHYPEN + aespa + TREASURE - INTRO [2020 SBS Gayo Daejeon in Daegu Ep 1]",
           "channel": "KOCOWA TV",
-          "views": 1715252
+          "views": 1715305
         }
       ]
     },
     "mama20": {
-      "totalViews": 21386281,
-      "videoCount": 4,
+      "totalViews": 25584622,
+      "videoCount": 5,
       "videos": [
         {
           "id": "kR98d_VHG-M",
           "title": "[2022 MAMA] TREASURE - VolKno+JIKJIN+HELLO | Mnet 221130 방송",
           "channel": "Mnet K-POP",
-          "views": 11936614
+          "views": 11938212
         },
         {
-          "id": "OhHuNI8lX7A",
-          "title": "[2020 MAMA] TREASURE_MMM | Mnet 201206 방송",
+          "id": "62q9vtyvbRg",
+          "title": "[#2024MAMA] TREASURE (트레저) - INTRO + KING KONG + RUN | Mnet 241122 방송",
           "channel": "Mnet K-POP",
-          "views": 4284515
+          "views": 5774101
         },
         {
           "id": "5UkQFqqSbXI",
           "title": "[2020 MAMA] TREASURE_BOY + I LOVE YOU | Mnet 201206 방송",
           "channel": "Mnet K-POP",
-          "views": 3507408
+          "views": 3507560
         },
         {
-          "id": "a1JF0COMcP0",
-          "title": "TREASURE(트레저) at 2020 MAMA All Moments",
+          "id": "3D8IjUemw1c",
+          "title": "[#2026MAMA] TREASURE (트레저) - IF I (MAMA Ver.) + FREE YØUR MIND + SHOCK (Band Ver.) | Mnet 261120 방송",
           "channel": "Mnet K-POP",
-          "views": 1657744
+          "views": 2706992
         }
       ]
     },
     "mcdc_france23": {
-      "totalViews": 1724911,
-      "videoCount": 2,
+      "totalViews": 1789823,
+      "videoCount": 3,
       "videos": [
         {
           "id": "sZliWoZyltM",
           "title": "TREASURE (트레저) - 직진 (JIKJIN) | MCOUNTDOWN IN FRANCE",
           "channel": "Mnet K-POP",
-          "views": 1078421
+          "views": 1078758
         },
         {
           "id": "r_sz4kbeAQg",
           "title": "TREASURE (트레저) ALL MOMENTS 🎁💙 | MCOUNTDOWN IN FRANCE",
           "channel": "Mnet K-POP",
-          "views": 646490
+          "views": 646541
+        },
+        {
+          "id": "CDRPI8XK1v4",
+          "title": "TREASURE (트레저) | FULL CAM 🎥 | MCOUNTDOWN IN FRANCE",
+          "channel": "Mnet K-POP",
+          "views": 64524
         }
       ]
     }
   },
-  "lastUpdated": "30 Dec 2026, 17:18 WIB"
+  "lastUpdated": "31 Dec 2026, 17:11 WIB"
 }
