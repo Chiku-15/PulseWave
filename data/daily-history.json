@@ -595,64 +595,64 @@
   },
   {
     "date": "2027-01-01",
-    "updatedAtKst": "01 Jan 2027, 06:12 KST",
-    "lastUpdated": "01 Jan 2027, 04:12 WIB",
+    "updatedAtKst": "01 Jan 2027, 19:41 KST",
+    "lastUpdated": "01 Jan 2027, 17:41 WIB",
     "totalViews": 4375982180,
-    "totalCatalogViews": 627496985,
+    "totalCatalogViews": 627566525,
     "dailyGainViews": 2532454,
     "gainSource": "channel",
     "videoViewsSnapshot": [
       {
         "id": "u_hpZueWI9g",
-        "views": 114335097
+        "views": 114354497
       },
       {
         "id": "DIxRlfHq9Fo",
-        "views": 31069294
+        "views": 31072601
       },
       {
         "id": "vW-FVdrv_8Q",
-        "views": 29177490
+        "views": 29178773
       },
       {
         "id": "GCedXwbwMfQ",
-        "views": 58277400
+        "views": 58284672
       },
       {
         "id": "nSKPJ2UmnqU",
-        "views": 31940992
+        "views": 31946424
       },
       {
         "id": "WL5PnZkZ7oM",
-        "views": 42811547
+        "views": 42814802
       },
       {
         "id": "QERKD90hG98",
-        "views": 128076487
+        "views": 128092783
       },
       {
         "id": "-3NRu9GB8zs",
-        "views": 32611116
+        "views": 32614021
       },
       {
         "id": "KcW1_wI6rsc",
-        "views": 33486830
+        "views": 33488568
       },
       {
         "id": "9v32bIz4WGs",
-        "views": 29622293
+        "views": 29624884
       },
       {
         "id": "gZNQs3jA7aE",
-        "views": 78546232
+        "views": 78550402
       },
       {
         "id": "zjJs3I4hsCg",
-        "views": 17542207
+        "views": 17544098
       }
     ],
     "subscribers": 8110000,
-    "videoCount": 2019,
+    "videoCount": 2021,
     "spotifyFollowers": null
   }
 ]
