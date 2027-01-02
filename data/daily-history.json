@@ -657,60 +657,60 @@
   },
   {
     "date": "2027-01-02",
-    "updatedAtKst": "02 Jan 2027, 06:35 KST",
-    "lastUpdated": "02 Jan 2027, 04:35 WIB",
+    "updatedAtKst": "02 Jan 2027, 18:53 KST",
+    "lastUpdated": "02 Jan 2027, 16:53 WIB",
     "totalViews": 4376983319,
-    "totalCatalogViews": 627618037,
+    "totalCatalogViews": 627674845,
     "dailyGainViews": 1001139,
     "gainSource": "channel",
     "videoViewsSnapshot": [
       {
         "id": "u_hpZueWI9g",
-        "views": 114368702
+        "views": 114384616
       },
       {
         "id": "DIxRlfHq9Fo",
-        "views": 31075026
+        "views": 31077870
       },
       {
         "id": "vW-FVdrv_8Q",
-        "views": 29179792
+        "views": 29180828
       },
       {
         "id": "GCedXwbwMfQ",
-        "views": 58290503
+        "views": 58295581
       },
       {
         "id": "nSKPJ2UmnqU",
-        "views": 31950775
+        "views": 31955566
       },
       {
         "id": "WL5PnZkZ7oM",
-        "views": 42817209
+        "views": 42819981
       },
       {
         "id": "QERKD90hG98",
-        "views": 128104457
+        "views": 128117169
       },
       {
         "id": "-3NRu9GB8zs",
-        "views": 32616075
+        "views": 32618632
       },
       {
         "id": "KcW1_wI6rsc",
-        "views": 33489871
+        "views": 33491399
       },
       {
         "id": "9v32bIz4WGs",
-        "views": 29626743
+        "views": 29629055
       },
       {
         "id": "gZNQs3jA7aE",
-        "views": 78553358
+        "views": 78556863
       },
       {
         "id": "zjJs3I4hsCg",
-        "views": 17545526
+        "views": 17547285
       }
     ],
     "subscribers": 8110000,
